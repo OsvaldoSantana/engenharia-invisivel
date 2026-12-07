@@ -1,9 +1,10 @@
 """Local QA records: artifact-bound self-checks, never release authorization."""
 from .contracts import check, validate
 
-# Only the panel design gate has an executable criteria registry in EI-02.3b.
+# Executable self-check subgates. Full editorial and release gates stay reserved.
 # Other gates are reserved by specification and cannot be declared passed here.
-REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'unique_cards', 'blind_export'})}
+REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'unique_cards', 'blind_export'}),
+            'QG-RADAR-DEDUP-SCREEN': frozenset({'pair_coverage', 'flags_quarantined', 'no_automatic_approval'})}
 
 
 def validate_report(report, *, expected_sha256):

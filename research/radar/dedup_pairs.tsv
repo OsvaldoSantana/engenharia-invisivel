@@ -1,0 +1,49 @@
+id	group	split	anchor	object	phenomenon	discovery_key	question	duplicate	rationale
+D01	pressure	dev	water_tank	water_tank	hydrostatic_pressure	height_pressure	Como a altura da caixa afeta a pressao no chuveiro?	yes	Same static head lesson.
+D02	pressure	dev	water_tank	reservoir	hydraulic_pressure	pressure_height	Por que elevar o reservatorio aumenta a pressao de um ponto abaixo dele?	yes	Same height-dependent static pressure with changed wording.
+D03	pressure	dev	water_tank	water_tank	hydrostatic_pressure	wall_load	Por que uma caixa de agua exerce mais forca em uma parede larga?	no	Force on wall versus head at outlet.
+D04	pressure	dev	water_tank	shower	flow_resistance	pipe_loss	Por que o chuveiro pode ter pouca vazao mesmo com a caixa alta?	no	Flow loss is a different phenomenon.
+D05	pascal	dev	jack	jack	pascal_principle	force_area_ratio	Por que um pequeno esforco pode erguer o carro com um macaco hidraulico?	yes	Same force-area amplification.
+D06	pascal	dev	jack	hydraulic_press	pascal_law	force_amplification	Como a prensa com pistoes de areas diferentes multiplica uma forca?	yes	Same force ratio in a different application.
+D07	pascal	dev	jack	jack	pascal_principle	stroke_tradeoff	Por que o pistao menor precisa se deslocar mais no macaco hidraulico?	no	Displacement tradeoff is a different lesson.
+D08	pascal	dev	jack	jack	fluid_leakage	pressure_loss	Por que o macaco hidraulico pode perder altura?	no	Leakage and pressure loss rather than amplification.
+D09	torque	dev	door	door	torque	lever_arm_force	Por que abrir a porta fica mais facil ao empurrar longe do eixo?	yes	Same moment arm effect.
+D10	torque	dev	door	wrench	torque	torque_arm	Como um cabo comprido de chave facilita girar uma porca?	yes	Same force lever arm relation.
+D11	torque	dev	door	door	torque	force_angle	Por que empurrar uma porta em um angulo muda o torque?	no	Angle of force rather than distance.
+D12	torque	dev	door	door	friction	hinge_resistance	Por que uma dobradica dura dificulta abrir a porta?	no	Friction, not lever arm.
+D13	buoyancy	dev	steel_ship	steel_ship	buoyancy	displaced_water_weight	Como um casco de metal se sustenta na agua sem afundar?	yes	Same displacement and buoyancy lesson.
+D14	buoyancy	dev	steel_ship	cargo_barge	archimedes_principle	displacement_weight	Como uma barcaca flutua quando desloca agua suficiente?	yes	Same displacement and weight balance.
+D15	buoyancy	dev	steel_ship	steel_ship	buoyancy	stability_center	Por que um navio de aco pode tombar sem perder flutuabilidade?	no	Stability is distinct from flotation equilibrium.
+D16	buoyancy	dev	steel_ship	steel_ship	hydrodynamic_drag	resistance_speed	Por que um navio de aco encontra resistencia ao navegar?	no	Drag is distinct from buoyancy.
+D17	expansion	dev	bridge_joint	bridge_joint	thermal_expansion	constrained_expansion	Por que o vao da junta impede que a dilatacao da ponte seja restringida?	yes	Same restrained expansion lesson.
+D18	expansion	dev	bridge_joint	rail_track	heat_expansion	expansion_restraint	Por que o aquecimento de um trilho restringido gera esforcos?	yes	Same constraint and thermal expansion mechanism.
+D19	expansion	dev	bridge_joint	bridge_joint	thermal_expansion	expansion_coefficient	Por que materiais de uma junta se expandem em proporcoes diferentes?	no	Material coefficient differs from restraint lesson.
+D20	expansion	dev	bridge_joint	bridge_joint	waterproofing	joint_seal	Por que a junta da ponte precisa impedir entrada de agua?	no	Joint sealing is distinct.
+D21	refrigeration	dev	refrigerator	refrigerator	refrigeration	cold_to_hot_work	Por que a traseira da geladeira esquenta enquanto seu interior esfria?	yes	Same transferred heat and work.
+D22	refrigeration	dev	refrigerator	air_conditioner	refrigeration_cycle	heat_transfer_work	Como o ar condicionado envia calor de dentro para fora usando trabalho?	yes	Same cold to hot heat transfer mechanism.
+D23	refrigeration	dev	refrigerator	refrigerator	refrigeration	phase_evaporation	Como o refrigerante evapora dentro do circuito da geladeira?	no	Phase change mechanism is another lesson.
+D24	refrigeration	dev	refrigerator	refrigerator	insulation	thermal_resistance	Por que a parede isolada da geladeira conserva o frio?	no	Thermal resistance rather than refrigeration cycle.
+T01	induction	test	induction_cooktop	induction_cooktop	eddy_currents	induced_current_heating	Como a corrente induzida transforma energia em calor na panela?	yes	Same induced current heating.
+T02	induction	test	induction_cooktop	induction_heater	foucault_currents	induction_heating	Como um campo alternado aquece um metal sem chama?	yes	Same induction heating lesson across devices.
+T03	induction	test	induction_cooktop	induction_cooktop	eddy_currents	frequency_skin_depth	Como a frequencia altera a profundidade das correntes no metal?	no	Skin depth rather than heating principle.
+T04	induction	test	induction_cooktop	induction_cooktop	conduction	residual_surface_heat	Por que o vidro do fogao de inducao fica quente depois do uso?	no	Residual conducted heat is a different explanation.
+T05	fiber	test	optical_fiber	optical_fiber	total_internal_reflection	guided_light	Por que a luz nao escapa facilmente pela lateral da fibra optica?	yes	Same guided light via reflection.
+T06	fiber	test	optical_fiber	light_pipe	internal_total_reflection	light_guidance	Como um guia transparente conduz raios por reflexoes internas?	yes	Same total internal reflection guiding principle.
+T07	fiber	test	optical_fiber	optical_fiber	total_internal_reflection	critical_angle	Qual angulo separa refracao e reflexao total na fibra optica?	no	Critical-angle threshold is a distinct lesson.
+T08	fiber	test	optical_fiber	optical_fiber	attenuation	bending_loss	Por que dobrar demais a fibra optica pode enfraquecer o sinal?	no	Bending loss rather than general guiding mechanism.
+T09	doppler	test	siren	siren	doppler_effect	observed_frequency_shift	Por que a sirene muda de tom quando a ambulancia se afasta?	yes	Same frequency shift from relative motion.
+T10	doppler	test	siren	train_whistle	doppler_shift	frequency_shift	Como o movimento de um trem altera o tom percebido do apito?	yes	Same observer frequency lesson.
+T11	doppler	test	siren	siren	doppler_effect	relative_speed_estimate	Como calcular velocidade a partir da mudanca de frequencia de uma sirene?	no	Inverse speed estimation adds a distinct task.
+T12	doppler	test	siren	siren	sound_attenuation	intensity_distance	Por que o volume da sirene muda quando o veiculo passa?	no	Intensity rather than pitch; hard lexical negative.
+T13	quartz	test	quartz_watch	quartz_watch	frequency_division	quartz_ticks	Como vibracoes regulares de um cristal permitem contar segundos?	yes	Same quartz oscillator and division.
+T14	quartz	test	quartz_watch	quartz_timer	quartz_oscillator	quartz_frequency	Por que contar ciclos de um cristal permite medir tempo?	yes	Same quartz timebase with new wording.
+T15	quartz	test	quartz_watch	quartz_watch	frequency_division	digital_divider_logic	Como flip flops dividem uma frequencia em um circuito digital?	no	Digital implementation is distinct from quartz timekeeping.
+T16	quartz	test	quartz_watch	quartz_watch	temperature_drift	oscillator_stability	Por que um relogio de quartzo pode adiantar com a temperatura?	no	Frequency stability is distinct.
+T17	wing	test	wing	wing	aerodynamic_lift	flow_deflection	Por que desviar o ar para baixo permite sustentar uma aeronave?	yes	Same force from flow deflection.
+T18	wing	test	wing	aerofoil	lift_force	momentum_change	Como um perfil aerodinamico cria uma forca ao modificar o momento do ar?	yes	Equivalent lesson with previously unseen canonical terms.
+T19	wing	test	wing	wing	aerodynamic_lift	stall_angle	Por que uma asa perde sustentacao com angulo excessivo?	no	Stall is distinct from basic lift.
+T20	wing	test	wing	wing	aerodynamic_drag	profile_drag	Por que uma asa cria resistencia ao avancar pelo ar?	no	Drag rather than lift.
+T21	coast	test	coast	coast	thermal_inertia	coastal_temperature_moderation	Por que cidades litoraneas tendem a ter menor oscilacao termica diaria?	yes	Same thermal moderation question with qualified tendency.
+T22	coast	test	coast	coastal_city	heat_capacity	moderated_temperature	Como a capacidade de armazenar calor do oceano suaviza o clima costeiro?	yes	Equivalent lesson with novel canonical terms.
+T23	coast	test	coast	coast	thermal_inertia	seasonal_temperature_lag	Por que a agua do mar pode atingir seu maximo termico depois do solsticio?	no	Seasonal lag differs from moderation.
+T24	coast	test	coast	coast	sea_breeze	pressure_gradient	Por que a brisa pode soprar do mar para a terra durante o dia?	no	Air circulation rather than moderation.
