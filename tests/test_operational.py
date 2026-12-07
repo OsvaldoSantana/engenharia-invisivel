@@ -2,9 +2,11 @@ import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 from ei.contracts import ROOT, ContractError, load
-from ei.operational import Store, fixture_job, restore
+from ei.operational import Store, copy_database, fixture_job, restore
 from ei.policy import EPISODE
 
 class Operational(unittest.TestCase):
@@ -102,7 +104,7 @@ class Operational(unittest.TestCase):
         copy=Store(restored,clock=self.clock); self.assertEqual(copy.state(self.ep),'SCREENED')
         with self.assertRaises(FileExistsError): self.store.backup(backup)
         with self.assertRaises(FileExistsError): restore(backup,restored)
-        with sqlite3.connect(restored) as db: self.assertEqual(db.execute('SELECT COUNT(*) FROM audit').fetchone()[0],5)
+        with closing(sqlite3.connect(restored)) as db: self.assertEqual(db.execute('SELECT COUNT(*) FROM audit').fetchone()[0],5)
     def test_policy_drift(self):
         policy=load(ROOT/'config/policy.json'); policy['policy_version']='different'
         with self.assertRaises(ContractError): Store(self.path,policy=policy,clock=self.clock)
@@ -132,3 +134,60 @@ class Operational(unittest.TestCase):
     def test_pilot_without_simulation_rejected(self):
         policy=load(ROOT/'config/policy.json'); policy.update(mode='pilot',monthly_budget_centavos=100,episode_budget_centavos=70,budget_approval_id='SYNTHETIC-TEST')
         with self.assertRaises(ContractError): Store(Path(self.tmp.name)/'live.db',policy=policy)
+
+    def test_cross_month_charge_remains_committed(self):
+        s=self.ledger(); s.register('FIX-EP-003'); s.reserve(self.cost()); self.t+=40*86400
+        s.reserve(self.cost('two',40,'FIX-EP-002'))
+        s.settle('one','charged',amount=60,evidence='receipt-1')
+        s.settle('one','reconciled',evidence='fixture statement')
+        with self.assertRaises(ContractError): s.reserve(self.cost('three',1,'FIX-EP-003'))
+
+    def test_exact_settlement_replay(self):
+        s=self.ledger(); s.reserve(self.cost())
+        for status,kwargs in [('unknown',{'evidence':'timeout'}),('charged',{'amount':40,'evidence':'receipt-1'}),('reconciled',{'evidence':'statement'})]:
+            s.settle('one',status,**kwargs); s.settle('one',status,**kwargs)
+            with self.assertRaises(ContractError): s.settle('one',status,**{**kwargs,'evidence':'different'})
+        with closing(s.connect()) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM audit WHERE entity='one'").fetchone()[0],4)
+
+    def test_claim_filter_preserves_other_jobs(self):
+        self.queue(); other='FIX-EP-002'; self.store.register(other)
+        job,payload=fixture_job(other,'SCREENED'); self.store.enqueue(job,'SCREENED',payload)
+        row=self.store.claim(job_id=job['job_id']); self.assertEqual(row['episode'],other)
+        self.assertEqual(self.store.claim()['episode'],self.ep)
+
+    def test_renew_and_expired_fencing(self):
+        self.queue(); row=self.store.claim(10); self.t+=8
+        deadline=self.store.renew(row['id'],row['token'],10)
+        self.assertEqual(deadline,self.t+10); self.t+=3
+        self.assertIsNone(self.store.claim())
+        self.t+=7
+        with self.assertRaises(ContractError): self.store.renew(row['id'],row['token'],10)
+        self.assertIsNone(self.store.claim()); self.t+=2
+        new=self.store.claim(); self.assertNotEqual(row['token'],new['token'])
+        with self.assertRaises(ContractError): self.store.renew(row['id'],row['token'],10)
+        self.store.complete_fixture(new['id'],new['token'])
+
+    def test_invalid_backup_not_published(self):
+        destination=Path(self.tmp.name)/'invalid.db'
+        with closing(sqlite3.connect(':memory:')) as src:
+            with self.assertRaises(ContractError): copy_database(src,destination)
+        self.assertFalse(destination.exists()); self.assertFalse(list(destination.parent.glob('*.partial')))
+
+    def test_backup_publish_failure_leaves_no_final_file(self):
+        destination=Path(self.tmp.name)/'snapshot.db'
+        with patch('ei.operational.os.link',side_effect=OSError('publish failed')):
+            with self.assertRaises(OSError): self.store.backup(destination)
+        self.assertFalse(destination.exists()); self.assertFalse(list(destination.parent.glob('*.partial')))
+
+    def test_backup_abrupt_exit_before_publish(self):
+        import os, subprocess, sys
+        destination=Path(self.tmp.name)/'snapshot.db'
+        code="import os,sys; from ei.operational import Store; import ei.operational as op; s=Store(sys.argv[1]); op.os.link=lambda *args:os._exit(24); s.backup(sys.argv[2])"
+        env={**os.environ,'PYTHONPATH':str(ROOT/'src')}
+        result=subprocess.run([sys.executable,'-c',code,str(self.path),str(destination)],env=env,check=False)
+        self.assertEqual(result.returncode,24); self.assertFalse(destination.exists())
+        self.store.backup(destination); self.assertTrue(destination.is_file())
+
+    def test_simulation_flag_strict(self):
+        with self.assertRaises(ContractError): Store(Path(self.tmp.name)/'invalid.db',simulation=1)

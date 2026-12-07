@@ -17,7 +17,7 @@ if __name__=='__main__':
     for target in EPISODE[EPISODE.index(store.state(episode))+1:]:
         job,payload=fixture_job(episode,target)
         store.enqueue(job,target,payload)
-        lease=store.claim()
+        lease=store.claim(job_id=job['job_id'])
         if lease is None or lease['id']!=job['job_id']:
             raise SystemExit('No matching ready job; inspect lease/backoff or use a dedicated demo DB.')
         print(store.complete_fixture(lease['id'],lease['token']))

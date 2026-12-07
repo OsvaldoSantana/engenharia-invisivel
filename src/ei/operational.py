@@ -1,7 +1,9 @@
 """EI-01: persistent local fixture pipeline; no provider or publication adapter."""
 import hashlib
 import json
+import os
 import sqlite3
+import tempfile
 import time
 import uuid
 from contextlib import closing, contextmanager
@@ -30,6 +32,7 @@ def digest(value):
 
 class Store:
     def __init__(self, path, *, policy=None, simulation=False, clock=time.time):
+        check(type(simulation) is bool,'simulation flag must be boolean')
         self.path = Path(path).resolve()
         self.clock = clock
         self.simulation = simulation
@@ -119,13 +122,14 @@ class Store:
         db.execute('UPDATE jobs SET status=?,due=?,lease=NULL,token=NULL WHERE id=?',(status,due,row['id']))
         self.event(db,'job.'+status.lower(),row['id'],{'reason':reason,'attempt':row['attempt']})
 
-    def claim(self, lease_seconds=120):
+    def claim(self, lease_seconds=120, *, job_id=None):
         check(type(lease_seconds) is int and 1<=lease_seconds<=3600,'invalid lease')
+        check(job_id is None or isinstance(job_id,str),'invalid job filter')
         with self.tx() as db:
             now=self.now()
             for row in db.execute("SELECT * FROM jobs WHERE status='RUNNING' AND lease<=?",(now,)).fetchall():
                 self._fail(db,row,'lease expired')
-            row=db.execute("SELECT * FROM jobs WHERE status IN ('PENDING','RETRY_WAIT') AND due<=? ORDER BY due,id LIMIT 1",(now,)).fetchone()
+            row=db.execute("SELECT * FROM jobs WHERE status IN ('PENDING','RETRY_WAIT') AND due<=? AND (? IS NULL OR id=?) ORDER BY due,id LIMIT 1",(now,job_id,job_id)).fetchone()
             if row is None: return None
             token=uuid.uuid4().hex
             db.execute("UPDATE jobs SET status='RUNNING',attempt=attempt+1,lease=?,token=? WHERE id=?",(now+lease_seconds,token,row['id']))
@@ -139,6 +143,16 @@ class Store:
 
     def fail(self, job_id, token, reason):
         with self.tx() as db: self._fail(db,self._owned(db,job_id,token),reason)
+
+    def renew(self, job_id, token, lease_seconds=120):
+        """Extend an owned, unexpired lease; a stale worker cannot revive it."""
+        check(type(lease_seconds) is int and 1<=lease_seconds<=3600,'invalid lease')
+        with self.tx() as db:
+            row=self._owned(db,job_id,token)
+            deadline=max(row['lease'],self.now()+lease_seconds)
+            db.execute('UPDATE jobs SET lease=? WHERE id=?',(deadline,job_id))
+            self.event(db,'job.renewed',job_id,{'lease':deadline})
+            return deadline
 
     def complete_fixture(self, job_id, token):
         # Validate actual checked-in contracts, not a caller-supplied success flag.
@@ -173,27 +187,36 @@ class Store:
             effect='local_validation' if cost['provider']=='local' else 'paid_provider'
             authorize_effect(self.policy,effect,cost['amount_centavos'],monthly,episode)
             db.execute('INSERT INTO costs VALUES (?,?,?,?,?,?,?,?,NULL)',(cost['cost_id'],cost['episode_id'],cost['operation_key'],request,month,'reserved',cost['amount_centavos'],cost['provider']))
-            self.event(db,'cost.reserved',cost['cost_id'],{'amount':cost['amount_centavos'],'simulation':self.simulation})
+            self.event(db,'cost.reserved',cost['cost_id'],{'amount':cost['amount_centavos'],'simulation':self.simulation,'budget_month':month})
             return dict(db.execute('SELECT * FROM costs WHERE id=?',(cost['cost_id'],)).fetchone())
 
     def settle(self, cost_id, status, *, amount=None, evidence=None):
         with self.tx() as db:
             row=db.execute('SELECT * FROM costs WHERE id=?',(cost_id,)).fetchone()
             check(row,'unknown cost')
+            check(isinstance(evidence,str) and bool(evidence.strip()),'reconciliation evidence required')
+            if status==row['status'] and status in {'unknown','charged','reconciled','released'}:
+                # Retry of exactly the same settlement after a lost response.
+                last=db.execute('SELECT detail FROM audit WHERE entity=? AND kind=? ORDER BY seq DESC LIMIT 1',(cost_id,'cost.'+status)).fetchone()
+                check(last and json.loads(last[0])['evidence']==evidence and (type(amount) is int and amount==row['amount'] if status=='charged' else amount is None),'settlement replay conflict')
+                return
             allowed={'reserved':{'unknown','charged','released'},'unknown':{'charged','released'},'charged':{'reconciled'}}
             check(status in allowed.get(row['status'],set()),'invalid cost transition')
-            check(isinstance(evidence,str) and bool(evidence.strip()),'reconciliation evidence required')
             check(self.simulation is True or row['provider']=='local','external settlement unavailable')
+            month=row['month']
             if status=='charged':
                 check(type(amount) is int and amount>=0,'actual charge required')
                 check(self.simulation is True or amount==0,'nonzero charge outside simulation')
                 receipt=evidence
+                # Pending reservations carry forward; recognizing a charge in
+                # the current budget month must not make that commitment vanish.
+                month=datetime.fromtimestamp(self.now(),timezone(timedelta(hours=-3))).strftime('%Y-%m')
                 if amount>row['amount']: db.execute("UPDATE metadata SET value='1' WHERE key='budget_hold'")
             else:
                 check(amount is None,'amount may change only on charge')
                 amount=row['amount']; receipt=row['receipt']
-            db.execute('UPDATE costs SET status=?,amount=?,receipt=? WHERE id=?',(status,amount,receipt,cost_id))
-            self.event(db,'cost.'+status,cost_id,{'amount':amount,'evidence':evidence})
+            db.execute('UPDATE costs SET status=?,amount=?,receipt=?,month=? WHERE id=?',(status,amount,receipt,month,cost_id))
+            self.event(db,'cost.'+status,cost_id,{'amount':amount,'evidence':evidence,'previous_budget_month':row['month'],'budget_month':month})
 
     def backup(self, destination):
         with closing(self.connect()) as source:
@@ -201,18 +224,24 @@ class Store:
             copy_database(source,destination)
 
 def copy_database(source, destination):
-    dest=Path(destination).resolve()
+    dest=Path(destination).absolute()
     dest.parent.mkdir(parents=True,exist_ok=True)
-    with dest.open('xb'): pass
+    if dest.exists() or dest.is_symlink(): raise FileExistsError(str(dest))
+    fd,name=tempfile.mkstemp(prefix='.'+dest.name+'.',suffix='.partial',dir=dest.parent)
+    os.close(fd)
+    partial=Path(name)
     try:
-        with closing(sqlite3.connect(dest)) as target:
+        with closing(sqlite3.connect(partial)) as target:
             source.backup(target)
             check(target.execute('PRAGMA integrity_check').fetchone()[0]=='ok','backup integrity failure')
             check(not target.execute('PRAGMA foreign_key_check').fetchone(),'backup FK failure')
             check(target.execute('PRAGMA user_version').fetchone()[0]==1,'backup schema mismatch')
-    except BaseException:
-        dest.unlink(missing_ok=True)
-        raise
+        with partial.open('r+b') as handle: os.fsync(handle.fileno())
+        # Same-directory hard link publishes atomically without overwriting a
+        # competing backup. Unsupported filesystems fail closed.
+        os.link(partial,dest)
+    finally:
+        partial.unlink(missing_ok=True)
 
 def restore(backup, destination):
     with closing(sqlite3.connect(Path(backup).resolve().as_uri()+'?mode=ro',uri=True)) as source:
