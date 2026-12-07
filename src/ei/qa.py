@@ -1,0 +1,29 @@
+"""Local QA records: artifact-bound self-checks, never release authorization."""
+from .contracts import check, validate
+
+# Only the panel design gate has an executable criteria registry in EI-02.3b.
+# Other gates are reserved by specification and cannot be declared passed here.
+REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'unique_cards', 'blind_export'})}
+
+
+def validate_report(report, *, expected_sha256):
+    validate('qa_report', report)
+    check(report['artifact_sha256'] == expected_sha256, 'QA artifact changed')
+    ids = [c['id'] for c in report['criteria']]
+    check(len(ids) == len(set(ids)), 'duplicate QA criterion')
+    required = REQUIRED.get(report['gate_id'])
+    if report['status'] == 'pass':
+        check(required is not None and set(ids) == required, 'gate criteria not implemented or incomplete')
+        check(report['review_kind'] == 'automated_self_check', 'independent evidence not supported by this validator')
+        check(all(c['result'] == 'pass' for c in report['criteria']), 'unresolved QA criterion')
+    return report
+
+
+def panel_design_report(plan, *, frozen, balanced, unique, blind):
+    flags = {'plan_frozen': frozen, 'balanced_exposure': balanced, 'unique_cards': unique, 'blind_export': blind}
+    check(all(type(v) is bool for v in flags.values()), 'invalid QA flag')
+    report = {'schema_version': 1, 'gate_id': 'QG-PANEL-DESIGN',
+              'artifact_sha256': plan['plan_sha256'], 'review_kind': 'automated_self_check',
+              'criteria': [{'id': k, 'result': 'pass' if v else 'fail', 'evidence': 'computed by local panel validator'} for k,v in flags.items()],
+              'status': 'pass' if all(flags.values()) else 'blocked', 'release_authorized': False}
+    return validate_report(report, expected_sha256=plan['plan_sha256'])
