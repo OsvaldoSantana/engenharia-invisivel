@@ -223,19 +223,34 @@ class Store:
             self._guard(source)
             copy_database(source,destination)
 
+def validate_snapshot(db):
+    """Validate EI-01 schema identity as well as SQLite integrity; not a signature."""
+    check(db.execute('PRAGMA integrity_check').fetchone()[0]=='ok','snapshot integrity failure')
+    check(not db.execute('PRAGMA foreign_key_check').fetchone(),'snapshot FK failure')
+    check(db.execute('PRAGMA user_version').fetchone()[0]==1,'snapshot schema version mismatch')
+    query="SELECT type,name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name"
+    with closing(sqlite3.connect(':memory:')) as expected:
+        for stmt in DDL: expected.execute(stmt)
+        schema=[tuple(row) for row in expected.execute(query)]
+    check([tuple(row) for row in db.execute(query)]==schema,'snapshot schema identity mismatch')
+    meta=dict(db.execute('SELECT key,value FROM metadata'))
+    fingerprint=meta.get('policy','')
+    check(set(meta)=={'policy','budget_hold'} and len(fingerprint)==64
+          and all(c in '0123456789abcdef' for c in fingerprint)
+          and meta['budget_hold'] in {'0','1'},'snapshot metadata invalid')
+
 def copy_database(source, destination):
     dest=Path(destination).absolute()
     dest.parent.mkdir(parents=True,exist_ok=True)
-    if dest.exists() or dest.is_symlink(): raise FileExistsError(str(dest))
+    for occupied in (dest, *(Path(str(dest)+suffix) for suffix in ('-wal','-shm','-journal'))):
+        if occupied.exists() or occupied.is_symlink(): raise FileExistsError(str(occupied))
     fd,name=tempfile.mkstemp(prefix='.'+dest.name+'.',suffix='.partial',dir=dest.parent)
     os.close(fd)
     partial=Path(name)
     try:
         with closing(sqlite3.connect(partial)) as target:
             source.backup(target)
-            check(target.execute('PRAGMA integrity_check').fetchone()[0]=='ok','backup integrity failure')
-            check(not target.execute('PRAGMA foreign_key_check').fetchone(),'backup FK failure')
-            check(target.execute('PRAGMA user_version').fetchone()[0]==1,'backup schema mismatch')
+            validate_snapshot(target)
         with partial.open('r+b') as handle: os.fsync(handle.fileno())
         # Same-directory hard link publishes atomically without overwriting a
         # competing backup. Unsupported filesystems fail closed.
@@ -245,8 +260,7 @@ def copy_database(source, destination):
 
 def restore(backup, destination):
     with closing(sqlite3.connect(Path(backup).resolve().as_uri()+'?mode=ro',uri=True)) as source:
-        check(source.execute('PRAGMA integrity_check').fetchone()[0]=='ok','source integrity failure')
-        check(source.execute('PRAGMA user_version').fetchone()[0]==1,'source schema mismatch')
+        validate_snapshot(source)
         copy_database(source,destination)
 
 def fixture_job(episode,target):
