@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/cost_event.json",
+  "title": "cost_event",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "cost_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "operation_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "status": {
+      "enum": [
+        "estimated",
+        "reserved",
+        "charged",
+        "reconciled",
+        "released",
+        "unknown"
+      ]
+    },
+    "amount_centavos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "currency": {
+      "const": "BRL"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "external_receipt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "cost_id",
+    "episode_id",
+    "operation_key",
+    "status",
+    "amount_centavos",
+    "currency",
+    "provider",
+    "external_receipt"
+  ],
+  "additionalProperties": false
+}

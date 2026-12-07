@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "script_id": "FIX-SCR-001",
+  "topic_id": "FIX-TOP-001",
+  "version": 1,
+  "strategy_id": "demonstration_v1",
+  "target_duration_seconds": 60,
+  "status": "fixture",
+  "segments": [
+    {
+      "segment_id": "SEG-1",
+      "role": "hook",
+      "text": "Dois pontos. A mesma agua. Pressoes diferentes?",
+      "claim_ids": [],
+      "visual_action": "reveal_cutaway"
+    },
+    {
+      "segment_id": "SEG-2",
+      "role": "demonstration",
+      "text": "A pressao manometrica depende da profundidade no liquido em equilibrio.",
+      "claim_ids": [
+        "FIX-CLM-001"
+      ],
+      "visual_action": "highlight_component"
+    },
+    {
+      "segment_id": "SEG-3",
+      "role": "resolution",
+      "text": "A dois metros, com densidade de mil e gravidade 9,81, a pressao e 19,62 kPa.",
+      "claim_ids": [
+        "FIX-CLM-001"
+      ],
+      "visual_action": "show_measurement"
+    }
+  ]
+}

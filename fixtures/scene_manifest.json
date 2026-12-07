@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "manifest_id": "FIX-MAN-001",
+  "script_id": "FIX-SCR-001",
+  "episode_id": "FIX-EP-001",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "frame_count": 1800,
+  "audio_status": "fixture",
+  "assets": [
+    "tank_v1"
+  ],
+  "shots": [
+    {
+      "scene_id": "SHOT-1",
+      "segment_id": "SEG-1",
+      "start_frame": 0,
+      "end_frame": 150,
+      "action": "reveal_cutaway",
+      "asset_id": "tank_v1",
+      "params": {
+        "axis": "x",
+        "fraction": 0.5
+      }
+    },
+    {
+      "scene_id": "SHOT-2",
+      "segment_id": "SEG-2",
+      "start_frame": 150,
+      "end_frame": 1350,
+      "action": "highlight_component",
+      "asset_id": "tank_v1",
+      "params": {
+        "component_id": "water",
+        "color": "#259FCC"
+      }
+    },
+    {
+      "scene_id": "SHOT-3",
+      "segment_id": "SEG-3",
+      "start_frame": 1350,
+      "end_frame": 1800,
+      "action": "show_measurement",
+      "asset_id": "tank_v1",
+      "params": {
+        "quantity": "gauge_pressure",
+        "value": 19.62,
+        "unit": "kPa"
+      }
+    }
+  ]
+}

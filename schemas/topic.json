@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/topic.json",
+  "title": "topic",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "topic_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "object": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phenomenon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "discovery": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "required_assets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "approved",
+        "rejected",
+        "fixture"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "topic_id",
+    "family",
+    "object",
+    "phenomenon",
+    "question",
+    "discovery",
+    "claim_ids",
+    "required_assets",
+    "status"
+  ],
+  "additionalProperties": false
+}

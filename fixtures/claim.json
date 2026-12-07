@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "claim_id": "FIX-CLM-001",
+  "statement": "Em equilibrio, a pressao manometrica aumenta com a profundidade.",
+  "formula": "p = rho*g*h",
+  "conditions": [
+    "fluido em equilibrio",
+    "densidade constante",
+    "reservatorio aberto"
+  ],
+  "source_ids": [
+    "FIX-SRC-001"
+  ],
+  "verification_status": "fixture",
+  "model_type": "analytical"
+}

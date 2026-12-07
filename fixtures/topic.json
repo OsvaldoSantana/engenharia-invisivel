@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "topic_id": "FIX-TOP-001",
+  "family": "hydraulics",
+  "object": "reservatorio",
+  "phenomenon": "pressao hidrostatica",
+  "question": "Por que a altura da agua importa?",
+  "discovery": "A coluna de agua determina a pressao estatica no modelo ideal.",
+  "claim_ids": [
+    "FIX-CLM-001"
+  ],
+  "required_assets": [
+    "tank_v1"
+  ],
+  "status": "fixture"
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/claim.json",
+  "title": "claim",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "verification_status": {
+      "enum": [
+        "pending",
+        "verified",
+        "rejected",
+        "fixture"
+      ]
+    },
+    "model_type": {
+      "enum": [
+        "analytical",
+        "numerical",
+        "illustrative",
+        "descriptive"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "claim_id",
+    "statement",
+    "formula",
+    "conditions",
+    "source_ids",
+    "verification_status",
+    "model_type"
+  ],
+  "additionalProperties": false
+}

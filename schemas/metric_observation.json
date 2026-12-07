@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/metric_observation.json",
+  "title": "metric_observation",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "observation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "publication_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "metric_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit": {
+      "enum": [
+        "count",
+        "seconds",
+        "ratio",
+        "BRL_centavos"
+      ]
+    },
+    "window": {
+      "enum": [
+        "H1",
+        "H6",
+        "H24",
+        "D3",
+        "D7",
+        "D30",
+        "D90"
+      ]
+    },
+    "measurement_type": {
+      "enum": [
+        "cumulative_snapshot",
+        "calendar_report",
+        "own_experiment"
+      ]
+    },
+    "period_start": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "period_end": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "collected_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "available",
+        "pending",
+        "not_reported",
+        "unsupported",
+        "unauthorized",
+        "stale",
+        "invalid"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "platform",
+        "own",
+        "fixture"
+      ]
+    },
+    "authorization_scope": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approval_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "permitted_uses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "authorized_reporting",
+          "internal_experiment",
+          "model_training",
+          "operational_control",
+          "commercial_attribution"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "observation_id",
+    "publication_id",
+    "provider",
+    "metric_name",
+    "value",
+    "unit",
+    "window",
+    "measurement_type",
+    "period_start",
+    "period_end",
+    "collected_at",
+    "status",
+    "origin",
+    "authorization_scope",
+    "approval_id",
+    "policy_version",
+    "permitted_uses"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,45 @@
+{
+  "resolution": [
+    720,
+    1280
+  ],
+  "scene_resolution": [
+    720,
+    707
+  ],
+  "fps": 30,
+  "frames": 180,
+  "duration_seconds": 6.0,
+  "setup_seconds": 0.264,
+  "render_encode_seconds": 6.737,
+  "end_to_end_seconds": 7.002,
+  "real_time_factor": 1.123,
+  "render_readback_median_ms": 26.6,
+  "compose_median_ms": 6.29,
+  "frame_pipeline_p95_ms": 42.14,
+  "bytes": 169882,
+  "renderer": " llvmpipe (LLVM 19.1.7, 256 bits)",
+  "vtk": "9.6.2",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "generative_image_calls": 0,
+  "audio": false,
+  "note": "One simplified cutaway scene, procedural geometry; no character, narration, fluid simulation, scene change or production workload. Render time includes capture/composition/encoding but excludes dependency installation.",
+  "ffprobe_validation": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "180"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    },
+    "sha256": "20c8a3b9c9386402fd4575655b34459f0d9770ab2bb7a4e06cc0847e59330a78"
+  }
+}

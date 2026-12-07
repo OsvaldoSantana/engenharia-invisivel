@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/script.json",
+  "title": "script",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "script_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "topic_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "strategy_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "target_duration_seconds": {
+      "type": "integer",
+      "minimum": 45,
+      "maximum": 90
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved",
+        "rejected",
+        "fixture"
+      ]
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "role": {
+            "enum": [
+              "hook",
+              "context",
+              "discovery",
+              "demonstration",
+              "resolution"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "visual_action": {
+            "enum": [
+              "reveal_cutaway",
+              "highlight_component",
+              "show_measurement"
+            ]
+          }
+        },
+        "required": [
+          "segment_id",
+          "role",
+          "text",
+          "claim_ids",
+          "visual_action"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "script_id",
+    "topic_id",
+    "version",
+    "strategy_id",
+    "target_duration_seconds",
+    "status",
+    "segments"
+  ],
+  "additionalProperties": false
+}

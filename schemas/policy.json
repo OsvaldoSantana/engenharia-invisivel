@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/policy.json",
+  "title": "policy",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "mode": {
+      "enum": [
+        "foundation",
+        "pilot"
+      ]
+    },
+    "monthly_budget_centavos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "episode_budget_centavos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "budget_approval_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "external_collection_enabled": {
+      "type": "boolean"
+    },
+    "collection_approval_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "publication_enabled": {
+      "type": "boolean"
+    },
+    "publication_approval_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generative_image_enabled": {
+      "const": false
+    },
+    "approved_platform_uses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "purposes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "authorized_reporting",
+                "internal_experiment",
+                "model_training",
+                "operational_control",
+                "commercial_attribution"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        },
+        "required": [
+          "approval_id",
+          "provider",
+          "purposes",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "max_retries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_version",
+    "mode",
+    "monthly_budget_centavos",
+    "episode_budget_centavos",
+    "budget_approval_id",
+    "external_collection_enabled",
+    "collection_approval_id",
+    "publication_enabled",
+    "publication_approval_id",
+    "generative_image_enabled",
+    "approved_platform_uses",
+    "max_retries"
+  ],
+  "additionalProperties": false
+}

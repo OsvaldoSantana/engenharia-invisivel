@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/source.json",
+  "title": "source",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "accessed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "license_status": {
+      "enum": [
+        "unknown",
+        "reference_only",
+        "owned",
+        "licensed",
+        "public_domain"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "pending",
+        "verified",
+        "rejected",
+        "fixture"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_id",
+    "title",
+    "author",
+    "url",
+    "accessed_at",
+    "license_status",
+    "verification_status"
+  ],
+  "additionalProperties": false
+}

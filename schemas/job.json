@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engenharia-invisivel.invalid/schemas/v1/job.json",
+  "title": "job",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "stage": {
+      "enum": [
+        "discover",
+        "research",
+        "script",
+        "plan",
+        "render",
+        "qa",
+        "publish",
+        "collect",
+        "evaluate"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "RETRY_WAIT",
+        "BLOCKED_BUDGET",
+        "BLOCKED_ASSET",
+        "BLOCKED_AUTH",
+        "REVIEW_REQUIRED",
+        "RECONCILIATION_REQUIRED",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "estimated_cost_centavos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "not_before": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lease_expires_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "episode_id",
+    "stage",
+    "status",
+    "attempt",
+    "max_attempts",
+    "idempotency_key",
+    "estimated_cost_centavos",
+    "not_before",
+    "lease_expires_at",
+    "input_sha256"
+  ],
+  "additionalProperties": false
+}
