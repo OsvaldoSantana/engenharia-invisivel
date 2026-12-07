@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "gate_id", "artifact_sha256", "review_kind", "criteria", "status", "release_authorized"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "gate_id": {"enum": ["QG-01", "QG-02", "QG-03", "QG-04", "QG-05", "QG-06", "QG-07", "QG-08", "QG-09", "QG-10", "QG-PANEL-DESIGN"]},
+    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "review_kind": {"enum": ["automated_self_check", "independent_review", "human_specialist"]},
+    "criteria": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "result", "evidence"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "result": {"enum": ["pass", "fail", "pending"]},
+          "evidence": {"type": "string", "minLength": 1, "maxLength": 500}
+        }
+      }
+    },
+    "status": {"enum": ["pass", "blocked"]},
+    "release_authorized": {"const": false}
+  }
+}
