@@ -191,3 +191,26 @@ class Operational(unittest.TestCase):
 
     def test_simulation_flag_strict(self):
         with self.assertRaises(ContractError): Store(Path(self.tmp.name)/'invalid.db',simulation=1)
+
+    def test_restore_rejects_foreign_version_one(self):
+        source=Path(self.tmp.name)/'foreign-v1.db'; dest=Path(self.tmp.name)/'restored.db'
+        with closing(sqlite3.connect(source)) as db:
+            db.execute('CREATE TABLE unrelated (id INTEGER)'); db.execute('PRAGMA user_version=1'); db.commit()
+        with self.assertRaises(ContractError): restore(source,dest)
+        self.assertFalse(dest.exists())
+
+    def test_snapshot_invalid_metadata_rejected(self):
+        dest=Path(self.tmp.name)/'invalid-meta.db'
+        with closing(self.store.connect()) as db:
+            db.execute("UPDATE metadata SET value='bad' WHERE key='budget_hold'")
+        with self.assertRaises(ContractError): self.store.backup(dest)
+        self.assertFalse(dest.exists())
+
+    def test_backup_restore_reject_orphan_sidecars(self):
+        backup=Path(self.tmp.name)/'valid.db'; self.store.backup(backup)
+        for suffix in ('-wal','-shm','-journal'):
+            dest=Path(self.tmp.name)/('target'+suffix[1:]+'.db')
+            sidecar=Path(str(dest)+suffix); sidecar.write_bytes(b'orphan')
+            with self.assertRaises(FileExistsError): self.store.backup(dest)
+            with self.assertRaises(FileExistsError): restore(backup,dest)
+            self.assertFalse(dest.exists()); self.assertEqual(sidecar.read_bytes(),b'orphan')
