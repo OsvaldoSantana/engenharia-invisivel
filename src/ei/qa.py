@@ -4,7 +4,8 @@ from .contracts import check, validate
 # Executable self-check subgates. Full editorial and release gates stay reserved.
 # Other gates are reserved by specification and cannot be declared passed here.
 REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'unique_cards', 'blind_export'}),
-            'QG-RADAR-DEDUP-SCREEN': frozenset({'pair_coverage', 'flags_quarantined', 'no_automatic_approval'})}
+            'QG-RADAR-DEDUP-SCREEN': frozenset({'pair_coverage', 'flags_quarantined', 'no_automatic_approval'}),
+            'QG-RADAR-RESEARCH-TRIAGE': frozenset({'candidate_coverage', 'unknowns_preserved', 'originality_holds', 'queue_order', 'no_automatic_approval'})}
 
 
 def validate_report(report, *, expected_sha256):
