@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
-from .contracts import ROOT, check, load
+from .contracts import ROOT, check, load, repository_text_bytes
 from .radar import build_batch, digest, normalize
 
 DATA = ROOT / 'research/radar'
@@ -102,7 +102,7 @@ def build_report(data=DATA, *, as_of):
                       'editorial_score': None, 'approved': False})
     return {'schema_version': 1, 'as_of': as_of, 'mode': 'offline_review_only',
             'inputs': [{'seed_sha256': b['seed_sha256'], 'catalog_sha256': b['catalog_sha256']} for b in batches],
-            'evidence_sha256': digest(raw.read_bytes()), 'candidates': candidates,
+            'evidence_sha256': digest(repository_text_bytes(raw)), 'candidates': candidates,
             'duplicates': duplicates, 'review_pairs': reviews, 'evidence': evidence, 'research_queue': queue,
             'summary': {'candidates': len(candidates), 'families': dict(sorted(Counter(c['family'] for c in candidates).items())),
                         'review_leads': len(evidence), 'topics_with_current_review_leads': sum(bool(x['review_evidence_ids']) for x in queue),

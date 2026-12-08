@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
-from .contracts import ROOT, check, load
+from .contracts import ROOT, check, load, repository_text_bytes
 from .market import build_report
 from .dedup import benchmark, load_pairs, screen
 from .panel import fingerprint, write_new
@@ -61,12 +61,12 @@ def select(as_of, *, assessments=ASSESSMENTS, pairs=PAIRS, data=None):
     assessments,pairs=Path(assessments),Path(pairs)
     raw=load(assessments)
     annotations=validate_assessments(raw,candidates)
-    pair_bytes=pairs.read_bytes()
+    pair_bytes=repository_text_bytes(pairs)
     dedup=screen(candidates,benchmark(load_pairs(pair_bytes,candidates)))
     dispositions=dedup['screen']['candidate_dispositions']
     check(dedup['qa']['status']=='pass' and set(dispositions)==set(annotations),'upstream screening blocked')
     inputs={'market_sha256':fingerprint(market),'screen_sha256':dedup['screen_sha256'],
-            'assessment_sha256':digest(assessments.read_bytes()),'pairs_sha256':digest(pair_bytes),'rubric_sha256':fingerprint(RUBRIC)}
+            'assessment_sha256':digest(repository_text_bytes(assessments)),'pairs_sha256':digest(pair_bytes),'rubric_sha256':fingerprint(RUBRIC)}
     records=[]
     for c in candidates:
         cid=c['candidate_id']; a=annotations[cid]

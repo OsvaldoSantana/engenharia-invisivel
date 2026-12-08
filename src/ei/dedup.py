@@ -6,7 +6,7 @@ from collections import Counter
 from itertools import combinations
 import json
 from pathlib import Path
-from .contracts import ROOT, check
+from .contracts import ROOT, check, repository_text_bytes
 from .market import build_report
 from .radar import digest, normalize, KEY
 from .qa import validate_report
@@ -156,7 +156,7 @@ def load_pairs(raw, candidates):
 def build(as_of, gold_path=ROOT/'research/radar/dedup_pairs.tsv'):
     gold_path=Path(gold_path)
     corpus=build_report(as_of=as_of)
-    raw=gold_path.read_bytes()
+    raw=repository_text_bytes(gold_path)
     evaluation=benchmark(load_pairs(raw,corpus['candidates']))
     return {'schema_version':1,'as_of':as_of,'benchmark_sha256':digest(raw),'benchmark':evaluation,
             **screen(corpus['candidates'],evaluation),'limitations':['Constructed author-labelled pairs, not independent gold labels.', 'No embedding model tested; controlled vocabulary is a heuristic.', 'Flags require editorial review; no flag does not prove originality.']}
