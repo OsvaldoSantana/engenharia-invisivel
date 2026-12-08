@@ -103,6 +103,10 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class CredentialFormatError(ContractError):
+    """A locally rejected credential, before any network request."""
+
+
 class ClaudeHTTPS:
     """Exactly one HTTP request per call. Default TLS verification, no SDK retries.
 
@@ -110,7 +114,11 @@ class ClaudeHTTPS:
     The key is supplied from a hidden terminal prompt, not inherited environment.
     """
     def __init__(self, key, workspace):
-        check(isinstance(key,str) and re.fullmatch(r'sk-ant-api[0-9]+-[A-Za-z0-9_-]{20,300}',key) is not None,'invalid key format')
+        # Console personal Developer keys use sk-ant-usr-. Keep legacy keys
+        # and reject administrative/setup/OAuth formats. The provider, not this
+        # syntactic check, authenticates identity and workspace authorization.
+        if not isinstance(key,str) or re.fullmatch(r'sk-ant-(?:api[0-9]+|usr)-[A-Za-z0-9_-]{20,300}',key) is None:
+            raise CredentialFormatError('invalid Developer API key format')
         check(workspace_ok(workspace),'invalid workspace ID')
         self._key=key
         self.workspace=workspace
@@ -459,7 +467,7 @@ def get_key():
     # getpass fallback may echo when stdin is not an interactive terminal. Fail closed.
     with warnings.catch_warnings():
         warnings.simplefilter('error',getpass.GetPassWarning)
-        return getpass.getpass('Chave Anthropic exclusiva do workspace (entrada oculta): ')
+        return getpass.getpass('Cole agora a NOVA chave Anthropic (entrada oculta). Enter so depois de colar: ')
 
 
 def main():
@@ -496,7 +504,14 @@ def main():
         if args.command=='packet':
             write_new(args.packet,packet);write_new(args.review_key,key);return 0
         write_new(args.report,evaluate(packet,key,load(args.submission)));return 0
-    except (ContractError,OSError,ValueError,getpass.GetPassWarning,KeyboardInterrupt,sqlite3.Error):
+    except CredentialFormatError:
+        # Fixed diagnostic; never include the supplied secret or exception text.
+        print('Chave ausente ou formato nao aceito. Nenhuma chamada API nesta execucao. Consulte status; use uma Developer API key nova do workspace dedicado.')
+        return 1
+    except (getpass.GetPassWarning,EOFError):
+        print('Entrada oculta indisponivel. Nenhuma chamada API nesta execucao. Use um terminal interativo e consulte status.')
+        return 1
+    except (ContractError,OSError,ValueError,KeyboardInterrupt,sqlite3.Error):
         # Do not print exceptions which may include credentials/remote body.
         print('Pilot stopped. Inspect local status; do not recreate journal or retry an uncertain charge.');return 1
 
