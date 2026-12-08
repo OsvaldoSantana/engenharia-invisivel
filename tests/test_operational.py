@@ -110,8 +110,12 @@ class Operational(unittest.TestCase):
         with self.assertRaises(ContractError): Store(self.path,policy=policy,clock=self.clock)
     def test_new_database_rejects_foreign_schema(self):
         p=Path(self.tmp.name)/'foreign.db'
-        with sqlite3.connect(p) as db: db.execute('CREATE TABLE other(id INTEGER)')
+        with closing(sqlite3.connect(p)) as db:
+            with db: db.execute('CREATE TABLE other(id INTEGER)')
         with self.assertRaises(ContractError): Store(p)
+        # NTFS denies unlink while any connection retains the file handle.
+        p.unlink()
+        self.assertFalse(p.exists())
     def test_crash_real_process(self):
         import os, subprocess, sys
         self.queue()

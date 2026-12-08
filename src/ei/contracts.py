@@ -19,6 +19,19 @@ def load(path):
     def invalid(s): raise ContractError(f"nonfinite JSON constant: {s}")
     return json.loads(Path(path).read_text(encoding='utf-8'), object_pairs_hook=pairs, parse_constant=invalid)
 
+def repository_text_bytes(path):
+    """Canonical UTF-8 repository text for cross-platform provenance hashes.
+
+    Only normalize CRLF to LF. Preserve BOM, spaces, encoding and all other
+    bytes; never use for media, weights, provider responses or billing evidence.
+    Legacy LF identifiers stay unchanged. Reject bare CR rather than silently
+    treat another representation as equivalent.
+    """
+    raw = Path(path).read_bytes().replace(b'\r\n', b'\n')
+    check(b'\r' not in raw, 'unsupported bare CR in repository text')
+    raw.decode('utf-8')
+    return raw
+
 def check(ok, message):
     if not ok: raise ContractError(message)
 

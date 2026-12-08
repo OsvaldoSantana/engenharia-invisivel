@@ -7,7 +7,7 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-from .contracts import ROOT, check, load
+from .contracts import ROOT, check, load, repository_text_bytes
 
 FAMILIES = frozenset('construction mechanisms energy hydraulics transport appliances cities materials aviation physics_daily technology inventions industry_agriculture failures_safety environment'.split())
 FIELDS = ('family', 'object', 'phenomenon', 'discovery_key', 'question', 'source', 'section', 'visual')
@@ -48,7 +48,7 @@ def build_batch(seed, source_catalog):
     sources = load(source_catalog)
     check(isinstance(sources, dict) and bool(sources), 'source catalog must be nonempty')
     entries = {key: source_entry(key, entry) for key, entry in sources.items()}
-    raw = seed.read_bytes()
+    raw = repository_text_bytes(seed)
     reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')), delimiter='\t', strict=True)
     check(tuple(reader.fieldnames or ()) == FIELDS, 'invalid seed header')
     candidates, duplicates, reviews = [], [], []
@@ -79,7 +79,7 @@ def build_batch(seed, source_catalog):
                            'editorial_score': None, 'research_required': True})
     check(candidates, 'empty batch')
     return {'schema_version': 1, 'mode': 'offline_research', 'seed_sha256': digest(raw),
-            'catalog_sha256': digest(source_catalog.read_bytes()), 'weights': WEIGHTS,
+            'catalog_sha256': digest(repository_text_bytes(source_catalog)), 'weights': WEIGHTS,
             'candidates': candidates, 'duplicates': duplicates, 'review_pairs': reviews,
             'approved_count': 0, 'demand_measured_count': 0}
 

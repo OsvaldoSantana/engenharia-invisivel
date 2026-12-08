@@ -4,7 +4,7 @@ import json
 import math
 import random
 from pathlib import Path
-from .contracts import ROOT, check, load
+from .contracts import ROOT, check, load, repository_text_bytes
 from .dedup import benchmark, build, item, load_pairs, metrics
 from .market import build_report
 from .radar import digest
@@ -18,7 +18,7 @@ def corpus(as_of):
     candidates = build_report(as_of=as_of)['candidates']
     by_id = {c['candidate_id']: c for c in candidates}
     report = build(as_of)
-    pairs = load_pairs((ROOT/'research/radar/dedup_pairs.tsv').read_bytes(), candidates)
+    pairs = load_pairs(repository_text_bytes(ROOT/'research/radar/dedup_pairs.tsv'), candidates)
     # Validate split and pair identity before using any external scores.
     benchmark(pairs)
     flagged = [{'id': f"R{i:02d}", 'left': item(by_id[p['left']]), 'right': item(by_id[p['right']]),
