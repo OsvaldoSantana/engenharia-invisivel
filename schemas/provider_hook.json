@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["draft_sha256", "strategy_id", "claim_ids", "hook", "rationale"],
+  "properties": {
+    "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "strategy_id": {"enum": ["curiosity", "contrast", "demonstration"]},
+    "claim_ids": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "hook": {"type": "string", "minLength": 1, "maxLength": 240},
+    "rationale": {"type": "string", "minLength": 1, "maxLength": 500}
+  }
+}
