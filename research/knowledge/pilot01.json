@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "sources": [
+    {
+      "source_id": "OS-14-1",
+      "title": "14.1 Fluids, Density, and Pressure",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+      "locator": "Eq. 14.4: hydrostatic pressure for constant density",
+      "accessed_on": "2026-12-07",
+      "use": "reference_only",
+      "review": "consulted_by_implementer"
+    },
+    {
+      "source_id": "OS-14-7",
+      "title": "14.7 Viscosity and Turbulence",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence",
+      "locator": "Flow and Resistance as Causes of Pressure Drops",
+      "accessed_on": "2026-12-07",
+      "use": "reference_only",
+      "review": "consulted_by_implementer"
+    },
+    {
+      "source_id": "OS-10-6",
+      "title": "10.6 Torque",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/10-6-torque",
+      "locator": "Eq. 10.23: perpendicular lever arm and magnitude",
+      "accessed_on": "2026-12-07",
+      "use": "reference_only",
+      "review": "consulted_by_implementer"
+    },
+    {
+      "source_id": "OS-14-3",
+      "title": "14.3 Pascal's Principle and Hydraulics",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics",
+      "locator": "Eq. 14.12: same-height pistons and negligible friction",
+      "accessed_on": "2026-12-07",
+      "use": "reference_only",
+      "review": "consulted_by_implementer"
+    },
+    {
+      "source_id": "OS-11-5",
+      "title": "11.5 Pascal's Principle",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/college-physics/pages/11-5-pascals-principle",
+      "locator": "Making Connections: Conservation of Energy",
+      "accessed_on": "2026-12-07",
+      "use": "reference_only",
+      "review": "consulted_by_implementer"
+    }
+  ],
+  "packs": [
+    {
+      "candidate_id": "RAD-dd5f62a8e8c78e54986b",
+      "candidate_sha256": "4f692a25d39a221be0920837393231744dc8f654c622f0700a38663789d3db45",
+      "selection_decision_id": "SEL-a14a6714988dac45dcfe1fe0",
+      "question": "Por que o chuveiro perto da caixa de agua pode ter pouca pressao?",
+      "claims": [
+        {
+          "claim": {
+            "schema_version": 1,
+            "claim_id": "CLM-HYD-01",
+            "statement": "Em agua parada de densidade aproximadamente constante, ligada a reservatorio aberto, a pressao manometrica a uma profundidade h aumenta com a coluna vertical de agua.",
+            "formula": "p = rho*g*h",
+            "conditions": [
+              "liquido em repouso",
+              "densidade e gravidade constantes",
+              "superficie livre e ponto sob mesma pressao atmosferica",
+              "h medido da superficie livre ate o ponto"
+            ],
+            "source_ids": [
+              "OS-14-1"
+            ],
+            "verification_status": "pending",
+            "model_type": "analytical"
+          },
+          "model_id": "hydrostatic",
+          "review_stage": "source_matched_by_implementer"
+        },
+        {
+          "claim": {
+            "schema_version": 1,
+            "claim_id": "CLM-HYD-02",
+            "statement": "Durante o escoamento, perdas hidraulicas e velocidade influenciam a pressao disponivel; altura isolada nao determina a vazao do chuveiro.",
+            "formula": null,
+            "conditions": [
+              "escoamento real",
+              "geometria e perdas nao especificadas"
+            ],
+            "source_ids": [
+              "OS-14-7"
+            ],
+            "verification_status": "pending",
+            "model_type": "descriptive"
+          },
+          "model_id": null,
+          "review_stage": "source_matched_by_implementer"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "HYD-LOW",
+          "model_id": "hydrostatic",
+          "inputs": {
+            "rho_kg_m3": 1000,
+            "g_m_s2": 9.81,
+            "h_m": 0.5
+          },
+          "expected": {
+            "p_pa": 4905
+          }
+        },
+        {
+          "case_id": "HYD-HIGH",
+          "model_id": "hydrostatic",
+          "inputs": {
+            "rho_kg_m3": 1000,
+            "g_m_s2": 9.81,
+            "h_m": 3
+          },
+          "expected": {
+            "p_pa": 29430
+          }
+        },
+        {
+          "case_id": "HYD-ZERO",
+          "model_id": "hydrostatic",
+          "inputs": {
+            "rho_kg_m3": 1000,
+            "g_m_s2": 9.81,
+            "h_m": 0
+          },
+          "expected": {
+            "p_pa": 0
+          }
+        }
+      ],
+      "limitations": [
+        "Exemplos idealizados, nao medicao de chuveiro.",
+        "Pressao dinamica, bombas, perdas e vazao exigem outro modelo."
+      ],
+      "misconceptions": [
+        "A distancia horizontal ate a caixa nao define a pressao estatica.",
+        "Pressao estatica nao equivale a vazao nem a pressao residual."
+      ],
+      "visual_hypothesis": "Comparar dois pontos em alturas distintas com registro fechado; depois separar conceitualmente o escoamento.",
+      "scientific_approval": false,
+      "production_authorized": false
+    },
+    {
+      "candidate_id": "RAD-ba3c34d10c4ecf284e57",
+      "candidate_sha256": "fb590ffb6dcd87561eb10be9017992bf12fad11e8a59f2afdf140e519e5e2851",
+      "selection_decision_id": "SEL-b888639edd554b2a740d3458",
+      "question": "Por que a macaneta fica longe da dobradica?",
+      "claims": [
+        {
+          "claim": {
+            "schema_version": 1,
+            "claim_id": "CLM-TOR-01",
+            "statement": "O modulo do torque de uma forca em relacao ao eixo de rotacao depende do braco perpendicular e da intensidade da forca.",
+            "formula": "tau = r*F*sin(theta)",
+            "conditions": [
+              "corpo rigido ideal",
+              "r no plano perpendicular ao eixo",
+              "forca no mesmo plano",
+              "theta entre r e F"
+            ],
+            "source_ids": [
+              "OS-10-6"
+            ],
+            "verification_status": "pending",
+            "model_type": "analytical"
+          },
+          "model_id": "torque",
+          "review_stage": "source_matched_by_implementer"
+        },
+        {
+          "claim": {
+            "schema_version": 1,
+            "claim_id": "CLM-TOR-02",
+            "statement": "Para obter o mesmo torque com forca perpendicular, um braco maior requer menor forca; empurrar radialmente produz torque nulo.",
+            "formula": null,
+            "conditions": [
+              "mesmo torque requerido",
+              "mesmas resistencias",
+              "forca perpendicular na comparacao"
+            ],
+            "source_ids": [
+              "OS-10-6"
+            ],
+            "verification_status": "pending",
+            "model_type": "descriptive"
+          },
+          "model_id": null,
+          "review_stage": "source_matched_by_implementer"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "TOR-FAR",
+          "model_id": "torque",
+          "inputs": {
+            "r_m": 0.8,
+            "force_n": 20,
+            "angle_deg": 90
+          },
+          "expected": {
+            "torque_nm": 16
+          }
+        },
+        {
+          "case_id": "TOR-NEAR",
+          "model_id": "torque",
+          "inputs": {
+            "r_m": 0.1,
+            "force_n": 20,
+            "angle_deg": 90
+          },
+          "expected": {
+            "torque_nm": 2
+          }
+        },
+        {
+          "case_id": "TOR-RADIAL",
+          "model_id": "torque",
+          "inputs": {
+            "r_m": 0.8,
+            "force_n": 20,
+            "angle_deg": 0
+          },
+          "expected": {
+            "torque_nm": 0
+          }
+        }
+      ],
+      "limitations": [
+        "Nao calcula atrito, mola, inercia ou forca real de abertura.",
+        "Torque em N*m nao e energia em joule, apesar da mesma dimensao."
+      ],
+      "misconceptions": [
+        "Distancia sozinha nao garante torque.",
+        "Forca radial tem torque nulo."
+      ],
+      "visual_hypothesis": "Porta em vista superior com eixo, dois bracos e setas de forca perpendicular; depois seta radial.",
+      "scientific_approval": false,
+      "production_authorized": false
+    },
+    {
+      "candidate_id": "RAD-6482f38530cdac5a79da",
+      "candidate_sha256": "8cd038b0d081cb7469e3fc19db16bdc988fb22de5d722dcbcdfcae9413176bb9",
+      "selection_decision_id": "SEL-251b8dc9ceea7b9263035c8b",
+      "question": "Como um macaco hidraulico multiplica a forca?",
+      "claims": [
+        {
+          "claim": {
+            "schema_version": 1,
+            "claim_id": "CLM-JAC-01",
+            "statement": "A variacao de pressao aplicada ao fluido confinado se transmite pelo fluido; com pistoes a mesma altura e sem atrito, a razao de forcas iguala a razao de areas.",
+            "formula": "F2 = F1*A2/A1",
+            "conditions": [
+              "fluido confinado e incompressivel ideal",
+              "pistoes a mesma altura",
+              "atrito e vazamentos desprezados",
+              "forcas liquidas de pressao"
+            ],
+            "source_ids": [
+              "OS-14-3"
+            ],
+            "verification_status": "pending",
+            "model_type": "analytical"
+          },
+          "model_id": "hydraulic",
+          "review_stage": "source_matched_by_implementer"
+        },
+        {
+          "claim": {
+            "schema_version": 1,
+            "claim_id": "CLM-JAC-02",
+            "statement": "No modelo ideal, o volume deslocado se conserva: o pistao de maior area percorre menor distancia para a mesma quantidade de fluido; o trabalho de saida nao excede o de entrada.",
+            "formula": "A1*d1 = A2*d2; F1*d1 = F2*d2",
+            "conditions": [
+              "fluido incompressivel ideal",
+              "sem vazamento ou perdas",
+              "forcas constantes ao longo do curso ideal"
+            ],
+            "source_ids": [
+              "OS-14-3",
+              "OS-11-5"
+            ],
+            "verification_status": "pending",
+            "model_type": "analytical"
+          },
+          "model_id": "hydraulic",
+          "review_stage": "source_matched_by_implementer"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "JAC-GAIN",
+          "model_id": "hydraulic",
+          "inputs": {
+            "area1_m2": 0.0001,
+            "area2_m2": 0.01,
+            "force1_n": 100,
+            "travel1_m": 0.1
+          },
+          "expected": {
+            "force2_n": 10000,
+            "travel2_m": 0.001,
+            "work1_j": 10,
+            "work2_j": 10
+          }
+        },
+        {
+          "case_id": "JAC-EQUAL",
+          "model_id": "hydraulic",
+          "inputs": {
+            "area1_m2": 0.01,
+            "area2_m2": 0.01,
+            "force1_n": 100,
+            "travel1_m": 0.1
+          },
+          "expected": {
+            "force2_n": 100,
+            "travel2_m": 0.1,
+            "work1_j": 10,
+            "work2_j": 10
+          }
+        },
+        {
+          "case_id": "JAC-REVERSE",
+          "model_id": "hydraulic",
+          "inputs": {
+            "area1_m2": 0.01,
+            "area2_m2": 0.0001,
+            "force1_n": 100,
+            "travel1_m": 0.1
+          },
+          "expected": {
+            "force2_n": 1,
+            "travel2_m": 10,
+            "work1_j": 10,
+            "work2_j": 10
+          }
+        }
+      ],
+      "limitations": [
+        "Modelo de dois pistoes, nao simulacao de macaco comercial.",
+        "Nao fornece capacidade nominal, estabilidade ou instrucoes para elevar um veiculo.",
+        "Em dispositivos reais ha valvulas, limites de curso, atrito e perdas."
+      ],
+      "misconceptions": [
+        "Multiplicar forca nao multiplica energia.",
+        "Pascal descreve incremento de pressao, nao pressao absoluta identica em alturas distintas."
+      ],
+      "visual_hypothesis": "Dois pistoes esquematicos de areas diferentes, setas de deslocamento e energia; sem demonstracao operacional de elevacao.",
+      "scientific_approval": false,
+      "production_authorized": false
+    }
+  ]
+}

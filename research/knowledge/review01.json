@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "sources": [
+    {
+      "source_id": "UA-PHY-01",
+      "publisher": "University of Alabama",
+      "title": "Fluids and Solids (PH101 class notes)",
+      "url": "https://pages.physics.ua.edu/staff/fabi/ph101/classnotes/10Fluid101.pdf",
+      "locator": "PDF p. 3 (index 2): equilibrium equation P=P0+rho*g*h and open-container boundary",
+      "provenance_note": "Direct course notes; page image inspected.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "source_id": "DOE-HEAD-01",
+      "publisher": "U.S. Department of Energy",
+      "title": "DOE-HDBK-1012/3-92, Head Loss (1992)",
+      "url": "https://engineeringlibrary.org/reference/head-loss-fluid-flow-doe-handbook",
+      "locator": "Head Loss and Minor Losses; dependence on velocity, length, diameter, friction factor and fittings",
+      "provenance_note": "Engineering Library transcription of DOE handbook; not a primary DOE-hosted copy.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "source_id": "NASA-TOR-01",
+      "publisher": "NASA Glenn Research Center",
+      "title": "Torque (Moment)",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/",
+      "locator": "Force, Rotation, Vector and Pivot: perpendicular moment arm and zero through pivot",
+      "provenance_note": "NASA uses cosine with a complementary angle in its illustration; do not substitute that angle for theta between r and F.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "source_id": "STATICS-01",
+      "publisher": "Engineering Statics",
+      "title": "Engineering Statics, Section 4.1 Moment of Force",
+      "url": "https://engineeringstatics.org/moment-of-force.html",
+      "locator": "Section 4.1.1, Eq. 4.1.1: M=F*d_perp; zero moment arm",
+      "provenance_note": "Independent open engineering statics textbook; no OpenStax republication used.",
+      "accessed_on": "2026-12-07"
+    },
+    {
+      "source_id": "NAVY-FLUID-01",
+      "publisher": "U.S. Navy",
+      "title": "NAVEDTRA 14105A, Fluid Power, Chapter 2 (2015)",
+      "url": "https://engineeringlibrary.org/reference/hydraulics-forces-in-liquids-navy",
+      "locator": "Pressure and Force in Fluid Power Systems; Volume and Distance Factors; Hydraulic Jack",
+      "provenance_note": "Engineering Library transcription of Navy training manual; use conceptual relationships only, not device operating procedures or ratings.",
+      "accessed_on": "2026-12-07"
+    }
+  ],
+  "assessments": [
+    {
+      "claim_id": "CLM-HYD-01",
+      "entry_sha256": "8aebd4d6708513ec854216cbfa4c8753f65a7fe49c1709eb6f6b29b6203d0f1f",
+      "additional_source_ids": [
+        "UA-PHY-01"
+      ],
+      "assessment": "corroborated_with_limits_by_implementer",
+      "rationale": "A equação inclui a pressão na superfície. Para pressão manométrica, subtrair a pressão atmosférica de referência. A condição original não significa que a pressão interna no ponto seja atmosférica.",
+      "draft_wording": "Em água parada, ligada a um reservatório aberto, com densidade e gravidade aproximadamente constantes, a pressão acima da atmosférica aumenta com a profundidade vertical medida desde a superfície livre.",
+      "mandatory_limit": "Não confundir pressão absoluta e manométrica; não inferir pressão em funcionamento ou distância horizontal."
+    },
+    {
+      "claim_id": "CLM-HYD-02",
+      "entry_sha256": "261f3cb1438caa43b46cf4d19f44954129914a8fa70dc17be0e62bddef7e8a81",
+      "additional_source_ids": [
+        "DOE-HEAD-01"
+      ],
+      "assessment": "corroborated_with_limits_by_implementer",
+      "rationale": "A fonte explicita perda de carga em tubos e acessórios. A aplicação ao chuveiro é uma inferência física, não ensaio de um produto.",
+      "draft_wording": "Com água escoando, a velocidade e as perdas nos tubos e acessórios influenciam a pressão disponível. Apenas a diferença de altura não basta para determinar a vazão do chuveiro.",
+      "mandatory_limit": "Não prometer vazão, pressão residual ou dimensionamento sem geometria, condições de contorno e modelo de escoamento."
+    },
+    {
+      "claim_id": "CLM-TOR-01",
+      "entry_sha256": "aee43c4e3144bbd486f41aac38ec41eefee89fed10340aa15b5beabb62c03f67",
+      "additional_source_ids": [
+        "NASA-TOR-01",
+        "STATICS-01"
+      ],
+      "assessment": "corroborated_with_limits_by_implementer",
+      "rationale": "O braço perpendicular é r sen(theta) quando theta é o ângulo entre os vetores posição e força. Não reutilizar o ângulo complementar da ilustração da NASA.",
+      "draft_wording": "Numa porta idealizada, vista no plano perpendicular ao eixo, o torque devido a uma força aplicada nesse plano depende do módulo da força e da distância perpendicular entre o eixo e sua linha de ação.",
+      "mandatory_limit": "Torque em N·m; não é energia em joules. A fórmula usa o ângulo entre posição e força."
+    },
+    {
+      "claim_id": "CLM-TOR-02",
+      "entry_sha256": "4c17ec167799e1b603909223dec981bbc6a30371fa8427158f0638107454f1a0",
+      "additional_source_ids": [
+        "NASA-TOR-01",
+        "STATICS-01"
+      ],
+      "assessment": "corroborated_with_limits_by_implementer",
+      "rationale": "A comparação de esforço exige mesmo torque requerido e mesmas resistências. Se a força passa pelo eixo, o braço perpendicular é nulo.",
+      "draft_wording": "Para produzir o mesmo torque, com as mesmas resistências e uma força perpendicular à porta, um braço maior permite usar uma força menor. Uma força radial cuja linha de ação passa pelo eixo não produz torque sobre ele.",
+      "mandatory_limit": "Não prometer força real de abertura; não confundir braço geométrico e braço perpendicular."
+    },
+    {
+      "claim_id": "CLM-JAC-01",
+      "entry_sha256": "45a75815fd3187c4823ccbdc40d8686417d065f7005935e550c50eda2e85d345",
+      "additional_source_ids": [
+        "NAVY-FLUID-01"
+      ],
+      "assessment": "corroborated_with_limits_by_implementer",
+      "rationale": "O ganho relaciona força de pressão e área efetiva sob a mesma pressão incremental. O modelo pressupõe pistões à mesma altura, fluido ideal e perdas desprezadas.",
+      "draft_wording": "Num modelo de dois pistões à mesma altura, com fluido confinado ideal e sem perdas, a mesma variação de pressão age sobre áreas diferentes. Uma área de saída maior permite obter uma força de pressão maior.",
+      "mandatory_limit": "Não usar pressão absoluta igual em alturas diferentes; não confundir força sobre pistão e força na alavanca; não inferir capacidade de equipamento real."
+    },
+    {
+      "claim_id": "CLM-JAC-02",
+      "entry_sha256": "72e4c21362ec065797e350f87be19768e1c8fa4eb8f2e8117d8abe9691ac7a04",
+      "additional_source_ids": [
+        "NAVY-FLUID-01"
+      ],
+      "assessment": "corroborated_with_limits_by_implementer",
+      "rationale": "A relação de volumes é corroborada diretamente. Igualdade de trabalho decorre de combinar essa relação com a razão de forças no modelo ideal de força constante, desprezando mudanças de energia armazenada, altura e perdas; não é uma medição de eficiência.",
+      "draft_wording": "No modelo ideal de dois pistões, sem vazamentos, o volume deslocado se conserva. Se a área de saída é maior, o deslocamento de saída é menor. No modelo simplificado de forças constantes, sem perdas nem variação relevante de energia armazenada ou altura, o trabalho de saída iguala o de entrada.",
+      "mandatory_limit": "Não extrapolar a igualdade de trabalho para o curso real inteiro, nem alegar criação de energia. O exemplo não especifica capacidade ou procedimento de levantamento."
+    }
+  ]
+}

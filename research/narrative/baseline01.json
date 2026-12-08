@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "scope": "implementer_authored_pilot_draft_only",
+  "topics": [
+    {
+      "candidate_id": "RAD-dd5f62a8e8c78e54986b",
+      "handoff_sha256": "6c488d18a338167a9054d1110c0d7f50bf0be5773cbb1e9d3ab434d97b68e05c",
+      "case_id": "HYD-HIGH",
+      "hooks": {
+        "curiosity": "Por que um chuveiro perto da caixa-d'água pode ter pouca pressão?",
+        "contrast": "Caixa-d'água perto do chuveiro garante um jato forte? Pressão não é vazão.",
+        "demonstration": "Quanto de pressão existe antes de abrir o registro? Imagine esta coluna de água."
+      },
+      "resolution": "O detalhe da água parada é o desnível vertical, não a distância horizontal. O exemplo não mede a pressão de um chuveiro real. Sem conhecer a tubulação, o escoamento e as demais condições, não se pode prometer uma vazão ou dimensionar a instalação."
+    },
+    {
+      "candidate_id": "RAD-ba3c34d10c4ecf284e57",
+      "handoff_sha256": "984fbc40f1bf8a3904548dd8599bd8e91acf3e88d8fc860ad9ce32751c073504",
+      "case_id": "TOR-FAR",
+      "hooks": {
+        "curiosity": "Por que a maçaneta fica longe das dobradiças?",
+        "contrast": "Uma maçaneta distante da dobradiça garante que qualquer empurrão gire a porta?",
+        "demonstration": "Imagine uma porta vista de cima. Quanto torque essa força produz?"
+      },
+      "resolution": "A maçaneta afastada favorece o giro quando a força é perpendicular. O que importa é o braço perpendicular da força, não apenas a distância. Medimos torque em newton-metros, não em joules. Esse exemplo não calcula o atrito, a mola, a inércia ou a força real para abrir uma porta."
+    },
+    {
+      "candidate_id": "RAD-6482f38530cdac5a79da",
+      "handoff_sha256": "8977f391342f2ff848b452609396485d3c7673dd857d1481fa701495f6d885c4",
+      "case_id": "JAC-GAIN",
+      "hooks": {
+        "curiosity": "Como um macaco hidráulico consegue multiplicar a força?",
+        "contrast": "Multiplicar força significa multiplicar energia? Compare dois pistões no modelo ideal.",
+        "demonstration": "Dois pistões diferentes: quanto cada um se desloca no modelo ideal?"
+      },
+      "resolution": "Ganhar força custa deslocamento, não cria energia. O modelo não fornece capacidade nem instruções de levantamento. Equipamentos reais têm válvulas, atrito e limites de curso."
+    }
+  ]
+}

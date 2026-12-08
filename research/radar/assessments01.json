@@ -1,0 +1,614 @@
+{
+  "rubric_version": "EI-RESEARCH-1",
+  "origin": "implementer_hypothesis",
+  "records": [
+    {
+      "candidate_id": "RAD-02a4bcdca6257b654ac2",
+      "candidate_sha256": "ade8e9ac1fb54b4df73467dc4fd7ae7f81461b68bf00a6b5fa6f3d2f55442330",
+      "ratings": {
+        "relevance": 4,
+        "visual": 2,
+        "surprise": 2
+      },
+      "rationales": {
+        "relevance": "Ventilacao de comodos e experiencia cotidiana.",
+        "visual": "Movimento de ar exige representacao de campo simplificada.",
+        "surprise": "Mecanismo de transporte de calor e util."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Fluxo qualitativo; nao alegar CFD ou conforto termico comprovado."
+    },
+    {
+      "candidate_id": "RAD-0c8f0c68ce91d17c0e50",
+      "candidate_sha256": "667b9de4315b304e3e7a7f6806315596bfa02d3553c8604fd60f213a974f8649",
+      "ratings": {
+        "relevance": 2,
+        "visual": 2,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Freio magnetico e mecanismo mais especializado.",
+        "visual": "Correntes e movimento relativo exigem multiplas camadas.",
+        "surprise": "Frear sem contato e fortemente contraintuitivo."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Acoplamento de campo e movimento exige modelo idealizado explicito."
+    },
+    {
+      "candidate_id": "RAD-0e49b25d9f450a5ccb4f",
+      "candidate_sha256": "01cab7ebec8c199073b1dd14278887353c31a217ab5456e830ef4f4f2eb18e4e",
+      "ratings": {
+        "relevance": 3,
+        "visual": 2,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Pontas de asas podem ser observadas em viagens e imagens.",
+        "visual": "Comparar vortices exige representacao tridimensional de fluxo.",
+        "surprise": "Forma visivel esconde funcao aerodinamica."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Esquema qualitativo; nao afirmar ganhos numericos sem dados."
+    },
+    {
+      "candidate_id": "RAD-220fb80db7c21a6a29a7",
+      "candidate_sha256": "ff0b85956d4f79f46fa59f0d383a21421e34dcb651b02b116b4a74e261e71270",
+      "ratings": {
+        "relevance": 4,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Mudanca de som de veiculo passando e experiencia familiar.",
+        "visual": "Frentes de onda e audio comparavel permitem demonstracao.",
+        "surprise": "Frequencia percebida muda mesmo com fonte constante."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Validar convencoes de velocidade e frequencia; requer audio alinhado."
+    },
+    {
+      "candidate_id": "RAD-23961df7bec178ccb708",
+      "candidate_sha256": "8e1bd3196f6f06f05d6cd7c28c719e3fb3f0d020147ca4fa9cbacf4872819e21",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Aviao e um objeto amplamente reconhecido.",
+        "visual": "Sobrepor frentes de onda em geometria esquematica.",
+        "surprise": "Onda de choque emergir da propagacao e surpreendente."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Representacao qualitativa compressivel; sem simulacao CFD."
+    },
+    {
+      "candidate_id": "RAD-2d5950301b056ba50672",
+      "candidate_sha256": "ef100bf4e5f6a12108e8d6c6306491dbe149d0a8bc2a21ca3e6d00830c02370a",
+      "ratings": {
+        "relevance": 3,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Juntas de pontes sao reconheciveis em deslocamentos.",
+        "visual": "Comparar barra livre e restrita por paredes.",
+        "surprise": "Explica uma abertura que parece um defeito."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Animacao de comprimento parametrizado; nao afirmar falha estrutural inevitavel."
+    },
+    {
+      "candidate_id": "RAD-48e44a7e1febea5c099f",
+      "candidate_sha256": "59c4aedbc4bf1f74337d32e76fb7e2c13e93149f48b1e688ff0e2e708c30ac85",
+      "ratings": {
+        "relevance": 4,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Gelo derretendo e experiencia diaria.",
+        "visual": "Mostrar fronteira solido-liquido e temperatura idealizada.",
+        "surprise": "Energia entrando sem aumento de temperatura na transicao e contraintuitivo."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Exige explicitar equilibrio e substancia pura, com curva de temperatura."
+    },
+    {
+      "candidate_id": "RAD-4c7647273eb7d52b9773",
+      "candidate_sha256": "ae23b865b0173a484f0bf8073be168df80d01b1adbe1439cd733bcf60eb13631",
+      "ratings": {
+        "relevance": 4,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Segurar panela e experiencia cotidiana.",
+        "visual": "Comparar caminhos de calor e indicadores de temperatura.",
+        "surprise": "Materiais aparentemente semelhantes podem aquecer diferente."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Visualizacao esquematica; nao apresentar mapa termico como simulacao validada."
+    },
+    {
+      "candidate_id": "RAD-540a117f15b51d2855de",
+      "candidate_sha256": "52a9a256155dcc07971313d248065ed37bcfaa8aa62c6c7569f929dec54f09e9",
+      "ratings": {
+        "relevance": 2,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Rodas sao familiares, mas distribuicao de massa e tema especializado.",
+        "visual": "Comparar massas em raios diferentes.",
+        "surprise": "Mesma massa com resposta rotacional distinta e inesperada."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Dois discos com massas e movimento parametrizado."
+    },
+    {
+      "candidate_id": "RAD-5e9287b702c4014e6b05",
+      "candidate_sha256": "bd3eee316db885b1f7016ee47246a1531a73bb085298c3b74af4cd0c435837b5",
+      "ratings": {
+        "relevance": 2,
+        "visual": 3,
+        "surprise": 2
+      },
+      "rationales": {
+        "relevance": "Eixos e manivelas sao reconheciveis por publico tecnico.",
+        "visual": "Comparar dois eixos e indicadores de torque e giro.",
+        "surprise": "Relacao de potencia explica um mecanismo util."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Rotacoes e vetores exigem sincronizacao e parametros coerentes."
+    },
+    {
+      "candidate_id": "RAD-6482f38530cdac5a79da",
+      "candidate_sha256": "8cd038b0d081cb7469e3fc19db16bdc988fb22de5d722dcbcdfcae9413176bb9",
+      "ratings": {
+        "relevance": 3,
+        "visual": 4,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Equipamento conhecido por quem usa ou mantem veiculos.",
+        "visual": "Dois pistoes com areas diferentes em corte.",
+        "surprise": "Pequena forca capaz de erguer uma carga grande parece contraditoria."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Corte idealizado com deslocamentos e areas; nao representa seguranca de uso real."
+    },
+    {
+      "candidate_id": "RAD-6d99bb33c92de975e664",
+      "candidate_sha256": "8cabbfcac3bb02a1f660ab6f6d0605eddc8a4faf7ffdd25bbba5e8ffdcbaf759",
+      "ratings": {
+        "relevance": 2,
+        "visual": 2,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Relogio atomico e conhecido por aplicacoes, mas nao cotidiano.",
+        "visual": "Ressonancia atomica exige analogia cuidadosamente delimitada.",
+        "surprise": "Atomos servindo como referencia temporal contraria intuicao."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Representacao conceitual; exige revisao especializada e limites de analogia."
+    },
+    {
+      "candidate_id": "RAD-76e64462c4239f94054f",
+      "candidate_sha256": "eeae65fb11368a9fd02b2c7c6bf56d608597aaabec5abfa52a4125cae9c87e7b",
+      "ratings": {
+        "relevance": 3,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Tubulacoes e mangueiras sao objetos familiares.",
+        "visual": "Duas secoes de tubo e indicadores de velocidade.",
+        "surprise": "Relaciona estreitamento com comportamento do escoamento."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Animacao esquematica com vazao constante e condicoes explicitas."
+    },
+    {
+      "candidate_id": "RAD-778e05b1d76c1c355a5f",
+      "candidate_sha256": "aa63858e479f23f54ad7f0b419a79c264fabf6124b194fcfff887ff7749258c4",
+      "ratings": {
+        "relevance": 3,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Gangorra e uma experiencia familiar.",
+        "visual": "Mover cargas sobre viga apoiada.",
+        "surprise": "Equilibrio com massas distintas desafia intuicao inicial."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Viga, apoio e cargas; verificar momentos e idealizacao."
+    },
+    {
+      "candidate_id": "RAD-80b3d6de23ca2a27698e",
+      "candidate_sha256": "dc1ce0eee3810c03210bc26e6c9a10b68b59385e068ca05c5166a74e9decec5a",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Metal torto apos carga e experiencia reconhecivel.",
+        "visual": "Mostrar ciclos de carregamento e retorno parcial.",
+        "surprise": "Contraste entre recuperar forma e deformacao permanente."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Deformacao ilustrativa e curva idealizada exigem revisao."
+    },
+    {
+      "candidate_id": "RAD-843a516be1954c225446",
+      "candidate_sha256": "52afe22e1cb921e52a57adde0fd4ac5114ef51d67d9e8b2fa14bacfabc26f01e",
+      "ratings": {
+        "relevance": 4,
+        "visual": 4,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Gelo flutuando em bebida e experiencia cotidiana.",
+        "visual": "Comparar volumes e densidades em formas geometricas.",
+        "surprise": "Solido flutuando no proprio liquido desafia expectativa comum."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Comparacao visual de volumes e empuxo idealizado."
+    },
+    {
+      "candidate_id": "RAD-92caaf565ff2610be42f",
+      "candidate_sha256": "b39e81216b0918a9439241c71fb266c2e9c49c424cc9192d9eda2de20d918b9d",
+      "ratings": {
+        "relevance": 4,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Geladeira e aparelho de uso cotidiano.",
+        "visual": "Rastrear calor e trabalho por etapas do ciclo.",
+        "surprise": "Calor removido do interior precisa aparecer em outro lugar."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Corte de ciclo idealizado com setas e energia conservada."
+    },
+    {
+      "candidate_id": "RAD-93d97eb7300c8fda2942",
+      "candidate_sha256": "c1aef2b42c7de037b9b91978793fcca84bcd118529c2c1bb50edf41983e9b95d",
+      "ratings": {
+        "relevance": 3,
+        "visual": 4,
+        "surprise": 2
+      },
+      "rationales": {
+        "relevance": "Discos e objetos rotativos sao facilmente reconhecidos.",
+        "visual": "Rastrear pontos em dois raios do disco.",
+        "surprise": "Relacao geometrica util, mas resposta relativamente intuitiva."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Disco e marcadores geometricos; verificar velocidade angular comum."
+    },
+    {
+      "candidate_id": "RAD-9452bb65a0b6f3e01717",
+      "candidate_sha256": "267ca7ddd552d57575d84816896c9220c8274db94808b64e03d9d53c2effc7f2",
+      "ratings": {
+        "relevance": 2,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Aparelho menos familiar no contexto brasileiro.",
+        "visual": "Comparar fluxos de calor externo, interno e trabalho.",
+        "surprise": "Aquecer retirando calor de ambiente mais frio parece contraditorio."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Diagrama de energia e condicoes de operacao, sem promessa de eficiencia."
+    },
+    {
+      "candidate_id": "RAD-9b7ff8c0121ea54884de",
+      "candidate_sha256": "4cdbd00867f88de91f02cca1fdf768353775159a073e89f0fc1c9b6262422974",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 2
+      },
+      "rationales": {
+        "relevance": "Aviao e resistencia do ar sao familiares.",
+        "visual": "Fluxo e vetor de arrasto precisam de representacao simplificada.",
+        "surprise": "Resistencia ao movimento e intuitiva, detalhes acrescentam valor."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Nao usar linhas de corrente para afirmar magnitude sem modelo."
+    },
+    {
+      "candidate_id": "RAD-9ed1f32daa67741f08ab",
+      "candidate_sha256": "9ecbd36a4fe2fd5ab3abc6623d35396416d00058c3017d200b35f96ea7042233",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Diamante e brilho sao visualmente familiares.",
+        "visual": "Comparar trajetorias de raios em geometrias de lapidacao.",
+        "surprise": "Geometria influencia reflexoes e percepcao do brilho."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Modelo optico simplificado, sem prometer previsao fotometrica."
+    },
+    {
+      "candidate_id": "RAD-a398888b0b0643765a02",
+      "candidate_sha256": "56b56a0bb0c368dc9ecd706d0e5b791f94497e2667f89f4294fa41ac7afffb4c",
+      "ratings": {
+        "relevance": 3,
+        "visual": 2,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Sustentacao de avioes e assunto reconhecivel.",
+        "visual": "Escoamento e forcas exigem ilustracao cuidadosa.",
+        "surprise": "Objeto pesado sustentado pelo ar suscita forte curiosidade."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Revisao especializada de pressao e desvio de fluxo; evitar mitos."
+    },
+    {
+      "candidate_id": "RAD-a70aeb179406369ec5ec",
+      "candidate_sha256": "03d3f902f01e7651f226bc27e638997ea64bea4a46ab0f313799faeb54e0d26b",
+      "ratings": {
+        "relevance": 4,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Aquecer liquidos faz parte da rotina.",
+        "visual": "Comparar energia aplicada e temperatura de dois recipientes.",
+        "surprise": "Diferença de resposta termica desperta curiosidade."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Controlar massa, potencia e perdas na idealizacao; volume nao basta."
+    },
+    {
+      "candidate_id": "RAD-af65dbc6205fa48d6de3",
+      "candidate_sha256": "9c493a6bb66aeecaa1f8307372ad8785197e559e2068cb9338a91efdc039d68e",
+      "ratings": {
+        "relevance": 2,
+        "visual": 2,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Compressibilidade de liquidos e pergunta pouco cotidiana.",
+        "visual": "Pequena mudanca volumetrica exige escala e cuidado visual.",
+        "surprise": "Agua usualmente tratada como incompressivel admite compressao."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Ilustrar efeito sem exagero nao identificado, validar ordem de grandeza."
+    },
+    {
+      "candidate_id": "RAD-ba3c34d10c4ecf284e57",
+      "candidate_sha256": "fb590ffb6dcd87561eb10be9017992bf12fad11e8a59f2afdf140e519e5e2851",
+      "ratings": {
+        "relevance": 4,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Acionar uma porta e experiencia diaria.",
+        "visual": "Comparar duas posicoes de aplicacao da forca em uma dobradica.",
+        "surprise": "Explica a escolha de uma posicao aparentemente arbitraria."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Geometria simples e vetores; validar torque e direcao."
+    },
+    {
+      "candidate_id": "RAD-c1ad8a674fefa92c8ea9",
+      "candidate_sha256": "a4d78fca8023137095ab173c118941616a1a2c76d39532c9b22ae5bffe60e51d",
+      "ratings": {
+        "relevance": 2,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Barras e secoes aparecem em construcoes familiares.",
+        "visual": "Comparar barras de duas areas sob mesma forca.",
+        "surprise": "Mesma carga com tensoes diferentes oferece contraste."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Geometria simples; explicitar tensao nominal e limites."
+    },
+    {
+      "candidate_id": "RAD-c5bb43107eb4b837fc1b",
+      "candidate_sha256": "9c43dae5ebc50f41496cef1e41b0344dee3455d15c0dcb097fcbfa1f4bb58917",
+      "ratings": {
+        "relevance": 2,
+        "visual": 4,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Instrumento reconhecivel, mas pouco usado no cotidiano.",
+        "visual": "Duas superficies liquidas em corte permitem comparar alturas.",
+        "surprise": "Medir pressao por nivel de liquido e uma descoberta visual."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Tubo em U esquematico; conferir unidades e referencia de pressao."
+    },
+    {
+      "candidate_id": "RAD-c82df977670b48337717",
+      "candidate_sha256": "ecf7f819add668bb8cc24ef7519953154f577b7c3a5aa594fd93ee64a7ad5b41",
+      "ratings": {
+        "relevance": 4,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Relogio e contagem de tempo fazem parte da rotina.",
+        "visual": "Oscilador e divisor podem ser representados em blocos.",
+        "surprise": "Cristal vibrando para medir segundos e descoberta inesperada."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Validar frequencia e divisao de sinal antes de animar."
+    },
+    {
+      "candidate_id": "RAD-c86c2c978c73b7411534",
+      "candidate_sha256": "98bb0de433704ff06f914d9370d9d5c9503cafa33ae7220b51b6669c436e1080",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Fibra optica e conhecida por conexoes de internet.",
+        "visual": "Raios de luz em corte de guia curvo idealizado.",
+        "surprise": "Luz seguindo guia curvo contrasta com propagacao retilinea intuitiva."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Verificar indices, angulos e limites de curvatura; nao simular perdas sem modelo."
+    },
+    {
+      "candidate_id": "RAD-d9ed1afd6608fdcdff5b",
+      "candidate_sha256": "2fb31bff88ff754eefd04eab0c5787e7f9f8bf8e02005e633809ed31810032ef",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Diferencas climaticas costeiras sao reconheciveis.",
+        "visual": "Comparar ciclos termicos qualitativos de terra e oceano.",
+        "surprise": "Explicacao termica de moderacao climatica e inesperada."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Muitos fatores climaticos; nao atribuir tudo a calor especifico."
+    },
+    {
+      "candidate_id": "RAD-dd5f62a8e8c78e54986b",
+      "candidate_sha256": "4f692a25d39a221be0920837393231744dc8f654c622f0700a38663789d3db45",
+      "ratings": {
+        "relevance": 4,
+        "visual": 4,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Chuveiro e caixa de agua fazem parte da rotina.",
+        "visual": "Comparacao de duas alturas com colunas e marcadores.",
+        "surprise": "Proximidade do reservatorio nem sempre implica maior pressao."
+      },
+      "visual_complexity": "low",
+      "visual_note": "Corte esquematico de caixa e tubulacao, exige validar condicoes de equilibrio."
+    },
+    {
+      "candidate_id": "RAD-dee5099a8bc9afe61294",
+      "candidate_sha256": "e06ecbb884cf9c27a8453106691f1262cec3bb8a3d5d203d6a89718d9d5ca167",
+      "ratings": {
+        "relevance": 2,
+        "visual": 3,
+        "surprise": 2
+      },
+      "rationales": {
+        "relevance": "Borracha e familiar, cisalhamento e termo especializado.",
+        "visual": "Deformar malha para demonstrar deslocamento relativo.",
+        "surprise": "Explicacao visual de deformacao pouco visivel."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Malha deformavel parametrica, sem alegar simulacao de tensao real."
+    },
+    {
+      "candidate_id": "RAD-dee88e45ff22c2215105",
+      "candidate_sha256": "fa7056f0735e56612a695583d494e36fd10636164b611d533566ed89613c8a62",
+      "ratings": {
+        "relevance": 3,
+        "visual": 2,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Fogao sem chama e reconhecivel, ainda nao universal.",
+        "visual": "Correntes induzidas invisiveis exigem esquema ou corte.",
+        "surprise": "Aquecimento sem chama e um contraste forte."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Campos e correntes ilustrativos; verificar material e frequencia sem instrucoes eletricas."
+    },
+    {
+      "candidate_id": "RAD-e37273476caff9f44c67",
+      "candidate_sha256": "13ef338eef15c9c6ffce50adfed47ecfd87df1a7f4810d54ca357317bec7195f",
+      "ratings": {
+        "relevance": 2,
+        "visual": 3,
+        "surprise": 2
+      },
+      "rationales": {
+        "relevance": "Vigas sao reconheciveis, reacoes de apoio sao especializadas.",
+        "visual": "Setas de reacao e carga requerem convencao visual.",
+        "surprise": "Distribuicao de carga e util, nao necessariamente surpreendente."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Verificar tipo de apoio e equilibrio de momentos antes do render."
+    },
+    {
+      "candidate_id": "RAD-e3f5da4534cbc571b39f",
+      "candidate_sha256": "7f613cb4cebde029fad234a6c706d0e77406cf5880ce61d83c4310160fefbaef",
+      "ratings": {
+        "relevance": 3,
+        "visual": 2,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Gerador eletrico e familiar por sua funcao.",
+        "visual": "Campo magnetico e fluxo precisam de representacao abstrata.",
+        "surprise": "Movimento produz tensao, mecanismo invisivel interessante."
+      },
+      "visual_complexity": "high",
+      "visual_note": "Bobina e campo esquematico; validar fluxo e sinal de tensao."
+    },
+    {
+      "candidate_id": "RAD-e9ce3377558baf5e25d4",
+      "candidate_sha256": "a158324ef2637a027f9c8ad38433e6af41c3e8882279a744fe0ca1c658868400",
+      "ratings": {
+        "relevance": 3,
+        "visual": 4,
+        "surprise": 4
+      },
+      "rationales": {
+        "relevance": "Navios sao familiares mesmo sem experiencia de viagem.",
+        "visual": "Mostrar volume deslocado e vetores de peso e empuxo.",
+        "surprise": "Aco afunda em outras formas, criando contraste intuitivo."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Modelar casco e superficie de agua simplificados; evitar simulacao indevida de estabilidade."
+    },
+    {
+      "candidate_id": "RAD-f1ec8d67bcaf58cc96d6",
+      "candidate_sha256": "7b6786506e7f2e714fd062392e910186470811aa64009a77cc25956260ee3369",
+      "ratings": {
+        "relevance": 2,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Rotacao e comum, aceleracao vetorial e conceito especializado.",
+        "visual": "Vetores variaveis e referencia do centro exigem sobreposicao.",
+        "surprise": "Velocidade de modulo constante com aceleracao surpreende."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Validar direcao do vetor e referencial antes de animar."
+    },
+    {
+      "candidate_id": "RAD-fbdf35c0e10cd64d563f",
+      "candidate_sha256": "6c1caa29749b848bbbb1834d80aa6d2158ecaa19212814102ebbed0b74d4902e",
+      "ratings": {
+        "relevance": 3,
+        "visual": 3,
+        "surprise": 3
+      },
+      "rationales": {
+        "relevance": "Motores termicos sao comuns em veiculos e maquinas.",
+        "visual": "Diagrama de energia mostra calor, trabalho e rejeicao.",
+        "surprise": "Nem todo calor vira trabalho, limite nao intuitivo."
+      },
+      "visual_complexity": "medium",
+      "visual_note": "Demonstracao idealizada com balanco energetico consistente."
+    }
+  ]
+}

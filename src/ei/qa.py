@@ -4,7 +4,12 @@ from .contracts import check, validate
 # Executable self-check subgates. Full editorial and release gates stay reserved.
 # Other gates are reserved by specification and cannot be declared passed here.
 REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'unique_cards', 'blind_export'}),
-            'QG-RADAR-DEDUP-SCREEN': frozenset({'pair_coverage', 'flags_quarantined', 'no_automatic_approval'})}
+            'QG-RADAR-DEDUP-SCREEN': frozenset({'pair_coverage', 'flags_quarantined', 'no_automatic_approval'}),
+            'QG-RADAR-RESEARCH-TRIAGE': frozenset({'candidate_coverage', 'unknowns_preserved', 'originality_holds', 'queue_order', 'no_automatic_approval'}),
+            'QG-KNOWLEDGE-PACK-CHECK': frozenset({'selection_binding','source_links','model_cases','limits_recorded','no_approval'}),
+            'QG-KNOWLEDGE-HANDOFF-CHECK': frozenset({'claim_binding','additional_source_coverage','analytical_controls','restricted_handoff','no_approval'}),
+            'QG-NARRATIVE-DRAFT-CHECK': frozenset({'upstream_binding','factual_payload_constant','treatment_distinctness','script_contract','nominal_duration','no_approval'}),
+            'QG-NARRATIVE-PROVIDER-SIM': frozenset({'frozen_baseline','structured_responses','locked_core','simulated_budget','no_live_effect','no_approval'})}
 
 
 def validate_report(report, *, expected_sha256):
