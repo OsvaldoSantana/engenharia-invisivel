@@ -5,7 +5,7 @@
   "required": ["schema_version", "gate_id", "artifact_sha256", "review_kind", "criteria", "status", "release_authorized"],
   "properties": {
     "schema_version": {"const": 1},
-    "gate_id": {"enum": ["QG-01", "QG-02", "QG-03", "QG-04", "QG-05", "QG-06", "QG-07", "QG-08", "QG-09", "QG-10", "QG-PANEL-DESIGN", "QG-RADAR-DEDUP-SCREEN", "QG-RADAR-RESEARCH-TRIAGE", "QG-KNOWLEDGE-PACK-CHECK", "QG-KNOWLEDGE-HANDOFF-CHECK", "QG-NARRATIVE-DRAFT-CHECK", "QG-NARRATIVE-PROVIDER-SIM", "QG-NARRATIVE-PROVIDER-LIVE-STRUCTURE", "QG-RENDER-BENCHMARK-EVIDENCE", "QG-PROCEDURAL-ASSET-CATALOG", "QG-PROCEDURAL-MOTION-TRACE"]},
+    "gate_id": {"enum": ["QG-01", "QG-02", "QG-03", "QG-04", "QG-05", "QG-06", "QG-07", "QG-08", "QG-09", "QG-10", "QG-PANEL-DESIGN", "QG-RADAR-DEDUP-SCREEN", "QG-RADAR-RESEARCH-TRIAGE", "QG-KNOWLEDGE-PACK-CHECK", "QG-KNOWLEDGE-HANDOFF-CHECK", "QG-NARRATIVE-DRAFT-CHECK", "QG-NARRATIVE-PROVIDER-SIM", "QG-NARRATIVE-PROVIDER-LIVE-STRUCTURE", "QG-RENDER-BENCHMARK-EVIDENCE", "QG-PROCEDURAL-ASSET-CATALOG", "QG-PROCEDURAL-MOTION-TRACE", "QG-HYDROMECH-EXTENSION"]},
     "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "review_kind": {"enum": ["automated_self_check", "independent_review", "human_specialist"]},
     "criteria": {

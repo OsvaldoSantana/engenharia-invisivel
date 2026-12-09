@@ -13,7 +13,8 @@ REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'u
             'QG-NARRATIVE-PROVIDER-LIVE-STRUCTURE': frozenset({'frozen_plan','workspace_bound','bounded_attempts','usage_recognized','proposals_reconstructed','no_release'}),
             'QG-RENDER-BENCHMARK-EVIDENCE': frozenset({'plan_frozen','run_coverage','state_trace','media_reinspection','no_release'}),
             'QG-PROCEDURAL-ASSET-CATALOG': frozenset({'catalog_bounds','origin_materials','science_binding','geometry_connections','reusable_instances','no_release'}),
-            'QG-PROCEDURAL-MOTION-TRACE': frozenset({'catalog_binding','bounded_operations','frame_geometry','continuity','force_measure_binding','no_release'})}
+            'QG-PROCEDURAL-MOTION-TRACE': frozenset({'catalog_binding','bounded_operations','frame_geometry','continuity','force_measure_binding','no_release'}),
+            'QG-HYDROMECH-EXTENSION': frozenset({'catalog_version','port_geometry','isolation_semantics','pitch_kinematics','frame_continuity','no_release'})}
 
 
 def validate_report(report, *, expected_sha256):
