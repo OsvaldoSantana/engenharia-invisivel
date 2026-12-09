@@ -1,0 +1,10 @@
+{
+  "version": "EI-MOTION-1",
+  "scenes": [
+    {"scene_id":"pressure","rotate":null,"highlight":{"operation":"opacity","target":"tank","start_opacity":1,"end_opacity":0.55},"measurement":"depth_m","force":null},
+    {"scene_id":"lever","rotate":{"operation":"rotate_z","targets":["door","force_point"],"pivot":["hinge","bottom"],"start_deg":0,"end_deg":28},"highlight":{"operation":"opacity","target":"door","start_opacity":1,"end_opacity":0.8},"measurement":"lever_arm_m","force":"perpendicular_20n"},
+    {"scene_id":"pistons","rotate":null,"highlight":{"operation":"opacity","target":"foot1","start_opacity":1,"end_opacity":0.55},"measurement":"area_ratio","force":"vertical_ideal_pair"}
+  ],
+  "production_authorized": false,
+  "publication_authorized": false
+}
