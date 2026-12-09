@@ -1,0 +1,6 @@
+# Optional EI-05.1 benchmark environment; do not install into base QA venv.
+vtk==9.6.2
+numpy==2.3.5
+Pillow==12.3.0
+psutil==7.2.2
+# FFmpeg / ffprobe must be available locally (libx264 encoder).

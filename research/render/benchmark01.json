@@ -1,0 +1,713 @@
+{
+  "artifact": {
+    "plan": {
+      "version": "EI-RENDER-BENCH-1",
+      "knowledge_sha256": "b68fdb3a2901aae8cee034069f1e17a078ab706f2edc6302d4450814e6ef3e0d",
+      "width": 1080,
+      "height": 1920,
+      "scene_height": 1050,
+      "fps": 30,
+      "frames": 90,
+      "warmup_frames": 10,
+      "repetitions": 3,
+      "jobs": [
+        {
+          "scene_id": "pressure",
+          "repetition": 1
+        },
+        {
+          "scene_id": "lever",
+          "repetition": 1
+        },
+        {
+          "scene_id": "pistons",
+          "repetition": 1
+        },
+        {
+          "scene_id": "lever",
+          "repetition": 2
+        },
+        {
+          "scene_id": "pistons",
+          "repetition": 2
+        },
+        {
+          "scene_id": "pressure",
+          "repetition": 2
+        },
+        {
+          "scene_id": "pistons",
+          "repetition": 3
+        },
+        {
+          "scene_id": "pressure",
+          "repetition": 3
+        },
+        {
+          "scene_id": "lever",
+          "repetition": 3
+        }
+      ],
+      "scenes": [
+        {
+          "scene_id": "pressure",
+          "candidate_id": "RAD-dd5f62a8e8c78e54986b",
+          "pack_sha256": "a34c35b3c9d475edb67f4516a3c892e554e38d14469b81aee0b56b27048e1908",
+          "claim_ids": [
+            "CLM-HYD-01",
+            "CLM-HYD-02"
+          ],
+          "model_id": "hydrostatic",
+          "start_case": {
+            "case_id": "HYD-LOW",
+            "model_id": "hydrostatic",
+            "inputs": {
+              "rho_kg_m3": 1000,
+              "g_m_s2": 9.81,
+              "h_m": 0.5
+            },
+            "expected": {
+              "p_pa": 4905
+            }
+          },
+          "end_case": {
+            "case_id": "HYD-HIGH",
+            "model_id": "hydrostatic",
+            "inputs": {
+              "rho_kg_m3": 1000,
+              "g_m_s2": 9.81,
+              "h_m": 3
+            },
+            "expected": {
+              "p_pa": 29430
+            }
+          },
+          "limitations": [
+            "Exemplos idealizados, nao medicao de chuveiro.",
+            "Pressao dinamica, bombas, perdas e vazao exigem outro modelo."
+          ],
+          "interpretation": "comparison of idealized equilibrium/model states, not a time-resolved simulation"
+        },
+        {
+          "scene_id": "lever",
+          "candidate_id": "RAD-ba3c34d10c4ecf284e57",
+          "pack_sha256": "83cae33d4b940e041fc816bc3968797f94ea9be48f10067751987cfa7dcd85fe",
+          "claim_ids": [
+            "CLM-TOR-01",
+            "CLM-TOR-02"
+          ],
+          "model_id": "torque",
+          "start_case": {
+            "case_id": "TOR-NEAR",
+            "model_id": "torque",
+            "inputs": {
+              "r_m": 0.1,
+              "force_n": 20,
+              "angle_deg": 90
+            },
+            "expected": {
+              "torque_nm": 2
+            }
+          },
+          "end_case": {
+            "case_id": "TOR-FAR",
+            "model_id": "torque",
+            "inputs": {
+              "r_m": 0.8,
+              "force_n": 20,
+              "angle_deg": 90
+            },
+            "expected": {
+              "torque_nm": 16
+            }
+          },
+          "limitations": [
+            "Nao calcula atrito, mola, inercia ou forca real de abertura.",
+            "Torque em N*m nao e energia em joule, apesar da mesma dimensao."
+          ],
+          "interpretation": "comparison of idealized equilibrium/model states, not a time-resolved simulation"
+        },
+        {
+          "scene_id": "pistons",
+          "candidate_id": "RAD-6482f38530cdac5a79da",
+          "pack_sha256": "34e51d1330662b9a9d5c4314bf39264416fd82b1ce813426eaff5e6d11bf5b84",
+          "claim_ids": [
+            "CLM-JAC-01",
+            "CLM-JAC-02"
+          ],
+          "model_id": "hydraulic",
+          "start_case": {
+            "case_id": "JAC-EQUAL",
+            "model_id": "hydraulic",
+            "inputs": {
+              "area1_m2": 0.01,
+              "area2_m2": 0.01,
+              "force1_n": 100,
+              "travel1_m": 0.1
+            },
+            "expected": {
+              "force2_n": 100,
+              "travel2_m": 0.1,
+              "work1_j": 10,
+              "work2_j": 10
+            }
+          },
+          "end_case": {
+            "case_id": "JAC-GAIN",
+            "model_id": "hydraulic",
+            "inputs": {
+              "area1_m2": 0.0001,
+              "area2_m2": 0.01,
+              "force1_n": 100,
+              "travel1_m": 0.1
+            },
+            "expected": {
+              "force2_n": 10000,
+              "travel2_m": 0.001,
+              "work1_j": 10,
+              "work2_j": 10
+            }
+          },
+          "limitations": [
+            "Modelo de dois pistoes, nao simulacao de macaco comercial.",
+            "Nao fornece capacidade nominal, estabilidade ou instrucoes para elevar um veiculo.",
+            "Em dispositivos reais ha valvulas, limites de curso, atrito e perdas."
+          ],
+          "interpretation": "comparison of idealized equilibrium/model states, not a time-resolved simulation"
+        }
+      ],
+      "encoder": {
+        "codec": "libx264",
+        "preset": "veryfast",
+        "crf": 20,
+        "threads": 2,
+        "pix_fmt": "yuv420p"
+      },
+      "implementation_sha256": {
+        "src/ei/render_benchmark.py": "40348d7be9e418160681144169c0ce5d09dcc942d24042efda10e5ba7dd4dbbc",
+        "src/ei/vtk_bench_worker.py": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+        "requirements-render.txt": "ebc99f92f5580793305ecd1c749f8c97990945465807a956c289d7467b66324f"
+      },
+      "scope": "offline draft benchmark only",
+      "production_authorized": false,
+      "publication_authorized": false,
+      "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d"
+    },
+    "runs": [
+      {
+        "scene_id": "pressure",
+        "repetition": 1,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.5976499750000244,
+          "warmup_seconds": 0.7061196379999615,
+          "render_encode_seconds": 8.308226845999968,
+          "end_to_end_seconds": 10.612770619999992,
+          "frame_pipeline_p95_ms": 110.62650420001317,
+          "render_readback_median_ms": 63.92553899999598,
+          "compose_median_ms": 9.955126999983577
+        },
+        "peak_sampled_rss_bytes": 687656960,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 201614,
+          "sha256": "1b3020f72d851e53c045d66cf149837656a97ebcab2aa5898e3c000a1ba6dbb8"
+        },
+        "state_trace_sha256": "436b2dc2a1cff8bad254e8d08105e8fd7dfbb22a04d4a9607b74fdaf0b9fcc88"
+      },
+      {
+        "scene_id": "lever",
+        "repetition": 1,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.363093861999971,
+          "warmup_seconds": 0.7330272379999769,
+          "render_encode_seconds": 8.193428171999983,
+          "end_to_end_seconds": 10.290373280999972,
+          "frame_pipeline_p95_ms": 113.44694135003408,
+          "render_readback_median_ms": 59.96197049998386,
+          "compose_median_ms": 10.739300500034688
+        },
+        "peak_sampled_rss_bytes": 686706688,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 176564,
+          "sha256": "930704269b47254ca164481790a9ac16a55035b158fb13ba5ae96ab2eb5193af"
+        },
+        "state_trace_sha256": "63cb6baecd7ae87b922e16889bbbd05b9e89af452be2cab7b41d57ad67b6d86e"
+      },
+      {
+        "scene_id": "pistons",
+        "repetition": 1,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.075204398999972,
+          "warmup_seconds": 0.7602013630000215,
+          "render_encode_seconds": 7.940812939000011,
+          "end_to_end_seconds": 9.777242178999984,
+          "frame_pipeline_p95_ms": 102.68118215002742,
+          "render_readback_median_ms": 59.54020749999245,
+          "compose_median_ms": 10.563632000014422
+        },
+        "peak_sampled_rss_bytes": 687681536,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 224349,
+          "sha256": "14586bd924d4f1db59e7faab584832b9ac812570f81a73d37aab33db4a85434a"
+        },
+        "state_trace_sha256": "8014f85d0d7fb3509a35147cda82a25b2900c2abc7a21b47812cdb16f6947519"
+      },
+      {
+        "scene_id": "lever",
+        "repetition": 2,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.4191981490000103,
+          "warmup_seconds": 0.7108533070000362,
+          "render_encode_seconds": 8.154373004000036,
+          "end_to_end_seconds": 10.285584944999982,
+          "frame_pipeline_p95_ms": 118.88449560001675,
+          "render_readback_median_ms": 57.610606499991945,
+          "compose_median_ms": 10.095202499996958
+        },
+        "peak_sampled_rss_bytes": 686612480,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 176564,
+          "sha256": "930704269b47254ca164481790a9ac16a55035b158fb13ba5ae96ab2eb5193af"
+        },
+        "state_trace_sha256": "63cb6baecd7ae87b922e16889bbbd05b9e89af452be2cab7b41d57ad67b6d86e"
+      },
+      {
+        "scene_id": "pistons",
+        "repetition": 2,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.1918834420000053,
+          "warmup_seconds": 0.7153404520000208,
+          "render_encode_seconds": 7.8890094859999635,
+          "end_to_end_seconds": 9.797120692999954,
+          "frame_pipeline_p95_ms": 110.57912135000265,
+          "render_readback_median_ms": 56.291011000013214,
+          "compose_median_ms": 10.002744999979996
+        },
+        "peak_sampled_rss_bytes": 687710208,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 224349,
+          "sha256": "14586bd924d4f1db59e7faab584832b9ac812570f81a73d37aab33db4a85434a"
+        },
+        "state_trace_sha256": "8014f85d0d7fb3509a35147cda82a25b2900c2abc7a21b47812cdb16f6947519"
+      },
+      {
+        "scene_id": "pressure",
+        "repetition": 2,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.6177702459999637,
+          "warmup_seconds": 0.7040500840000163,
+          "render_encode_seconds": 8.535053117000018,
+          "end_to_end_seconds": 10.857495819999997,
+          "frame_pipeline_p95_ms": 132.85550660002906,
+          "render_readback_median_ms": 62.32737149997547,
+          "compose_median_ms": 9.640262000004896
+        },
+        "peak_sampled_rss_bytes": 689537024,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 201614,
+          "sha256": "1b3020f72d851e53c045d66cf149837656a97ebcab2aa5898e3c000a1ba6dbb8"
+        },
+        "state_trace_sha256": "436b2dc2a1cff8bad254e8d08105e8fd7dfbb22a04d4a9607b74fdaf0b9fcc88"
+      },
+      {
+        "scene_id": "pistons",
+        "repetition": 3,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.2699781790000202,
+          "warmup_seconds": 0.7194925430000012,
+          "render_encode_seconds": 8.238982710000016,
+          "end_to_end_seconds": 10.22934998400001,
+          "frame_pipeline_p95_ms": 120.77208834998883,
+          "render_readback_median_ms": 57.04358099998785,
+          "compose_median_ms": 10.29695650001372
+        },
+        "peak_sampled_rss_bytes": 687714304,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 224349,
+          "sha256": "14586bd924d4f1db59e7faab584832b9ac812570f81a73d37aab33db4a85434a"
+        },
+        "state_trace_sha256": "8014f85d0d7fb3509a35147cda82a25b2900c2abc7a21b47812cdb16f6947519"
+      },
+      {
+        "scene_id": "pressure",
+        "repetition": 3,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.2753537000000392,
+          "warmup_seconds": 0.7388381879999883,
+          "render_encode_seconds": 8.724798699000019,
+          "end_to_end_seconds": 10.74271548500002,
+          "frame_pipeline_p95_ms": 122.24090509999428,
+          "render_readback_median_ms": 63.06426699998724,
+          "compose_median_ms": 10.063312999960772
+        },
+        "peak_sampled_rss_bytes": 687620096,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 201614,
+          "sha256": "1b3020f72d851e53c045d66cf149837656a97ebcab2aa5898e3c000a1ba6dbb8"
+        },
+        "state_trace_sha256": "436b2dc2a1cff8bad254e8d08105e8fd7dfbb22a04d4a9607b74fdaf0b9fcc88"
+      },
+      {
+        "scene_id": "lever",
+        "repetition": 3,
+        "plan_sha256": "35cda0003300331c6eab97e727e6c071c3c2768841d038e8d14706bafef1879d",
+        "backend": "vtk_offscreen",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "vtk": "9.6.2",
+          "pillow": "12.3.0",
+          "numpy": "2.3.5",
+          "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "render_window": "vtkEGLRenderWindow",
+          "font_sha256": [
+            "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+            "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+          ],
+          "worker_sha256": "337f29aa1a7d701289266810b918b9eb1161c00425f995ace37ebe9f9bb23403",
+          "available_cpus": 5,
+          "cgroup_cpu_max": "400000 100000",
+          "cgroup_memory_max": "4294967296"
+        },
+        "timing": {
+          "setup_seconds": 1.1859360529999776,
+          "warmup_seconds": 0.7453353939999943,
+          "render_encode_seconds": 8.050874348999969,
+          "end_to_end_seconds": 9.982864270999983,
+          "frame_pipeline_p95_ms": 117.72765630000777,
+          "render_readback_median_ms": 58.52986200002874,
+          "compose_median_ms": 10.346770499978675
+        },
+        "peak_sampled_rss_bytes": 688496640,
+        "media": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 90,
+          "duration_seconds": 3.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio": false,
+          "bytes": 176564,
+          "sha256": "930704269b47254ca164481790a9ac16a55035b158fb13ba5ae96ab2eb5193af"
+        },
+        "state_trace_sha256": "63cb6baecd7ae87b922e16889bbbd05b9e89af452be2cab7b41d57ad67b6d86e"
+      }
+    ],
+    "aggregate": [
+      {
+        "scene_id": "pressure",
+        "repetitions": 3,
+        "render_encode_seconds_median": 8.535053117000018,
+        "render_encode_seconds_min": 8.308226845999968,
+        "render_encode_seconds_max": 8.724798699000019,
+        "end_to_end_seconds_median": 10.74271548500002,
+        "frame_pipeline_p95_ms_median": 122.24090509999428,
+        "peak_sampled_rss_bytes_max": 689537024,
+        "video_bytes_median": 201614
+      },
+      {
+        "scene_id": "lever",
+        "repetitions": 3,
+        "render_encode_seconds_median": 8.154373004000036,
+        "render_encode_seconds_min": 8.050874348999969,
+        "render_encode_seconds_max": 8.193428171999983,
+        "end_to_end_seconds_median": 10.285584944999982,
+        "frame_pipeline_p95_ms_median": 117.72765630000777,
+        "peak_sampled_rss_bytes_max": 688496640,
+        "video_bytes_median": 176564
+      },
+      {
+        "scene_id": "pistons",
+        "repetitions": 3,
+        "render_encode_seconds_median": 7.940812939000011,
+        "render_encode_seconds_min": 7.8890094859999635,
+        "render_encode_seconds_max": 8.238982710000016,
+        "end_to_end_seconds_median": 9.797120692999954,
+        "frame_pipeline_p95_ms_median": 110.57912135000265,
+        "peak_sampled_rss_bytes_max": 687714304,
+        "video_bytes_median": 224349
+      }
+    ],
+    "media_reinspected": true,
+    "backend_comparison_complete": false,
+    "unmeasured_backends": [
+      "three_js",
+      "blender_eevee"
+    ],
+    "independent_visual_review_pending": true,
+    "target_hardware_verified": false,
+    "audio_verified": false,
+    "energy_measured": false,
+    "vram_measured": false,
+    "production_authorized": false,
+    "publication_authorized": false,
+    "limitations": [
+      "Three-second drafts; no extrapolation to a complete short.",
+      "Only VTK measured. No backend winner selected.",
+      "RSS sampled per frame, includes worker and child processes; not peak VRAM or true high-water mark.",
+      "State trace verifies numbers, not rendering fidelity or scientific truth of every pixel.",
+      "No independent visual or scientific approval."
+    ]
+  },
+  "artifact_sha256": "d5b8f8d71615a5b576d3de637521b3b8d41f1a652198124414493eed7b5095d6",
+  "qa": {
+    "schema_version": 1,
+    "gate_id": "QG-RENDER-BENCHMARK-EVIDENCE",
+    "artifact_sha256": "d5b8f8d71615a5b576d3de637521b3b8d41f1a652198124414493eed7b5095d6",
+    "review_kind": "automated_self_check",
+    "criteria": [
+      {
+        "id": "plan_frozen",
+        "result": "pass",
+        "evidence": "recomputed from frozen plan and inspected local media"
+      },
+      {
+        "id": "run_coverage",
+        "result": "pass",
+        "evidence": "recomputed from frozen plan and inspected local media"
+      },
+      {
+        "id": "state_trace",
+        "result": "pass",
+        "evidence": "recomputed from frozen plan and inspected local media"
+      },
+      {
+        "id": "media_reinspection",
+        "result": "pass",
+        "evidence": "recomputed from frozen plan and inspected local media"
+      },
+      {
+        "id": "no_release",
+        "result": "pass",
+        "evidence": "recomputed from frozen plan and inspected local media"
+      }
+    ],
+    "status": "pass",
+    "release_authorized": false
+  }
+}

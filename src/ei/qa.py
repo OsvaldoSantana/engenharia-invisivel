@@ -10,7 +10,9 @@ REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'u
             'QG-KNOWLEDGE-HANDOFF-CHECK': frozenset({'claim_binding','additional_source_coverage','analytical_controls','restricted_handoff','no_approval'}),
             'QG-NARRATIVE-DRAFT-CHECK': frozenset({'upstream_binding','factual_payload_constant','treatment_distinctness','script_contract','nominal_duration','no_approval'}),
             'QG-NARRATIVE-PROVIDER-SIM': frozenset({'frozen_baseline','structured_responses','locked_core','simulated_budget','no_live_effect','no_approval'}),
-            'QG-NARRATIVE-PROVIDER-LIVE-STRUCTURE': frozenset({'frozen_plan','workspace_bound','bounded_attempts','usage_recognized','proposals_reconstructed','no_release'})}
+            'QG-NARRATIVE-PROVIDER-LIVE-STRUCTURE': frozenset({'frozen_plan','workspace_bound','bounded_attempts','usage_recognized','proposals_reconstructed','no_release'}),
+            'QG-RENDER-BENCHMARK-EVIDENCE': frozenset({'plan_frozen','run_coverage','state_trace','media_reinspection','no_release'}),
+            'QG-PROCEDURAL-ASSET-CATALOG': frozenset({'catalog_bounds','origin_materials','science_binding','geometry_connections','reusable_instances','no_release'})}
 
 
 def validate_report(report, *, expected_sha256):
