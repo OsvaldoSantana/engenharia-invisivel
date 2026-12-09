@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "catalog_id": "EI-ASSETS-01",
+  "units": "m",
+  "coordinate_system": "right_handed_z_up",
+  "materials": {
+    "steel": {
+      "rgb": [
+        0.4,
+        0.51,
+        0.6
+      ],
+      "opacity": 1.0
+    },
+    "support": {
+      "rgb": [
+        0.16,
+        0.24,
+        0.31
+      ],
+      "opacity": 1.0
+    },
+    "water": {
+      "rgb": [
+        0.06,
+        0.58,
+        0.72
+      ],
+      "opacity": 1.0
+    },
+    "brass": {
+      "rgb": [
+        0.94,
+        0.65,
+        0.23
+      ],
+      "opacity": 1.0
+    },
+    "wood": {
+      "rgb": [
+        0.61,
+        0.39,
+        0.2
+      ],
+      "opacity": 1.0
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "plate",
+      "version": 1,
+      "label_pt": "Base retangular",
+      "generator": "plate",
+      "parameter_bounds_m": {
+        "width_m": [
+          0.02,
+          10
+        ],
+        "depth_m": [
+          0.02,
+          10
+        ],
+        "thickness_m": [
+          0.001,
+          1
+        ]
+      },
+      "materials": [
+        "support",
+        "steel"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "open_tank",
+      "version": 1,
+      "label_pt": "Reservatório em corte",
+      "generator": "open_tank",
+      "parameter_bounds_m": {
+        "width_m": [
+          0.1,
+          8
+        ],
+        "depth_m": [
+          0.1,
+          8
+        ],
+        "height_m": [
+          0.1,
+          8
+        ],
+        "wall_m": [
+          0.002,
+          0.5
+        ]
+      },
+      "materials": [
+        "steel"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "liquid_block",
+      "version": 1,
+      "label_pt": "Volume retangular de líquido",
+      "generator": "liquid_block",
+      "parameter_bounds_m": {
+        "width_m": [
+          0.01,
+          8
+        ],
+        "depth_m": [
+          0.01,
+          8
+        ],
+        "height_m": [
+          0.001,
+          8
+        ]
+      },
+      "materials": [
+        "water"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "round_member",
+      "version": 1,
+      "label_pt": "Membro cilíndrico vertical",
+      "generator": "round_member",
+      "parameter_bounds_m": {
+        "radius_m": [
+          0.001,
+          2
+        ],
+        "length_m": [
+          0.001,
+          8
+        ]
+      },
+      "materials": [
+        "steel",
+        "water",
+        "brass"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "fluid_link",
+      "version": 1,
+      "label_pt": "Ligação hidráulica esquemática",
+      "generator": "fluid_link",
+      "parameter_bounds_m": {
+        "radius_m": [
+          0.001,
+          0.1
+        ],
+        "length_m": [
+          0.005,
+          5
+        ]
+      },
+      "materials": [
+        "water"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "door_leaf",
+      "version": 1,
+      "label_pt": "Folha de porta",
+      "generator": "door_leaf",
+      "parameter_bounds_m": {
+        "width_m": [
+          0.1,
+          2
+        ],
+        "thickness_m": [
+          0.005,
+          0.2
+        ],
+        "height_m": [
+          0.2,
+          4
+        ]
+      },
+      "materials": [
+        "wood"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "hinge_pin",
+      "version": 1,
+      "label_pt": "Eixo de dobradiça",
+      "generator": "hinge_pin",
+      "parameter_bounds_m": {
+        "radius_m": [
+          0.001,
+          0.1
+        ],
+        "length_m": [
+          0.02,
+          4
+        ]
+      },
+      "materials": [
+        "steel",
+        "brass"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "asset_id": "marker",
+      "version": 1,
+      "label_pt": "Marcador de ponto",
+      "generator": "marker",
+      "parameter_bounds_m": {
+        "radius_m": [
+          0.002,
+          0.2
+        ]
+      },
+      "materials": [
+        "brass"
+      ],
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    }
+  ],
+  "production_authorized": false,
+  "publication_authorized": false
+}
