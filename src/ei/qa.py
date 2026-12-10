@@ -15,7 +15,8 @@ REQUIRED = {'QG-PANEL-DESIGN': frozenset({'plan_frozen', 'balanced_exposure', 'u
             'QG-PROCEDURAL-ASSET-CATALOG': frozenset({'catalog_bounds','origin_materials','science_binding','geometry_connections','reusable_instances','no_release'}),
             'QG-PROCEDURAL-MOTION-TRACE': frozenset({'catalog_binding','bounded_operations','frame_geometry','continuity','force_measure_binding','no_release'}),
             'QG-HYDROMECH-EXTENSION': frozenset({'catalog_version','port_geometry','isolation_semantics','pitch_kinematics','frame_continuity','no_release'}),
-            'QG-SCENE-COMPILER-DRAFT': frozenset({'narrative_binding','asset_operation_binding','case_binding','complete_timeline','caption_coverage','no_release'})}
+            'QG-SCENE-COMPILER-DRAFT': frozenset({'narrative_binding','asset_operation_binding','case_binding','complete_timeline','caption_coverage','no_release'}),
+            'QG-VISUAL-DIRECTION-DRAFT': frozenset({'parent_binding','shot_caption_coverage','camera_envelope','continuity','claim_isolation','no_release'})}
 
 
 def validate_report(report, *, expected_sha256):
