@@ -1,0 +1,34 @@
+# Estratégia de conteúdo — v1 (12/12/2026)
+
+Base: 90 Shorts brasileiros de engenharia e ciência que estouraram nos últimos meses (vidIQ, 12/12/2026). Nenhum é aula. Ciência pela ciência não viraliza; o que viraliza é história, mistério, consequência e espetáculo, com a engenharia como revelação.
+
+## Assinatura do canal: visão de raio-x
+Todo vídeo mostra o invisível. O objeto fica transparente e aparece a força correndo pela estrutura, a pressão empurrando a água, a carga chegando no limite. O visual nasce do cálculo da própria pauta: a física é calculada, não inventada. Isso diferencia o canal de vídeo gerado por IA e protege contra a regra de "conteúdo inautêntico" do YouTube.
+
+## Fórmulas (testar todas nos 15 primeiros; os números decidem o que fica no P3)
+| # | Fórmula | Evidência (múltiplo da média do canal) | Exemplo de pauta nossa |
+|---|---|---|---|
+| F1 | **A engenharia por trás da notícia**: casos reais e eventos que as pessoas não entendem | desastres e falhas: Palace II 20x, cobertura arrancada pelo vento 357x, torre que caiu 65x e 143x | ponte, viaduto, prédio ou cobertura que caiu; apagão; alagamento |
+| F2 | **Isso aguenta?** Obra brasileira com barra de carga até o veredito e colapso simulado se reprovar | fórmula nova (sem concorrente com cálculo); apoio em "obra torta" e "cano torto" | caixa-d'água na laje, puxadinho, rede na varanda |
+| F3 | **Mistério do cotidiano** | degrau de 17 cm 90x, ferro espetado na laje 22x, caminhão de lixo 191x | chuveiro esfria quando dão descarga |
+| F4 | **História com protagonista e reviravolta** | "ponte mais curta de propósito" 57x e 16x | Citicorp: o engenheiro que achou a falha no próprio prédio |
+| F5 | **Montagem passo a passo** | estádio 13,1 mi, ponte 9,6 mi, casa na encosta 8,2 mi; canais pequenos 400–500x | como se constrói uma caixa-d'água de prédio |
+| F6 | **E se... em escala absurda** | cavar até o outro lado 61x, nadar em moedas 36x | e se a caixa-d'água tivesse 100 m de altura |
+
+Decisões do titular (12/12):
+- Casos reais com mortes podem ser contados, com foco na explicação técnica. Regras: nada de imagem ou nome de vítima, culpa só com fonte oficial e, em caso recente, só "o que se sabe até agora".
+- O canal não usa credencial de engenheiro como argumento: em vídeo curto, não pesa para viralizar.
+
+## Regras de roteiro (funil de viralidade, checado no QA antes de render)
+1. **Gancho visual no 1º segundo** (o colapso, o veredito ou o absurdo mostrado antes) e frase de até 8 palavras.
+2. Uma pergunta só, respondida no final, com **protagonista ou consequência**: pessoa, obra, dinheiro, risco.
+3. Ressalva no máximo uma vez, pela voz da cena. Nada de tom de aula.
+4. Revelação nos últimos 15%, com **final em loop** que emenda no início.
+5. Duração de **60 a 150 s** (teto do Short: 3 min). Montagem passo a passo pode chegar a 150 s.
+6. Título curto em forma de pergunta ou afirmação surpreendente; sem hashtag no meio.
+
+## Notícia (F1) automatizada
+Um monitor de RSS de notícias (Google Notícias, grátis) busca termos de engenharia ("desabou", "interditado", "cedeu", "rompeu", "apagão"). Uma pauta com fonte vira roteiro em até 48 h. Se ninguém explicou a causa ainda, o vídeo explica o mecanismo físico possível e diz uma vez que a perícia não saiu.
+
+## Riscos
+Amostra de 90 vídeos e de poucos meses. A montagem passo a passo já tem muita cópia. O visual do VTK precisa de direção de arte (cor forte, câmera em movimento, colapso convincente) para não parecer técnico.

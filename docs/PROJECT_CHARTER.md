@@ -15,7 +15,7 @@ Pôr no ar um canal de Shorts em português sobre engenharia e ciência do cotid
 Sem API de imagem generativa. Afirmação técnica só com fonte vinculada. Ativos próprios. Rastreabilidade por hash. Gasto pago só depois de reservado dentro do teto. Nenhum código gerado por IA é executado em produção: o manifesto de cenas é declarativo e usa lista fechada de ações. Nenhum segredo no Git.
 
 ## Parâmetros
-- PT-BR. Shorts verticais 1080×1920 a 30 fps com animação atualizada a 30 Hz. Alvo de 45 a 60 s.
+- PT-BR. Shorts verticais 1080×1920 a 30 fps com animação atualizada a 30 Hz. Duração de 60 a 150 s ([estratégia de conteúdo](ESTRATEGIA_CONTEUDO.md)).
 - YouTube primeiro; outras redes depois do portão P2.
 - Ritmo inicial de 1 Short por dia. Sobe para 2 quando houver estoque de 14 dias.
 - Custo marginal alvo abaixo de R$ 0,50 por Short. O único custo variável previsto é o roteiro por API: render e voz rodam de graça.
@@ -25,9 +25,10 @@ Sem API de imagem generativa. Afirmação técnica só com fonte vinculada. Ativ
 Todo vídeo precisa passar por todos os itens antes de publicar. Um item reprovado bloqueia a publicação e manda o vídeo para nova geração, nunca para uma pessoa.
 1. Cada afirmação técnica do roteiro tem fonte vinculada no knowledge pack. Fórmulas são recalculadas pelo código e os limites declarados aparecem.
 2. O roteiro não traz instrução de execução perigosa (eletricidade, carga suspensa, pressão, gás). Há lista de bloqueio e os modelos físicos usados são verificados.
-3. Originalidade: o vídeo não repete pauta, gancho nem descoberta de outro já publicado (deduplicação do EI-02.4).
-4. Mídia: duração entre 45 e 60 s, 30 fps reais, áudio entre −18 e −14 LUFS com pico até −1,5 dBTP, legenda sincronizada e nenhum quadro preto ou congelado acima de 1 s.
-5. Segunda leitura por um modelo diferente do que escreveu o roteiro, só para checar fatos contra as fontes. É um parecer: não decide sozinho, mas uma reprovação bloqueia.
+3. Funil de viralidade da [estratégia](ESTRATEGIA_CONTEUDO.md): gancho no 1º segundo, uma pergunta, revelação no final e final em loop.
+4. Originalidade: o vídeo não repete pauta, gancho nem descoberta de outro já publicado (deduplicação do EI-02.4).
+5. Mídia: duração entre 60 e 150 s, 30 fps reais, áudio entre −18 e −14 LUFS com pico até −1,5 dBTP, legenda sincronizada e nenhum quadro preto ou congelado acima de 1 s.
+6. Segunda leitura por um modelo diferente do que escreveu o roteiro, só para checar fatos contra as fontes. É um parecer: não decide sozinho, mas uma reprovação bloqueia.
 
 ## Portões
 - **P1 — primeiro Short publicado sozinho.** O Actions gera, passa no QA e publica sem intervenção.
