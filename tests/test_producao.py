@@ -116,12 +116,18 @@ class TestRitmoEPronuncia(unittest.TestCase):
         self.assertTrue(all(len(v.split()) == 1 for v in lex.values()))
         self.assertEqual(aplicar_pronuncia('numa rodinha.', lex), 'numa [[xɔdʒˈiɲɐ]].')
 
-    def test_girias_reprovadas_fora_dos_roteiros(self):
-        reprovadas = ['de boa']
+    def test_girias_na_forma_aprovada(self):
+        """Gíria do banco com posição "inicio" não pode fechar frase (forma que soou artificial)."""
+        import re
+        banco = json.loads((ROOT / 'config' / 'girias.json').read_text(encoding='utf-8'))
+        regras = {g: r for g, r in banco.items() if not g.startswith('_')}
         for arq in sorted((ROOT / 'roteiros').glob('*.json')):
             for c in json.loads(arq.read_text(encoding='utf-8'))['cenas']:
-                for g in reprovadas:
-                    self.assertNotIn(g, c['fala'].lower(), f'{arq.name}: gíria reprovada pelo titular')
+                for frase in re.split(r'(?<=[.?!])\s+', c['fala'].lower()):
+                    final = ' '.join(re.sub(r'[^\w\sà-ÿ]', '', frase).split()[-3:])
+                    for g, r in regras.items():
+                        if r.get('posicao') == 'inicio':
+                            self.assertFalse(final.endswith(g), f'{arq.name}: "{g}" no fim da frase; forma aprovada: {r["forma_aprovada"]}')
 
     def test_frases_e_velocidade_por_papel(self):
         from ei.producao.voz import VELOCIDADE_BASE, frases, velocidade
