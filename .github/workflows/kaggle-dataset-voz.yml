@@ -43,10 +43,13 @@ jobs:
                      "description": "Trechos de discursos do Plenário — Arquivo da Câmara dos Deputados. Uso: treino de sotaque, misturando falantes."},
                     open("dados/dataset-metadata.json", "w"), ensure_ascii=False)
           PY
-          ls dados | head -3; ls dados | wc -l
+          mkdir -p envio
+          tar -cf envio/voz.tar -C dados --exclude=dataset-metadata.json .
+          cp dados/baixados.jsonl dados/dataset-metadata.json envio/
+          ls -la envio
           if kaggle datasets status "osvaldosantana/$SLUG" >/dev/null 2>&1; then
-            kaggle datasets version -p dados -m "atualização" -r skip -q
+            kaggle datasets version -p envio -m "atualização" -r skip -q
           else
-            kaggle datasets create -p dados -r skip -q
+            kaggle datasets create -p envio -r skip -q || (sleep 60; kaggle datasets status "osvaldosantana/$SLUG")
           fi
           echo "dataset publicado (privado)"
