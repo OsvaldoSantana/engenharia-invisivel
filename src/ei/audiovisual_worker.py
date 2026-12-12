@@ -182,7 +182,7 @@ def bundle(dirs):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=('audio','render','verify','bundle','voice-samples'));p.add_argument('--directory',type=Path);p.add_argument('--scene',choices=SCENES);p.add_argument('--report',type=Path);p.add_argument('--root',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=('audio','render','verify','bundle','voice-samples'));p.add_argument('--directory',type=Path);p.add_argument('--scene',choices=SCENES);p.add_argument('--report',type=Path);p.add_argument('--root',type=Path);p.add_argument('--voice',choices=sorted(av.VOICES),default=av.DEFAULT);a=p.parse_args()
     from .policy import authorize_effect
     authorize_effect(load(ROOT/'config/policy.json'),'local_validation')
     if a.command=='bundle':write_new(a.report,bundle({scene:a.root/f'ei08-{scene}' for scene in SCENES}));print(a.report);return
@@ -193,13 +193,13 @@ def main():
             for id in ('ESPEAK-BR-A','ESPEAK-BR-B'):
                 pcm,marks,speech,sha,batches=eng.synth(text,id);path=a.directory/(id+'.wav');av.write_pcm(path,pcm);rows.append({'voice_id':id,'text':text,'samples':len(pcm)//2,'batches':batches,'wave_sha256':file_sha(path),'speech_rows':speech,'natural_voice_approved':False})
         finally:eng.close()
-        write_new(a.directory/'voices.json',{'voices':rows,'selected_for_candidates':av.DEFAULT,'selection_basis':'implementer provisional preset, no listening panel','neural_candidate':av.VOICES['PIPER-FABER']});return
+        write_new(a.directory/'voices.json',{'voices':rows,'selected_for_candidates':av.DEFAULT,'selection_basis':'implementer provisional preset, no listening panel','default_voice':av.VOICES[av.DEFAULT]});return
     check(a.directory is not None and a.scene is not None,'directory and scene required')
     if a.command=='render':render(a.directory,a.scene)
     elif a.command=='verify':print(verify(a.directory,a.scene)[2]['evidence_sha256'])
     else:
-        c,r=contexts();p,m=selection(c,r,a.scene);eng=av.EspeakMarked()
-        try:report=av.prepare_voice(m,p,a.directory,eng)
+        c,r=contexts();p,m=selection(c,r,a.scene);eng=av.engine_for(a.voice)
+        try:report=av.prepare_voice(m,p,a.directory,eng,a.voice)
         finally:eng.close()
         av.mix(a.directory,report);print(report['timeline']['duration_seconds'])
 

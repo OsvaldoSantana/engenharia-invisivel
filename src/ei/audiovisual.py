@@ -24,14 +24,19 @@ STRIDE=FPS//GRID_FPS
 VERSION='EI-AUDIOVISUAL-1'
 GATE='QG-AUDIOVISUAL-CANDIDATE'
 CRITERIA=('parent_binding','voice_scope','measured_cues','sound_mix','fullhd_media','no_release')
-# Deliberately two presets of the same formant voice, not two distinct speakers.
+# Two presets of the same formant voice (EI-08 drafts, kept as test fallback) and
+# the local neural voice adopted as default in M1 (ADR-019).
+PIPER_MODEL_SHA256='75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc'
+PIPER_CONFIG_SHA256='6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261'
 VOICES={
-    'ESPEAK-BR-A':{'engine':'espeak_1_48_15','locale':'pt-BR','name':'brazil','rate':165,'pitch':47,'range':45,'quality':'formant_provisional','available_for_candidate':True},
-    'ESPEAK-BR-B':{'engine':'espeak_1_48_15','locale':'pt-BR','name':'brazil','rate':155,'pitch':60,'range':50,'quality':'formant_provisional','available_for_candidate':True},
-    'PIPER-FABER':{'engine':'piper-tts','locale':'pt-BR','model':'pt_BR-faber-medium','quality':'neural_candidate_not_provisioned','available_for_candidate':False,
-        'model_card':'https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD','license_review':'dataset CC0 reported; review exact model, base model and distribution terms before use'}
+    'ESPEAK-BR-A':{'engine':'espeak_1_48_15','engine_version':'1.48.15','locale':'pt-BR','name':'brazil','rate':165,'pitch':47,'range':45,'quality':'formant_provisional','available_for_candidate':True},
+    'ESPEAK-BR-B':{'engine':'espeak_1_48_15','engine_version':'1.48.15','locale':'pt-BR','name':'brazil','rate':155,'pitch':60,'range':50,'quality':'formant_provisional','available_for_candidate':True},
+    'PIPER-FABER':{'engine':'piper-tts','engine_version':'1.9.1','locale':'pt-BR','model':'pt_BR-faber-medium','model_sha256':PIPER_MODEL_SHA256,'config_sha256':PIPER_CONFIG_SHA256,
+        'sentence_silence_seconds':.25,'alignment':'piper_phoneme_alignment_word_boundaries','quality':'neural_local','available_for_candidate':True,
+        'model_card':'https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD',
+        'license_review':'engine piper-tts GPL-3.0-or-later used as a local tool (audio output not covered); dataset CC0 per model card; fine-tuned from Hi-Fi TTS speaker 92 (CC BY 4.0 dataset, LibriVox public-domain recordings)'}
 }
-DEFAULT='ESPEAK-BR-A'
+DEFAULT='PIPER-FABER'
 # Speech-only spelling aids; visible captions and scientific claims remain exact.
 LEXICON={'newton-metros':'niúton-metros','newtons':'niútons','joules':'jáulis'}
 LEXICON_STATUS='provisional_spelling_aids_require_listening_review'
@@ -121,8 +126,8 @@ class EspeakMarked:
             raise ValueError('missing event terminator')
         except Exception:
             self.error=True;return 1
-    def _synth_block(self,texts,voice_id=DEFAULT):
-        check(voice_id in VOICES and VOICES[voice_id]['available_for_candidate'] is True,'voice unavailable or unapproved backend')
+    def _synth_block(self,texts,voice_id='ESPEAK-BR-A'):
+        check(voice_id in VOICES and VOICES[voice_id]['available_for_candidate'] is True and VOICES[voice_id]['engine']=='espeak_1_48_15','voice unavailable or not an eSpeak voice')
         v=VOICES[voice_id];ssml,rows=marked_text(texts);l=self.lib
         check(l.espeak_SetVoiceByName(v['name'].encode('ascii'))==0,'requested voice unavailable')
         for param,val in [(1,v['rate']),(2,100),(3,v['pitch']),(4,v['range'])]:check(l.espeak_SetParameter(param,val,0)==0,'voice parameter rejected')
@@ -132,7 +137,7 @@ class EspeakMarked:
         check(code==0 and l.espeak_Synchronize()==0 and not self.error,'local marked synthesis failed')
         raw=b''.join(self.chunks);check(len(raw)==2*self.count and self.count>0,'invalid voice bytes')
         marks=check_marks(self.marks,len(rows),self.count);return raw,marks,rows,text_sha(ssml)
-    def synth(self,texts,voice_id=DEFAULT):
+    def synth(self,texts,voice_id='ESPEAK-BR-A'):
         pieces=[];batches=[]
         for a,b in groups(texts):
             pcm,marks,rr,sha=self._synth_block(texts[a:b],voice_id)
@@ -141,6 +146,65 @@ class EspeakMarked:
         return raw,marks,rows,sha,batches
     def close(self):self.lib.espeak_Terminate()
 
+
+
+def word_starts(alignments,offset):
+    """Sample index where each spoken word begins, from Piper phoneme alignment.
+    '^'/'$' are sentence markers; ' ' separates words; punctuation stays attached.
+    """
+    starts=[];cur=offset;new=True
+    for a in alignments:
+        ph=a.phoneme;n=int(a.num_samples);check(n>=0,'negative phoneme duration')
+        if ph==' ':new=True
+        elif ph not in ('^','$','_') and new:starts.append(cur);new=False
+        cur+=n
+    return starts,cur-offset
+
+
+def aligned_batches(texts,rows,pcm,starts):
+    """Cut one continuous synthesis into the sentence batches used by timing().
+    Cue k starts at its first word; cue 0 starts at sample 0."""
+    total=len(pcm)//2;counts=[len(r['spoken_text'].split()) for r in rows];check(all(counts) and sum(counts)==len(starts),'alignment word count differs from captions')
+    marks=[];w=0
+    for k,c in enumerate(counts):marks.append(0 if k==0 else starts[w]);w+=c
+    check(all(a<b for a,b in zip(marks,marks[1:])) and marks[-1]<total,'aligned cue order invalid')
+    batches=[]
+    for a,b in groups(texts):
+        lo=marks[a];hi=marks[b] if b<len(texts) else total;piece=pcm[2*lo:2*hi];ssml,_=marked_text(texts[a:b])
+        batches.append({'start_cue':a,'end_cue':b,'ssml_sha256':text_sha(ssml),'samples':hi-lo,'marks_ms':[((marks[k]-lo)*1000)//RATE for k in range(a,b)],'pcm_sha256':hashlib.sha256(piece).hexdigest()})
+    return batches
+
+
+class PiperAligned:
+    """Local neural voice (Piper pt_BR faber medium). Each narration segment is
+    synthesized as continuous speech; cue starts come from the engine's phoneme
+    alignment at word boundaries. No network access at synthesis time."""
+    def __init__(self,model=None):
+        import importlib.metadata,os
+        from piper_tts import PiperVoice
+        path=Path(model or os.environ.get('EI_PIPER_MODEL') or ROOT/'models/piper/pt_BR-faber-medium.onnx')
+        check(path.is_file() and file_sha(path)==PIPER_MODEL_SHA256,'Piper model missing or changed (scripts/baixar_voz.py)')
+        cfg=Path(str(path)+'.json');check(cfg.is_file() and file_sha(cfg)==PIPER_CONFIG_SHA256,'Piper config missing or changed')
+        self.version=importlib.metadata.version('piper-tts');check(self.version==VOICES['PIPER-FABER']['engine_version'],'unvalidated piper-tts version')
+        self.voice=PiperVoice.load(path,config_path=cfg,include_alignments=True);check(self.voice.config.sample_rate==RATE,'unexpected Piper sample rate')
+        self.silence=b'\0\0'*round(VOICES['PIPER-FABER']['sentence_silence_seconds']*RATE)
+    def synth(self,texts,voice_id=DEFAULT):
+        check(voice_id=='PIPER-FABER','voice is not a Piper voice')
+        _,rows=marked_text(texts);full=' '.join(r['spoken_text'] for r in rows);pieces=[];starts=[];pos=0
+        for k,ch in enumerate(self.voice.synthesize(full,include_alignments=True)):
+            check(ch.sample_rate==RATE and ch.sample_width==2 and ch.sample_channels==1,'unexpected Piper audio format')
+            if k:pieces.append(self.silence);pos+=len(self.silence)//2
+            audio=ch.audio_int16_bytes;check(ch.phoneme_alignments,'Piper alignment unavailable');ws,n=word_starts(ch.phoneme_alignments,pos);check(n==len(audio)//2,'alignment does not cover audio')
+            starts+=ws;pieces.append(audio);pos+=n;check(pos<=RATE*100,'speech exceeds bounded duration')
+        raw=b''.join(pieces);batches=aligned_batches(texts,rows,raw,starts)
+        n,marks,rr,sha=batch_marks(texts,batches);check(n*2==len(raw) and rr==rows,'aligned batch coverage mismatch')
+        return raw,marks,rr,sha,batches
+    def close(self):pass
+
+
+def engine_for(voice=DEFAULT):
+    check(voice in VOICES and VOICES[voice]['available_for_candidate'] is True,'voice unavailable')
+    return PiperAligned() if VOICES[voice]['engine']=='piper-tts' else EspeakMarked()
 
 def check_marks(events,n,samples):
     check(type(samples) is int and 0<samples<=RATE*100 and 1<=n<=12,'invalid speech duration')
@@ -211,6 +275,7 @@ def write_text_new(path,text):
 
 def prepare_voice(m,p,directory,engine,voice=DEFAULT):
     directory=Path(directory);segments=[];parts=[]
+    check(voice in VOICES and engine.version==VOICES[voice]['engine_version'],'engine does not match voice profile')
     check(directory.is_dir() and not any((directory/x).exists() for x in ('voice.wav','captions.srt','audio_plan.json')),'audio output exists')
     for sh in m['shots']:
         raw,marks,rr,ssml_sha,batches=engine.synth([c['text'] for c in sh['captions']],voice);n=len(raw)//2
@@ -222,7 +287,7 @@ def prepare_voice(m,p,directory,engine,voice=DEFAULT):
 
 def verify_voice(m,p,directory):
     d=Path(directory);a=load(d/'audio_plan.json');check(a['audio_sha256']==fingerprint({k:v for k,v in a.items() if k!='audio_sha256'}),'audio report changed')
-    check(a['voice_id'] in VOICES and VOICES[a['voice_id']]['available_for_candidate'] is True and a['voice_profile']==VOICES[a['voice_id']] and a['engine_version']=='1.48.15' and a['natural_voice_approved'] is False and a['pronunciation_approved'] is False and a['lexicon_status']==LEXICON_STATUS,'voice profile changed or promoted')
+    check(a['voice_id'] in VOICES and VOICES[a['voice_id']]['available_for_candidate'] is True and a['voice_profile']==VOICES[a['voice_id']] and a['engine_version']==VOICES[a['voice_id']]['engine_version'] and a['natural_voice_approved'] is False and a['pronunciation_approved'] is False and a['lexicon_status']==LEXICON_STATUS,'voice profile changed or promoted')
     t=timing(m,p,a['segments']);check(t==a['timeline'] and a['voice_sha256']==file_sha(d/'voice.wav') and a['srt_sha256']==file_sha(d/'captions.srt') and (d/'captions.srt').read_text(encoding='utf-8')==srt(t),'audio lineage or captions changed')
     pcm=read_pcm(d/'voice.wav');check(len(pcm)==2*t['samples'],'audio sample count differs')
     for x,seg in zip(t['segments'],a['segments']):

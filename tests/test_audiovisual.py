@@ -27,7 +27,7 @@ class TestAudiovisual(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.c,cls.r=aw.contexts();cls.p,cls.m=aw.selection(cls.c,cls.r,'lever')
-        cls.tmp=tempfile.TemporaryDirectory();cls.d=Path(cls.tmp.name);cls.a=av.prepare_voice(cls.m,cls.p,cls.d,FakeMarked())
+        cls.tmp=tempfile.TemporaryDirectory();cls.d=Path(cls.tmp.name);cls.a=av.prepare_voice(cls.m,cls.p,cls.d,FakeMarked(),'ESPEAK-BR-A')
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
     def test_lexicon_exact(self):
@@ -41,7 +41,7 @@ class TestAudiovisual(unittest.TestCase):
         for events in [[('c00',0)],[('c00',0),('c00',1000)],[('c01',0),('c00',1000)],[('c00',10),('c01',1000)],[('c00',0),('c01',0)],[('c00',0),('c01',3000)]]:
             with self.subTest(events=events),self.assertRaises(ContractError):av.check_marks(events,2,av.RATE*3)
     def test_measured_offsets(self):
-        raw,marks,rows,sha,batches=FakeMarked().synth(['a b.','c d','e f.'],av.DEFAULT);n,m,r,s=av.batch_marks(['a b.','c d','e f.'],batches)
+        raw,marks,rows,sha,batches=FakeMarked().synth(['a b.','c d','e f.'],'ESPEAK-BR-A');n,m,r,s=av.batch_marks(['a b.','c d','e f.'],batches)
         self.assertEqual(m,[0,3*av.RATE,6*av.RATE]);self.assertEqual(n*2,len(raw));self.assertEqual((m,r,s),(marks,rows,sha))
     def test_changed_batch_rejected(self):
         b=copy.deepcopy(self.a['segments']);b[1]['batches'][0]['ssml_sha256']='0'*64
