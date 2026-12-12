@@ -6,7 +6,7 @@ Versão 0.2.0 | 12/12/2026. Substitui a EAP EI-00 a EI-17 da v0.1. Dos pacotes a
 |---|---|---|---|
 | M0 | Gestão: auditoria, termo v0.2, este plano, regras do repositório | PR mesclado, branches antigas apagadas | — |
 | M1 | Voz neural local: Piper pt_BR (faber medium) no lugar do eSpeak, sintetizada por frase com tempos medidos no PCM | 3 pautas re-geradas, gate de áudio do termo aprovado, licença do modelo registrada | M0 |
-| M2 | Animação a 30 Hz reais (sem o hold 3x), legenda queimada no estilo Shorts, corte de 45 a 60 s, gancho nos 2 primeiros segundos | 3 vídeos aprovados no QA de mídia; quadros-chave conferidos pelo Claude | M1 |
+| M2 | Animação a 30 Hz reais (sem o hold 3x), legenda queimada no estilo Shorts, 60 a 150 s, gancho no 1º segundo e visão de raio-x | 3 vídeos aprovados no QA de mídia; quadros-chave conferidos pelo Claude | M1 |
 | M3 | Render no GitHub Actions: workflow que instala VTK, Piper e FFmpeg, gera o vídeo e guarda o artefato | 1 execução verde no Actions, minutos por Short medidos | M2 |
 | M4 | Publicação automática no YouTube pela API, com reuso da Tronqueira: agenda, idempotência no store do EI-01 e recibo conciliado | **P1**: primeiro Short publicado sem intervenção | M3 + canal e credenciais criados pelo titular |
 | M5 | Pauta e roteiro automáticos: radar → claims → roteiro por API dentro do teto, mais o QA automático completo do termo | estoque de 14 dias gerado sozinho; custo por Short medido | M4 + teto aprovado |
@@ -23,7 +23,7 @@ Versão 0.2.0 | 12/12/2026. Substitui a EAP EI-00 a EI-17 da v0.1. Dos pacotes a
 ## Ajuste depois do M1
 O caminho crítico é o **roteiro**, não a voz. Os 9 roteiros do EI-04 são acadêmicos e cheios de ressalvas, e isso derruba a retenção num Short. A cadeia EI-03→EI-08 está travada por hashes de evidência histórica, então trocar o texto quebra a verificação. Por isso o M2 passa a ser:
 - **M2a**: um caminho de produção leve (`ei.producao`), que recebe roteiro + cenas declarativas e reaproveita os ativos, a cinemática, o Stage VTK, a voz Piper e a mixagem, sem depender dos artefatos congelados;
-- **M2b**: 3 roteiros no formato Short (gancho em 2 s, uma ideia, as mesmas fórmulas e fontes);
+- **M2b**: 3 roteiros para testar fórmulas da [estratégia de conteúdo](ESTRATEGIA_CONTEUDO.md): "Isso aguenta?" (caixa-d'água na laje), mistério do cotidiano (chuveiro esfria na descarga) e caso real (Citicorp);
 - **M2c**: layout de Short (visual grande, sem faixas de rascunho, legenda queimada) a 30 Hz reais.
 
 ## Riscos que mudam o plano
