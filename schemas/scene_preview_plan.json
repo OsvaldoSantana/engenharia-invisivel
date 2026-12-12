@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scene_preview_plan",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "EI-SCENE-COMPILER-1"
+    },
+    "script_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "topic_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "strategy_id": {
+      "enum": [
+        "curiosity",
+        "contrast",
+        "demonstration"
+      ]
+    },
+    "draft_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "handoff_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "narrative_artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "motion_plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "motion_trace_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "asset_catalog_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "model_scene_id": {
+      "enum": [
+        "pressure",
+        "lever",
+        "pistons"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "scope_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "fps": {
+      "const": 30
+    },
+    "width": {
+      "const": 1080
+    },
+    "height": {
+      "const": 1920
+    },
+    "frame_count": {
+      "type": "integer",
+      "minimum": 1350,
+      "maximum": 2700,
+      "multipleOf": 3
+    },
+    "preview_fps": {
+      "const": 10
+    },
+    "preview_width": {
+      "const": 540
+    },
+    "preview_height": {
+      "const": 960
+    },
+    "preview_frame_count": {
+      "type": "integer",
+      "minimum": 450,
+      "maximum": 900
+    },
+    "timing_basis": {
+      "const": "estimated_word_weights_no_measured_speech"
+    },
+    "audio_status": {
+      "const": "unavailable"
+    },
+    "scientific_approval": {
+      "const": false
+    },
+    "narrative_approval": {
+      "const": false
+    },
+    "production_authorized": {
+      "const": false
+    },
+    "publication_authorized": {
+      "const": false
+    },
+    "asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "uniqueItems": true,
+      "maxItems": 24,
+      "minItems": 1
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "segment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "role": {
+            "enum": [
+              "hook",
+              "context",
+              "discovery",
+              "demonstration",
+              "resolution"
+            ]
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2700
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2700
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 24,
+            "minItems": 1
+          },
+          "block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 24,
+            "minItems": 1
+          },
+          "narration_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "requested_action": {
+            "enum": [
+              "reveal_cutaway",
+              "highlight_component",
+              "show_measurement"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "model_intro",
+              "compare_states",
+              "case_hold",
+              "text_limit"
+            ]
+          },
+          "operation_notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "model_scene_id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pressure",
+                  "lever",
+                  "pistons"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 24
+          },
+          "instance_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 24
+          },
+          "focus_instances": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 24
+          },
+          "camera": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "position_m": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "target_m": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "parallel_scale_m": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "position_m",
+                  "target_m",
+                  "parallel_scale_m"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_motion_frames": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 89
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_trace_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "captions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_frame": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2700
+                },
+                "end_frame": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2700
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "required": [
+                "start_frame",
+                "end_frame",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "shot_id",
+          "segment_id",
+          "role",
+          "start_frame",
+          "end_frame",
+          "claim_ids",
+          "block_ids",
+          "narration_text",
+          "requested_action",
+          "operation",
+          "operation_notes",
+          "model_scene_id",
+          "asset_ids",
+          "instance_ids",
+          "focus_instances",
+          "camera",
+          "source_motion_frames",
+          "source_trace_sha256",
+          "case_id",
+          "captions"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "kind": {
+          "const": "illustrative_case"
+        },
+        "model_id": {
+          "enum": [
+            "hydrostatic",
+            "torque",
+            "hydraulic"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 8,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 8,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 24,
+          "minItems": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "model_id",
+        "inputs",
+        "outputs",
+        "claim_ids",
+        "label"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "script_id",
+    "topic_id",
+    "strategy_id",
+    "draft_sha256",
+    "handoff_sha256",
+    "narrative_artifact_sha256",
+    "motion_plan_sha256",
+    "motion_trace_sha256",
+    "asset_catalog_sha256",
+    "model_scene_id",
+    "title",
+    "scope_label",
+    "fps",
+    "width",
+    "height",
+    "frame_count",
+    "preview_fps",
+    "preview_width",
+    "preview_height",
+    "preview_frame_count",
+    "timing_basis",
+    "audio_status",
+    "scientific_approval",
+    "narrative_approval",
+    "production_authorized",
+    "publication_authorized",
+    "asset_ids",
+    "shots",
+    "limits",
+    "case"
+  ],
+  "additionalProperties": false
+}

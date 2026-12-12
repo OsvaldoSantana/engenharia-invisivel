@@ -1,0 +1,209 @@
+{
+  "version": "EI-HYDROMECH-2",
+  "units": "m",
+  "coordinates": "right_handed_z_up",
+  "parent_catalog_id": "EI-ASSETS-01",
+  "materials": {
+    "pipe": [
+      0.3,
+      0.67,
+      0.8,
+      0.26
+    ],
+    "coupling": [
+      0.57,
+      0.68,
+      0.78,
+      0.65
+    ],
+    "gate": [
+      0.97,
+      0.62,
+      0.16,
+      1.0
+    ],
+    "bronze": [
+      0.86,
+      0.51,
+      0.17,
+      1.0
+    ],
+    "gear_blue": [
+      0.23,
+      0.65,
+      0.82,
+      1.0
+    ],
+    "gear_gray": [
+      0.52,
+      0.62,
+      0.72,
+      1.0
+    ],
+    "shaft": [
+      0.38,
+      0.49,
+      0.6,
+      1.0
+    ]
+  },
+  "assets": [
+    {
+      "id": "straight_pipe",
+      "version": 1,
+      "parameter_bounds": {
+        "inner_radius_m": [
+          0.01,
+          0.15
+        ],
+        "wall_m": [
+          0.003,
+          0.04
+        ],
+        "length_m": [
+          0.1,
+          2.0
+        ]
+      },
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "id": "elbow_90",
+      "version": 1,
+      "parameter_bounds": {
+        "inner_radius_m": [
+          0.01,
+          0.15
+        ],
+        "wall_m": [
+          0.003,
+          0.04
+        ],
+        "bend_radius_m": [
+          0.12,
+          1.0
+        ]
+      },
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "id": "coupling",
+      "version": 1,
+      "parameter_bounds": {
+        "inner_radius_m": [
+          0.01,
+          0.15
+        ],
+        "wall_m": [
+          0.003,
+          0.04
+        ],
+        "length_m": [
+          0.1,
+          2.0
+        ]
+      },
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "id": "tee",
+      "version": 1,
+      "parameter_bounds": {
+        "inner_radius_m": [
+          0.01,
+          0.15
+        ],
+        "wall_m": [
+          0.003,
+          0.04
+        ],
+        "half_run_m": [
+          0.1,
+          0.7
+        ],
+        "branch_length_m": [
+          0.1,
+          0.7
+        ]
+      },
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "id": "gate_valve",
+      "version": 1,
+      "parameter_bounds": {
+        "inner_radius_m": [
+          0.01,
+          0.15
+        ],
+        "wall_m": [
+          0.003,
+          0.04
+        ],
+        "length_m": [
+          0.1,
+          2.0
+        ]
+      },
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    },
+    {
+      "id": "spur_gear",
+      "version": 1,
+      "parameter_bounds": {
+        "teeth": [
+          16,
+          72
+        ],
+        "module_m": [
+          0.005,
+          0.04
+        ],
+        "face_width_m": [
+          0.015,
+          0.12
+        ]
+      },
+      "origin": "project_procedural",
+      "license_status": "internal_use_distribution_review_pending"
+    }
+  ],
+  "claims": [
+    {
+      "id": "HM-VALVE-01",
+      "claim_pt": "Uma válvula gaveta idealizada pode liberar ou interromper a passagem. Posição parcial não determina vazão.",
+      "source": "https://engineeringlibrary.org/reference/valves-doe-handbook",
+      "source_detail": "US DOE, Mechanical Science, DOE-HDBK-1018/1-93, Gate Valves (reproduced by Engineering Library)",
+      "status": "preliminary_source_checked_specialist_pending"
+    },
+    {
+      "id": "HM-GEAR-01",
+      "claim_pt": "Em engrenagens cilíndricas externas ideais, a velocidade angular é inversamente proporcional ao número de dentes; o sentido se inverte a cada contato externo.",
+      "source": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html",
+      "source_detail": "Carnegie Mellon University, Introduction to Mechanisms, chapter 7, ordinary gear trains §7.6.1",
+      "status": "preliminary_source_checked_specialist_pending"
+    },
+    {
+      "id": "HM-GEAR-02",
+      "claim_pt": "Uma intermediária simples cancela na razão de módulos das velocidades, mas altera o sentido de saída; não é uma transmissão composta.",
+      "source": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html",
+      "source_detail": "Carnegie Mellon University, Introduction to Mechanisms, chapter 7, §7.6.1",
+      "status": "preliminary_source_checked_specialist_pending"
+    },
+    {
+      "id": "HM-GEAR-03",
+      "claim_pt": "No modelo nominal sem deslocamento de perfil, d = m z e círculos primitivos externos são tangentes.",
+      "source": "https://khkgears.net/new/gear_knowledge/the-first-step-of-mechanism-design-using-gears/",
+      "source_detail": "KHK, mechanism design using gears, parameters determining gear shape; nominal model",
+      "status": "preliminary_source_checked_specialist_pending"
+    }
+  ],
+  "sources_accessed": "2026-12-09",
+  "production_authorized": false,
+  "publication_authorized": false
+}

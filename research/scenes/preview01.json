@@ -1,0 +1,104 @@
+{
+  "version": "EI-COMPILED-PREVIEW-EVIDENCE-INDEX-1",
+  "origin": "local_compiled_preview",
+  "compiler_sha256": "fd829decf0ddafbf10bfb109783403cde1dfc5978aaff8e1e11dedd770d9e3e2",
+  "manifest_sha256": "1e0c6e2ba6cc3e701cb898b4bb24773835ff2e9516413561ffcbaf3d65fdd76c",
+  "script_id": "NAR-35c3f23e44c8e8923ac2e9e9",
+  "sample_trace_sha256": "e0cc8df1609bd2fc39a1200c2bb5488fbacd5fd0c36abbeb3540fed72248c93c",
+  "unique_render_state_transitions": 92,
+  "media": {
+    "width": 540,
+    "height": 960,
+    "fps": 10,
+    "frames": 670,
+    "duration_seconds": 67.0,
+    "audio": true,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sha256": "cabea9dfd0a5ae5736bb6a2befce63d320e3dddc0d7b78bb01a7f31fc843ac85",
+    "bytes": 1025398
+  },
+  "scratch_voice": {
+    "kind": "offline_scratch_voice_not_production",
+    "engine": "eSpeak text-to-speech: 1.48.15  16.Apr.15  Data at: /usr/lib/x86_64-linux-gnu/espeak-data",
+    "voice": "pt-br",
+    "sample_rate": 22050,
+    "samples": 1477350,
+    "wave_sha256": "6dcc280c6f07c7e8739201921bdea9ed8cf5bd333d039af61e0f610d387799ab",
+    "segments": [
+      {
+        "segment_id": "NAR-35c3f23e44c8e8923ac2e9e9-1",
+        "text_sha256": "c584773bb358b7ec66ec36fed830a16a43417581ac66edcd48a928d24fe478d7",
+        "start_sample": 0,
+        "end_sample": 101430,
+        "source_samples": 99710,
+        "fitted_samples": 94770,
+        "silence_pad_samples": 6660,
+        "atempo": 1.0467582094566221
+      },
+      {
+        "segment_id": "NAR-35c3f23e44c8e8923ac2e9e9-2",
+        "text_sha256": "84bc671502426dd63ff7f10a4030894674d15464d360c4b5954e63cf8c1921f1",
+        "start_sample": 101430,
+        "end_sample": 366030,
+        "source_samples": 334139,
+        "fitted_samples": 258024,
+        "silence_pad_samples": 6576,
+        "atempo": 1.2929774867853854
+      },
+      {
+        "segment_id": "NAR-35c3f23e44c8e8923ac2e9e9-3",
+        "text_sha256": "d83697c1ed09cce0229523025f5ca76e3fc32c3b934e5155e7c9e897a3cdeaaa",
+        "start_sample": 366030,
+        "end_sample": 632835,
+        "source_samples": 271603,
+        "fitted_samples": 260142,
+        "silence_pad_samples": 6663,
+        "atempo": 1.042097831800515
+      },
+      {
+        "segment_id": "NAR-35c3f23e44c8e8923ac2e9e9-4",
+        "text_sha256": "24d4af1c2f401c04303b08ca8b2f0c6d652c608c60839c50b2033f5fd0afd386",
+        "start_sample": 632835,
+        "end_sample": 1082655,
+        "source_samples": 435040,
+        "fitted_samples": 443119,
+        "silence_pad_samples": 6701,
+        "atempo": 0.9806016508657803
+      },
+      {
+        "segment_id": "NAR-35c3f23e44c8e8923ac2e9e9-5",
+        "text_sha256": "7d001d4129141d48785cb7dc85d1703b823490a4bf484316c15cd12a2b8a2203",
+        "start_sample": 1082655,
+        "end_sample": 1477350,
+        "source_samples": 395308,
+        "fitted_samples": 388026,
+        "silence_pad_samples": 6669,
+        "atempo": 1.0174688112096901
+      }
+    ],
+    "alignment": "segment slots exact; captions remain word-weight estimates, not word aligned"
+  },
+  "elapsed_seconds": 14.320189527000025,
+  "sampled_process_rss_bytes": 360947712,
+  "font_sha256": [
+    "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+  ],
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "vtk": "9.6.2",
+  "python": "3.13.5",
+  "independent_review": false,
+  "scientific_approval": false,
+  "production_authorized": false,
+  "publication_authorized": false,
+  "evidence_sha256": "3ce1ad0090b9c84cf4aef62949b0832afa58c290d83988b139245544c687fb57",
+  "full_media_report_sha256": "6bc512592c8c5b0c110a75e0408303cc99f3622a7180a3286330f7bca47cbbdc",
+  "contact_sheet_sha256": "7999cf93c2ba08f09b66c3585a41da97fd782d41ee39c13bcbe171cccf22ad08",
+  "caption_layouts_checked": 148,
+  "decode_audio_and_video_pass": true,
+  "audio_wave_rms_s16": 2961.5136275733225,
+  "audio_wave_peak_abs_s16": 27127,
+  "note": "Index of local measurements, not the full report; evidence_sha256 belongs to full report including sample_trace. No perceptual or independent review."
+}
