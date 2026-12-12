@@ -122,6 +122,58 @@ class TestCasoRealEI003(unittest.TestCase):
             validar(r)
 
 
+@unittest.skipUnless(TEM_DESENHO, 'requirements-producao.txt não instalado')
+class TestFotosReais(unittest.TestCase):
+    def _roteiro(self):
+        r = json.loads((ROOT / 'roteiros' / 'ei-003-ciclovia-tim-maia.json').read_text(encoding='utf-8'))
+        return [c for c in r['cenas'] if c['visual']['tipo'] == 'foto'], r
+
+    def test_foto_so_do_commons_e_nunca_no_gancho(self):
+        from ei.producao.roteiro import RoteiroInvalido, validar
+        _, r = self._roteiro()
+        r2 = copy.deepcopy(r); r2['cenas'][1]['visual']['arquivo'] = 'https://jornal.com/foto.jpg'
+        with self.assertRaises(RoteiroInvalido):
+            validar(r2)
+        r3 = copy.deepcopy(r); r3['cenas'][0]['visual'] = dict(r['cenas'][1]['visual'])
+        with self.assertRaises(RoteiroInvalido):
+            validar(r3)
+
+    def test_montagem_liga_foto_e_credito_e_falha_sem_eles(self):
+        import tempfile
+        import cairocffi as cairo
+        from ei.producao.montagem import preparar_fotos
+        cenas_foto, r = self._roteiro()
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with self.assertRaises(Exception):
+                preparar_fotos(copy.deepcopy(r), d)  # sem creditos.json
+            cred = {}
+            for i, c in enumerate(cenas_foto):
+                nome = f'f{i}.png'
+                cairo.ImageSurface(cairo.FORMAT_ARGB32, 64, 40).write_to_png(str(d / nome))
+                cred[c['visual']['arquivo']] = {'local': nome, 'autor': 'Fulano/Agência Brasil',
+                                                'licenca': 'cc-by-2.0', 'licenca_nome': 'CC BY 2.0'}
+            (d / 'creditos.json').write_text(json.dumps(cred), encoding='utf-8')
+            r2 = copy.deepcopy(r)
+            usados = preparar_fotos(r2, d)
+            self.assertEqual(usados, ['Foto: Fulano/Agência Brasil · CC BY 2.0'])
+            for c in r2['cenas']:
+                if c['visual']['tipo'] == 'foto':
+                    self.assertTrue(c['visual']['_png'].endswith('.png'))
+            # desenha com a foto de verdade
+            from ei.producao import H, W
+            from ei.producao.cenas import CENAS
+            s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 4, H // 4); ctx = cairo.Context(s)
+            for c in r2['cenas']:
+                if c['visual']['tipo'] == 'foto':
+                    for t in (0.0, 1.0, 3.0):
+                        ctx.save(); ctx.scale(.25, .25); CENAS['foto'](ctx, t, 3.0, c['visual']); ctx.restore()
+            del cred[cenas_foto[0]['visual']['arquivo']]['autor']
+            (d / 'creditos.json').write_text(json.dumps(cred), encoding='utf-8')
+            with self.assertRaises(RuntimeError):
+                preparar_fotos(copy.deepcopy(r), d)
+
+
 class TestLegendaETempos(unittest.TestCase):
     def test_blocos_ate_tres_palavras_e_quebra_na_pontuacao(self):
         from ei.producao.legenda import blocos

@@ -22,7 +22,7 @@ from pathlib import Path
 
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = 'EngenhariaInvisivel/0.1 (https://github.com/OsvaldoSantana/engenharia-invisivel)'
-LARGURA = 1600
+LARGURA = 2400
 
 
 class LicencaRecusada(Exception):

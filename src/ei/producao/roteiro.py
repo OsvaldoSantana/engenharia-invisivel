@@ -64,6 +64,10 @@ def validar(r):
         tipo = c.get('visual', {}).get('tipo')
         if tipo not in CENAS:
             falha(f'cena {i}: visual desconhecido {tipo!r}')
+        if tipo == 'foto' and not str(c['visual'].get('arquivo', '')).startswith('File:'):
+            falha(f'cena {i}: foto real só do Wikimedia Commons (arquivo File:...)')
+        if tipo == 'foto' and i == 0:
+            falha('cena 0: o gancho é animação própria, não foto')
         textos.append(fala)
         textos.append(str(c['visual'].get('tela', '')))
     achados = [b for t in textos for b in bloqueios(t)]

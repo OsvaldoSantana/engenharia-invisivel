@@ -611,10 +611,67 @@ def ciclovia(ctx, t, dur, v):
         _tela(ctx, v, t, y=280, tam=100)
 
 
+# ---------------------------------------------------------------- fotos reais (licença livre, ver scripts/fotos_commons.py)
+_FOTOS = {}
+
+
+def _carrega_foto(caminho):
+    import cairocffi as cairo
+    if caminho not in _FOTOS:
+        _FOTOS[caminho] = cairo.ImageSurface.create_from_png(caminho)
+    return _FOTOS[caminho]
+
+
+def foto(ctx, t, dur, v):
+    """Foto real em tela cheia com aproximação lenta, marcação opcional e crédito obrigatório.
+
+    v: arquivo (File: do Commons), centro [x, y] e altura [inicio, fim] da janela, em fração da foto;
+    marca {x, y, r, texto} opcional; tela opcional. A montagem injeta _png e _credito.
+    """
+    caminho = v.get('_png')
+    if not caminho:  # sem a foto baixada (testes): quadro neutro, nunca vai ao ar (a montagem exige _png)
+        fundo(ctx, W, H, '#2A2D3A', '#3A3E50', t=t, bolinhas=False)
+        texto(ctx, 'FOTO', CX, H * .42, 120, 'cinza', contorno=0)
+        _tela(ctx, v, t, y=280, tam=100)
+        return
+    img = _carrega_foto(caminho)
+    iw, ih = img.get_width(), img.get_height()
+    cx, cy = v.get('centro', [.5, .5])
+    a0, a1 = v.get('altura', [1.0, .88])
+    k = ease_in_out(clamp(t / max(dur, .1)))
+    alt = ih * (a0 + (a1 - a0) * k)
+    larg = alt * W / H
+    if larg > iw:
+        larg = iw; alt = larg * H / W
+    x0 = min(max(cx * iw - larg / 2, 0), iw - larg)
+    y0 = min(max(cy * ih - alt / 2, 0), ih - alt)
+    esc = H / alt
+    ctx.save()
+    ctx.scale(esc, esc); ctx.translate(-x0, -y0)
+    ctx.set_source_surface(img, 0, 0); ctx.paint()
+    m = v.get('marca')
+    if m:
+        kk = ease_out_back(clamp((t - .35) / .45))
+        if kk > 0.01:
+            ctx.arc(m['x'] * iw, m['y'] * ih, m['r'] * ih * kk, 0, 2 * math.pi)
+            set_cor(ctx, cor('amarelo')); ctx.set_line_width(10 / esc); ctx.stroke()
+    ctx.restore()
+    # véu inferior para a legenda e o crédito
+    import cairocffi as cairo
+    g = cairo.LinearGradient(0, H * .55, 0, H)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, .65)
+    ctx.rectangle(0, H * .55, W, H * .45); ctx.set_source(g); ctx.fill()
+    if m and m.get('texto') and t > .55:
+        mx = (m['x'] * iw - x0) * esc; my = (m['y'] * ih - y0) * esc - m['r'] * ih * esc - 70
+        texto(ctx, m['texto'], min(max(mx, 300), W - 300), max(my, 200), 64, 'amarelo', contorno=14, largura_max=W - 160)
+    texto(ctx, v.get('_credito', ''), CX, H - 70, 30, 'branco', contorno=6, largura_max=W - 80)
+    _tela(ctx, v, t, y=280, tam=100)
+
+
 CENAS = {
     'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
     'multidao': multidao, 'cubo_predio': cubo_predio, 'raiox_barriga': raiox_barriga, 'raiox_bolhas': raiox_bolhas,
     'chama': cena_chama, 'terra_atmosfera': terra_atmosfera, 'cubo_some': cubo_some, 'dois_bonecos': dois_bonecos,
     'virada': virada, 'vaca_contador': vaca_contador, 'barras': barras, 'vaca_arroto': vaca_arroto, 'placar': placar,
-    'laje_carga': laje_carga, 'ciclovia': ciclovia, 'balanca_caixa': balanca_caixa, 'medida_base': medida_base, 'veredito': veredito,
+    'laje_carga': laje_carga, 'ciclovia': ciclovia, 'foto': foto, 'balanca_caixa': balanca_caixa, 'medida_base': medida_base, 'veredito': veredito,
 }
