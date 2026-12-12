@@ -44,3 +44,19 @@ Conclusões:
 - **Carioca gratuito é fraco.** Treinar com o bloco grande seria copiar a voz de uma pessoa específica e trocar o narrador para voz feminina. Os homens dão ~27 min, de frases lidas e formais, com microfones caseiros. Isso basta para um experimento de sotaque leve, não para uma voz de canal.
 - Uma saída futura é achar mais cariocas entre as 124 h sem marcação, detectando os marcadores do sotaque (chiado do /s/ e /r/ de final de sílaba). É pesquisa, sem garantia.
 - **Locutor contratado** é o caminho de qualidade: 1 a 2 h gravadas, com licença por escrito para treino de IA e uso comercial. Na referência da Cronoshare, locução sai por R$ 250 a R$ 1.000 por hora de gravação. Licença para treino de IA tende a custar mais e alguns locutores recusam, então isso precisa de orçamento.
+
+## Sotaque pelas sessões da Câmara (12/12/2026, decisão do Osvaldo)
+
+- **Fonte:** discursos no Plenário. As transmissões são CC BY 4.0, e o crédito à Câmara vai na descrição dos vídeos. O sotaque escolhido é o pernambucano.
+- **Princípio:** aprender o jeito de falar de um grupo, nunca a voz de uma pessoa.
+  - Nenhum deputado passa de 12% da fala (`equilibrar`).
+  - O timbre continua sendo o da voz do canal.
+  - Uma checagem automática compara a voz gerada com a de cada falante do treino e reprova se ficar parecida com algum deles.
+- **Manifesto:** `dados/voz/manifesto_pe.json`, gerado por `scripts/voz/coleta_camara.py`. São 257 trechos de 22 deputados, ~15 h de fala, em 128 sessões; o download total é de ~28 h, porque cada trecho leva ±90 s de folga.
+- **Download:** o YouTube bloqueia tanto o sandbox quanto os servidores do GitHub ("confirme que não é robô"), como mostrou a sonda de 12/12. Por isso o download roda no PC do titular, com `scripts/voz/baixar_sessoes.ps1`. Não usamos cookies da conta Google dele em servidor, porque isso exporia a conta.
+- **Próximos passos:**
+  1. Alinhar áudio e texto com reconhecimento de fala e cortar frases de 2 a 12 s.
+  2. Filtrar ruído, aplauso e fala sobreposta.
+  3. Ajustar o modelo a partir do faber no Kaggle (GPU).
+  4. Converter o timbre para o faber.
+  5. Rodar o QA de semelhança com os falantes do treino.
