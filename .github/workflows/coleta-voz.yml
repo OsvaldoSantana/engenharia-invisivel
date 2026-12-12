@@ -1,0 +1,32 @@
+name: Coleta de fala por sotaque (Arquivo Sonoro da Câmara)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: "Lista de trechos, por exemplo dados/voz/trechos_pe.json"
+        required: true
+        default: dados/voz/trechos_pe.json
+
+permissions:
+  contents: read
+
+jobs:
+  coletar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Baixar trechos (com pausa entre pedidos)
+        env:
+          LISTA: ${{ inputs.lista }}
+        run: python scripts/voz/arquivo_sonoro.py baixar "$LISTA" --saida saida/voz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voz-${{ github.run_number }}
+          path: saida/voz
+          retention-days: 30
