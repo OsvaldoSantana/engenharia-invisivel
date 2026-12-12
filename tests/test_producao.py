@@ -110,6 +110,11 @@ class TestSomECenas(unittest.TestCase):
         trecho_voz = mix[int(1.2 * som.SR):int(1.8 * som.SR)]
         self.assertGreater(np.sqrt(np.mean(trecho_voz ** 2)), .3)
 
+    def test_mixagem_com_duracao_quebrada_nao_desalinha(self):
+        from ei.producao import som
+        for dur in (76.47353741, 3.0000001, 59.99999):
+            self.assertGreater(len(som.mixar(dur, [], [])), 0)
+
     def test_todas_as_cenas_desenham_em_varios_instantes(self):
         import cairocffi as cairo
         from ei.producao import H, W

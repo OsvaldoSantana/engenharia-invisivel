@@ -174,6 +174,6 @@ def mixar(dur, voz_blocos, efeitos, trilha_ganho=.11):
     env = np.convolve(np.abs(voz), np.ones(SR // 10) / (SR // 10), mode='same')
     duck = np.where(env > .01, .45, 1.0)
     duck = np.convolve(duck, np.ones(SR // 8) / (SR // 8), mode='same')
-    mus = trilha(n / SR) * trilha_ganho * duck
+    mus = np.resize(trilha(n / SR + .01)[:n], n) * trilha_ganho * duck   # mesmo tamanho, sem depender de arredondamento
     mix = voz + fx + mus
     return mix / max(1.0, np.max(np.abs(mix)) / .95)
