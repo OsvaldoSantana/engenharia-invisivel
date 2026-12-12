@@ -91,6 +91,23 @@ class TestLegendaETempos(unittest.TestCase):
 
 
 @unittest.skipUnless(TEM_DESENHO, 'requirements-producao.txt não instalado')
+class TestRitmoEPronuncia(unittest.TestCase):
+    def test_pronuncia_troca_so_a_fala_e_mantem_uma_palavra(self):
+        from ei.producao.voz import aplicar_pronuncia, carregar_pronuncia
+        lex = carregar_pronuncia()
+        self.assertEqual(aplicar_pronuncia('Spoiler: deu ruim.', lex), 'spóiler: deu ruim.')
+        self.assertTrue(all(len(v.split()) == 1 for v in lex.values()))
+
+    def test_frases_e_velocidade_por_papel(self):
+        from ei.producao.voz import VELOCIDADE_BASE, frases, velocidade
+        fs = frases('Primeiro, a conta. Tem uns oito bilhões de pessoas na Terra. Parece nada, né?')
+        self.assertEqual(len(fs), 3)
+        v = [velocidade(f, i, len(fs)) for i, f in enumerate(fs)]
+        self.assertGreater(v[1], VELOCIDADE_BASE)   # número grande, mais devagar
+        self.assertGreater(v[2], VELOCIDADE_BASE)   # pergunta curta, mais pausada
+
+
+@unittest.skipUnless(TEM_DESENHO, 'requirements-producao.txt não instalado')
 class TestSomECenas(unittest.TestCase):
     def test_efeitos_finitos_e_dentro_da_escala(self):
         import numpy as np
