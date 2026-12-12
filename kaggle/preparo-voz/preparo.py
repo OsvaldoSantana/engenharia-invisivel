@@ -19,7 +19,7 @@ import re
 import subprocess
 import sys
 
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper==1.1.1', 'speechbrain==1.0.3'], check=True)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper==1.1.1', 'speechbrain==1.0.3', 'huggingface_hub<1.0', 'requests'], check=True)
 
 import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
@@ -78,17 +78,18 @@ def frases(palavras):
             atual = []
 
 
-descartes = {'curta_ou_longa': 0, 'confianca': 0, 'ruido': 0, 'poucas_palavras': 0, 'outro_falante': 0}
+descartes = {'arquivo_com_erro': 0, 'curta_ou_longa': 0, 'confianca': 0, 'ruido': 0, 'poucas_palavras': 0, 'outro_falante': 0}
 trechos = []  # (deputado, arquivo, ini, fim, texto, embedding)
 for n, it in enumerate(itens, 1):
     cam = os.path.join(pasta, it['arquivo'])
     try:
-        segs, _ = asr.transcribe(cam, language='pt', batch_size=16, word_timestamps=True, vad_filter=True)
+        onda, sr = carregar(cam, 16000)  # áudio já decodificado: o av novo quebra a leitura do faster-whisper
+        segs, _ = asr.transcribe(onda, language='pt', batch_size=16, word_timestamps=True, vad_filter=True)
         palavras = [w for s in segs for w in (s.words or [])]
     except Exception as e:
         print('falhou', it['arquivo'], e, flush=True)
+        descartes['arquivo_com_erro'] = descartes.get('arquivo_com_erro', 0) + 1
         continue
-    onda, sr = carregar(cam, 16000)
     for grupo in frases(palavras):
         ini, fim = grupo[0].start, grupo[-1].end
         texto = ''.join(w.word for w in grupo).strip()
@@ -162,6 +163,8 @@ for nome in random.sample(linhas, min(10, len(linhas))):
 
 np.savez(f'{SAIDA}/centroides.npz', **{re.sub(r'\W+', '_', k): v for k, v in cent.items()})
 horas = {k: round(v / 3600, 2) for k, v in sorted(acum.items(), key=lambda x: -x[1])}
+if not linhas:
+    raise SystemExit(f'nenhuma frase aproveitada: {descartes}')
 rel = {'frases': len(linhas), 'horas': round(sum(acum.values()) / 3600, 2), 'falantes': len(acum),
        'horas_por_falante': horas, 'descartes': descartes, 'sexo': sexo,
        'maior_fatia': round(max(acum.values()) / sum(acum.values()), 3) if acum else None}
