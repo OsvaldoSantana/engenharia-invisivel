@@ -32,7 +32,7 @@ jobs:
       - name: Pacotes do sistema
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
       - name: Dependências Python
-        run: pip install -q -r requirements-voz.txt -r requirements-producao.txt
+        run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
       - name: Cache da voz
         uses: actions/cache@v4
         with:
