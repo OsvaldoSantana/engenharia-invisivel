@@ -7,7 +7,7 @@ import math
 import random
 
 from . import W, H
-from .desenho import (CONTORNO, boneco, chama, copo, cor, cubo_iso, ease_in_out, ease_out_back, ease_out_cubic,
+from .desenho import (CONTORNO, boneco, caixa_agua, chama, copo, cor, cubo_iso, ease_in_out, ease_out_back, ease_out_cubic,
                       fundo, nuvem, pop, predio, preencher, raiox_fundo, ret_arredondado, set_cor, seta, terra,
                       texto, vaca, clamp)
 
@@ -79,7 +79,7 @@ def contador(ctx, t, dur, v):
     fundo(ctx, W, H, 'noite1', 'azul', t=t)
     k = ease_out_cubic(t / max(.6, dur * .7))
     val = v['valor'] * k
-    s = _num(val)
+    s = _num(val) + v.get('sufixo', '')
     texto(ctx, s, CX, 560, 150, 'amarelo', contorno=20, largura_max=W - 90)
     texto(ctx, v.get('rotulo', ''), CX, 720, 72, 'branco', contorno=14, largura_max=W - 120)
     if v.get('icone') == 'multidao':
@@ -299,9 +299,169 @@ def placar(ctx, t, dur, v):
         ctx.rectangle(x, y, 14, 24); set_cor(ctx, cor(['amarelo', 'rosa', 'ciano', 'verde'][i % 4])); ctx.fill()
 
 
+# ---------------------------------------------------------------- F2: "Isso aguenta?"
+CHAO = 1180
+PAREDE_E, PAREDE_D = 200, 880        # eixos das paredes (px)
+LAJE_Y, LAJE_E = 700, 36             # face superior e espessura da laje
+PX_M = (PAREDE_D - PAREDE_E) / 4.0   # vão de 4 m
+
+
+def _barra_carga(ctx, pct, t, y=300):
+    """Barra "CARGA NA LAJE": 0 a 700 %, marca no limite de projeto (100 %)."""
+    x0, x1 = 90, W - 90; h = 64; maxp = 700
+    texto(ctx, 'CARGA NA LAJE', CX, y - 70, 54, 'branco', contorno=12)
+    ret_arredondado(ctx, x0, y, x1 - x0, h, 32); preencher(ctx, '#101020', lw=8)
+    k = ease_out_cubic(t / .9); p = pct * k
+    larg = (x1 - x0 - 12) * min(p, maxp) / maxp
+    c = 'verde' if p <= 100 else ('amarelo' if p <= 200 else 'vermelho')
+    if larg > 4:
+        ret_arredondado(ctx, x0 + 6, y + 6, larg, h - 12, 26); set_cor(ctx, c); ctx.fill()
+    xl = x0 + 6 + (x1 - x0 - 12) * 100 / maxp
+    ctx.move_to(xl, y - 14); ctx.line_to(xl, y + h + 14); preencher(ctx, None, lw=8, stroke=cor('branco'))
+    texto(ctx, 'limite', xl, y + h + 44, 38, 'branco', contorno=8)
+    texto(ctx, f'{int(round(p))}%', x1 - 10, y + h + 44, 58, c, ancora='direita', contorno=12)
+
+
+def _casa(ctx, flecha_px=0.0, rachar=False, t=0.0):
+    """Corte de uma casa: chão, duas paredes e a laje (com flecha no meio do vão)."""
+    ctx.rectangle(0, CHAO, W, H - CHAO); preencher(ctx, '#7A5230', lw=0)
+    ctx.move_to(0, CHAO); ctx.line_to(W, CHAO); preencher(ctx, None, lw=8)
+    for xp in (PAREDE_E, PAREDE_D):
+        ctx.rectangle(xp - 28, LAJE_Y + LAJE_E, 56, CHAO - LAJE_Y - LAJE_E); preencher(ctx, '#E0835A', lw=8)
+        for j in range(8):
+            yy = LAJE_Y + LAJE_E + 18 + j * 54
+            ctx.move_to(xp - 28, yy); ctx.line_to(xp + 28, yy); preencher(ctx, None, lw=3, stroke=(0.08, 0.07, 0.16, .45))
+    # laje como faixa deformada (seno no vão)
+    n = 40; x0, x1 = PAREDE_E - 60, PAREDE_D + 60
+    def yb(x):
+        if PAREDE_E < x < PAREDE_D:
+            return flecha_px * math.sin(math.pi * (x - PAREDE_E) / (PAREDE_D - PAREDE_E))
+        return 0.0
+    pts = [(x0 + (x1 - x0) * i / n) for i in range(n + 1)]
+    ctx.move_to(pts[0], LAJE_Y + yb(pts[0]))
+    for x in pts[1:]:
+        ctx.line_to(x, LAJE_Y + yb(x))
+    for x in reversed(pts):
+        ctx.line_to(x, LAJE_Y + LAJE_E + yb(x))
+    ctx.close_path(); preencher(ctx, '#B9BED1', lw=8)
+    if rachar:
+        for k, dx in enumerate((-60, 0, 55)):
+            xc = CX + dx; yy = LAJE_Y + LAJE_E + yb(xc)
+            ctx.move_to(xc, yy)
+            for j in range(4):
+                ctx.line_to(xc + (8 if j % 2 else -8), yy - 7 * (j + 1))
+            preencher(ctx, None, lw=6, stroke=cor('vermelho'))
+    return yb
+
+
+def laje_carga(ctx, t, dur, v):
+    raiox = v.get('raiox')
+    (raiox_fundo(ctx, W, H, t) if raiox else fundo(ctx, W, H, 'noite1', '#1E5AA8', t=t, bolinhas=False))
+    pos = v.get('posicao', 'meio'); pct = v.get('percentual', 100)
+    flecha = 0.0
+    if pos == 'meio':
+        flecha = 46 * v.get('flecha', 0.25 if not v.get('gancho') else 0.6) * ease_out_cubic(t / .8)
+    rachar = v.get('rachar') or (v.get('gancho') and t > .6)
+    yb = _casa(ctx, flecha, rachar and t > .4, t)
+    # pessoas (carga de uso) sobre a laje
+    if v.get('gente'):
+        for i, x in enumerate((300, 430, 560, 690, 800)):
+            boneco(ctx, x, LAJE_Y - 2, 140, 'feliz', None, t + i, cor_corpo=['ciano', 'rosa', 'laranja', 'verde', 'amarelo'][i])
+    # caixa
+    larg = 1.16 * PX_M
+    if pos in ('meio', 'parede'):
+        if v.get('move'):
+            k = ease_in_out(clamp((t - .2) / 1.0)); xc = CX + (PAREDE_D - CX) * k
+        else:
+            xc = CX if pos == 'meio' else PAREDE_D
+        queda = 0.0
+        if v.get('gancho') and not v.get('final'):
+            queda = (1 - ease_out_cubic(t / .45)) * -500
+        topo = caixa_agua(ctx, xc, LAJE_Y + yb(xc) + queda, larg)
+        texto(ctx, '1.000 L', xc, topo - 40, 56, 'branco', contorno=12)
+        if raiox:
+            # caminho do peso: da caixa pela parede até a fundação
+            for dx in (-18, 18):
+                seta(ctx, xc + dx, LAJE_Y + 30, xc + dx, CHAO + 60, 'raiox_linha', lw=12)
+            ctx.rectangle(xc - 70, CHAO + 60, 140, 50); preencher(ctx, cor('raiox_linha', .35), lw=6, stroke=cor('raiox_linha'))
+            texto(ctx, 'fundação', xc - 90, CHAO + 85, 48, 'raiox_linha', ancora='direita', contorno=10)
+    # morador olhando
+    if pos == 'meio' and (v.get('rachar') or v.get('gancho')):
+        boneco(ctx, CX - 180, CHAO, 230, 'surpreso', None, t)
+    elif pos != 'nenhuma' and not v.get('gente'):
+        boneco(ctx, CX - 160, CHAO, 230, 'feliz', None, t)
+    _barra_carga(ctx, pct, t, y=380 if v.get('tela') else 300)
+    if v.get('tela'):
+        _tela(ctx, v, t, y=170, tam=110)
+
+
+def balanca_caixa(ctx, t, dur, v):
+    fundo(ctx, W, H, 'noite1', 'azul', t=t)
+    grande = v.get('grande')
+    larg = 420 if not grande else 560
+    # balança
+    ret_arredondado(ctx, CX - 330, 1040, 660, 120, 30); preencher(ctx, '#B9BED1', lw=9)
+    ret_arredondado(ctx, CX - 190, 1070, 380, 64, 16); preencher(ctx, '#101020', lw=6)
+    k = ease_out_cubic(t / max(.6, dur * .6))
+    texto(ctx, f"{_num(v['kg'] * k)} kg", CX, 1102, 52, 'verde', contorno=0)
+    k2 = ease_out_back(t / .5)
+    caixa_agua(ctx, CX, 1040, larg * k2)
+    if v.get('pessoas'):
+        n = v['pessoas']
+        texto(ctx, f'≈ {n} PESSOAS', CX, 300, 120, 'amarelo', contorno=18)
+        for i in range(n):
+            if t > .2 + i * .05:
+                fila, col = divmod(i, 7)
+                x = CX - 3 * 120 + col * 120 + (60 if fila else 0)
+                boneco(ctx, x, 560 + fila * 150, 170, 'surpreso', None, t + i,
+                       cor_corpo=['ciano', 'rosa', 'laranja', 'verde', 'amarelo'][i % 5])
+    else:
+        texto(ctx, f"{_num(v['kg'] * k)} kg", CX, 330, 150, 'amarelo', contorno=20)
+
+
+def medida_base(ctx, t, dur, v):
+    fundo(ctx, W, H, 'noite1', 'roxo', t=t)
+    d = v.get('diametro_m', 1.16); r = 330 * ease_out_back(t / .5)
+    ctx.arc(CX, 760, r, 0, 2 * math.pi); preencher(ctx, '#2F7BF5', lw=10)
+    ctx.arc(CX, 760, r * .8, 0, 2 * math.pi); preencher(ctx, None, lw=5, stroke=(0.08, 0.07, 0.16, .4))
+    texto(ctx, 'VISTA DE CIMA', CX, 300, 60, 'branco', contorno=12)
+    if t > .4:
+        seta(ctx, CX - r + 20, 760, CX + r - 20, 760, 'amarelo', lw=12); seta(ctx, CX + r - 20, 760, CX - r + 20, 760, 'amarelo', lw=12)
+        texto(ctx, f"{str(d).replace('.', ',')} m", CX, 700, 90, 'amarelo', contorno=16)
+    if v.get('area') and t > .3:
+        area = math.pi * (d / 2) ** 2
+        k = pop(t - .3, .4)
+        texto(ctx, f"{area:.2f} m²".replace('.', ','), CX, 860, 110 * k, 'branco', contorno=18)
+        texto(ctx, '≈ 1 tonelada aqui', CX, 1150, 70, 'vermelho', contorno=14)
+
+
+def veredito(ctx, t, dur, v):
+    fundo(ctx, W, H, 'noite1', 'roxo', t=t)
+    if v.get('duplo'):
+        for i, (rot, cor_, simb, x) in enumerate((('MEIO DO VÃO', 'vermelho', '✗', 290), ('PAREDE / VIGA', 'verde', '✓', 790))):
+            k = ease_out_back(clamp((t - i * .35) / .4))
+            ret_arredondado(ctx, x - 230, 420, 460, 640, 40); preencher(ctx, '#101020', lw=10, stroke=cor(cor_))
+            # mini corte
+            ctx.rectangle(x - 170, 700, 340, 24); preencher(ctx, '#B9BED1', lw=6)
+            for xp in (x - 160, x + 160):
+                ctx.rectangle(xp - 14, 724, 28, 180); preencher(ctx, '#E0835A', lw=6)
+            caixa_agua(ctx, x if i == 0 else x + 160, 700, 120)
+            texto(ctx, simb, x, 560, 200 * k, cor_, contorno=18 * k)
+            texto(ctx, rot, x, 990, 52, 'branco', contorno=12, largura_max=420)
+        return
+    k = ease_out_back(t / .35)
+    ctx.save(); ctx.translate(CX, 760); ctx.rotate(-.12); ctx.scale(k * (1 + .1 * max(0, .3 - t)), k)
+    ret_arredondado(ctx, -470, -170, 940, 340, 40); preencher(ctx, None, lw=26, stroke=cor(v.get('cor', 'amarelo')))
+    linhas = _quebra(ctx, v.get('texto', ''), 130, 820)
+    for i, l in enumerate(linhas):
+        texto(ctx, l, 0, (i - (len(linhas) - 1) / 2) * 140, 130, v.get('cor', 'amarelo'), contorno=18)
+    ctx.restore()
+
+
 CENAS = {
     'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
     'multidao': multidao, 'cubo_predio': cubo_predio, 'raiox_barriga': raiox_barriga, 'raiox_bolhas': raiox_bolhas,
     'chama': cena_chama, 'terra_atmosfera': terra_atmosfera, 'cubo_some': cubo_some, 'dois_bonecos': dois_bonecos,
     'virada': virada, 'vaca_contador': vaca_contador, 'barras': barras, 'vaca_arroto': vaca_arroto, 'placar': placar,
+    'laje_carga': laje_carga, 'balanca_caixa': balanca_caixa, 'medida_base': medida_base, 'veredito': veredito,
 }

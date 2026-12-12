@@ -48,6 +48,23 @@ class TestRoteiro(unittest.TestCase):
         with self.assertRaises(self.rt.RoteiroInvalido):
             self.rt.validar(r)
 
+    def test_todos_os_roteiros_validos(self):
+        for arq in sorted((ROOT / 'roteiros').glob('*.json')):
+            self.rt.carregar(arq)
+
+    def test_contas_da_caixa_dagua_conferem(self):
+        r = json.loads((ROOT / 'roteiros' / 'ei-002-caixa-dagua-laje.json').read_text(encoding='utf-8'))
+        e, res = r['calculos']['entradas'], r['calculos']['resultados']
+        m = e['agua_kg'] + e['caixa_vazia_kg']; a = math.pi * (e['diametro_base_m'] / 2) ** 2
+        p = m * e['g_m_s2'] / 1000 / a
+        self.assertAlmostEqual(m, res['massa_total_kg'], delta=1)
+        self.assertAlmostEqual(a, res['area_base_m2'], delta=.01)
+        self.assertAlmostEqual(p, res['pressao_kn_m2'], delta=.1)
+        self.assertAlmostEqual(p / e['carga_uso_residencial_kn_m2'], res['razao_sobre_carga_uso'], delta=.15)
+        self.assertGreater(p / e['carga_uso_residencial_kn_m2'] * 100, 600)      # "mais de seiscentos por cento"
+        self.assertAlmostEqual(m / e['massa_pessoa_kg'], res['pessoas_equivalentes'], delta=1)
+        self.assertGreater(2000 + e['caixa_vazia_kg'], 2000)                       # "passa de duas toneladas"
+
     def test_contas_do_roteiro_conferem(self):
         e, res = self.r['calculos']['entradas'], self.r['calculos']['resultados']
         ml = e['flatus_ml_por_dia_mediana'] / e['flatus_episodios_por_dia']
@@ -136,13 +153,16 @@ class TestSomECenas(unittest.TestCase):
         import cairocffi as cairo
         from ei.producao import H, W
         from ei.producao.cenas import CENAS
-        r = json.loads(ROTEIRO.read_text(encoding='utf-8'))
-        exemplos = {c['visual']['tipo']: c['visual'] for c in r['cenas']}
-        self.assertEqual(set(exemplos), set(CENAS), 'o roteiro piloto deve exercitar toda cena da biblioteca')
+        exemplos = {}
+        for arq in sorted((ROOT / 'roteiros').glob('*.json')):
+            for c in json.loads(arq.read_text(encoding='utf-8'))['cenas']:
+                exemplos.setdefault(c['visual']['tipo'], []).append(c['visual'])
+        self.assertEqual(set(exemplos), set(CENAS), 'os roteiros devem exercitar toda cena da biblioteca')
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 4, H // 4); ctx = cairo.Context(s)
-        for tipo, v in exemplos.items():
-            for t in (0.0, 0.01, 0.5, 2.9):
-                ctx.save(); ctx.scale(.25, .25); CENAS[tipo](ctx, t, 3.0, v); ctx.restore()
+        for tipo, vs in exemplos.items():
+            for v in vs:
+                for t in (0.0, 0.01, 0.5, 2.9):
+                    ctx.save(); ctx.scale(.25, .25); CENAS[tipo](ctx, t, 3.0, v); ctx.restore()
 
 
 if __name__ == '__main__':
