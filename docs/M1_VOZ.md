@@ -24,3 +24,23 @@ A cadeia foi conferida com `audiovisual_worker verify`. Os vídeos ficam fora do
 ## O que o M1 não resolve (vai para o M2 e para o roteiro)
 - Os roteiros são acadêmicos e cheios de ressalvas. É o maior problema de retenção, e não é de voz.
 - O layout parece painel de dados, com faixas "RASCUNHO · NÃO PUBLICAR". A animação continua em 10 Hz com repetição. A hidráulica passa de 60 s.
+
+## Sotaque regional: levantamento dos dados para treino (12/12/2026)
+
+O Osvaldo pediu treino real da voz com sotaque carioca ou pernambucano, sem ter alguém para gravar.
+
+**Descartado: podcast ou vídeo do YouTube com pessoas reais.** Seria treinar com a voz de pessoas que não autorizaram. A voz é protegida como direito de personalidade, os termos do YouTube proíbem baixar o conteúdo, e o áudio tem direito autoral. Isso põe em risco o canal monetizado. O mesmo vale para o CORAA, que inclui o NURC-Recife (pernambucano): a licença é CC BY-NC-ND, que proíbe uso comercial e obra derivada.
+
+**Common Voice pt 17.0 (CC0), medido em 12/12:** são 172,6 h validadas, das quais 123,9 h não têm sotaque informado.
+
+| Marcado como | Horas | Falantes | Observação |
+|---|---|---|---|
+| Pernambucano | ~0 (9 falas) | 1 | inviável |
+| Nordestino (todos) | ~0,6 | ~10 | pouco e misturado |
+| Carioca | 1,9 | ~17 | 1,4 h são de **uma única mulher**; os homens somam ~0,45 h, de 6 pessoas |
+
+Conclusões:
+- **Pernambucano gratuito não existe** em base com licença comercial.
+- **Carioca gratuito é fraco.** Treinar com o bloco grande seria copiar a voz de uma pessoa específica e trocar o narrador para voz feminina. Os homens dão ~27 min, de frases lidas e formais, com microfones caseiros. Isso basta para um experimento de sotaque leve, não para uma voz de canal.
+- Uma saída futura é achar mais cariocas entre as 124 h sem marcação, detectando os marcadores do sotaque (chiado do /s/ e /r/ de final de sílaba). É pesquisa, sem garantia.
+- **Locutor contratado** é o caminho de qualidade: 1 a 2 h gravadas, com licença por escrito para treino de IA e uso comercial. Na referência da Cronoshare, locução sai por R$ 250 a R$ 1.000 por hora de gravação. Licença para treino de IA tende a custar mais e alguns locutores recusam, então isso precisa de orçamento.
