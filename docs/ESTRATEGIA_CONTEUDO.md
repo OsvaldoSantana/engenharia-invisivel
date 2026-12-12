@@ -30,7 +30,7 @@ Decisões do titular (12/12):
 ## Linguagem da narração (v2, observação do titular confirmada nos dados)
 - **Informal, de conversa:** "você", "olha só", "spoiler: dá ruim", gíria leve e humor. Frase de até 12 palavras. Zero tom de aula. Os títulos que estouram falam assim ("Todo mundo riu do seu cano torto 😂").
 - Humor escatológico e absurdo é permitido (xixi no Grand Canyon fez 22x). A conta continua certa: a graça é a resposta real ser mais absurda que a pergunta.
-- A voz Piper é neutra. O roteiro informal precisa de teste de prosódia; se a piada soar morta, testar outras vozes locais antes de considerar voz paga.
+- Voz: Piper "faber", escolhida pelo titular depois de comparar com 3 vozes Kokoro (12/12). O informal vem da estrutura da frase ("você", frase curta, pergunta), não de gíria: gíria no fim da frase soa artificial nessa voz. Gírias reprovadas pelo titular: "de boa" (use "tranquilo"). Pronúncias corrigidas ficam em `config/pronuncia.json`.
 
 ## Estética que prende (v2)
 - **Visual de desenho 3D estilizado:** low-poly, cores saturadas e contorno forte. Nada de painel de dados.

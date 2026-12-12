@@ -114,6 +114,14 @@ class TestRitmoEPronuncia(unittest.TestCase):
         lex = carregar_pronuncia()
         self.assertEqual(aplicar_pronuncia('Spoiler: deu ruim.', lex), 'spóiler: deu ruim.')
         self.assertTrue(all(len(v.split()) == 1 for v in lex.values()))
+        self.assertEqual(aplicar_pronuncia('numa rodinha.', lex), 'numa [[xɔdʒˈiɲɐ]].')
+
+    def test_girias_reprovadas_fora_dos_roteiros(self):
+        reprovadas = ['de boa']
+        for arq in sorted((ROOT / 'roteiros').glob('*.json')):
+            for c in json.loads(arq.read_text(encoding='utf-8'))['cenas']:
+                for g in reprovadas:
+                    self.assertNotIn(g, c['fala'].lower(), f'{arq.name}: gíria reprovada pelo titular')
 
     def test_frases_e_velocidade_por_papel(self):
         from ei.producao.voz import VELOCIDADE_BASE, frases, velocidade
