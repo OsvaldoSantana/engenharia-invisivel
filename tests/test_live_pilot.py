@@ -1,4 +1,5 @@
 import copy
+import io
 import json
 import os
 import sqlite3
@@ -7,7 +8,7 @@ import sys
 import tempfile
 import threading
 import unittest
-from contextlib import closing
+from contextlib import closing, redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
@@ -187,6 +188,38 @@ class TestLivePilot(unittest.TestCase):
         self.assertEqual(self.t.messages,1)
     def test_admin_key_rejected(self):
         with self.assertRaises(ContractError):live.ClaudeHTTPS('sk-ant-admin-'+('A'*40),WORKSPACE)
+    def test_personal_developer_key_uses_scoped_transport(self):
+        key='sk-ant-usr-'+('A'*50)  # invented, never a real secret
+        client=live.ClaudeHTTPS(key,WORKSPACE)
+        response=Mock();response.getcode.return_value=200
+        response.headers={'request-id':'req_mock_count','anthropic-workspace-id':WORKSPACE}
+        response.read.return_value=b'{"input_tokens":1200}'
+        client.opener=Mock();client.opener.open.return_value=response
+        self.assertEqual(client.send(self.p['jobs'][0]['count_request']),(200,'req_mock_count',WORKSPACE,b'{"input_tokens":1200}'))
+        req=client.opener.open.call_args.args[0]
+        headers={k.lower():v for k,v in req.header_items()}
+        self.assertEqual(headers['x-api-key'],key)
+        self.assertEqual(headers['anthropic-workspace-id'],WORKSPACE)
+        self.assertNotIn(key,repr(client));self.assertNotIn(key.encode(),req.data)
+        self.assertEqual(client.opener.open.call_count,1)
+
+    def test_invalid_credentials_never_dispatch_or_print_secret(self):
+        path=self.root/'local-key-rejection.sqlite3';out=self.root/'report.json'
+        with patch.object(live,'DB',path),patch.object(live,'check_window'):
+            j=live.PilotJournal(path,self.p,workspace=WORKSPACE,initialize=True)
+            for key in ('','sk-ant-oat01-'+('Z'*50),'sk-ant-admin-'+('B'*50),'sk-ant-usr-short','sk-ant-usr-'+('A'*30)+'\n'):
+                with self.subTest(format_only=True),patch.object(live,'get_key',return_value=key),patch.object(live.ClaudeHTTPS,'send') as send,patch.object(sys,'argv',['pilot','canary','--report',str(out)]),redirect_stdout(io.StringIO()) as stdout:
+                    self.assertEqual(live.main(),1);send.assert_not_called()
+                    self.assertIn('Nenhuma chamada API',stdout.getvalue())
+                    if key:self.assertNotIn(key,stdout.getvalue())
+                    self.assertEqual(j.snapshot()[0],[])
+            self.assertFalse(out.exists())
+            for error in (live.getpass.GetPassWarning('echo'),EOFError()):
+                with patch.object(live,'get_key',side_effect=error),patch.object(live.ClaudeHTTPS,'send') as send,patch.object(sys,'argv',['pilot','canary','--report',str(out)]),redirect_stdout(io.StringIO()) as stdout:
+                    self.assertEqual(live.main(),1);send.assert_not_called()
+                    self.assertIn('Entrada oculta indisponivel',stdout.getvalue())
+                    self.assertEqual(j.snapshot()[0],[])
+
     def test_preflight_audit_and_safe_declaration_template(self):
         self.run_one();r=live.report(self.j,self.baseline)
         reserved=next(e['detail'] for e in r['events'] if e['kind']=='reserved_before_dispatch')
