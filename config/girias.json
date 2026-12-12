@@ -1,10 +1,110 @@
 {
-  "_sobre": "Banco de gírias testadas na voz do canal (Piper faber). Gíria faz parte do diferencial e não é barrada; o que se controla é a FORMA de dizer que soou natural no teste de ouvido do titular. Gíria nova: gerar amostras de 3 a 5 formas, o titular escolhe, e ela entra aqui.",
+  "_sobre": "Guia de uso das gírias do canal. A gíria é o diferencial e não é barrada; o que se controla é o CONTEXTO (para que ela serve naquele ponto do vídeo) e a FORMA que soou natural na voz. Gíria nova entra como 'candidata' e só pode ir para roteiro depois de testada de ouvido (3 a 5 formas) e marcada 'aprovada'. A checagem automática está em src/ei/producao/girias.py.",
+  "_regras": {
+    "distancia_minima_cenas": 3,
+    "max_por_fala": 1,
+    "zona_sensivel_cenas": 1,
+    "palavras_sensiveis": ["morre", "morreu", "morreram", "morte", "mortes", "vitima", "vitimas", "ferido", "feridos", "corpo", "corpos", "homicidio"],
+    "funcoes": {
+      "teaser": "Promete o que vem; só nas 3 primeiras cenas.",
+      "transicao": "Vira a chave para a próxima parte; abre a frase, nunca fecha.",
+      "reacao": "Reage a um número ou fato que acabou de aparecer; a mesma fala ou a anterior precisa ter esse número.",
+      "enfase": "Reforça frequência ou tamanho; precisa vir junto do número que reforça.",
+      "veredito": "Dá a resposta da pergunta do gancho; só no terço final.",
+      "chamada": "Puxa o comentário; só nas 2 últimas cenas."
+    }
+  },
+  "bora": {
+    "status": "aprovada",
+    "funcao": "transicao",
+    "padrao": "\\bbora\\b",
+    "significado": "vamos; assinatura do canal em 'Bora de raio-x' e 'Bora ver'",
+    "cabe_quando": "vai mudar de modo: entrar no raio-x, fazer a conta, testar a hipótese",
+    "nao_cabe": "para chamar o espectador a fazer algo arriscado ('bora tentar em casa')",
+    "posicao": "inicio",
+    "tom_sobrio": true,
+    "exemplos_bons": ["Bora de raio-x.", "Quase todo mundo faz isso. Bora ver se a conta fecha."],
+    "exemplos_ruins": ["Vamos ver o raio-x, bora."]
+  },
   "de boa": {
     "status": "aprovada",
+    "funcao": "veredito",
+    "padrao": "\\bde boa\\b",
+    "significado": "tranquilo, sem problema",
+    "cabe_quando": "o veredito aponta o jeito seguro ou o lado tranquilo da resposta",
+    "nao_cabe": "para minimizar risco real ('a trinca é de boa') ou em caso com vítima",
     "posicao": "inicio",
     "forma_aprovada": "De boa mesmo é em cima de parede ou viga.",
     "evitar": "no fim da frase depois de vírgula (\"..., de boa.\") soa artificial",
-    "testado_em": "2026-12-12"
-  }
+    "tom_sobrio": false,
+    "testado_em": "2026-12-12",
+    "exemplos_bons": ["No meio do vão, não é pra fazer. De boa mesmo é em cima de parede ou viga."],
+    "exemplos_ruins": ["Coloca em cima da parede, de boa.", "Trincou? De boa."]
+  },
+  "spoiler": {
+    "status": "aprovada",
+    "funcao": "teaser",
+    "padrao": "\\bspoiler\\b",
+    "significado": "adiantar que a resposta surpreende",
+    "cabe_quando": "logo depois da pergunta do gancho, prometendo uma virada",
+    "nao_cabe": "no meio do vídeo, quando já não há o que adiantar",
+    "posicao": "inicio",
+    "tom_sobrio": false,
+    "exemplos_bons": ["Spoiler: a resposta é bem mais estranha do que você imagina."],
+    "exemplos_ruins": ["E a vaca arrota, spoiler."]
+  },
+  "né": {
+    "status": "aprovada",
+    "funcao": "reacao",
+    "padrao": "\\bné\\?",
+    "significado": "pergunta retórica que puxa a concordância",
+    "cabe_quando": "logo depois de um número que parece pequeno ou grande demais",
+    "nao_cabe": "depois de fato trágico ('duas pessoas morreram, né?')",
+    "posicao": "fim",
+    "tom_sobrio": false,
+    "exemplos_bons": ["É menos que um copinho de café. Parece nada, né?"],
+    "exemplos_ruins": ["A atmosfera é grande, né?"]
+  },
+  "todo santo dia": {
+    "status": "aprovada",
+    "funcao": "enfase",
+    "padrao": "\\btodo santo dia\\b",
+    "significado": "todos os dias, sem falta",
+    "cabe_quando": "o número impressiona porque se repete",
+    "nao_cabe": "sem número junto",
+    "posicao": "meio",
+    "tom_sobrio": false,
+    "exemplos_bons": ["Os bois e vacas do mundo soltam, todo santo dia, uns trezentos milhões de metros cúbicos de metano."],
+    "exemplos_ruins": ["Todo santo dia a laje trinca."]
+  },
+  "perde feio": {
+    "status": "aprovada",
+    "funcao": "veredito",
+    "padrao": "\\bperde feio\\b",
+    "significado": "fica muito atrás na comparação",
+    "cabe_quando": "o veredito compara duas grandezas e uma é muito maior",
+    "nao_cabe": "comparando pessoas ou vítimas",
+    "posicao": "meio",
+    "tom_sobrio": false,
+    "exemplos_bons": ["Resumindo: o pum da humanidade inteira perde feio pro arroto das vacas."],
+    "exemplos_ruins": ["O concreto perde feio pra onda, e duas pessoas morreram."]
+  },
+  "me conta": {
+    "status": "aprovada",
+    "funcao": "chamada",
+    "padrao": "\\bme conta\\b",
+    "significado": "convite para comentar",
+    "cabe_quando": "fecho que pede a experiência de quem assiste",
+    "nao_cabe": "no meio do vídeo ou em caso com vítima",
+    "posicao": "inicio",
+    "tom_sobrio": false,
+    "exemplos_bons": ["Agora me conta: a sua caixa tá em cima do quê?"],
+    "exemplos_ruins": ["Me conta, quantos metros tem o cubo?"]
+  },
+  "caraca": {"status": "candidata", "funcao": "reacao", "padrao": "\\bcaraca\\b", "significado": "espanto", "cabe_quando": "logo depois de um número absurdo", "nao_cabe": "caso com vítima", "posicao": "inicio", "tom_sobrio": false},
+  "mermão": {"status": "candidata", "funcao": "reacao", "padrao": "\\bmerm[aã]o\\b", "significado": "meu irmão (carioca)", "cabe_quando": "chamar a atenção para o absurdo", "nao_cabe": "caso com vítima", "posicao": "inicio", "tom_sobrio": false},
+  "deu ruim": {"status": "candidata", "funcao": "reacao", "padrao": "\\bdeu ruim\\b", "significado": "deu errado", "cabe_quando": "a hipótese absurda falha", "nao_cabe": "caso com vítima, sempre", "posicao": "inicio", "tom_sobrio": false},
+  "sacou": {"status": "candidata", "funcao": "transicao", "padrao": "\\bsacou\\b", "significado": "entendeu?", "cabe_quando": "fechar uma explicação antes da virada", "nao_cabe": "depois de fato trágico", "posicao": "fim", "tom_sobrio": false},
+  "oxe": {"status": "candidata", "funcao": "reacao", "padrao": "\\boxe\\b", "significado": "espanto (nordeste)", "cabe_quando": "só com voz de sotaque nordestino", "nao_cabe": "na voz atual, que não tem sotaque", "posicao": "inicio", "tom_sobrio": false},
+  "arretado": {"status": "candidata", "funcao": "enfase", "padrao": "\\barretad[oa]\\b", "significado": "muito bom, impressionante (nordeste)", "cabe_quando": "só com voz de sotaque nordestino", "nao_cabe": "na voz atual", "posicao": "meio", "tom_sobrio": false}
 }

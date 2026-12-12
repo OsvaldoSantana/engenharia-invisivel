@@ -174,6 +174,76 @@ class TestFotosReais(unittest.TestCase):
                 preparar_fotos(copy.deepcopy(r), d)
 
 
+class TestGuiaDeGirias(unittest.TestCase):
+    """Gíria não é barrada; reprova só fora de contexto (config/girias.json)."""
+
+    def _base(self, n=12):
+        return {'id': 'ei-999-teste', 'cenas': [{'fala': f'Fala neutra número {k}.'} for k in range(n)]}
+
+    def _com(self, *pares, sensivel=False, n=12):
+        r = self._base(n); r['sensivel'] = sensivel
+        for i, fala in pares:
+            r['cenas'][i]['fala'] = fala
+        from ei.producao.girias import checar
+        return checar(r)
+
+    def test_roteiros_atuais_passam(self):
+        from ei.producao.girias import checar
+        for arq in sorted((ROOT / 'roteiros').glob('*.json')):
+            self.assertEqual(checar(json.loads(arq.read_text(encoding='utf-8'))), [], arq.name)
+
+    def test_todo_exemplo_bom_passa_e_todo_ruim_e_detectado_na_forma(self):
+        from ei.producao.girias import achar, carregar_banco
+        banco = carregar_banco()
+        for nome, g in banco.items():
+            if nome.startswith('_'):
+                continue
+            self.assertIn(g['funcao'], banco['_regras']['funcoes'], nome)
+            for ex in g.get('exemplos_bons', []):
+                self.assertTrue(any(n == nome for n, _ in achar(ex, banco)), f'{nome}: padrão não acha {ex!r}')
+
+    def test_forma_artificial_reprova(self):
+        p = self._com((10, 'Coloca em cima da parede, de boa.'))
+        self.assertTrue(any('início da frase' in x or 'inicio da frase' in x for x in p), p)
+
+    def test_veredito_cedo_reprova(self):
+        p = self._com((2, 'De boa mesmo é deixar assim.'))
+        self.assertTrue(any('terço final' in x for x in p), p)
+
+    def test_chamada_no_meio_reprova(self):
+        p = self._com((5, 'Agora me conta: você já viu isso?'))
+        self.assertTrue(any('2 últimas' in x for x in p), p)
+
+    def test_reacao_sem_numero_reprova(self):
+        p = self._com((6, 'A atmosfera é grande, né?'))
+        self.assertTrue(any('reage a número' in x for x in p), p)
+        self.assertEqual(self._com((5, 'Tem uns cinquenta mililitros.'), (6, 'Parece nada, né?')), [])
+
+    def test_girias_coladas_reprovam(self):
+        p = self._com((4, 'Bora de raio-x.'), (5, 'Tem dois mil litros. Parece nada, né?'))
+        self.assertTrue(any('da anterior' in x for x in p), p)
+
+    def test_candidata_nao_testada_reprova(self):
+        p = self._com((5, 'Caraca, são dois bilhões.'))
+        self.assertTrue(any('não foi testada' in x for x in p), p)
+
+    def test_giria_leve_perto_de_morte_reprova_mas_bora_passa(self):
+        p = self._com((4, 'Duas pessoas morreram.'), (5, 'Tem dois mil litros. Parece nada, né?'))
+        self.assertTrue(any('morte' in x for x in p), p)
+        self.assertEqual(self._com((4, 'Duas pessoas morreram.'), (6, 'Bora de raio-x.')), [])
+
+    def test_caso_sensivel_so_aceita_giria_sobria(self):
+        p = self._com((11, 'Agora me conta: você lembra desse caso?'), sensivel=True)
+        self.assertTrue(any('leve demais' in x for x in p), p)
+
+    def test_validar_reprova_roteiro_com_giria_fora_de_contexto(self):
+        from ei.producao.roteiro import RoteiroInvalido, validar
+        r = json.loads(ROTEIRO.read_text(encoding='utf-8'))
+        r['cenas'][3]['fala'] = 'Perde feio: cada pum tem uns cinquenta mililitros.'
+        with self.assertRaises(RoteiroInvalido):
+            validar(r)
+
+
 class TestLegendaETempos(unittest.TestCase):
     def test_blocos_ate_tres_palavras_e_quebra_na_pontuacao(self):
         from ei.producao.legenda import blocos
@@ -206,19 +276,6 @@ class TestRitmoEPronuncia(unittest.TestCase):
         self.assertEqual(aplicar_pronuncia('Spoiler: deu ruim.', lex), 'spóiler: deu ruim.')
         self.assertTrue(all(len(v.split()) == 1 for v in lex.values()))
         self.assertEqual(aplicar_pronuncia('numa rodinha.', lex), 'numa [[xɔdʒˈiɲɐ]].')
-
-    def test_girias_na_forma_aprovada(self):
-        """Gíria do banco com posição "inicio" não pode fechar frase (forma que soou artificial)."""
-        import re
-        banco = json.loads((ROOT / 'config' / 'girias.json').read_text(encoding='utf-8'))
-        regras = {g: r for g, r in banco.items() if not g.startswith('_')}
-        for arq in sorted((ROOT / 'roteiros').glob('*.json')):
-            for c in json.loads(arq.read_text(encoding='utf-8'))['cenas']:
-                for frase in re.split(r'(?<=[.?!])\s+', c['fala'].lower()):
-                    final = ' '.join(re.sub(r'[^\w\sà-ÿ]', '', frase).split()[-3:])
-                    for g, r in regras.items():
-                        if r.get('posicao') == 'inicio':
-                            self.assertFalse(final.endswith(g), f'{arq.name}: "{g}" no fim da frase; forma aprovada: {r["forma_aprovada"]}')
 
     def test_frases_e_velocidade_por_papel(self):
         from ei.producao.voz import VELOCIDADE_BASE, frases, velocidade
