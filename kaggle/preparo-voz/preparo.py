@@ -25,6 +25,11 @@ import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
 import torch  # noqa: E402
 import torchaudio  # noqa: E402
+
+# torchaudio novo (Kaggle) tirou list_audio_backends e o load; o speechbrain 1.0 ainda chama o primeiro.
+# O áudio aqui é lido pelo ffmpeg, então basta responder algo plausível.
+if not hasattr(torchaudio, 'list_audio_backends'):
+    torchaudio.list_audio_backends = lambda: ['ffmpeg']
 from faster_whisper import BatchedInferencePipeline, WhisperModel  # noqa: E402
 from speechbrain.inference.speaker import EncoderClassifier  # noqa: E402
 
@@ -52,9 +57,11 @@ asr = BatchedInferencePipeline(WhisperModel('large-v3', device=dev, compute_type
 spk = EncoderClassifier.from_hparams('speechbrain/spkrec-ecapa-voxceleb', run_opts={'device': dev}, savedir='/tmp/ecapa')
 
 
-def carregar(caminho):
-    w, sr = torchaudio.load(caminho)
-    return w.mean(0), sr
+def carregar(caminho, sr=16000):
+    """Decodifica com o ffmpeg para mono float32 na taxa pedida."""
+    bruto = subprocess.run(['ffmpeg', '-v', 'error', '-i', caminho, '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'],
+                           capture_output=True, check=True).stdout
+    return np.frombuffer(bruto, dtype=np.float32).copy(), sr
 
 
 def frases(palavras):
@@ -81,7 +88,7 @@ for n, it in enumerate(itens, 1):
     except Exception as e:
         print('falhou', it['arquivo'], e, flush=True)
         continue
-    onda, sr = carregar(cam)
+    onda, sr = carregar(cam, 16000)
     for grupo in frases(palavras):
         ini, fim = grupo[0].start, grupo[-1].end
         texto = ''.join(w.word for w in grupo).strip()
@@ -94,9 +101,9 @@ for n, it in enumerate(itens, 1):
         if len(grupo) < 4:
             descartes['poucas_palavras'] += 1; continue
         a, b = int(max(0, ini - .05) * sr), int((fim + .12) * sr)
-        pedaco = onda[a:b]
-        p16 = torchaudio.functional.resample(pedaco, sr, 16000)
-        emb = spk.encode_batch(p16.unsqueeze(0).to(dev)).squeeze().cpu().numpy()
+        p16 = torch.from_numpy(onda[a:b])
+        with torch.no_grad():
+            emb = spk.encode_batch(p16.unsqueeze(0).to(dev)).squeeze().cpu().numpy()
         trechos.append([it['deputado'], it['arquivo'], ini, fim, texto, emb / (np.linalg.norm(emb) + 1e-9)])
     if n % 20 == 0:
         print(f'{n}/{len(itens)} arquivos, {len(trechos)} frases', flush=True)
@@ -127,10 +134,9 @@ linhas = []
 cache = {}
 for k, (dep, arq, ini, fim, texto, _) in enumerate(sorted(final, key=lambda t: (t[1], t[2]))):
     if arq not in cache:
-        cache.clear(); cache[arq] = carregar(os.path.join(pasta, arq))
+        cache.clear(); cache[arq] = carregar(os.path.join(pasta, arq), SR)
     onda, sr = cache[arq]
     p = onda[int(max(0, ini - .05) * sr):int((fim + .12) * sr)]
-    p = torchaudio.functional.resample(p, sr, SR).numpy()
     p = p / (np.abs(p).max() + 1e-9) * .89
     nome = f'pe{k:06d}'
     sf.write(f'{SAIDA}/dataset/wavs/{nome}.wav', p, SR, subtype='PCM_16')
