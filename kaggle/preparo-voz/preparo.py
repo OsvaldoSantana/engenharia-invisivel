@@ -40,6 +40,10 @@ os.makedirs(f'{SAIDA}/amostras', exist_ok=True)
 
 lista = glob.glob('/kaggle/input/**/baixados.jsonl', recursive=True)[0]
 pasta = os.path.dirname(lista)
+if not glob.glob(os.path.join(pasta, '*.mp3')) and os.path.exists(os.path.join(pasta, 'voz.tar')):
+    os.makedirs('/kaggle/temp/voz', exist_ok=True)
+    subprocess.run(['tar', '-xf', os.path.join(pasta, 'voz.tar'), '-C', '/kaggle/temp/voz'], check=True)
+    pasta = '/kaggle/temp/voz'
 itens = [json.loads(l) for l in open(lista, encoding='utf-8')]
 print(len(itens), 'arquivos em', pasta, flush=True)
 
