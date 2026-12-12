@@ -77,7 +77,7 @@ def render(roteiro, saida, rascunho=False, voz=None):
         raise RuntimeError('ffmpeg não encontrado')
     cmd = [ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{ow}x{oh}', '-r', str(FPS), '-i', '-',
            '-i', str(wav), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
-           '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
+           '-af', 'loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.75:attack=1:release=50:level=false', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
            '-movflags', '+faststart', '-shortest', str(mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, ow, oh)
