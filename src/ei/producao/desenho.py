@@ -300,3 +300,16 @@ def raiox_fundo(ctx, w, h, t=0.0):
     g2 = cairo.LinearGradient(0, yy - 80, 0, yy + 10)
     g2.add_color_stop_rgba(0, .37, .96, 1, 0); g2.add_color_stop_rgba(1, .37, .96, 1, .25)
     ctx.set_source(g2); ctx.rectangle(0, yy - 80, w, 90); ctx.fill()
+
+
+def caixa_agua(ctx, x, y_base, largura_base, c='#2F7BF5', alfa=1.0):
+    """Caixa-d'água de polietileno (tronco de cone) com tampa; proporções da 1000 L (base 1,16 m, topo 1,52 m, altura 0,97 m)."""
+    wb = largura_base; wt = wb * 1.52 / 1.16; h = wb * .76 / 1.16; ht = wb * .21 / 1.16
+    ctx.move_to(x - wb / 2, y_base); ctx.line_to(x + wb / 2, y_base); ctx.line_to(x + wt / 2, y_base - h); ctx.line_to(x - wt / 2, y_base - h); ctx.close_path()
+    preencher(ctx, cor(c, alfa) if isinstance(c, str) else c, lw=max(5, wb * .03))
+    for k in (.3, .62):   # frisos
+        yy = y_base - h * k; ww = wb + (wt - wb) * k
+        ctx.move_to(x - ww / 2 + 4, yy); ctx.line_to(x + ww / 2 - 4, yy); preencher(ctx, None, lw=max(3, wb * .012), stroke=(0.08, 0.07, 0.16, .5 * alfa))
+    ctx.save(); ctx.translate(x, y_base - h); ctx.scale(1, ht / (wt * .5)); ctx.arc(0, 0, wt * .5, math.pi, 2 * math.pi); ctx.restore()
+    preencher(ctx, cor('#1E5BC6', alfa), lw=max(5, wb * .03))
+    return y_base - h - ht
