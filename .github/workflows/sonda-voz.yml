@@ -1,0 +1,31 @@
+name: Sonda de coleta de voz (YouTube da Câmara)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "URL de uma sessão da Câmara no YouTube (licença CC BY 4.0)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sondar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Instalar
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q yt-dlp
+      - name: Baixar 3 minutos de áudio
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          set -e
+          yt-dlp --no-warnings -f bestaudio --download-sections "*00:30:00-00:33:00" -x --audio-format mp3 -o "sonda.%(ext)s" "$VIDEO"
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonda-voz
+          path: sonda.mp3
+          retention-days: 3
