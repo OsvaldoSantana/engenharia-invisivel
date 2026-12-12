@@ -66,7 +66,7 @@ def render(roteiro, saida, rascunho=False, voz=None):
     # áudio
     blocos = [(c['inicio'], som.reamostrar(c['pcm'], RATE)) for c in cenas]
     efeitos = [e for c in cenas for e in efeitos_da_cena(c)]
-    mix = som.mixar(total, blocos, efeitos)
+    mix = som.mixar(total, blocos, efeitos, estilo=roteiro.get('trilha', 'animada'))
     wav = saida / 'audio_mix.wav'; escrever_wav(wav, mix, som.SR)
     # vídeo
     escala = .5 if rascunho else 1.0

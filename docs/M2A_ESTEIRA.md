@@ -20,3 +20,10 @@ A estética que a estratégia pede (desenho saturado, personagem, corte a cada 2
 
 ## Dependências
 `requirements-voz.txt` + `requirements-producao.txt`, a fonte Inter (`fonts-inter` no Ubuntu) e o FFmpeg.
+
+## EI-003 — primeiro caso real (F1), 12/12/2026
+
+- Roteiro `roteiros/ei-003-ciclovia-tim-maia.json`: queda da Ciclovia Tim Maia (21/04/2016). Mecanismo explicado pela perícia do Crea-RJ e confirmado pelo TJRJ: tabuleiro só apoiado no pilar, jato da onda de baixo para cima fora do projeto.
+- Regras de caso real aplicadas por validação: `sensivel: true` exige `trilha: "sobria"`. Nenhum nome ou imagem de vítima. A causa é atribuída à perícia e à Justiça, e o número ilustrativo é dito "numa conta de exemplo".
+- Nova cena `ciclovia` com 13 modos (calma, queda, estrutura, apoio, peso, costao, jato, raiox, forcas, vira, projeto, justica, ancorada) e nova trilha `trilha_sobria` (pad lento, sem percussão).
+- Resultado local: 82,8 s, −15,5 LUFS, pico −1,3 dBTP, QA aprovado.
