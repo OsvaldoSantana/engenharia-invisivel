@@ -130,7 +130,18 @@ for t in bons:
         acum[t[0]] = acum.get(t[0], 0) + d
         final.append(t)
 
-linhas = []
+# sexo de cada deputado (API aberta da Câmara), para o treino poder ficar só com vozes masculinas como a do canal
+import urllib.request  # noqa: E402
+sexo = {}
+try:
+    with urllib.request.urlopen('https://dadosabertos.camara.leg.br/api/v2/deputados?siglaUf=PE&itens=100', timeout=30) as r:
+        for d in json.load(r)['dados']:
+            with urllib.request.urlopen(f"https://dadosabertos.camara.leg.br/api/v2/deputados/{d['id']}", timeout=30) as r2:
+                sexo[d['nome']] = json.load(r2)['dados'].get('sexo')
+except Exception as e:
+    print('sem sexo da API:', e, flush=True)
+
+linhas, linhas_falante = [], []
 cache = {}
 for k, (dep, arq, ini, fim, texto, _) in enumerate(sorted(final, key=lambda t: (t[1], t[2]))):
     if arq not in cache:
@@ -141,7 +152,9 @@ for k, (dep, arq, ini, fim, texto, _) in enumerate(sorted(final, key=lambda t: (
     nome = f'pe{k:06d}'
     sf.write(f'{SAIDA}/dataset/wavs/{nome}.wav', p, SR, subtype='PCM_16')
     linhas.append(f'{nome}|{texto.replace("|", " ")}')
+    linhas_falante.append(f'{nome}.wav|{re.sub(r"\W+", "_", dep)}|{sexo.get(dep) or "?"}|{texto.replace("|", " ")}')
 open(f'{SAIDA}/dataset/metadata.csv', 'w', encoding='utf-8').write('\n'.join(linhas) + '\n')
+open(f'{SAIDA}/dataset/metadata_falantes.csv', 'w', encoding='utf-8').write('\n'.join(linhas_falante) + '\n')
 
 for nome in random.sample(linhas, min(10, len(linhas))):
     i = nome.split('|')[0]
@@ -150,7 +163,7 @@ for nome in random.sample(linhas, min(10, len(linhas))):
 np.savez(f'{SAIDA}/centroides.npz', **{re.sub(r'\W+', '_', k): v for k, v in cent.items()})
 horas = {k: round(v / 3600, 2) for k, v in sorted(acum.items(), key=lambda x: -x[1])}
 rel = {'frases': len(linhas), 'horas': round(sum(acum.values()) / 3600, 2), 'falantes': len(acum),
-       'horas_por_falante': horas, 'descartes': descartes,
+       'horas_por_falante': horas, 'descartes': descartes, 'sexo': sexo,
        'maior_fatia': round(max(acum.values()) / sum(acum.values()), 3) if acum else None}
 json.dump(rel, open(f'{SAIDA}/relatorio.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(rel, ensure_ascii=False, indent=1))
