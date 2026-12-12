@@ -11,3 +11,4 @@ Status: aceitas. Estas decisões revisam as ADRs da fundação (0001).
 | 018 | Um implementador (Claude); PRs pequenos sem empilhar; ChatGPT pausado | — |
 | 019 | Voz neural local (Piper) como padrão; eSpeak só como fallback de teste | EI-08 |
 | 020 | VTK continua como motor; a comparação com Three.js e Blender fica para depois do P3 e só se o formato reprovar | 006 |
+| 021 | Shorts desenhados em 2D com cairo (estética de desenho, ~30 ms por quadro, sem GPU); VTK fica para planos 3D pontuais | 020 |
