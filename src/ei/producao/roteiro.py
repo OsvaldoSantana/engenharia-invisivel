@@ -49,6 +49,10 @@ def validar(r):
         falha('número de cenas fora de 2..80')
     if not r['calculos'].get('fontes'):
         falha('cálculo sem fonte')
+    if r.get('trilha', 'animada') not in {'animada', 'sobria'}:
+        falha('trilha desconhecida (use animada ou sobria)')
+    if r.get('sensivel') and r.get('trilha') != 'sobria':
+        falha('caso real com vítimas usa trilha sobria')
     from .cenas import CENAS  # evita import circular
     textos = [r['titulo'], r['descricao']]
     for i, c in enumerate(r['cenas']):

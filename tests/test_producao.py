@@ -83,6 +83,45 @@ class TestRoteiro(unittest.TestCase):
 
 
 @unittest.skipUnless(TEM_DESENHO, 'requirements-producao.txt não instalado')
+class TestCasoRealEI003(unittest.TestCase):
+    """F1 com vítimas: contas do exemplo físico e regras de caso real (sem nome, causa com fonte oficial)."""
+
+    def setUp(self):
+        self.r = json.loads((ROOT / 'roteiros' / 'ei-003-ciclovia-tim-maia.json').read_text(encoding='utf-8'))
+
+    def test_contas_jato_contra_peso_da_placa(self):
+        e = self.r['calculos']['entradas']; res = self.r['calculos']['resultados']
+        p = .5 * e['densidade_agua_mar_kg_m3'] * e['velocidade_jato_exemplo_m_s'] ** 2 / 1000
+        self.assertAlmostEqual(p, res['pressao_jato_kpa'], delta=.1)
+        self.assertAlmostEqual(p / e['g_m_s2'], res['pressao_jato_t_m2'], delta=.05)
+        peso = e['espessura_placa_exemplo_m'] * e['peso_especifico_concreto_kn_m3']
+        self.assertAlmostEqual(peso, res['peso_placa_kn_m2'], delta=.01)
+        self.assertAlmostEqual(peso / e['g_m_s2'], res['peso_placa_t_m2'], delta=.01)
+        self.assertEqual(round(p / peso), res['razao_empuxo_sobre_peso'])
+        # a fala arredonda: 10 m/s = 36 km/h; ~5 t/m²; ~meia tonelada
+        falas = ' '.join(c['fala'] for c in self.r['cenas'])
+        self.assertAlmostEqual(e['velocidade_jato_exemplo_m_s'] * 3.6, 36)
+        for trecho in ('trinta e seis quilômetros por hora', 'cinco toneladas', 'meia tonelada', 'vinte centímetros'):
+            self.assertIn(trecho, falas)
+        self.assertIn('exemplo', falas, 'número ilustrativo tem de ser dito como exemplo')
+
+    def test_regras_de_caso_real(self):
+        self.assertTrue(self.r.get('sensivel'))
+        self.assertEqual(self.r.get('trilha'), 'sobria')
+        falas = ' '.join(c['fala'] for c in self.r['cenas']).lower()
+        self.assertIn('perícia', falas)
+        self.assertIn('justiça', falas)
+        fontes = ' '.join(self.r['calculos']['fontes'])
+        for oficial in ('Crea-RJ', 'TJRJ'):
+            self.assertIn(oficial, fontes)
+
+    def test_caso_sensivel_exige_trilha_sobria(self):
+        from ei.producao.roteiro import RoteiroInvalido, validar
+        r = copy.deepcopy(self.r); r['trilha'] = 'animada'
+        with self.assertRaises(RoteiroInvalido):
+            validar(r)
+
+
 class TestLegendaETempos(unittest.TestCase):
     def test_blocos_ate_tres_palavras_e_quebra_na_pontuacao(self):
         from ei.producao.legenda import blocos
@@ -157,6 +196,16 @@ class TestSomECenas(unittest.TestCase):
         self.assertLessEqual(np.max(np.abs(mix)), .951)
         trecho_voz = mix[int(1.2 * som.SR):int(1.8 * som.SR)]
         self.assertGreater(np.sqrt(np.mean(trecho_voz ** 2)), .3)
+
+    def test_trilha_sobria_sem_clipe_e_mais_calma(self):
+        import numpy as np
+        from ei.producao import som
+        x = som.trilha_sobria(9.3)
+        self.assertEqual(len(x), int(9.3 * som.SR))
+        self.assertTrue(np.all(np.isfinite(x)))
+        self.assertLessEqual(np.max(np.abs(x)), 1.0)
+        mix = som.mixar(5.0, [], [], estilo='sobria')
+        self.assertLessEqual(np.max(np.abs(mix)), .951)
 
     def test_mixagem_com_duracao_quebrada_nao_desalinha(self):
         from ei.producao import som

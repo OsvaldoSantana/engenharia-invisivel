@@ -151,6 +151,20 @@ def trilha(dur, bpm=104, seed=3):
     return _norm(out, 1.0)
 
 
+def trilha_sobria(dur, seed=4):
+    """Pad lento em lá menor (Am–F–C–G), sem percussão, para casos reais com vítimas."""
+    n = int(dur * SR); out = np.zeros(n)
+    acordes = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 261.6, 329.6), (196.0, 246.9, 293.7)]
+    passo = 4.0; i = 0; k = 0
+    t = _t(passo + 1.5)
+    env = np.minimum(1, t / 1.2) * np.minimum(1, np.maximum(0, (passo + 1.5 - t) / 1.5))
+    while i < n:
+        x = sum(np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * f * 2.003 * t) for f in acordes[k % 4]) * env
+        j = min(n, i + len(x)); out[i:j] += x[:j - i]
+        i += int(passo * SR); k += 1
+    return _norm(out, 1.0)
+
+
 def reamostrar(pcm16, sr_in):
     x = np.frombuffer(pcm16, dtype=np.int16).astype(np.float64) / 32768
     if sr_in == SR:
@@ -159,7 +173,7 @@ def reamostrar(pcm16, sr_in):
     return np.interp(np.arange(n) * sr_in / SR, np.arange(len(x)), x)
 
 
-def mixar(dur, voz_blocos, efeitos, trilha_ganho=.11):
+def mixar(dur, voz_blocos, efeitos, trilha_ganho=.11, estilo='animada'):
     """voz_blocos: [(inicio_s, sinal)], efeitos: [(inicio_s, nome)] → sinal float mono."""
     n = int(dur * SR) + SR // 2
     voz = np.zeros(n)
@@ -174,6 +188,7 @@ def mixar(dur, voz_blocos, efeitos, trilha_ganho=.11):
     env = np.convolve(np.abs(voz), np.ones(SR // 10) / (SR // 10), mode='same')
     duck = np.where(env > .01, .45, 1.0)
     duck = np.convolve(duck, np.ones(SR // 8) / (SR // 8), mode='same')
-    mus = np.resize(trilha(n / SR + .01)[:n], n) * trilha_ganho * duck   # mesmo tamanho, sem depender de arredondamento
+    base = trilha_sobria if estilo == 'sobria' else trilha
+    mus = np.resize(base(n / SR + .01)[:n], n) * trilha_ganho * duck   # mesmo tamanho, sem depender de arredondamento
     mix = voz + fx + mus
     return mix / max(1.0, np.max(np.abs(mix)) / .95)

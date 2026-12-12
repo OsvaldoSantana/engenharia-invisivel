@@ -458,10 +458,163 @@ def veredito(ctx, t, dur, v):
     ctx.restore()
 
 
+# ---------------------------------------------------------------- F1: caso real (Ciclovia Tim Maia)
+AGUA_Y, DECK_Y, DECK_E = 1030, 690, 40
+PILARES = (150, 520, 890)
+
+
+def _mar(ctx, t, agitado=1.0):
+    ctx.move_to(0, AGUA_Y)
+    for x in range(0, W + 20, 20):
+        ctx.line_to(x, AGUA_Y + agitado * (14 * math.sin(x / 70 + t * 2.2) + 8 * math.sin(x / 31 - t * 3.1)))
+    ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path()
+    preencher(ctx, '#1B6FB3', lw=8)
+
+
+def _costao(ctx):
+    ctx.move_to(560, H); ctx.line_to(600, 1120); ctx.line_to(700, 1060); ctx.line_to(820, 1000); ctx.line_to(930, 930)
+    ctx.line_to(1010, 860); ctx.line_to(W, 820); ctx.line_to(W, H); ctx.close_path()
+    preencher(ctx, '#6B5B4B', lw=8)
+    for x, y, r in ((700, 1090, 30), (850, 1010, 38), (980, 900, 34)):
+        ctx.arc(x, y, r, 0, 2 * math.pi); preencher(ctx, '#857160', lw=6)
+
+
+def _pilares(ctx, contorno=None):
+    for x in PILARES:
+        ctx.rectangle(x - 30, DECK_Y + DECK_E + 14, 60, H - DECK_Y); preencher(ctx, contorno or '#C9CCD8', lw=8)
+        ctx.rectangle(x - 46, DECK_Y + DECK_E, 92, 16); preencher(ctx, contorno or '#B0B4C4', lw=6)
+
+
+def _tabuleiro(ctx, x0, x1, dy=0.0, ang=0.0, pivo=None, c='#D9DCE6'):
+    ctx.save()
+    if ang:
+        px, py = pivo or (x0, DECK_Y)
+        ctx.translate(px, py + dy); ctx.rotate(ang); ctx.translate(-px, -py)
+    else:
+        ctx.translate(0, dy)
+    ctx.rectangle(x0 + 4, DECK_Y, x1 - x0 - 8, DECK_E); preencher(ctx, c, lw=8)
+    ctx.move_to(x0 + 30, DECK_Y + 10); ctx.line_to(x1 - 30, DECK_Y + 10); preencher(ctx, None, lw=4, stroke=cor('amarelo'))
+    ctx.restore()
+
+
+def _jato(ctx, t, forca=1.0, x0=640, x1=820, topo=None):
+    topo = DECK_Y + DECK_E if topo is None else topo
+    rnd = random.Random(4)
+    for i in range(46):
+        fase = (t * 2.4 + rnd.random()) % 1
+        x = x0 + rnd.random() * (x1 - x0) + 12 * math.sin(t * 5 + i)
+        y = AGUA_Y - (AGUA_Y - topo) * fase * forca
+        r = 14 + 26 * (1 - fase)
+        ctx.arc(x, y, r, 0, 2 * math.pi); set_cor(ctx, cor('branco', .85 * (1 - .5 * fase))); ctx.fill()
+    if forca > .9:
+        for k in range(6):
+            a = math.pi + k * math.pi / 5
+            ctx.arc(x0 + (x1 - x0) / 2 + math.cos(a) * 120, topo + 10 + math.sin(a) * -20, 12, 0, 2 * math.pi)
+            set_cor(ctx, cor('branco', .8)); ctx.fill()
+
+
+def _bike(ctx, x, y):
+    for dx in (-50, 50):
+        ctx.arc(x + dx, y - 38, 36, 0, 2 * math.pi); preencher(ctx, None, lw=8, stroke=cor('branco'))
+    ctx.move_to(x - 50, y - 38); ctx.line_to(x - 8, y - 84); ctx.line_to(x + 50, y - 38); ctx.move_to(x - 8, y - 84); ctx.line_to(x - 20, y - 38)
+    ctx.move_to(x - 8, y - 84); ctx.line_to(x + 34, y - 92)
+    preencher(ctx, None, lw=8, stroke=cor('laranja'))
+
+
+def ciclovia(ctx, t, dur, v):
+    modo = v.get('modo', 'calma')
+    raiox = modo in ('raiox', 'forcas')
+    if raiox:
+        raiox_fundo(ctx, W, H, t)
+    else:
+        fundo(ctx, W, H, '#0E1A2B', '#2A4A73' if modo not in ('queda', 'justica') else '#1A2A40', t=t, bolinhas=False)
+    agit = 1.6 if modo in ('gancho', 'costao', 'jato', 'vira') else 1.0
+    if not raiox:
+        _mar(ctx, t, agit); _costao(ctx)
+    linha = cor('raiox_linha') if raiox else None
+    _pilares(ctx, cor('raiox_linha', .25) if raiox else None)
+    a, b, c_ = PILARES
+    # tabuleiro A sempre no lugar
+    _tabuleiro(ctx, a, b, c=cor('raiox_linha', .25) if raiox else '#D9DCE6')
+    # tabuleiro B conforme o modo
+    if modo in ('gancho', 'vira'):
+        k = clamp((t - (.25 if modo == 'gancho' else .4)) / .9)
+        _jato(ctx, t, 1.0)
+        dy = -260 * math.sin(math.pi * min(k, .5)) + (900 * (k - .5) ** 2 * 4 if k > .5 else 0)
+        _tabuleiro(ctx, b, c_, dy=dy, ang=-1.1 * ease_in_out(k), pivo=(c_, DECK_Y))
+    elif modo in ('queda', 'justica'):
+        for i, (x, y) in enumerate(((650, AGUA_Y + 40), (790, AGUA_Y + 20))):
+            ctx.save(); ctx.translate(x, y); ctx.rotate(.3 - i * .5); ctx.rectangle(-70, -14, 140, 28); preencher(ctx, '#9DA1B0', lw=6); ctx.restore()
+    else:
+        tremor = 4 * math.sin(t * 40) if (modo == 'ancorada' and v.get('jato')) else 0
+        _tabuleiro(ctx, b, c_, dy=tremor, c=cor('raiox_linha', .25) if raiox else '#D9DCE6')
+    if modo == 'calma':
+        _bike(ctx, 330 + (t * 60) % 120, DECK_Y)
+    if modo in ('estrutura',):
+        texto(ctx, 'TABULEIRO', (a + b) / 2, DECK_Y - 60, 60, 'amarelo', contorno=12)
+        texto(ctx, 'PILAR', b + 210, 900, 56, 'branco', contorno=12)
+        seta(ctx, b + 95, 900, b + 40, 900, 'branco', lw=8)
+    if modo == 'apoio':
+        ctx.arc(b, DECK_Y + 30, 150, 0, 2 * math.pi); preencher(ctx, (1, 1, 1, .12), lw=12, stroke=cor('amarelo'))
+        texto(ctx, 'SÓ ENCAIXADA', b, DECK_Y - 170, 84, 'amarelo', contorno=16)
+        for dx in (-10, 10):
+            ctx.move_to(b + dx, DECK_Y + 4); ctx.line_to(b + dx, DECK_Y + DECK_E + 14); preencher(ctx, None, lw=4, stroke=cor('vermelho'))
+    if modo == 'peso':
+        for x in ((a + b) / 2, (b + c_) / 2):
+            seta(ctx, x, DECK_Y - 220, x, DECK_Y - 20, 'verde', lw=16)
+        texto(ctx, 'PESO', CX, DECK_Y - 280, 90, 'verde', contorno=16)
+        texto(ctx, '✓', CX + 260, DECK_Y - 280, 120, 'verde', contorno=14)
+    if modo == 'costao':
+        for i in range(8):
+            fase = (t * 1.3 + i / 8) % 1
+            ctx.arc(820 + 120 * math.cos(i), 1000 - 160 * fase, 20 * (1 - fase) + 6, 0, 2 * math.pi); set_cor(ctx, cor('branco', 1 - fase)); ctx.fill()
+    if modo == 'jato':
+        _jato(ctx, t, min(1.0, .3 + t / 1.2))
+    if modo == 'raiox':
+        _jato(ctx, t, 1.0)
+        seta(ctx, 730, AGUA_Y - 20, 730, DECK_Y + DECK_E + 10, 'vermelho', lw=22)
+        texto(ctx, 'RAIO-X', CX, 300, 130, 'raiox_linha', contorno=16)
+    if modo == 'forcas':
+        _jato(ctx, t, 1.0)
+        cima = v.get('cima', 0); baixo = v.get('baixo', 0)
+        k = ease_out_cubic(t / .7)
+        h_up = 70 * cima * k
+        seta(ctx, 760, DECK_Y + 60 + h_up, 760, DECK_Y + 60, 'vermelho', lw=26)
+        texto(ctx, f"{str(round(cima * k, 1)).replace('.', ',')} t/m²", 760, DECK_Y + 120 + h_up, 76, 'vermelho', contorno=14)
+        texto(ctx, 'EMPURRA PRA CIMA', CX, 360, 64, 'vermelho', contorno=12)
+        if baixo:
+            seta(ctx, 620, DECK_Y - 40 - 70 * baixo * 3, 620, DECK_Y - 10, 'verde', lw=20)
+            texto(ctx, f"{str(baixo).replace('.', ',')} t/m²", 470, DECK_Y - 90, 64, 'verde', contorno=12)
+            texto(ctx, 'PESO DA PLACA', CX, 460, 56, 'verde', contorno=12)
+    if modo == 'projeto':
+        for i, (rot, ok, x) in enumerate((('ONDA NO PILAR', True, 290), ('JATO NA PISTA', False, 790))):
+            kk = ease_out_back(clamp((t - i * .5) / .4))
+            ret_arredondado(ctx, x - 230, 250, 460, 300, 36); preencher(ctx, '#101020', lw=10, stroke=cor('verde' if ok else 'vermelho'))
+            texto(ctx, '✓' if ok else '✗', x, 360, 150 * kk, 'verde' if ok else 'vermelho', contorno=14 * kk)
+            texto(ctx, rot, x, 480, 48, 'branco', contorno=10, largura_max=420)
+            texto(ctx, 'considerado' if ok else 'não considerado', x, 520, 34, 'cinza', contorno=0)
+    if modo == 'justica':
+        ret_arredondado(ctx, 120, 260, W - 240, 320, 36); preencher(ctx, '#101020', lw=10, stroke=cor('amarelo'))
+        texto(ctx, 'CAUSA: ONDA DE BAIXO', CX, 350, 66, 'branco', contorno=12, largura_max=W - 300)
+        texto(ctx, 'PRA CIMA, FORA DO PROJETO', CX, 430, 56, 'branco', contorno=12, largura_max=W - 300)
+        texto(ctx, '2020: 15 CONDENADOS', CX, 510, 56, 'amarelo', contorno=12)
+    if modo == 'ancorada':
+        for x in PILARES:
+            for dx in (-22, 22):
+                ctx.move_to(x + dx, DECK_Y - 14); ctx.line_to(x + dx, DECK_Y + DECK_E + 50); preencher(ctx, None, lw=10, stroke=cor('amarelo'))
+                ctx.arc(x + dx, DECK_Y - 14, 9, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=4)
+        texto(ctx, 'ANCORADA', CX, DECK_Y - 200, 100, 'amarelo', contorno=16)
+        if v.get('jato'):
+            _jato(ctx, t, 1.0)
+            texto(ctx, '✓', CX + 330, DECK_Y - 200, 120, 'verde', contorno=14)
+    if v.get('tela'):
+        _tela(ctx, v, t, y=280, tam=100)
+
+
 CENAS = {
     'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
     'multidao': multidao, 'cubo_predio': cubo_predio, 'raiox_barriga': raiox_barriga, 'raiox_bolhas': raiox_bolhas,
     'chama': cena_chama, 'terra_atmosfera': terra_atmosfera, 'cubo_some': cubo_some, 'dois_bonecos': dois_bonecos,
     'virada': virada, 'vaca_contador': vaca_contador, 'barras': barras, 'vaca_arroto': vaca_arroto, 'placar': placar,
-    'laje_carga': laje_carga, 'balanca_caixa': balanca_caixa, 'medida_base': medida_base, 'veredito': veredito,
+    'laje_carga': laje_carga, 'ciclovia': ciclovia, 'balanca_caixa': balanca_caixa, 'medida_base': medida_base, 'veredito': veredito,
 }
