@@ -1,4 +1,4 @@
-# Estratégia de conteúdo — v1 (12/12/2026)
+# Estratégia de conteúdo — v2 (12/12/2026)
 
 Base: 90 Shorts brasileiros de engenharia e ciência que estouraram nos últimos meses (vidIQ, 12/12/2026). Nenhum é aula. Ciência pela ciência não viraliza; o que viraliza é história, mistério, consequência e espetáculo, com a engenharia como revelação.
 
@@ -13,7 +13,7 @@ Todo vídeo mostra o invisível. O objeto fica transparente e aparece a força c
 | F3 | **Mistério do cotidiano** | degrau de 17 cm 90x, ferro espetado na laje 22x, caminhão de lixo 191x | chuveiro esfria quando dão descarga |
 | F4 | **História com protagonista e reviravolta** | "ponte mais curta de propósito" 57x e 16x | Citicorp: o engenheiro que achou a falha no próprio prédio |
 | F5 | **Montagem passo a passo** | estádio 13,1 mi, ponte 9,6 mi, casa na encosta 8,2 mi; canais pequenos 400–500x | como se constrói uma caixa-d'água de prédio |
-| F6 | **E se... em escala absurda** | cavar até o outro lado 61x, nadar em moedas 36x | e se a caixa-d'água tivesse 100 m de altura |
+| F6 | **E se... em escala absurda** (sobe para co-carro-chefe com F1) | todo mundo de mãos dadas até a Lua 4 mi (34x), bilhões pulando juntos 1,9 mi (29x), pular na Terra 65x, xixi no Grand Canyon 22x, Lua caindo 55x | e se todo mundo peidasse ao mesmo tempo; e se alguém girasse a Terra ao contrário em velocidade absurda |
 
 Decisões do titular (12/12):
 - Casos reais com mortes podem ser contados, com foco na explicação técnica. Regras: nada de imagem ou nome de vítima, culpa só com fonte oficial e, em caso recente, só "o que se sabe até agora".
@@ -26,6 +26,24 @@ Decisões do titular (12/12):
 4. Revelação nos últimos 15%, com **final em loop** que emenda no início.
 5. Duração de **60 a 150 s** (teto do Short: 3 min). Montagem passo a passo pode chegar a 150 s.
 6. Título curto em forma de pergunta ou afirmação surpreendente; sem hashtag no meio.
+
+## Linguagem da narração (v2, observação do titular confirmada nos dados)
+- **Informal, de conversa:** "você", "olha só", "spoiler: dá ruim", gíria leve e humor. Frase de até 12 palavras. Zero tom de aula. Os títulos que estouram falam assim ("Todo mundo riu do seu cano torto 😂").
+- Humor escatológico e absurdo é permitido (xixi no Grand Canyon fez 22x). A conta continua certa: a graça é a resposta real ser mais absurda que a pergunta.
+- A voz Piper é neutra. O roteiro informal precisa de teste de prosódia; se a piada soar morta, testar outras vozes locais antes de considerar voz paga.
+
+## Estética que prende (v2)
+- **Visual de desenho 3D estilizado:** low-poly, cores saturadas e contorno forte. Nada de painel de dados.
+- **Personagem recorrente:** um boneco simples feito em código, que vive as consequências ("você construiu…", "você pulou…"). Personagem segura a retenção e vira marca.
+- **Ritmo:** troca de plano a cada 1,5 a 2 s, câmera sempre em movimento, zoom no ponto da revelação.
+- **Legenda palavra por palavra,** grande, com destaque na palavra falada, no terço central da tela.
+- **Efeitos sonoros sintetizados** (whoosh, impacto, rangido, estouro), sem biblioteca de terceiros.
+- **Raio-x continua como assinatura:** o mundo de desenho fica transparente e mostra a força ou a pressão calculada.
+
+## Fora do canal (bloqueio no QA)
+- Instrução para fazer explosivo, arma, veneno ou "bomba caseira", em qualquer forma: as diretrizes do YouTube derrubam vídeo e canal, e o canal não ensina isso. O tema pode virar o fenômeno e o risco, sem receita (ex.: por que gás de esterco já explodiu fazendas).
+- Desafio perigoso que o público possa imitar.
+- Personagem com direitos autorais desenhado ou no título (Super-Homem, Goku etc.). Usa-se um personagem genérico ("um cara super rápido").
 
 ## Notícia (F1) automatizada
 Um monitor de RSS de notícias (Google Notícias, grátis) busca termos de engenharia ("desabou", "interditado", "cedeu", "rompeu", "apagão"). Uma pauta com fonte vira roteiro em até 48 h. Se ninguém explicou a causa ainda, o vídeo explica o mecanismo físico possível e diz uma vez que a perícia não saiu.
