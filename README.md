@@ -1,6 +1,6 @@
 # Engenharia Invisível — EI-00
 
-**Estado:** fundação local v0.1.0, 07/12/2026. Projeto independente. Não é um produtor de vídeos operacional.
+**Estado (12/12/2026):** gestão assumida pelo Claude. EI-00 a EI-08 integrados (362 testes). Meta atual: primeiro Short publicado sozinho pelo GitHub Actions — ver [plano v0.2](docs/IMPLEMENTATION_PLAN.md), [termo v0.2](docs/PROJECT_CHARTER.md), [auditoria](docs/AUDITORIA_2026-12-12.md) e [regras](CLAUDE.md).
 
 ## Começar
 

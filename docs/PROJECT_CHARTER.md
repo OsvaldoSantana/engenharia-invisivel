@@ -1,23 +1,39 @@
-# Termo de abertura — EI-00
+# Termo de abertura — v0.2
 
-Versão 0.1.0 | 2026-12-07 | Titular: Osvaldo Santana. Status: proposta técnica; autorização desta etapa abrange fundação, não despesas ou publicação.
+Versão 0.2.0 | 12/12/2026 | Titular: Osvaldo Santana | Gerente e implementador: Claude. Substitui a v0.1.0 de 07/12/2026, que está no histórico do Git.
 
 ## Objetivo
+Pôr no ar um canal de Shorts em português sobre engenharia e ciência do cotidiano, com animação procedural em código (VTK), voz neural local e nenhuma imagem gerada por IA. Tudo roda sozinho: pauta, roteiro, render, publicação e métricas. O canal é um experimento econômico. A pergunta é se a animação por código derruba o custo por vídeo a ponto de um canal dark dar margem, já que as imagens são o principal custo da Tronqueira.
 
-Demonstrar que conteúdo original de engenharia e ciência cotidiana pode ser produzido com animação procedural, custo marginal baixo e qualidade editorial mensurável. O objetivo econômico final é contribuição sustentável, não quantidade de vídeos ou promessa de viralização.
+## O que mudou em relação à v0.1 (decisões do titular em 12/12)
+- **Canal real e 100% automatizado.** Criar o canal, publicar e coletar métricas entram no escopo. Nenhum vídeo espera aprovação manual.
+- **Portões humanos saem.** Revisor independente, especialista, painel de espectadores e avaliação cega por pessoas são trocados por QA automático (seção abaixo).
+- **Reuso permitido.** Pode reaproveitar código e infraestrutura da Tronqueira. Contas, chaves, orçamento e dados continuam separados.
+- **Implementação pelo Claude.** O ChatGPT está pausado no repositório.
 
-## Premissas
+## Premissas mantidas
+Sem API de imagem generativa. Afirmação técnica só com fonte vinculada. Ativos próprios. Rastreabilidade por hash. Gasto pago só depois de reservado dentro do teto. Nenhum código gerado por IA é executado em produção: o manifesto de cenas é declarativo e usa lista fechada de ações. Nenhum segredo no Git.
 
-PRE-01 independência de código, dados, contas e orçamento; PRE-02 nenhuma API de imagem generativa; PRE-03 orçamento e reserva antes de operações pagas; PRE-04 autonomia sem sessões conversacionais; PRE-05 toda afirmação técnica relevante deve ser fundamentada e contextualizada; PRE-06 ativos próprios ou licenciados; PRE-07 rastreabilidade ponta a ponta; PRE-08 mudança de estratégia somente mediante evidência; PRE-09 infraestrutura mínima autorizada; PRE-10 receita e custo medidos; PRE-11 não executar código arbitrário gerado por IA; PRE-12 reversibilidade.
+## Parâmetros
+- PT-BR. Shorts verticais 1080×1920 a 30 fps com animação atualizada a 30 Hz. Alvo de 45 a 60 s.
+- YouTube primeiro; outras redes depois do portão P2.
+- Ritmo inicial de 1 Short por dia. Sobe para 2 quando houver estoque de 14 dias.
+- Custo marginal alvo abaixo de R$ 0,50 por Short. O único custo variável previsto é o roteiro por API: render e voz rodam de graça.
+- O teto mensal fica em `config/policy.json`. Enquanto não houver aprovação, vale R$ 0.
 
-## Parâmetros de projeto (propostos, não medidos)
+## QA automático (substitui os portões humanos)
+Todo vídeo precisa passar por todos os itens antes de publicar. Um item reprovado bloqueia a publicação e manda o vídeo para nova geração, nunca para uma pessoa.
+1. Cada afirmação técnica do roteiro tem fonte vinculada no knowledge pack. Fórmulas são recalculadas pelo código e os limites declarados aparecem.
+2. O roteiro não traz instrução de execução perigosa (eletricidade, carga suspensa, pressão, gás). Há lista de bloqueio e os modelos físicos usados são verificados.
+3. Originalidade: o vídeo não repete pauta, gancho nem descoberta de outro já publicado (deduplicação do EI-02.4).
+4. Mídia: duração entre 45 e 60 s, 30 fps reais, áudio entre −18 e −14 LUFS com pico até −1,5 dBTP, legenda sincronizada e nenhum quadro preto ou congelado acima de 1 s.
+5. Segunda leitura por um modelo diferente do que escreveu o roteiro, só para checar fatos contra as fontes. É um parecer: não decide sozinho, mas uma reprovação bloqueia.
 
-PT-BR; Shorts 45–90 s; vertical 1080×1920 a 30 fps; YouTube primeiro, demais redes após homologação; 3 PoCs completos; piloto de 30 episódios; meta futura de 2 originais/dia; estoque de 30 pautas aprovadas e sete dias de mídia; custo marginal alvo R$1,50; render alvo 20 min por vídeo. O orçamento de R$50 discutido é sugestão, não autorização. Política efetiva de EI-00: teto 0 centavos e todas as operações externas desativadas. Não herdar o orçamento da Tronqueira.
+## Portões
+- **P1 — primeiro Short publicado sozinho.** O Actions gera, passa no QA e publica sem intervenção.
+- **P2 — 14 dias de operação contínua.** Sem falha manual, custo por Short medido e estoque de 14 dias.
+- **P3 — tração, 28 dias depois do P2.** Algum Short com 5.000 views, ou 100 inscritos. Se não passar, formato, temas e ritmo são revistos com o titular.
+- **P4 — escala.** Ritmo de 2 por dia e outras redes, com custo e receita conciliados.
 
-## Fora do escopo
-
-Criação de canais, contratos, anúncios, contas em provedores, contratação de infraestrutura, publicação, uso do notebook corporativo sem permissão, coleta de dados externos, treinamento de modelos e industrialização. Nenhuma promessa de viralização.
-
-## Critérios de avanço
-
-G0: repositório privado remoto confirmado, contratos e testes verdes, decisões e pendências registradas. G1: núcleo recuperável com controles financeiros reais. G2: roteiro e render comparados experimentalmente. G3: três episódios completos, qualidade e custos medidos. G4: autorizações, coleta e publicação reconciliadas. G5: coorte exploratória consolidada; teste confirmatório planejado. G6: receita/custo e operação observada por 14 dias; decisão do titular sobre escala.
+## Fora do escopo por enquanto
+Anúncios pagos, infraestrutura paga, uso do notebook da Volga para render (o render roda no Actions), treinamento de modelos e outras redes antes do P2.

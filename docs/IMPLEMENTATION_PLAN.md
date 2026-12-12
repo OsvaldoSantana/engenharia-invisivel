@@ -1,26 +1,25 @@
-# Planejamento — EAP, precedências, portões
+# Plano — v0.2 (marcos até o canal no ar)
 
-Esforço preliminar em pessoa-dia (PD, 6 h de trabalho efetivo), sem compromisso de calendário; revisar após EI-01 e benchmark. Dependências externas não inclusas no esforço. Pacotes podem ser paralelos apenas quando contratos e capacidade permitirem. Não confundir esforço de desenvolvimento com janela de observação de 30 dias.
+Versão 0.2.0 | 12/12/2026. Substitui a EAP EI-00 a EI-17 da v0.1. Dos pacotes antigos ficam EI-00 a EI-08 (fundação, radar, conhecimento, narrativa, render, ativos, compilador e audiovisual), integrados na main. Os pacotes EI-09 a EI-17 foram cancelados e entram nos marcos abaixo. Cada marco é um PR pequeno contra a main. As datas são hipóteses que dependem da cota semanal do Claude.
 
-| ID | Predecessor | Entrega | PD hipótese | Aceite |
-|---|---|---|---:|---|
-| EI-00 | — | fundação, contratos, Git | 1–2 | G0; remoto privado pendente |
-| EI-01 | EI-00 | SQLite, fila, estados, livro-caixa | 3–5 | crash/retry/reserva/restore/sem duplicidade |
-| EI-02 | EI-01 | radar e taxonomia | 3–5 | prospecção rastreável, duplicatas bloqueadas |
-| EI-03 | EI-02 | claims e fontes | 2–4 | alegação sem fonte rejeitada |
-| EI-04 | EI-03 | competição de roteiros | 4–7 | 10 temas × 3 abordagens, avaliação cega |
-| EI-05 | EI-00 | benchmark | 3–5 | 3 cenas × 3 repetições por motor elegível |
-| EI-06 | EI-05 | ativos hidráulicos/mecânicos | 4–8 | licença, geometria e operações testadas |
-| EI-07 | EI-04, EI-06 | compilador | 3–5 | manifesto sem código arbitrário |
-| EI-08 | EI-07 | áudio, composição | 3–5 | mídia FFprobe e sincronismo |
-| EI-09 | EI-08 | QA integrado | 2–4 | portões obrigatórios e regressões |
-| EI-10 | EI-01 | Data Hub/coletores | 3–6 | permissões, janelas, cobertura, testes |
-| EI-11 | EI-04, EI-10 | motor experimental | 3–5 | semente, protocolo, tratamento de ausências |
-| EI-12 | EI-09, EI-11 | três PoCs | 3–6 | G3: vídeos completos e custos medidos |
-| EI-13 | EI-12 | publicação | 2–4 | G4: autorização e recibo reconciliado |
-| EI-14 | EI-13 | piloto 30 episódios | a dimensionar | G5: D30 consolidado, sem conclusão indevida |
-| EI-15 | EI-14 | aprendizagem | a dimensionar | decisão/rollback e evidência |
-| EI-16 | EI-14 | teste comercial | a dimensionar | receitas e despesas conciliadas |
-| EI-17 | EI-15, EI-16 | escala | a dimensionar | G6: 14 dias observados, aceite do titular |
+| Marco | Entrega | Aceite | Depende de |
+|---|---|---|---|
+| M0 | Gestão: auditoria, termo v0.2, este plano, regras do repositório | PR mesclado, branches antigas apagadas | — |
+| M1 | Voz neural local: Piper pt_BR (faber medium) no lugar do eSpeak, sintetizada por frase com tempos medidos no PCM | 3 pautas re-geradas, gate de áudio do termo aprovado, licença do modelo registrada | M0 |
+| M2 | Animação a 30 Hz reais (sem o hold 3x), legenda queimada no estilo Shorts, corte de 45 a 60 s, gancho nos 2 primeiros segundos | 3 vídeos aprovados no QA de mídia; quadros-chave conferidos pelo Claude | M1 |
+| M3 | Render no GitHub Actions: workflow que instala VTK, Piper e FFmpeg, gera o vídeo e guarda o artefato | 1 execução verde no Actions, minutos por Short medidos | M2 |
+| M4 | Publicação automática no YouTube pela API, com reuso da Tronqueira: agenda, idempotência no store do EI-01 e recibo conciliado | **P1**: primeiro Short publicado sem intervenção | M3 + canal e credenciais criados pelo titular |
+| M5 | Pauta e roteiro automáticos: radar → claims → roteiro por API dentro do teto, mais o QA automático completo do termo | estoque de 14 dias gerado sozinho; custo por Short medido | M4 + teto aprovado |
+| M6 | Métricas: coleta D+1, D+7 e D+28 pela API do YouTube; relatório semanal; regras de ajuste de tema e gancho | **P2**: 14 dias contínuos | M5 |
 
-Sequência de risco: primeiro fatia vertical de um tema com fixtures, depois geração real sob orçamento autorizado; benchmark em paralelo quando hardware permitido. Antes de ampliar acervo a 300 pautas, verificar taxa de aprovação e custo de pesquisa com lote pequeno. M0–M6 são capacidades, não progresso percentual. Critérios de aceite são normativos, estimativas revisáveis. Não contratar, publicar ou coletar dados antes de aprovar respectivas políticas.
+## Ações do titular (cada uma terá passo a passo clique a clique quando chegar a hora)
+1. Revogar a chave da Anthropic que apareceu no terminal ou no chat (PR #15). Urgente, independente dos marcos.
+2. Apagar as branches mescladas (comandos no PR do M0).
+3. Antes do M4: criar o canal no YouTube e o projeto OAuth no Google Cloud. Os segredos ficam no GitHub Secrets.
+4. Antes do M5: aprovar o teto mensal e criar uma chave da Anthropic separada para o EI.
+
+## Riscos que mudam o plano
+- **Minutos do Actions.** Repositório privado divide a franquia gratuita da conta com a Tronqueira. Medir no M3. Se faltar, avaliar tornar este repositório público, já que ele não guarda segredo.
+- **Qualidade da voz.** Se o Piper soar artificial demais, testar outro modelo local antes de considerar voz paga.
+- **Formato.** O VTK pode parecer "técnico demais" para Shorts. O P3 mede isso; antes dele, não trocar de motor.
+- **Conteúdo inautêntico (YPP).** Cada Short tem pauta e descoberta própria (deduplicação) e visual gerado a partir do modelo físico da pauta, não de modelo de slide.
