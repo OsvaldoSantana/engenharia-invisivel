@@ -1,0 +1,52 @@
+name: Kaggle — publicar falas coletadas como dataset privado
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID da execução da coleta (coleta-voz.yml) que tem o artefato"
+        required: true
+      artefato:
+        description: "Nome do artefato (ex.: voz-1)"
+        required: true
+      slug:
+        description: "Nome do dataset no Kaggle"
+        required: true
+        default: ei-voz-pe-camara
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artefato }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: dados
+      - name: Publicar no Kaggle (privado)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -e
+          pip install -q "kaggle>=1.8" six
+          python - <<'PY'
+          import json, os
+          json.dump({"title": os.environ["SLUG"], "id": "osvaldosantana/" + os.environ["SLUG"],
+                     "licenses": [{"name": "CC-BY-4.0"}],
+                     "description": "Trechos de discursos do Plenário — Arquivo da Câmara dos Deputados. Uso: treino de sotaque, misturando falantes."},
+                    open("dados/dataset-metadata.json", "w"), ensure_ascii=False)
+          PY
+          ls dados | head -3; ls dados | wc -l
+          if kaggle datasets status "osvaldosantana/$SLUG" >/dev/null 2>&1; then
+            kaggle datasets version -p dados -m "atualização" -r skip -q
+          else
+            kaggle datasets create -p dados -r skip -q
+          fi
+          echo "dataset publicado (privado)"

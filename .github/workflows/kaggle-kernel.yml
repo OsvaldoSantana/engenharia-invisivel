@@ -1,0 +1,48 @@
+name: Kaggle — rodar caderno e trazer o relatório
+
+on:
+  workflow_dispatch:
+    inputs:
+      pasta:
+        description: "Pasta do caderno no repositório (ex.: kaggle/preparo-voz)"
+        required: true
+      padrao:
+        description: "Arquivos de saída a trazer (regex)"
+        required: true
+        default: '^(relatorio\.json|amostras/.*)$'
+
+permissions:
+  contents: read
+
+jobs:
+  rodar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar e esperar terminar
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PASTA: ${{ inputs.pasta }}
+          PADRAO: ${{ inputs.padrao }}
+        run: |
+          set -e
+          pip install -q "kaggle>=1.8" six
+          ID=$(python -c "import json,os;print(json.load(open(os.environ['PASTA']+'/kernel-metadata.json'))['id'])")
+          kaggle kernels push -p "$PASTA" --accelerator NvidiaTeslaT4
+          for i in $(seq 1 330); do
+            sleep 60
+            S=$(kaggle kernels status "$ID" 2>&1 | tail -1); echo "$(date +%H:%M) $S"
+            case "$S" in *COMPLETE*|*complete*) break;; *ERROR*|*error*|*CANCEL*|*cancel*) break;; esac
+          done
+          mkdir -p saida
+          kaggle kernels output "$ID" -p saida --file-pattern "$PADRAO" -q || true
+          kaggle kernels output "$ID" -p saida --file-pattern '\.log$' -q || true
+          ls -R saida | head -40
+          case "$S" in *COMPLETE*|*complete*) ;; *) echo "::error::caderno terminou com: $S"; exit 1;; esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kaggle-saida-${{ github.run_number }}
+          path: saida
+          retention-days: 30
