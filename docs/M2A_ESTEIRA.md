@@ -27,3 +27,13 @@ A estética que a estratégia pede (desenho saturado, personagem, corte a cada 2
 - Regras de caso real aplicadas por validação: `sensivel: true` exige `trilha: "sobria"`. Nenhum nome ou imagem de vítima. A causa é atribuída à perícia e à Justiça, e o número ilustrativo é dito "numa conta de exemplo".
 - Nova cena `ciclovia` com 13 modos (calma, queda, estrutura, apoio, peso, costao, jato, raiox, forcas, vira, projeto, justica, ancorada) e nova trilha `trilha_sobria` (pad lento, sem percussão).
 - Resultado local: 82,8 s, −15,5 LUFS, pico −1,3 dBTP, QA aprovado.
+
+## Fotos reais em casos reais (12/12/2026)
+
+Pedido do Osvaldo: num caso real, a foto faz a pessoa lembrar do caso pelo noticiário.
+
+- **Fonte única: Wikimedia Commons.** A licença precisa ser domínio público, CC0 ou CC BY. Ficam de fora CC BY-SA (a mesma licença se estenderia ao vídeo), NC (o canal é comercial), ND (a foto é recortada e animada) e foto de jornal sem licença. As fotos da Agência Brasil anteriores a 23/02/2017 estão no Commons como CC BY.
+- **A licença é conferida duas vezes:** na sondagem (`fotos.yml`) e de novo no render (`scripts/fotos_commons.py roteiro`). Se a licença mudar ou sumir, o render falha.
+- **Crédito obrigatório:** aparece na tela durante a foto e vai para `creditos.txt`, que alimenta a descrição na publicação (M4). Sem crédito, a montagem falha e o QA reprova (`fotos_com_credito`).
+- **Sem vítima, sem corpo, sem resgate de pessoa e sem rosto identificável em primeiro plano.** O recorte (`centro`, `altura`) é escolhido para tirar pessoas do quadro.
+- **O gancho nunca é foto:** a abertura continua sendo animação própria, que é a assinatura do canal. A foto entra depois, para situar o espectador, e faz a ponte para o desenho.

@@ -60,7 +60,9 @@ jobs:
         run: |
           set -e
           for r in $LISTA; do
-            python -W ignore -m ei.producao.montagem "$r" --saida saida
+            id=$(basename "$r" .json)
+            python scripts/fotos_commons.py roteiro "$r" --saida "fotos/$id"
+            python -W ignore -m ei.producao.montagem "$r" --saida saida --fotos "fotos/$id"
           done
       - name: Guardar vídeo e relatório
         if: always() && steps.alvo.outputs.lista != ''

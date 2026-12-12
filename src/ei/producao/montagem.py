@@ -53,7 +53,32 @@ def escrever_wav(caminho, x, sr):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
 
 
-def render(roteiro, saida, rascunho=False, voz=None):
+def preparar_fotos(roteiro, fotos_dir):
+    """Liga cada cena de foto ao PNG local e ao crédito. Sem foto ou sem crédito, falha: nada vai ao ar sem direito."""
+    cenas_foto = [c for c in roteiro['cenas'] if c['visual'].get('tipo') == 'foto']
+    if not cenas_foto:
+        return []
+    if not fotos_dir:
+        raise RuntimeError('roteiro com foto real: rode scripts/fotos_commons.py roteiro e passe --fotos')
+    fotos_dir = Path(fotos_dir)
+    cred = json.loads((fotos_dir / 'creditos.json').read_text(encoding='utf-8'))
+    usados = []
+    for c in cenas_foto:
+        v = c['visual']; f = cred.get(v['arquivo'])
+        if not f or not f.get('local') or not f.get('autor'):
+            raise RuntimeError(f"foto sem crédito ou sem arquivo local: {v['arquivo']}")
+        origem = fotos_dir / f['local']
+        png = origem if origem.suffix.lower() == '.png' else origem.with_suffix('.render.png')
+        if not png.exists():
+            subprocess.run([shutil.which('ffmpeg'), '-y', '-v', 'error', '-i', str(origem), str(png)], check=True)
+        v['_png'] = str(png)
+        v['_credito'] = f"Foto: {f['autor']} · {f.get('licenca_nome') or f['licenca']}"
+        if v['_credito'] not in usados:
+            usados.append(v['_credito'])
+    return usados
+
+
+def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     import cairocffi as cairo
     from ..audiovisual import RATE
     from . import legenda, som
@@ -61,6 +86,7 @@ def render(roteiro, saida, rascunho=False, voz=None):
     from .voz import Voz
     saida = Path(saida); saida.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    creditos = preparar_fotos(roteiro, fotos_dir)
     voz = voz or Voz()
     cenas, total = planejar(roteiro, voz)
     # áudio
@@ -104,6 +130,9 @@ def render(roteiro, saida, rascunho=False, voz=None):
     if proc.wait() != 0:
         raise RuntimeError('ffmpeg falhou')
     relatorio = qa(roteiro, cenas, total, mp4)
+    relatorio['creditos_fotos'] = creditos
+    if creditos:
+        (saida / 'creditos.txt').write_text('\n'.join(creditos) + '\n', encoding='utf-8')
     relatorio['segundos_de_render'] = round(time.time() - t0, 1)
     relatorio['rascunho'] = rascunho
     (saida / 'relatorio.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -130,6 +159,8 @@ def qa(roteiro, cenas, total, mp4):
         'sem_congelamento': m['congelamentos'] == 0,
         'gancho_ate_1s': cenas[0]['visual']['tipo'] in ('gancho_terra', 'virada') or bool(cenas[0]['visual'].get('tela')),
         'final_em_loop': cenas[-1]['visual'].get('tipo') == cenas[0]['visual'].get('tipo'),
+        'fotos_com_credito': all(c['visual'].get('_png') and c['visual'].get('_credito')
+                                 for c in cenas if c['visual'].get('tipo') == 'foto'),
     }
     return {'id': roteiro['id'], 'duracao_s': round(total, 2), 'cenas': len(cenas),
             'cenas_com_alinhamento_aproximado': [c['i'] for c in cenas if c['alinhamento_aproximado']],
@@ -139,9 +170,10 @@ def qa(roteiro, cenas, total, mp4):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('roteiro'); p.add_argument('--saida', default='saida'); p.add_argument('--rascunho', action='store_true')
+    p.add_argument('--fotos', help='pasta com creditos.json de scripts/fotos_commons.py roteiro')
     a = p.parse_args()
     r = carregar(a.roteiro)
-    mp4, rel = render(r, Path(a.saida) / r['id'], a.rascunho)
+    mp4, rel = render(r, Path(a.saida) / r['id'], a.rascunho, fotos_dir=a.fotos)
     print(mp4); print(json.dumps(rel, ensure_ascii=False, indent=2))
     raise SystemExit(0 if rel['aprovado'] else 1)
 
