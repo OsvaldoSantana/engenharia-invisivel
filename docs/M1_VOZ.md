@@ -60,3 +60,11 @@ Conclusões:
   3. Ajustar o modelo a partir do faber no Kaggle (GPU).
   4. Converter o timbre para o faber.
   5. Rodar o QA de semelhança com os falantes do treino.
+
+### Atualização (12/12, tarde): fonte oficial sem YouTube
+
+O Osvaldo perguntou se os sites do governo não tinham o arquivo, e têm. O **Arquivo Sonoro da Câmara** (imagem.camara.leg.br/internet/audio) publica o áudio de cada sessão do Plenário com o roteiro de oradores (nome e horário). O botão "Copiar áudio" gera um MP3 de qualquer trecho; na amostra, saiu em 32 kHz mono. O crédito pedido é "Arquivo da Câmara dos Deputados".
+
+- `scripts/voz/arquivo_sonoro.py listar PE`: pega na API os dias em que deputados de PE discursaram, acha as sessões do Plenário nesses dias e recorta cada fala do roteiro, de 45 s a 15 min. Depois equilibra os falantes, com teto de 12% cada. O resultado está em `dados/voz/trechos_pe.json`: **544 trechos, 20 deputados, 24 h**.
+- `scripts/voz/arquivo_sonoro.py baixar`: baixa pelo mesmo recurso público, com pausa entre pedidos, e retoma de onde parou.
+- O caminho pelo YouTube foi descartado: a lista antiga, o script de PowerShell e a sonda saíram. Não é mais preciso usar o PC do titular.
