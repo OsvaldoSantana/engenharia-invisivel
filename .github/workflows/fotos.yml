@@ -1,0 +1,30 @@
+name: Fotos livres (sondagem no Commons)
+
+on:
+  workflow_dispatch:
+    inputs:
+      categoria:
+        description: "Categoria do Wikimedia Commons, por exemplo Category:Ciclovia Tim Maia"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sondar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sondar categoria
+        env:
+          CATEGORIA: ${{ inputs.categoria }}
+        run: python scripts/fotos_commons.py sondar "$CATEGORIA" --saida saida/fotos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fotos-sondagem
+          path: saida/fotos
+          retention-days: 7
