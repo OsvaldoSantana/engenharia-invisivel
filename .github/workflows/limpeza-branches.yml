@@ -1,0 +1,48 @@
+name: Limpeza de branches mescladas
+# Aprovado pelo titular em 12/12/2026. A cada push na main, apaga a branch de cada PR
+# mesclado (só se a ponta ainda for o commit que entrou no merge, ou seja, sem commit
+# novo) e as branches listadas em .github/branches-obsoletas.txt.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: limpeza-branches
+  cancel-in-progress: false
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apagar branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          apagar() {
+            if gh api -X DELETE "repos/$REPO/git/refs/heads/$1" >/dev/null 2>&1; then
+              echo "apagada: $1"
+            else
+              echo "não apagada (já não existe ou sem permissão): $1"
+            fi
+          }
+          gh api --paginate "repos/$REPO/pulls?state=closed&per_page=100" \
+            --jq ".[] | select(.merged_at != null and .head.repo.full_name == \"$REPO\") | [.head.ref, .head.sha] | @tsv" |
+          while IFS=$'\t' read -r ref sha; do
+            [ "$ref" = "main" ] && continue
+            atual=$(gh api "repos/$REPO/git/ref/heads/$ref" --jq .object.sha 2>/dev/null || true)
+            if [ -n "$atual" ] && [ "$atual" = "$sha" ]; then apagar "$ref"; fi
+          done
+          if [ -f .github/branches-obsoletas.txt ]; then
+            grep -v '^\s*#' .github/branches-obsoletas.txt | sed '/^\s*$/d' | while read -r ref; do
+              [ "$ref" = "main" ] && continue
+              apagar "$ref"
+            done
+          fi
