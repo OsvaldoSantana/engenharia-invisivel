@@ -1,0 +1,26 @@
+name: Teste de conexão com o Kaggle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Conferir a chave (sem imprimir a chave)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::segredo KAGGLE_API_TOKEN ausente"; exit 1; fi
+          case "$KAGGLE_API_TOKEN" in KGAT_*) echo "formato da chave: ok";; *) echo "::warning::a chave não começa com KGAT_";; esac
+          pip install -q "kaggle>=1.8" "kagglehub>=0.4.1"
+          python -c "import kagglehub; print('usuario_kaggle=' + str(kagglehub.whoami()))" || true
+          kaggle kernels list --mine --page-size 1 && echo "autenticacao: ok"
