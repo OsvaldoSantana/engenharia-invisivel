@@ -12,11 +12,19 @@ Versão 0.2.0 | 12/12/2026. Substitui a EAP EI-00 a EI-17 da v0.1. Dos pacotes a
 | M5 | Pauta e roteiro automáticos: radar → claims → roteiro por API dentro do teto, mais o QA automático completo do termo | estoque de 14 dias gerado sozinho; custo por Short medido | M4 + teto aprovado |
 | M6 | Métricas: coleta D+1, D+7 e D+28 pela API do YouTube; relatório semanal; regras de ajuste de tema e gancho | **P2**: 14 dias contínuos | M5 |
 
-## Ações do titular (cada uma terá passo a passo clique a clique quando chegar a hora)
-1. Revogar a chave da Anthropic que apareceu no terminal ou no chat (PR #15). Urgente, independente dos marcos.
-2. Apagar as branches mescladas (comandos no PR do M0).
-3. Antes do M4: criar o canal no YouTube e o projeto OAuth no Google Cloud. Os segredos ficam no GitHub Secrets.
-4. Antes do M5: aprovar o teto mensal e criar uma chave da Anthropic separada para o EI.
+## Dependências do titular e contornos (12/12)
+| Dependência | Contorno | Parte que resta ao titular |
+|---|---|---|
+| Revogar a chave exposta (PR #15) | Nenhum da parte do Claude: sem acesso ao Console nem a navegador nesta sessão. A chave foi rejeitada pelo piloto antes de chegar à rede e não será usada no EI | Apagar a chave no Console (30 s) |
+| Apagar branches mescladas | Workflow de limpeza bloqueado pelo modo automático (contornaria a restrição do proxy); depende de aprovação | Aprovar o workflow, ou ligar "Automatically delete head branches" uma vez |
+| Canal + OAuth do YouTube (M4) | Reusar o projeto do Google Cloud da Tronqueira (API já ativa) e autorizar por código no celular (google.com/device); se o escopo não for aceito nesse fluxo, um link de consentimento único | Criar o canal e autorizar uma vez, ~3 min no celular |
+| Teto + chave Anthropic (M5) | Estoque de roteiros escrito pelo Claude nas sessões, sem API e sem custo; a API entra só quando o estoque baixar de 14 dias. GitHub Models não serve: foi descontinuado em jul/2026 | Nenhuma até o estoque acabar |
+
+## Ajuste depois do M1
+O caminho crítico é o **roteiro**, não a voz. Os 9 roteiros do EI-04 são acadêmicos e cheios de ressalvas, e isso derruba a retenção num Short. A cadeia EI-03→EI-08 está travada por hashes de evidência histórica, então trocar o texto quebra a verificação. Por isso o M2 passa a ser:
+- **M2a**: um caminho de produção leve (`ei.producao`), que recebe roteiro + cenas declarativas e reaproveita os ativos, a cinemática, o Stage VTK, a voz Piper e a mixagem, sem depender dos artefatos congelados;
+- **M2b**: 3 roteiros no formato Short (gancho em 2 s, uma ideia, as mesmas fórmulas e fontes);
+- **M2c**: layout de Short (visual grande, sem faixas de rascunho, legenda queimada) a 30 Hz reais.
 
 ## Riscos que mudam o plano
 - **Minutos do Actions.** Repositório privado divide a franquia gratuita da conta com a Tronqueira. Medir no M3. Se faltar, avaliar tornar este repositório público, já que ele não guarda segredo.
