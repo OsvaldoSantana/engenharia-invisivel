@@ -24,7 +24,7 @@ Sem API de imagem generativa. Afirmação técnica só com fonte vinculada. Ativ
 ## QA automático (substitui os portões humanos)
 Todo vídeo precisa passar por todos os itens antes de publicar. Um item reprovado bloqueia a publicação e manda o vídeo para nova geração, nunca para uma pessoa.
 1. Cada afirmação técnica do roteiro tem fonte vinculada no knowledge pack. Fórmulas são recalculadas pelo código e os limites declarados aparecem.
-2. O roteiro não traz instrução de execução perigosa (eletricidade, carga suspensa, pressão, gás). Há lista de bloqueio e os modelos físicos usados são verificados.
+2. O roteiro não traz instrução de execução perigosa (eletricidade, carga suspensa, pressão, gás), nem receita de explosivo, arma ou veneno, nem desafio imitável, nem personagem com direitos autorais (lista de bloqueio da [estratégia](ESTRATEGIA_CONTEUDO.md)). Os modelos físicos usados são verificados.
 3. Funil de viralidade da [estratégia](ESTRATEGIA_CONTEUDO.md): gancho no 1º segundo, uma pergunta, revelação no final e final em loop.
 4. Originalidade: o vídeo não repete pauta, gancho nem descoberta de outro já publicado (deduplicação do EI-02.4).
 5. Mídia: duração entre 60 e 150 s, 30 fps reais, áudio entre −18 e −14 LUFS com pico até −1,5 dBTP, legenda sincronizada e nenhum quadro preto ou congelado acima de 1 s.
