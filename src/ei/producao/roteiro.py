@@ -73,4 +73,8 @@ def validar(r):
     achados = [b for t in textos for b in bloqueios(t)]
     if achados:
         falha(f'conteúdo bloqueado pela estratégia: {sorted(set(achados))}')
+    from .girias import checar
+    problemas = checar(r)
+    if problemas:
+        falha('gíria fora de contexto: ' + ' | '.join(problemas))
     return r
