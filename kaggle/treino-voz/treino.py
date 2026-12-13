@@ -1,6 +1,6 @@
 """Kaggle (GPU): ajusta a voz do canal (Piper faber medium) ao sotaque pernambucano.
 
-Base: saída do caderno ei-voz-pe-preparo (frases com falante e sexo).
+Base: dataset privado ei-voz-pe-base, gerado pelo workflow preparo-voz-cpu.yml (frases com falante e sexo).
 Escolha: só vozes masculinas (o canal é narrado por voz masculina), frases de 2 a 8 s,
 ~3 h equilibradas entre falantes (ninguém passa de 12%), para caber em sessões do Kaggle.
 Treino: piper1-gpl com --model.warmstart_ckpt no checkpoint oficial do faber (dataset CC0).
@@ -35,7 +35,13 @@ def sh(cmd, **kw):
 
 
 # 1) dados: só masculinos, 2-8 s, ~3 h equilibradas
-base = glob.glob('/kaggle/input/**/metadata_falantes.csv', recursive=True)[0]
+achados = glob.glob('/kaggle/input/**/metadata_falantes.csv', recursive=True)
+if not achados:  # a base vem como base.tar; o Kaggle às vezes desempacota, às vezes não
+    for t in glob.glob('/kaggle/input/**/*.tar', recursive=True):
+        os.makedirs(f'{TMP}/base', exist_ok=True)
+        subprocess.run(['tar', '-xf', t, '-C', f'{TMP}/base'], check=True)
+    achados = glob.glob(f'{TMP}/base/**/metadata_falantes.csv', recursive=True)
+base = achados[0]
 wavdir = os.path.join(os.path.dirname(base), 'wavs')
 linhas = [l.rstrip('\n').split('|', 3) for l in open(base, encoding='utf-8') if l.strip()]
 import soundfile as sf  # noqa: E402
