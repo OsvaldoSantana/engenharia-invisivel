@@ -45,12 +45,18 @@ os.makedirs(f'{SAIDA}/amostras', exist_ok=True)
 
 lista = glob.glob('/kaggle/input/**/baixados.jsonl', recursive=True)[0]
 pasta = os.path.dirname(lista)
-if not glob.glob(os.path.join(pasta, '*.mp3')) and os.path.exists(os.path.join(pasta, 'voz.tar')):
+# o Kaggle pode desempacotar o voz.tar numa subpasta; acha cada MP3 pelo nome, onde estiver
+tar = os.path.join(pasta, 'voz.tar')
+if os.path.isfile(tar):
     os.makedirs('/kaggle/temp/voz', exist_ok=True)
-    subprocess.run(['tar', '-xf', os.path.join(pasta, 'voz.tar'), '-C', '/kaggle/temp/voz'], check=True)
-    pasta = '/kaggle/temp/voz'
+    subprocess.run(['tar', '-xf', tar, '-C', '/kaggle/temp/voz'], check=True)
+ONDE = {os.path.basename(p): p for raiz in ('/kaggle/input', '/kaggle/temp/voz')
+        for p in glob.glob(os.path.join(raiz, '**', '*.mp3'), recursive=True)}
+print(len(ONDE), 'mp3 encontrados', flush=True)
 itens = [json.loads(l) for l in open(lista, encoding='utf-8')]
-print(len(itens), 'arquivos em', pasta, flush=True)
+print(len(itens), 'arquivos na lista;', sum(i['arquivo'] in ONDE for i in itens), 'achados', flush=True)
+if not any(i['arquivo'] in ONDE for i in itens):
+    raise SystemExit('nenhum MP3 da lista foi achado em /kaggle/input: ' + str(sorted(glob.glob('/kaggle/input/**', recursive=True))[:30]))
 
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'
 asr = BatchedInferencePipeline(WhisperModel('large-v3', device=dev, compute_type='float16' if dev == 'cuda' else 'int8'))
@@ -81,7 +87,7 @@ def frases(palavras):
 descartes = {'arquivo_com_erro': 0, 'curta_ou_longa': 0, 'confianca': 0, 'ruido': 0, 'poucas_palavras': 0, 'outro_falante': 0}
 trechos = []  # (deputado, arquivo, ini, fim, texto, embedding)
 for n, it in enumerate(itens, 1):
-    cam = os.path.join(pasta, it['arquivo'])
+    cam = ONDE.get(it['arquivo'], os.path.join(pasta, it['arquivo']))
     try:
         onda, sr = carregar(cam, 16000)  # áudio já decodificado: o av novo quebra a leitura do faster-whisper
         segs, _ = asr.transcribe(onda, language='pt', batch_size=16, word_timestamps=True, vad_filter=True)
@@ -146,7 +152,7 @@ linhas, linhas_falante = [], []
 cache = {}
 for k, (dep, arq, ini, fim, texto, _) in enumerate(sorted(final, key=lambda t: (t[1], t[2]))):
     if arq not in cache:
-        cache.clear(); cache[arq] = carregar(os.path.join(pasta, arq), SR)
+        cache.clear(); cache[arq] = carregar(ONDE.get(arq, os.path.join(pasta, arq)), SR)
     onda, sr = cache[arq]
     p = onda[int(max(0, ini - .05) * sr):int((fim + .12) * sr)]
     p = p / (np.abs(p).max() + 1e-9) * .89
