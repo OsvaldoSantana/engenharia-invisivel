@@ -6,8 +6,8 @@ Saída em /kaggle/working:
   relatorio.json (horas por falante e motivos de descarte), amostras/ (10 trechos para ouvir),
   centroides.npz (assinatura de voz média de cada falante; fica só no Kaggle, para o QA de semelhança).
 
-Etapas: reconhecimento de fala com marcação por palavra (faster-whisper large-v3), corte em frases
-de 2 a 12 s, filtros (confiança das palavras, aplauso/campainha, fala curta demais) e filtro de
+Etapas: reconhecimento de fala com marcação por palavra (Whisper large-v3 turbo, transformers), corte em frases
+de 2 a 12 s, filtros (fala rápida/lenta demais ou repetida, aplauso/campainha, fala curta demais) e filtro de
 falante (só fica o trecho cuja voz bate com a média do deputado; tira o presidente da sessão
 anunciando o orador). Teto de fala por falante igual ao da coleta (12%).
 """
@@ -19,24 +19,18 @@ import re
 import subprocess
 import sys
 
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper==1.1.1', 'speechbrain==1.0.3', 'huggingface_hub<1.0', 'requests'], check=True)
 
 import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
 import torch  # noqa: E402
-import torchaudio  # noqa: E402
+from transformers import AutoFeatureExtractor, WavLMForXVector, pipeline  # noqa: E402
 
-# torchaudio novo (Kaggle) tirou list_audio_backends e o load; o speechbrain 1.0 ainda chama o primeiro.
-# O áudio aqui é lido pelo ffmpeg, então basta responder algo plausível.
-if not hasattr(torchaudio, 'list_audio_backends'):
-    torchaudio.list_audio_backends = lambda: ['ffmpeg']
-from faster_whisper import BatchedInferencePipeline, WhisperModel  # noqa: E402
-from speechbrain.inference.speaker import EncoderClassifier  # noqa: E402
-
+# Só PyTorch: o CUDA do Kaggle é 13, e o faster-whisper (ctranslate2) pede libcublas 12.
+MODELO_ASR = 'openai/whisper-large-v3-turbo'
+MODELO_FALANTE = 'microsoft/wavlm-base-plus-sv'
 SR = 22050
 MIN_S, MAX_S = 2.0, 12.0
-PROB_MIN = 0.75
-COS_MIN = 0.50
+COS_MIN = 0.90  # WavLM-SV: mesmo falante 0,95–1,00; outro falante 0,43–0,93 no ensaio local
 TETO = 0.12
 RUIDO = re.compile(r'aplaus|palmas|campainha|\[|\(|♪|música', re.I)
 SAIDA = '/kaggle/working'
@@ -59,8 +53,46 @@ if not any(i['arquivo'] in ONDE for i in itens):
     raise SystemExit('nenhum MP3 da lista foi achado em /kaggle/input: ' + str(sorted(glob.glob('/kaggle/input/**', recursive=True))[:30]))
 
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-asr = BatchedInferencePipeline(WhisperModel('large-v3', device=dev, compute_type='float16' if dev == 'cuda' else 'int8'))
-spk = EncoderClassifier.from_hparams('speechbrain/spkrec-ecapa-voxceleb', run_opts={'device': dev}, savedir='/tmp/ecapa')
+tipo = torch.float16 if dev == 'cuda' else torch.float32
+asr = pipeline('automatic-speech-recognition', model=MODELO_ASR, dtype=tipo, device=dev)
+fe = AutoFeatureExtractor.from_pretrained(MODELO_FALANTE)
+spk = WavLMForXVector.from_pretrained(MODELO_FALANTE).to(dev).eval()
+
+
+class Palavra:
+    __slots__ = ('word', 'start', 'end')
+
+    def __init__(self, word, start, end):
+        self.word, self.start, self.end = word, start, end
+
+
+def transcrever(onda):
+    out = asr({'raw': onda, 'sampling_rate': 16000}, return_timestamps='word', chunk_length_s=30, batch_size=16,
+              generate_kwargs={'language': 'portuguese', 'task': 'transcribe'})
+    ps = []
+    for c in out.get('chunks', []):
+        a, b = c['timestamp']
+        if a is None:
+            continue
+        ps.append(Palavra(c['text'], float(a), float(b if b is not None else a + .3)))
+    return ps
+
+
+def assinatura(p16):
+    x = fe(p16, sampling_rate=16000, return_tensors='pt').to(dev)
+    with torch.no_grad():
+        e = spk(**x).embeddings.squeeze().float().cpu().numpy()
+    return e / (np.linalg.norm(e) + 1e-9)
+
+
+def alucinacao(texto, dur):
+    """Whisper às vezes repete frases ou inventa texto em ruído: fala rápida/lenta demais ou repetição."""
+    pal = texto.lower().split()
+    if not pal:
+        return True
+    taxa = len(pal) / max(dur, .1)
+    tri = [' '.join(pal[k:k + 3]) for k in range(len(pal) - 2)]
+    return not (1.0 <= taxa <= 5.5) or (len(tri) > 3 and len(set(tri)) < .7 * len(tri))
 
 
 def carregar(caminho, sr=16000):
@@ -89,9 +121,8 @@ trechos = []  # (deputado, arquivo, ini, fim, texto, embedding)
 for n, it in enumerate(itens, 1):
     cam = ONDE.get(it['arquivo'], os.path.join(pasta, it['arquivo']))
     try:
-        onda, sr = carregar(cam, 16000)  # áudio já decodificado: o av novo quebra a leitura do faster-whisper
-        segs, _ = asr.transcribe(onda, language='pt', batch_size=16, word_timestamps=True, vad_filter=True)
-        palavras = [w for s in segs for w in (s.words or [])]
+        onda, sr = carregar(cam, 16000)
+        palavras = transcrever(onda)
     except Exception as e:
         print('falhou', it['arquivo'], e, flush=True)
         descartes['arquivo_com_erro'] = descartes.get('arquivo_com_erro', 0) + 1
@@ -101,17 +132,14 @@ for n, it in enumerate(itens, 1):
         texto = ''.join(w.word for w in grupo).strip()
         if not (MIN_S <= fim - ini <= MAX_S + .5):
             descartes['curta_ou_longa'] += 1; continue
-        if np.mean([w.probability for w in grupo]) < PROB_MIN:
+        if alucinacao(texto, fim - ini):
             descartes['confianca'] += 1; continue
         if RUIDO.search(texto):
             descartes['ruido'] += 1; continue
         if len(grupo) < 4:
             descartes['poucas_palavras'] += 1; continue
         a, b = int(max(0, ini - .05) * sr), int((fim + .12) * sr)
-        p16 = torch.from_numpy(onda[a:b])
-        with torch.no_grad():
-            emb = spk.encode_batch(p16.unsqueeze(0).to(dev)).squeeze().cpu().numpy()
-        trechos.append([it['deputado'], it['arquivo'], ini, fim, texto, emb / (np.linalg.norm(emb) + 1e-9)])
+        trechos.append([it['deputado'], it['arquivo'], ini, fim, texto, assinatura(onda[a:b])])
     if n % 20 == 0:
         print(f'{n}/{len(itens)} arquivos, {len(trechos)} frases', flush=True)
 
