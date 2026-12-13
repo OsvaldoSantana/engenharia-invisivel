@@ -66,15 +66,38 @@ class Palavra:
         self.word, self.start, self.end = word, start, end
 
 
-def transcrever(onda):
-    out = asr({'raw': onda, 'sampling_rate': 16000}, return_timestamps='word', chunk_length_s=30, batch_size=16,
+PARTE_S = 240  # transcreve em partes de 4 min: a marcação por palavra guarda a atenção e estoura a GPU em arquivo longo
+
+
+def _uma_parte(trecho, lote):
+    out = asr({'raw': trecho, 'sampling_rate': 16000}, return_timestamps='word', chunk_length_s=30, batch_size=lote,
               generate_kwargs={'language': 'portuguese', 'task': 'transcribe'})
+    return out.get('chunks', [])
+
+
+def transcrever(onda):
     ps = []
-    for c in out.get('chunks', []):
-        a, b = c['timestamp']
-        if a is None:
+    passo = PARTE_S * 16000
+    for k in range(0, len(onda), passo):
+        trecho = onda[k:k + passo]
+        if len(trecho) < 16000:
             continue
-        ps.append(Palavra(c['text'], float(a), float(b if b is not None else a + .3)))
+        for lote in (8, 2, 1):
+            try:
+                chunks = _uma_parte(trecho, lote)
+                break
+            except torch.cuda.OutOfMemoryError:
+                torch.cuda.empty_cache()
+        else:
+            raise RuntimeError('sem memória na GPU mesmo com lote 1')
+        base = k / 16000
+        for c in chunks:
+            a, b = c['timestamp']
+            if a is None:
+                continue
+            ps.append(Palavra(c['text'], base + float(a), base + float(b if b is not None else a + .3)))
+        if dev == 'cuda':
+            torch.cuda.empty_cache()
     return ps
 
 
@@ -155,15 +178,20 @@ for t in trechos:
     else:
         descartes['outro_falante'] += 1
 
-# teto por falante
+# teto por falante, repetido até valer sobre o total que sobra (o corte reduz o total)
 random.seed(7); random.shuffle(bons)
-total = sum(t[3] - t[2] for t in bons)
-acum, final = {}, []
-for t in bons:
-    d = t[3] - t[2]
-    if acum.get(t[0], 0) + d <= TETO * total:
-        acum[t[0]] = acum.get(t[0], 0) + d
-        final.append(t)
+final = bons
+for _ in range(20):
+    total = sum(t[3] - t[2] for t in final)
+    acum, novo = {}, []
+    for t in final:
+        d = t[3] - t[2]
+        if acum.get(t[0], 0) + d <= TETO * total:
+            acum[t[0]] = acum.get(t[0], 0) + d
+            novo.append(t)
+    if len(novo) == len(final):
+        break
+    final = novo
 
 # sexo de cada deputado (API aberta da Câmara), para o treino poder ficar só com vozes masculinas como a do canal
 import urllib.request  # noqa: E402
