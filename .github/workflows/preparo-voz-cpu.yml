@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper==1.1.1
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper==1.1.1 requests
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.artefato }}
@@ -50,7 +50,6 @@ jobs:
 
   juntar:
     needs: trecho
-    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -61,7 +60,7 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q --index-url https://download.pytorch.org/whl/cpu torch
-          pip install -q transformers soundfile numpy "kaggle>=1.8" six
+          pip install -q transformers soundfile numpy requests "kaggle>=1.8" six
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.artefato }}
