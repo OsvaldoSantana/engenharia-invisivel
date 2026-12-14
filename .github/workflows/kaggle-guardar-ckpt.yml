@@ -1,0 +1,46 @@
+name: Kaggle — guardar o checkpoint do treino num dataset privado
+
+on:
+  workflow_dispatch:
+    inputs:
+      origem:
+        description: "Caderno e versão de onde tirar o last.ckpt (ex.: osvaldosantana/ei-voz-pe-treino/1)"
+        required: true
+      slug:
+        description: "Dataset privado de destino"
+        required: true
+        default: ei-voz-pe-ckpt
+
+permissions:
+  contents: read
+
+jobs:
+  guardar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Baixar last.ckpt e publicar
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          ORIGEM: ${{ inputs.origem }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -e
+          pip install -q "kaggle>=1.8" six
+          mkdir -p baixado envio
+          kaggle kernels output "$ORIGEM" -p baixado --file-pattern 'last\.ckpt$' -q
+          C=$(find baixado -name last.ckpt | head -1)
+          if [ -z "$C" ]; then echo "::error::sem last.ckpt em $ORIGEM"; find baixado | head; exit 1; fi
+          cp "$C" envio/last.ckpt; ls -la envio
+          python - <<'PY'
+          import json, os
+          json.dump({"title": os.environ["SLUG"], "id": "osvaldosantana/" + os.environ["SLUG"],
+                     "licenses": [{"name": "CC0-1.0"}],
+                     "description": "Checkpoint do ajuste da voz do canal (origem: " + os.environ["ORIGEM"] + ")."},
+                    open("envio/dataset-metadata.json", "w"), ensure_ascii=False)
+          PY
+          if kaggle datasets status "osvaldosantana/$SLUG" >/dev/null 2>&1; then
+            kaggle datasets version -p envio -m "checkpoint de $ORIGEM" -q
+          else
+            kaggle datasets create -p envio -q || (sleep 60; kaggle datasets status "osvaldosantana/$SLUG")
+          fi

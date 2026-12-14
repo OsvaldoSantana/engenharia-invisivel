@@ -83,12 +83,22 @@ sh('bash ./build_monotonic_align.sh', cwd=f'{TMP}/piper')
 sh(f'{sys.executable} setup.py build_ext --inplace', cwd=f'{TMP}/piper')
 
 # 3) ponto de partida: retomar sessão anterior (se houver) ou partir do faber
-anterior = sorted(glob.glob('/kaggle/input/**/treino/**/last.ckpt', recursive=True))
+anterior = sorted(glob.glob('/kaggle/input/**/last.ckpt', recursive=True))
 args_ini = []
 if anterior:
     shutil.copy(anterior[-1], f'{TMP}/retomar.ckpt')
     args_ini = ['--ckpt_path', f'{TMP}/retomar.ckpt']
-    print('retomando de', anterior[-1], flush=True)
+    # o Timer do Lightning volta com o tempo já gasto; o limite precisa somar uma sessão nova
+    ck = torch.load(f'{TMP}/retomar.ckpt', map_location='cpu', weights_only=False)
+    gasto = 0.0
+    for k, v in (ck.get('callbacks') or {}).items():
+        if 'Timer' in str(k) and isinstance(v, dict):
+            gasto = float((v.get('time_elapsed') or {}).get('train', 0.0))
+    total = int(gasto + 10.25 * 3600)
+    TEMPO_SESSAO = f'{total // 86400:02d}:{total % 86400 // 3600:02d}:{total % 3600 // 60:02d}:00'
+    print('retomando de', anterior[-1], 'época', ck.get('epoch'), '| tempo já gasto', round(gasto / 3600, 2),
+          'h | novo limite', TEMPO_SESSAO, flush=True)
+    del ck
 else:
     sh(f'curl -sL -o {TMP}/faber.ckpt "{FABER}"')
     args_ini = ['--model.warmstart_ckpt', f'{TMP}/faber.ckpt']
@@ -116,6 +126,8 @@ print('treino terminou com código', r.returncode, flush=True)
 # 4) exportar o último checkpoint e sintetizar frases do canal
 ultimo = sorted(glob.glob(f'{W}/treino/**/last.ckpt', recursive=True), key=os.path.getmtime)
 rel = {'dados': info, 'codigo_treino': r.returncode, 'horas_sessao': round((time.time() - T0) / 3600, 2)}
+if not ultimo:
+    rel['erro'] = 'treino não salvou checkpoint (nenhuma época rodou?)'
 if ultimo:
     sh(f'{sys.executable} -m piper_tts.train.export_onnx --checkpoint "{ultimo[-1]}" '
        f'--output-file {W}/voz/pt_BR-ei_pe-medium.onnx', cwd=f'{TMP}/piper')
@@ -155,7 +167,7 @@ try:
         dep, v = max(((k, float(e @ c)) for k, c in cent.items()), key=lambda kv: kv[1])
         sims[os.path.basename(wav)] = {'mais_parecido': dep, 'cos': round(v, 3)}
     rel['qa_semelhanca'] = {'limite': 0.90, 'por_amostra': sims,
-                            'aprovado': all(v['cos'] < 0.90 for v in sims.values())}
+                            'aprovado': bool(sims) and all(v['cos'] < 0.90 for v in sims.values())}
 except Exception as e:
     rel['qa_semelhanca'] = f'não rodou: {e}'
 json.dump(rel, open(f'{W}/relatorio_treino.json', 'w'), ensure_ascii=False, indent=1)

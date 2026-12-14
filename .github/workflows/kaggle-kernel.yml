@@ -40,6 +40,19 @@ jobs:
           kaggle kernels output "$ID" -p saida --file-pattern '\.log$' -q || true
           ls -R saida | head -40
           case "$S" in *COMPLETE*|*complete*) ;; *) echo "::error::caderno terminou com: $S"; exit 1;; esac
+          # treino: guarda o last.ckpt num dataset privado para a próxima sessão retomar
+          if [ "$PASTA" = "kaggle/treino-voz" ]; then
+            mkdir -p ck envio
+            kaggle kernels output "$ID" -p ck --file-pattern 'last\.ckpt$' -q || true
+            C=$(find ck -name last.ckpt | head -1)
+            if [ -n "$C" ]; then
+              cp "$C" envio/last.ckpt
+              printf '{"title":"ei-voz-pe-ckpt","id":"osvaldosantana/ei-voz-pe-ckpt","licenses":[{"name":"CC0-1.0"}]}' > envio/dataset-metadata.json
+              kaggle datasets version -p envio -m "checkpoint da sessão $(date +%F)" -q && echo "checkpoint guardado"
+            else
+              echo "::warning::a sessão não deixou last.ckpt; o dataset de checkpoint não foi atualizado"
+            fi
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
