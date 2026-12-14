@@ -18,6 +18,8 @@ import subprocess
 import sys
 import time
 
+import torch
+
 T0 = time.time()
 HORAS_ALVO = 3.0
 TETO = 0.12
@@ -128,10 +130,33 @@ if ultimo:
                         '-f', f'{W}/amostras/frase{k}.wav', '--', fr], cwd=f'{TMP}/piper', check=False)
     rel['checkpoint'] = ultimo[-1]
     try:
-        import torch
         ck = torch.load(ultimo[-1], map_location='cpu', weights_only=False)
         rel['epoca'] = ck.get('epoch'); rel['passo'] = ck.get('global_step')
     except Exception as e:
         rel['epoca'] = f'? ({e})'
+# QA de semelhança: a voz gerada não pode soar como nenhum deputado do treino
+try:
+    import numpy as np
+    import soundfile as sf
+    from transformers import AutoFeatureExtractor, WavLMForXVector
+    cz = glob.glob('/kaggle/input/**/centroides.npz', recursive=True) + glob.glob(f'{TMP}/base/**/centroides.npz', recursive=True)
+    cent = dict(np.load(cz[0]))
+    fe = AutoFeatureExtractor.from_pretrained('microsoft/wavlm-base-plus-sv')
+    spk = WavLMForXVector.from_pretrained('microsoft/wavlm-base-plus-sv').eval()
+    sims = {}
+    for wav in sorted(glob.glob(f'{W}/amostras/*.wav')):
+        a, sr = sf.read(wav, dtype='float32')
+        a = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                           capture_output=True, check=True).stdout
+        x = fe(np.frombuffer(a, dtype=np.float32), sampling_rate=16000, return_tensors='pt')
+        with torch.no_grad():
+            e = spk(**x).embeddings.squeeze().numpy()
+        e = e / np.linalg.norm(e)
+        dep, v = max(((k, float(e @ c)) for k, c in cent.items()), key=lambda kv: kv[1])
+        sims[os.path.basename(wav)] = {'mais_parecido': dep, 'cos': round(v, 3)}
+    rel['qa_semelhanca'] = {'limite': 0.90, 'por_amostra': sims,
+                            'aprovado': all(v['cos'] < 0.90 for v in sims.values())}
+except Exception as e:
+    rel['qa_semelhanca'] = f'não rodou: {e}'
 json.dump(rel, open(f'{W}/relatorio_treino.json', 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(rel, ensure_ascii=False, indent=1))
