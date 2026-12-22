@@ -668,8 +668,180 @@ def foto(ctx, t, dur, v):
     _tela(ctx, v, t, y=280, tam=100)
 
 
+# ---------------------------------------------------------------- Duelo: duas peças lado a lado (reutilizável)
+DUELO_X, DUELO_CHAO = (290, 790), 1140
+DUELO_COR = {'quadrado': 'laranja', 'redondo': 'ciano'}
+
+
+def _placas(ctx, pecas, perde=None, y=1215):
+    for x, p in zip(DUELO_X, pecas):
+        texto(ctx, p.upper(), x, y, 62, 'cinza' if p == perde else DUELO_COR[p], contorno=12, largura_max=440)
+
+
+def _pilar(ctx, peca, x, y0, y1, larg, curva=0.0, vidro=False):
+    """Pilar em elevação de y0 (topo) a y1 (base), com barriga lateral `curva` em px. Redondo ganha brilho vertical."""
+    n = 24
+    eixo = [(x + curva * math.sin(math.pi * i / n), y0 + (y1 - y0) * i / n) for i in range(n + 1)]
+    ctx.move_to(eixo[0][0] - larg / 2, y0)
+    for a, b in eixo:
+        ctx.line_to(a - larg / 2, b)
+    for a, b in reversed(eixo):
+        ctx.line_to(a + larg / 2, b)
+    ctx.close_path()
+    preencher(ctx, cor(DUELO_COR[peca], .28 if vidro else 1), lw=9, stroke=cor('raiox_linha') if vidro else CONTORNO)
+    if not vidro:
+        dx, l, c = (-larg * .24, larg * .16, (1, 1, 1, .45)) if peca == 'redondo' else (larg * .34, larg * .3, (0, 0, 0, .18))
+        ctx.move_to(eixo[1][0] + dx, eixo[1][1])
+        for a, b in eixo[2:-1]:
+            ctx.line_to(a + dx, b)
+        set_cor(ctx, c); ctx.set_line_width(l); ctx.stroke()
+
+
+def _secao(ctx, peca, x, y, lado, c=None, lw=10, stroke=CONTORNO):
+    """Corte visto de cima, os dois com a MESMA área: círculo com d = 2·lado/√π."""
+    if peca == 'redondo':
+        ctx.arc(x, y, lado / math.sqrt(math.pi), 0, 2 * math.pi)
+    else:
+        ctx.rectangle(x - lado / 2, y - lado / 2, lado, lado)
+    preencher(ctx, c if c is not None else DUELO_COR[peca], lw=lw, stroke=stroke)
+
+
+def _carga(ctx, x, y, larg, rotulo):
+    ret_arredondado(ctx, x - larg / 2, y - 150, larg, 150, 18); preencher(ctx, '#5A6078', lw=9)
+    texto(ctx, rotulo, x, y - 75, 58, 'branco', contorno=10, largura_max=larg - 24)
+
+
+def duelo(ctx, t, dur, v):
+    """Modos: frente, corte, carga, flamba, aperto, agua, forma, placar, campeao."""
+    m = v.get('modo', 'frente'); pecas = v.get('pecas', ['quadrado', 'redondo']); k = ease_out_cubic(t / .7)
+    if m == 'aperto':
+        raiox_fundo(ctx, W, H, t)
+    elif m == 'agua':
+        fundo(ctx, W, H, '#0B3C6E', '#1669A8', t=t, bolinhas=False)
+    else:
+        fundo(ctx, W, H, 'noite1', 'roxo' if m in ('corte', 'placar') else '#1E5AA8', t=t, bolinhas=m in ('corte', 'placar'))
+    if m in ('frente', 'carga', 'flamba', 'forma', 'campeao'):
+        ctx.rectangle(0, DUELO_CHAO, W, H - DUELO_CHAO); preencher(ctx, '#4A3560', lw=0)
+    if m == 'frente':
+        for i, (x, p) in enumerate(zip(DUELO_X, pecas)):
+            kk = ease_out_back(clamp((t - i * .12) / .4)) if not v.get('final') else 1
+            _pilar(ctx, p, x, DUELO_CHAO - 640 * max(kk, .02), DUELO_CHAO, 170 if p == 'quadrado' else 192)
+        texto(ctx, 'X', CX, 830, 150 * pop(t - .25, .35) if not v.get('final') else 150, 'vermelho', contorno=20)
+        _placas(ctx, pecas)
+    elif m == 'corte':
+        texto(ctx, 'VISTO DE CIMA', CX, 460, 58, 'branco', contorno=12)
+        lado = 330
+        for i, (x, p) in enumerate(zip(DUELO_X, pecas)):
+            _secao(ctx, p, x, 760, lado * ease_out_back(clamp((t - i * .15) / .45)) + 1)
+            if t > .7:
+                meia = lado / 2 if p == 'quadrado' else lado / math.sqrt(math.pi)
+                seta(ctx, x + meia * .2, 1000, x - meia, 1000, 'amarelo', lw=9); seta(ctx, x - meia * .2, 1000, x + meia, 1000, 'amarelo', lw=9)
+                texto(ctx, v.get('medidas', ['30 cm', '34 cm'])[i], x, 1080, 76, 'amarelo', contorno=14)
+        if t > .4:
+            texto(ctx, '=', CX, 760, 170 * pop(t - .4, .3), 'branco', contorno=18)
+        _placas(ctx, pecas)
+    elif m == 'carga':
+        for i, (x, p) in enumerate(zip(DUELO_X, pecas)):
+            topo = 640 + 8 * math.sin(t * 30) * max(0, 1 - t * 1.4)
+            _pilar(ctx, p, x, topo, DUELO_CHAO, 170 if p == 'quadrado' else 192)
+            _carga(ctx, x, topo - (1 - ease_out_cubic(t / .4)) * 380, 400, v.get('rotulos', ['', ''])[i])
+        if v.get('empate') and t > .6:
+            texto(ctx, 'EMPATE', CX, 860, 170 * pop(t - .6, .35), 'amarelo', contorno=26)
+        _placas(ctx, pecas)
+    elif m == 'flamba':
+        for x, p, c in zip(DUELO_X, pecas, v.get('curvas', [52, 60])):
+            _pilar(ctx, p, x, 560, DUELO_CHAO, 84 if p == 'quadrado' else 95, curva=c * 2 * k * (1 + .06 * math.sin(t * 5)))
+            _carga(ctx, x, 560, 300, 'PESO')
+        if v.get('vantagem') and t > .6:
+            texto(ctx, v['vantagem'], DUELO_X[0], 850, 120 * pop(t - .6, .3), 'verde', contorno=20)
+        _placas(ctx, pecas)
+    elif m == 'aperto':
+        texto(ctx, 'CORTE EM RAIO-X', CX, 460, 58, 'raiox_linha', contorno=12)
+        incha = 1 + .05 * k * (1 + .3 * math.sin(t * 6)); lado = 340
+        for x, p in zip(DUELO_X, pecas):
+            if p == 'redondo':
+                r = lado / math.sqrt(math.pi) * incha
+                ctx.arc(x, 780, r, 0, 2 * math.pi); preencher(ctx, cor('verde', .75), lw=16, stroke=cor('raiox_linha'))
+                for j in range(8):
+                    a = j * math.pi / 4 + .2
+                    seta(ctx, x + math.cos(a) * (r + 62), 780 + math.sin(a) * (r + 62), x + math.cos(a) * (r + 6), 780 + math.sin(a) * (r + 6), 'amarelo', lw=10)
+            else:
+                h = lado / 2; b = 46 * k * (1 + .2 * math.sin(t * 6)); pts = [(-h, -h), (h, -h), (h, h), (-h, h)]
+                ctx.move_to(x - h, 780 - h)
+                for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+                    nx, ny = (ax + bx) / 2, (ay + by) / 2; nn = math.hypot(nx, ny); ox, oy = nx / nn * b, ny / nn * b
+                    ctx.curve_to(x + ax * .4 + nx * .6 + ox, 780 + ay * .4 + ny * .6 + oy, x + bx * .4 + nx * .6 + ox, 780 + by * .4 + ny * .6 + oy, x + bx, 780 + by)
+                ctx.close_path(); preencher(ctx, cor('vermelho', .55), lw=16, stroke=cor('raiox_linha'))
+                # miolo que o aço consegue apertar: arcos entre os quatro cantos
+                ctx.move_to(x - h, 780 - h)
+                for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+                    nx, ny = (ax + bx) / 2 * .55, (ay + by) / 2 * .55
+                    ctx.curve_to(x + (ax + nx * 2) / 3, 780 + (ay + ny * 2) / 3, x + (bx + nx * 2) / 3, 780 + (by + ny * 2) / 3, x + bx, 780 + by)
+                ctx.close_path(); preencher(ctx, cor('verde', .85), lw=0)
+                for ax, ay in pts:
+                    seta(ctx, x + ax * 1.38, 780 + ay * 1.38, x + ax * 1.04, 780 + ay * 1.04, 'amarelo', lw=10)
+        _placas(ctx, pecas)
+    elif m == 'agua':
+        texto(ctx, 'RIO VISTO DE CIMA', CX, 440, 58, 'branco', contorno=12)
+        for x, p, f in zip(DUELO_X, pecas, v.get('forcas', [1.0, .5])):
+            r = 105
+            for j in range(-4, 5):
+                ctx.move_to(x + j * 50, 500)
+                for yy in range(510, 1170, 10):
+                    d = (yy - 820) / (150 if p == 'redondo' else 100)
+                    des = (r + 26) * math.exp(-d * d) * max(0, 1 - abs(j) / 5) * (1 if j >= 0 else -1)
+                    if p == 'quadrado' and yy > 820:
+                        des = (r + 26) * max(0, 1 - abs(j) / 5) * (1 if j >= 0 else -1) * max(.25, 1 - (yy - 820) / 500) + 9 * math.sin(yy / 22 - t * 9 + j)
+                    ctx.line_to(x + j * 50 + des, yy)
+                ctx.set_dash([46, 26], -t * 230); preencher(ctx, None, lw=6, stroke=cor('#9ADCFF', .8)); ctx.set_dash([])
+            _secao(ctx, p, x, 820, 180)
+            comp = 230 * f * k
+            if comp > 40:
+                seta(ctx, x, 700 - comp + 10, x, 712, 'vermelho', lw=8 + 22 * f)
+        _placas(ctx, pecas)
+    elif m == 'forma':
+        x = CX; topo = 520
+        if v.get('peca') == 'redondo':
+            _pilar(ctx, 'redondo', x, topo, DUELO_CHAO, 230)
+            for j in range(7):
+                kk = ease_out_back(clamp((t - j * .09) / .3)); xx = x - 150 + j * 50
+                ctx.rectangle(xx - 21, DUELO_CHAO - 560 * kk, 42, 560 * kk + 1); preencher(ctx, '#C98B4E', lw=6)
+            for yy in (640, 840, 1040):
+                ctx.rectangle(x - 185, yy, 370, 26); preencher(ctx, '#B9BED1', lw=6)
+        else:
+            _pilar(ctx, 'quadrado', x, topo, DUELO_CHAO, 200)
+            for lado_ in (-1, 1):
+                d = 330 * (1 - ease_out_cubic(clamp((t - .15) / .5)))
+                ctx.rectangle(x + lado_ * (110 + d) - (44 if lado_ < 0 else 0), topo + 20, 44, DUELO_CHAO - topo - 20); preencher(ctx, '#C98B4E', lw=8)
+            if t > .7:
+                ctx.rectangle(x - 110, topo + 60, 220, DUELO_CHAO - topo - 60); preencher(ctx, '#C98B4E', lw=8)
+        boneco(ctx, 180, DUELO_CHAO, 300, 'feliz' if v.get('peca') != 'redondo' else 'surpreso', 'aponta', t)
+    elif m == 'placar':
+        linhas = v.get('linhas', []); a, b = pecas
+        for x, p in zip((560, 860), pecas):
+            _secao(ctx, p, x, 520, 110)
+        for i, (nome, vence) in enumerate(linhas):
+            y = 680 + i * 130; kk = pop(t - .1 - i * .22, .3)
+            if kk <= 0:
+                continue
+            ret_arredondado(ctx, 60, y - 54, W - 120, 108, 26); preencher(ctx, '#101020', lw=6)
+            texto(ctx, nome, 100, y, 56, 'branco', ancora='esquerda', contorno=8, largura_max=360)
+            for x, p in zip((560, 860), pecas):
+                if vence in (p, 'empate'):
+                    ctx.arc(x, y, 34 * kk, 0, 2 * math.pi); preencher(ctx, 'amarelo' if vence == 'empate' else 'verde', lw=7)
+                else:
+                    ctx.move_to(x - 24, y); ctx.line_to(x + 24, y); preencher(ctx, None, lw=8, stroke=cor('cinza', .6))
+    elif m == 'campeao':
+        p = v['peca']; larg = 210 if p == 'quadrado' else 235
+        _pilar(ctx, p, CX, DUELO_CHAO - 600 * ease_out_back(clamp(t / .4)), DUELO_CHAO, larg)
+        for lado_ in (-1, 1):
+            boneco(ctx, CX + lado_ * 330, DUELO_CHAO, 280, 'feliz', None, t + lado_, cor_corpo='verde' if lado_ > 0 else 'rosa')
+        texto(ctx, v.get('rotulo', ''), CX, 1215, 72, DUELO_COR[p], contorno=14, largura_max=W - 100)
+    _tela(ctx, v, t, y=270, tam=100)
+
+
 CENAS = {
-    'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
+    'duelo': duelo, 'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
     'multidao': multidao, 'cubo_predio': cubo_predio, 'raiox_barriga': raiox_barriga, 'raiox_bolhas': raiox_bolhas,
     'chama': cena_chama, 'terra_atmosfera': terra_atmosfera, 'cubo_some': cubo_some, 'dois_bonecos': dois_bonecos,
     'virada': virada, 'vaca_contador': vaca_contador, 'barras': barras, 'vaca_arroto': vaca_arroto, 'placar': placar,

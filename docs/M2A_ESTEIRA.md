@@ -37,3 +37,7 @@ Pedido do Osvaldo: num caso real, a foto faz a pessoa lembrar do caso pelo notic
 - **Crédito obrigatório:** aparece na tela durante a foto e vai para `creditos.txt`, que alimenta a descrição na publicação (M4). Sem crédito, a montagem falha e o QA reprova (`fotos_com_credito`).
 - **Sem vítima, sem corpo, sem resgate de pessoa e sem rosto identificável em primeiro plano.** O recorte (`centro`, `altura`) é escolhido para tirar pessoas do quadro.
 - **O gancho nunca é foto:** a abertura continua sendo animação própria, que é a assinatura do canal. A foto entra depois, para situar o espectador, e faz a ponte para o desenho.
+
+## EI-004 — duelo (22/12/2026)
+- Cena `duelo`, reutilizável, com 9 modos (frente, corte, carga, flamba, aperto, agua, forma, placar, campeao). Hoje as peças são pilar quadrado e redondo; outro duelo pede só o desenho da peça nova.
+- Os números ditos vêm de conta: 30 cm de lado contra 34 cm de diâmetro com a mesma área, e 4,7% a mais de inércia no quadrado. A correnteza fica sem percentual, porque o coeficiente não foi conferido em fonte.
