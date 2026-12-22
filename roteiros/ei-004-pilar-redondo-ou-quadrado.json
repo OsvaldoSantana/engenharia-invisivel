@@ -1,0 +1,322 @@
+{
+ "id": "ei-004-pilar-redondo-ou-quadrado",
+ "formula": "F2",
+ "titulo": "Pilar redondo ou quadrado: qual aguenta mais? 🟠🟦",
+ "descricao": "Mesmo concreto, cinco rounds: peso, pilar comprido, o que acontece por dentro, correnteza e fôrma. A resposta muda se é prédio ou ponte.",
+ "tags": [
+  "pilar redondo ou quadrado",
+  "pilar",
+  "concreto",
+  "engenharia",
+  "obra",
+  "ponte",
+  "construção"
+ ],
+ "calculos": {
+  "entradas": {
+   "lado_quadrado_m": 0.3,
+   "area_m2": 0.09
+  },
+  "resultados": {
+   "diametro_mesma_area_cm": 33.9,
+   "inercia_quadrado_m4": 0.000675,
+   "inercia_redondo_m4": 0.0006446,
+   "razao_inercia": 1.047
+  },
+  "nota": "Mesma área e mesma armadura total. Curto: resistência do concreto proporcional à área. Esbelto: carga crítica de Euler proporcional à inércia mínima (a⁴/12 contra π·d⁴/64). 'Avisa antes' = maior ductilidade do núcleo confinado de forma uniforme, com estribos adequados. O placar mostra quatro rounds; a fôrma fica na fala. Correnteza: só a comparação qualitativa (corpo arredondado tem arrasto menor que o de face plana); as setas não estão em escala.",
+  "fontes": [
+   "Flambagem de Euler e geometria das seções (resistência dos materiais)",
+   "EESC/USP, Sudano (2005): confinamento uniforme na seção circular; nas outras formas, eficiência reduzida",
+   "Mecânica dos fluidos básica: coeficiente de arrasto menor no cilindro que no prisma de face plana"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Pilar redondo ou quadrado: qual aguenta mais?",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "frente",
+    "tela": "QUAL AGUENTA MAIS?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o prédio e a ponte dão respostas diferentes.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra ser justo, os dois vão gastar a mesma quantidade de concreto.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "corte",
+    "tela": "MESMO CONCRETO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O quadrado com trinta centímetros de lado. O redondo com trinta e quatro de diâmetro.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "corte"
+   },
+   "som": [
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Primeiro round: peso em cima.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "carga",
+    "rotulos": [
+     "PESO",
+     "PESO"
+    ],
+    "tela": "ROUND 1: PESO"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Num pilar curto, o que manda é a área de concreto. E a área é igual.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "carga",
+    "rotulos": [
+     "900 cm²",
+     "900 cm²"
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Deu empate.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "carga",
+    "rotulos": [
+     "900 cm²",
+     "900 cm²"
+    ],
+    "empate": true
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Segundo round: pilar comprido e fino. Ele não esmaga, ele entorta.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "flamba",
+    "curvas": [
+     20,
+     20
+    ],
+    "tela": "ROUND 2: ENTORTAR"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O quadrado tem concreto lá nos cantos, longe do meio, e resiste uns cinco por cento a mais.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "flamba",
+    "vantagem": "+5%"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que cinco por cento é quase nada.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 5,
+    "rotulo": "A MAIS PRO QUADRADO",
+    "icone": "nuvem_nao",
+    "sufixo": "%"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Terceiro round, o que ninguém vê. Apertado de cima, o concreto quer estufar pros lados.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "aperto",
+    "tela": "ROUND 3: POR DENTRO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Quem segura essa barriga é o aço em volta, que nem o aro de um barril.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "aperto"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "No redondo, o aro aperta igual em toda a volta.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "aperto"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "No quadrado, ele só segura firme nos cantos. No meio do lado, estufa.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "aperto"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "Ponto pro redondo. Ele avisa mais antes de quebrar.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "campeao",
+    "peca": "redondo",
+    "rotulo": "AVISA ANTES DE QUEBRAR"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Quarto round: coloca os dois no meio de um rio.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "agua",
+    "forcas": [
+     0.35,
+     0.35
+    ],
+    "tela": "ROUND 4: CORRENTEZA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A água bate de cara no quadrado. No redondo, ela desvia, e empurra bem menos.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "agua",
+    "forcas": [
+     1.0,
+     0.65
+    ]
+   },
+   "som": [
+    "whoosh",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Por isso tanto pilar de ponte é arredondado.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "campeao",
+    "peca": "redondo",
+    "rotulo": "PONTE"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Mas na sua casa o quadrado ganha em outra coisa: a fôrma.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "forma",
+    "peca": "quadrado",
+    "tela": "ROUND 5: FAZER"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "São quatro tábuas retas e pronto. A do redondo tem que ser curva.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "forma",
+    "peca": "redondo"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Placar final: no peso, empate. Na ponte, redondo. Na casa, quadrado.",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "placar",
+    "linhas": [
+     [
+      "PESO",
+      "empate"
+     ],
+     [
+      "ENTORTAR",
+      "quadrado"
+     ],
+     [
+      "POR DENTRO",
+      "redondo"
+     ],
+     [
+      "CORRENTEZA",
+      "redondo"
+     ]
+    ],
+    "tela": "PLACAR"
+   },
+   "som": [
+    "ding",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me conta: o pilar da sua casa é de que formato?",
+   "visual": {
+    "tipo": "duelo",
+    "modo": "frente",
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}
