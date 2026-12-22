@@ -25,3 +25,8 @@ O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga
 ## Segredos (só em GitHub Secrets)
 `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Sem eles, os dois workflows terminam sem fazer nada.
 Escopos: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
+
+## Canal (criado em 22/12/2026)
+- youtube.com/@EngenhariaInvisivelRaioX, ID `UC6r1dZH9XHMfOVI7RjZqB2g`, conta de marca do titular.
+- Ícone e capa: `scripts/identidade.py`, em `identidade/`.
+- Autorização: cliente OAuth "App para computador" no projeto `historias-da-tronqueira` e `scripts/autorizar_youtube.ps1` no PowerShell. O script confere o canal, grava os três segredos e apaga o JSON.

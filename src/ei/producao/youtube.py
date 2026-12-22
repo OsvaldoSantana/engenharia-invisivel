@@ -32,8 +32,9 @@ def configurado(env=None):
 
 
 def token():
-    corpo = urllib.parse.urlencode({'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
-                                    'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).encode()
+    cid, segredo, renovacao = (os.environ[k].strip() for k in CHAVES)
+    corpo = urllib.parse.urlencode({'client_id': cid, 'client_secret': segredo, 'refresh_token': renovacao,
+                                    'grant_type': 'refresh_token'}).encode()
     with urllib.request.urlopen(urllib.request.Request(TOKEN_URL, data=corpo), timeout=30) as r:
         return json.load(r)['access_token']
 
