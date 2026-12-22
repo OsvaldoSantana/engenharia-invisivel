@@ -1,0 +1,31 @@
+name: Aprender com os vídeos
+# Uma vez por dia, mede os vídeos no ar e atualiza dados/APRENDIZADO.md. Sem os segredos YT_*, não faz nada.
+on:
+  schedule:
+    - cron: '43 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dados-do-canal
+  cancel-in-progress: false
+jobs:
+  aprender:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements-producao.txt
+      - name: Medir
+        env:
+          PYTHONPATH: src
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m ei.producao.aprendizado
+      - name: Guardar
+        run: bash scripts/gravar_dados.sh "Métricas dos vídeos no ar"
