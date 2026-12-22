@@ -20,6 +20,8 @@ Versão 0.2.0 | 12/12/2026. Substitui a EAP EI-00 a EI-17 da v0.1. Dos pacotes a
 | Canal + OAuth do YouTube (M4) | Reusar o projeto do Google Cloud da Tronqueira (API já ativa) e autorizar por código no celular (google.com/device); se o escopo não for aceito nesse fluxo, um link de consentimento único | Criar o canal e autorizar uma vez, ~3 min no celular |
 | Teto + chave Anthropic (M5) | Estoque de roteiros escrito pelo Claude nas sessões, sem API e sem custo; a API entra só quando o estoque baixar de 14 dias. GitHub Models não serve: foi descontinuado em jul/2026 | Nenhuma até o estoque acabar |
 
+**Situação em 22/12:** código do M4 e do M6 pronto ([M4_PUBLICACAO.md](M4_PUBLICACAO.md)); falta o canal e a autorização. O M6 foi adiantado para antes do M5: a pauta automática precisa saber o que funcionou. Voz com sotaque pausada (timbre parecido demais com o de pessoas reais).
+
 ## Ajuste depois do M1
 O caminho crítico é o **roteiro**, não a voz. Os 9 roteiros do EI-04 são acadêmicos e cheios de ressalvas, e isso derruba a retenção num Short. A cadeia EI-03→EI-08 está travada por hashes de evidência histórica, então trocar o texto quebra a verificação. Por isso o M2 passa a ser:
 - **M2a**: um caminho de produção leve (`ei.producao`), que recebe roteiro + cenas declarativas e reaproveita os ativos, a cinemática, o Stage VTK, a voz Piper e a mixagem, sem depender dos artefatos congelados;

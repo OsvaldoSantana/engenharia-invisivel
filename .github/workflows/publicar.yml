@@ -1,0 +1,71 @@
+name: Publicar Short
+# M4: uma vez por dia, renderiza o próximo da fila (config/canal.json), passa pelo QA e agenda no YouTube.
+# Sem os segredos YT_*, termina sem fazer nada.
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dados-do-canal
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -q requests -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
+      - name: Escolher o próximo
+        id: plano
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m ei.producao.publicacao planejar
+      - name: Pacotes do sistema
+        if: steps.plano.outputs.id != ''
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+      - name: Cache da voz
+        if: steps.plano.outputs.id != ''
+        uses: actions/cache@v4
+        with:
+          path: models/piper
+          key: piper-faber-${{ hashFiles('src/ei/audiovisual.py') }}
+      - name: Render e QA
+        if: steps.plano.outputs.id != ''
+        env:
+          ID: ${{ steps.plano.outputs.id }}
+        run: |
+          set -e
+          python scripts/baixar_voz.py
+          python scripts/fotos_commons.py roteiro "roteiros/$ID.json" --saida "fotos/$ID"
+          python -W ignore -m ei.producao.montagem "roteiros/$ID.json" --saida saida --fotos "fotos/$ID"
+      - name: Reservar (entra na main antes do envio)
+        if: steps.plano.outputs.id != ''
+        env:
+          ID: ${{ steps.plano.outputs.id }}
+        run: |
+          set -e
+          python -m ei.producao.publicacao reservar "$ID"
+          bash scripts/gravar_dados.sh "Reserva o envio de $ID"
+      - name: Enviar
+        if: steps.plano.outputs.id != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ID: ${{ steps.plano.outputs.id }}
+        run: python -m ei.producao.publicacao enviar "$ID" --saida saida
+      - name: Guardar o recibo
+        if: always()
+        run: bash scripts/gravar_dados.sh "Registro de publicação"

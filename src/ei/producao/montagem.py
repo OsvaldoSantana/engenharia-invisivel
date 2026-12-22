@@ -47,6 +47,17 @@ def efeitos_da_cena(c):
     return out
 
 
+def linha_do_tempo(roteiro, cenas):
+    """O que aparece em cada instante: é o que permite ligar a curva de retenção à cena que perdeu gente."""
+    from .girias import achar, carregar_banco
+    banco = carregar_banco(); out = []
+    for c, r in zip(cenas, roteiro['cenas']):
+        v = r['visual']
+        out.append({'inicio': round(c['inicio'], 2), 'dur': round(c['dur'], 2), 'tipo': v['tipo'], 'modo': v.get('modo'),
+                    'fala': r['fala'], 'giria': bool(achar(r['fala'], banco))})
+    return out
+
+
 def escrever_wav(caminho, x, sr):
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
     with wave.open(str(caminho), 'wb') as w:
@@ -131,6 +142,7 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
         raise RuntimeError('ffmpeg falhou')
     relatorio = qa(roteiro, cenas, total, mp4)
     relatorio['creditos_fotos'] = creditos
+    relatorio['linha_do_tempo'] = linha_do_tempo(roteiro, cenas)
     if creditos:
         (saida / 'creditos.txt').write_text('\n'.join(creditos) + '\n', encoding='utf-8')
     relatorio['segundos_de_render'] = round(time.time() - t0, 1)
