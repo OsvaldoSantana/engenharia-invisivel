@@ -3,9 +3,29 @@
  "videos": {
   "ei-003-ciclovia-tim-maia": {
    "estado": "enviado",
-   "origem": "Studio, enviado pela Dot com autorização do titular; recibo informado, ainda não conferido pela API",
+   "video_id": "QJ-M1BNccgE",
    "publicar_em": "2026-12-26T22:00:00Z",
-   "video_id": "jguxt5T9418"
+   "origem": "Studio, substituição corretiva feita pela Dot com autorização do titular; ID e horário informados, ainda não conferidos pela API",
+   "mp4_sha256": "59290670f687c05bda96fb70d6caf9ee1342a486481122f8410c3cb7efae97f4",
+   "relatorio_sha256": "8dd37b6cd7dde01c4de3582ed2d907f5a1615461a27c9ae7688137743f0c0c5c",
+   "roteiro_sha256": "ea6a0aa4eb2c88d82b2a81aff8341964f962cc0bf8816deb65f2ca7cf9a1b7f7",
+   "evidencias": {
+    "natureza": "correção urgente, não é homologação M4",
+    "audibilidade": "confirmada pelo titular em 26/12/2026 10h27",
+    "pareceres_sha256": {
+     "PARECER_EI003_835c21b.md": "973cd9af9a724804f6a102c76c4658c11aca4ed515b39e6539f1427fb1d10edb",
+     "ADENDO_EI003_ORIGINAL_5929067.md": "e84198e9ed9d8b1a3c50770ec110b7cb86e9f9e0d4275f5bf273bdb0abe03cbd"
+    }
+   }
+  }
+ },
+ "retidos": {
+  "jguxt5T9418": {
+   "episodio": "ei-003-ciclovia-tim-maia",
+   "em": "2026-12-26",
+   "mp4_sha256": "913909cb580d363c5564a049ee2e77c674982e24ce23e747dcdd2014d7e37179",
+   "motivo": "Narração e tela citavam a condenação de 2020 sem dizer que ela foi revertida em 20/06/2023 (TJRJ, 0229670-38.2016.8.19.0001).",
+   "situacao": "Privado e fora da agenda, informado pela Dot; ainda não conferido pela API. Nada foi apagado."
   }
  }
 }

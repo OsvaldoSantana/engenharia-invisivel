@@ -3,6 +3,7 @@
 Uso: python -m ei.producao.montagem roteiros/ei-001-pum-mundial.json --saida saida/ei-001 [--rascunho]
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -56,6 +57,38 @@ def linha_do_tempo(roteiro, cenas):
         out.append({'inicio': round(c['inicio'], 2), 'dur': round(c['dur'], 2), 'tipo': v['tipo'], 'modo': v.get('modo'),
                     'fala': r['fala'], 'giria': bool(achar(r['fala'], banco))})
     return out
+
+
+def palavras_no_tempo(cenas):
+    """Cada palavra da legenda com início e fim no vídeo: serve para conferir a sincronia sem confiar no produtor."""
+    return [{'cena': c['i'], 'palavra': p, 'inicio': round(c['inicio'] + a, 3), 'fim': round(c['inicio'] + b, 3)} for c in cenas for p, a, b in c['palavras']]
+
+
+def conferir_tempos(palavras, roteiro, total):
+    """A legenda tem todas as palavras da narração, na ordem, sem tempo vazio, invertido ou fora do vídeo."""
+    erros = [] if [p['palavra'] for p in palavras] == [w for c in roteiro['cenas'] for w in c['fala'].split()] else ['palavras diferentes da narração']
+    ant = 0
+    for p in palavras:
+        if not ant - .01 <= p['inicio'] < p['fim'] <= total + .05:
+            erros.append(f"{p['palavra']} aos {p['inicio']} s: tempo vazio, invertido ou fora do vídeo")
+        ant = p['inicio']
+    return erros
+
+
+def vtt(cenas):
+    def hms(s):
+        ms = round(s * 1000); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}'
+    blocos = [(c['inicio'] + g[0][1], c['inicio'] + g[-1][2], ' '.join(p for p, _, _ in g)) for c in cenas for g in c['grupos']]
+    return 'WEBVTT\n\n' + '\n'.join(f'{hms(a)} --> {hms(b)}\n{x}\n' for a, b, x in blocos)
+
+
+def procedencia(creditos=()):
+    """De onde vem cada coisa que aparece ou soa no vídeo, com hash. Não substitui a revisão de direitos."""
+    from ..audiovisual import PIPER_CONFIG_SHA256, PIPER_MODEL_SHA256, ROOT
+    f = subprocess.run(['fc-match', '-f', '%{file}', 'Inter:bold'], capture_output=True, text=True).stdout if shutil.which('fc-match') else ''
+    fonte = Path(f) if f and 'inter' in Path(f).name.lower() else None
+    return {**json.loads((ROOT / 'config' / 'procedencia.json').read_text(encoding='utf-8')), 'voz_modelo_sha256': PIPER_MODEL_SHA256, 'voz_config_sha256': PIPER_CONFIG_SHA256,
+            'fonte_arquivo': fonte.name if fonte else None, 'fonte_sha256': hashlib.sha256(fonte.read_bytes()).hexdigest() if fonte else None, 'fotos': list(creditos)}
 
 
 def escrever_wav(caminho, x, sr):
@@ -143,6 +176,11 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     relatorio = qa(roteiro, cenas, total, mp4, rascunho)
     relatorio['creditos_fotos'] = creditos
     relatorio['linha_do_tempo'] = linha_do_tempo(roteiro, cenas)
+    relatorio['palavras'] = palavras_no_tempo(cenas)
+    relatorio['procedencia'] = procedencia(creditos)
+    legendas = saida / f"{roteiro['id']}.vtt"; legendas.write_text(vtt(cenas), encoding='utf-8')
+    relatorio['vtt_sha256'] = hashlib.sha256(legendas.read_bytes()).hexdigest(); problemas = conferir_tempos(relatorio['palavras'], roteiro, total)
+    relatorio['qa']['legenda_completa_e_em_ordem'] = not problemas; relatorio['problemas_de_legenda'] = problemas; relatorio['aprovado'] = all(relatorio['qa'].values())
     if creditos:
         (saida / 'creditos.txt').write_text('\n'.join(creditos) + '\n', encoding='utf-8')
     relatorio['segundos_de_render'] = round(time.time() - t0, 1)

@@ -36,7 +36,7 @@ _U.update({f'{r}{g}': v for r, v in (('duzent', 200), ('trezent', 300), ('quatro
                                     ('oitocent', 800), ('novecent', 900)) for g in ('os', 'as')})
 _ESC = {'mil': 1e3, 'milhao': 1e6, 'milhoes': 1e6, 'bilhao': 1e9, 'bilhoes': 1e9, 'trilhao': 1e12, 'trilhoes': 1e12}
 _FRACAO = {'metade': .5, 'dobro': 2, 'triplo': 3, 'quadruplo': 4}
-UNIDADES = [('kgf', r'quilos? de forca|kgf'), ('tf', r'toneladas? de forca|tf'), ('kg', r'quilos?|kg'), ('t', r'toneladas?|t'), ('mL', r'mililitros?|ml'), ('L', r'litros?|l'),
+UNIDADES = [('kgf.cm', r'kgf[·.]cm'), ('N.m', r'n[·.]m'), ('kgf', r'quilos? de forca|kgf'), ('tf', r'toneladas? de forca|tf'), ('kg', r'quilos?|kg'), ('t', r'toneladas?|t'), ('mL', r'mililitros?|ml'), ('L', r'litros?|l'),
             ('m3', r'metros? cubicos?|m³'), ('m2', r'metros? quadrados?|m²'), ('cm2', r'centimetros? quadrados?|cm²'), ('cm', r'centimetros?|cm'), ('mm', r'milimetros?|mm'),
             ('m', r'metros?|m'), ('C', r'graus?|°c'), ('%', r'por ?cento|%'), ('x', r'vezes|×|x')]
 DENOMINADOR = {'m2': r'metro quadrado|m²', 'cm2': r'centimetro quadrado|cm²', 'm': r'cada metro|por metro|por m\b', 'L': r'litro', 'dia': r'\bdia\b', 'pessoa': r'pessoa|pum'}
@@ -53,7 +53,7 @@ def _conta(u):
 
 
 # palavras que podem vir depois de um número sem serem unidade
-LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao'.split())
+LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao tambem'.split())
 MEDIDA = {'lado', 'largura', 'diametro', 'altura', 'fundura', 'comprimento', 'vao'}
 
 
@@ -128,10 +128,12 @@ def numeros_na_tela(v):
             out.append((x, _unidade(re.sub(r'^(?:\s+(?:de\s+)?(?:mil|milhao|milhoes|bilhao|bilhoes|trilhoes)\b)+', '', resto))))
 
     def anda(k, x):
-        if k in SO_DESENHO or k.startswith('_') or isinstance(x, bool):
+        if k in SO_DESENHO or (v.get('tipo') == 'foto' and k in ('centro', 'altura')) or k.startswith('_') or isinstance(x, bool):
             return
         if isinstance(x, (int, float)):
             suf = str(v.get('sufixo', '')) if k == 'valor' else ''
+            if re.match(r'\s*(mil|milh|bilh|trilh)', _sem_acento(suf)):      # 8 + ' BILHÕES'
+                return texto(f'{x:g}'.replace('.', ',') + suf)
             if not (k == 'andares' and x == 0):
                 out.append((float(x), CAMPO_UNIDADE.get(k) or (_unidade(_sem_acento(suf)) if suf.strip() else None)))
         elif isinstance(x, str) and k not in ('tipo', 'modo', 'cor', 'forma', 'peca', 'posicao', 'arquivo', 'sufixo'):
@@ -154,7 +156,7 @@ _M, _F, _P = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}, {'M': 1, 'L': -1, 'T': -2}
 BASE = {'kg': (_M, 1), 't': (_M, 1e3), 'g': (_M, 1e-3), 'Tg': (_M, 1e9), 'kgf': (_F, 9.80665), 'tf': (_F, 9806.65), 'N': (_F, 1), 'm': ({'L': 1}, 1), 'cm': ({'L': 1}, .01),
         'mm': ({'L': 1}, .001), 'L': ({'L': 3}, .001), 'mL': ({'L': 3}, 1e-6), 's': ({'T': 1}, 1), 'dia': ({'T': 1}, 86400), 'ano': ({'T': 1}, 365 * 86400), 'C': ({'K': 1}, 1),
         'Pa': (_P, 1), 'kPa': (_P, 1e3), 'MPa': (_P, 1e6), 'GPa': (_P, 1e9)}
-CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'data'}
+CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'meses', 'data'}
 
 
 def _junta(a, b, k=1):

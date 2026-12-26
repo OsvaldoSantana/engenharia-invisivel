@@ -23,8 +23,9 @@ A estética que a estratégia pede (desenho saturado, personagem, corte a cada 2
 
 ## EI-003 — primeiro caso real (F1), 12/12/2026
 
-- Roteiro `roteiros/ei-003-ciclovia-tim-maia.json`: queda da Ciclovia Tim Maia (21/04/2016). Mecanismo explicado pela perícia do Crea-RJ e confirmado pelo TJRJ: tabuleiro só apoiado no pilar, jato da onda de baixo para cima fora do projeto.
-- Regras de caso real aplicadas por validação: `sensivel: true` exige `trilha: "sobria"`. Nenhum nome ou imagem de vítima. A causa é atribuída à perícia e à Justiça, e o número ilustrativo é dito "numa conta de exemplo".
+- Roteiro `roteiros/ei-003-ciclovia-tim-maia.json`: queda de um trecho da Ciclovia Tim Maia (21/04/2016). O mecanismo (tabuleiro só apoiado, onda batendo por baixo) é atribuído ao Crea-RJ. O que o projeto previa é ponto em disputa e não é afirmado.
+- Regras de caso real: `sensivel: true` exige `trilha: "sobria"`. Nenhum nome ou imagem de vítima. Opinião técnica tem dono na fala, e número ilustrativo é dito "numa conta de exemplo". **Processo penal não entra em fala, tela nem metadado**, e um teste reprova se voltar.
+- **Correção de 26/12/2026:** a primeira versão do EI-003 citava a condenação de 2020 sem dizer que ela foi revertida em 20/06/2023 (TJRJ, 0229670-38.2016.8.19.0001). O vídeo jguxt5T9418 saiu da agenda antes de ir ao ar e está em `retidos` no registro. Lição: em caso real, a busca por desfecho posterior é obrigatória antes do roteiro.
 - Nova cena `ciclovia` com 13 modos (calma, queda, estrutura, apoio, peso, costao, jato, raiox, forcas, vira, projeto, justica, ancorada) e nova trilha `trilha_sobria` (pad lento, sem percussão).
 - Resultado local: 82,8 s, −15,5 LUFS, pico −1,3 dBTP, QA aprovado.
 
@@ -41,3 +42,10 @@ Pedido do Osvaldo: num caso real, a foto faz a pessoa lembrar do caso pelo notic
 ## EI-004 — duelo (22/12/2026)
 - Cena `duelo`, reutilizável, com 9 modos (frente, corte, carga, flamba, aperto, agua, forma, placar, campeao). Hoje as peças são pilar quadrado e redondo; outro duelo pede só o desenho da peça nova.
 - Os números ditos vêm de conta: 30 cm de lado contra 34 cm de diâmetro com a mesma área, e 4,7% a mais de inércia no quadrado. A correnteza fica sem percentual, porque o coeficiente não foi conferido em fonte.
+
+## Escuta por segundo programa, tempo por palavra e procedência (26/12/2026)
+
+- O relatório de cada vídeo traz `palavras` (início e fim de cada palavra da legenda) e `procedencia` (voz, fonte, desenho e som, com licença e hash). O artefato leva também a legenda em `.vtt`.
+- `python scripts/ouvir.py PASTA` transcreve o MP4 sem ver o roteiro e lista as trocas, destacando números e unidades. É apoio ao revisor: não homologa nem reprova sozinho.
+- Texto central respeita 5% de margem de cada lado; um teste desenha todas as cenas da fila e reprova texto perto da borda.
+- **Em aberto:** "viga" é ouvida como "vida" por dois programas. Quatro grafias testadas não mudaram isso. A legenda mostra a palavra certa; falta escuta humana ou decisão de trocar o termo.

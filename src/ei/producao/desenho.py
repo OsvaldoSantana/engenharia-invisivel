@@ -7,6 +7,8 @@ import random
 
 import cairocffi as cairo
 
+from . import W
+
 CONTORNO = (0.08, 0.07, 0.16)
 PALETA = {
     'amarelo': '#FFD23F', 'verde': '#7BE35A', 'verde_escuro': '#3FA34D', 'rosa': '#FF5D8F',
@@ -16,6 +18,7 @@ PALETA = {
     'raiox1': '#041A2E', 'raiox2': '#06324F', 'raiox_linha': '#5FF6FF',
 }
 FONTE = 'Inter'
+MARGEM_CENTRAL, MARGEM = .05, .02      # parte da tela que fica livre de cada lado
 
 
 def cor(nome_ou_hex, alfa=None):
@@ -82,12 +85,31 @@ def fundo(ctx, w, h, c1='noite1', c2='noite2', t=0.0, bolinhas=True):
             ctx.arc(x, y, r, 0, 2 * math.pi); set_cor(ctx, (1, 1, 1, rnd.uniform(.04, .12))); ctx.fill()
 
 
+def _tinta(ctx, s, x, y, tam, ancora, contorno):
+    """Caixa real do texto na tela (tinta + contorno), já com câmera, quique e giro. Devolve (esquerda, direita, avanço)."""
+    ctx.set_font_size(tam); xb, yb, tw, th, w, _ = ctx.text_extents(s); xx = x - w / 2 if ancora == 'centro' else (x - w if ancora == 'direita' else x)
+    c = contorno / 2; yy = y + tam * .36; px = [ctx.user_to_device(a, b)[0] for a in (xx + xb - c, xx + xb + tw + c) for b in (yy + yb - c, yy + yb + th + c)]
+    return min(px), max(px), w
+
+
 def texto(ctx, s, x, y, tam, c='branco', ancora='centro', contorno=14, peso=cairo.FONT_WEIGHT_BOLD, largura_max=None):
+    """Escreve sem deixar tinta nem contorno passar da margem: 5% no texto central e 2% nos demais, em qualquer instante."""
     ctx.select_font_face(FONTE, cairo.FONT_SLANT_NORMAL, peso)
     tam = max(1.0, tam); ctx.set_font_size(tam)
     w = ctx.text_extents(s)[4]
     if largura_max and w > largura_max:
-        tam = tam * largura_max / w; ctx.set_font_size(tam); w = ctx.text_extents(s)[4]
+        tam = tam * largura_max / w
+    alvo = ctx.get_target(); tela = alvo.get_width() if hasattr(alvo, 'get_width') and alvo.get_width() >= 100 else W
+    if s.strip() and tam > 2:
+        a, b, w = _tinta(ctx, s, x, y, tam, ancora, contorno); central = ancora == 'centro' and abs((a + b) / 2 - tela / 2) < tela * .025; m = tela * ((MARGEM_CENTRAL if central else MARGEM) + .004)
+        for _ in range(4):      # o contorno não encolhe junto com a letra; a repetição acerta o resto
+            if b - a <= tela - 2 * m:
+                break
+            tam *= (tela - 2 * m) / (b - a) * .998; a, b, w = _tinta(ctx, s, x, y, tam, ancora, contorno)
+        d = max(m - a, 0) or min(tela - m - b, 0)
+        if d:
+            u, v = ctx.device_to_user_distance(d, 0); x += u; y += v
+    ctx.set_font_size(tam); w = ctx.text_extents(s)[4]
     xx = x - w / 2 if ancora == 'centro' else (x - w if ancora == 'direita' else x)
     yy = y + tam * 0.36
     ctx.move_to(xx, yy); ctx.text_path(s)
@@ -149,7 +171,7 @@ def boca(ctx, x, y, s, expressao, t):
         ctx.arc(x, y - .03 * s, .1 * s, math.pi * .15, math.pi * .85); preencher(ctx, None, lw=s * .03)
 
 
-def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano', vira=1):
+def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano', vira=1, epi=False):
     """Personagem recorrente. (x, y) = pés; s = altura total em px."""
     bob = math.sin(t * 5) * s * .012
     ctx.save(); ctx.translate(x, y + bob); ctx.scale(vira, 1); x0, y0 = 0, 0
@@ -183,6 +205,11 @@ def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano',
     ctx.arc(x0, hy, .2 * s, 0, 2 * math.pi); preencher(ctx, 'pele', lw=lw)
     olhos(ctx, x0, hy - .02 * s, s, expressao, t)
     boca(ctx, x0, hy + .09 * s, s, expressao, t)
+    if epi:      # capacete e faixas refletivas do colete
+        for dy in (-.5, -.38):
+            ctx.rectangle(x0 - .165 * s, y0 + dy * s, .33 * s, .035 * s); preencher(ctx, 'amarelo', lw=0)
+        ctx.new_path(); ctx.arc(x0, hy - .09 * s, .2 * s, math.pi, 2 * math.pi); ctx.close_path(); preencher(ctx, 'amarelo', lw=lw)
+        ret_arredondado(ctx, x0 - .24 * s, hy - .11 * s, .48 * s, .045 * s, .02 * s); preencher(ctx, 'amarelo', lw=lw * .8)
     if acao == 'tapa_nariz':
         ctx.arc(x0 + .05 * s, hy + .03 * s, .045 * s, 0, 2 * math.pi); preencher(ctx, 'pele', lw=lw * .8)
     if acao == 'segura_copo':
