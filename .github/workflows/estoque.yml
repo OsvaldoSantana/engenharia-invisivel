@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['roteiros/**.json', 'src/ei/producao/**.py', 'config/canal.json', 'config/pronuncia.json', '.github/workflows/estoque.yml']
+    paths: ['roteiros/**.json', 'src/ei/producao/**.py', 'config/canal.json', 'config/pronuncia.json', 'config/procedencia.json', 'docs/licencas/**', 'scripts/baixar_voz.py', '.github/workflows/estoque.yml']
 permissions:
   contents: write
 concurrency:
@@ -51,6 +51,7 @@ jobs:
           path: |
             saida/**/*.mp4
             saida/**/relatorio.json
+            saida/**/*.vtt
           if-no-files-found: ignore
           retention-days: 90
       - name: Registrar

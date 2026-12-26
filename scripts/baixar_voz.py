@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from ei.audiovisual import PIPER_MODEL_SHA256, PIPER_CONFIG_SHA256  # noqa: E402
 
-BASE = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/'
+REVISAO = '6992629d6fdfcf57cbf19cae34e747a532a390f6'      # versão imutável; licença em docs/licencas
+BASE = f'https://huggingface.co/rhasspy/piper-voices/resolve/{REVISAO}/pt/pt_BR/faber/medium/'
 DEST = ROOT / 'models' / 'piper'
 FILES = {'pt_BR-faber-medium.onnx': PIPER_MODEL_SHA256, 'pt_BR-faber-medium.onnx.json': PIPER_CONFIG_SHA256}
 

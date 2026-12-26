@@ -2,7 +2,7 @@
  "id": "ei-005-fresta-da-ponte",
  "formula": "F3",
  "titulo": "Por que a ponte tem um rasgo no asfalto? 🌉",
- "descricao": "Aquele tum-tum do carro na ponte não é defeito. É a fresta que deixa a ponte esticar no calor sem se quebrar.",
+ "descricao": "Esse rasgo é a junta de dilatação: um vão projetado, que deixa a ponte esticar no calor. Junta projetada não é trinca. Vão que abriu demais, borda gasta ou barulho novo pedem inspeção de quem cuida da ponte. Também existe ponte projetada sem junta. A conta é de modelo ideal.",
  "tags": [
   "junta de dilatação",
   "ponte",
@@ -52,11 +52,13 @@
     "formula": "tensao_mpa"
    }
   },
-  "nota": "ΔL = α·L·ΔT, trecho contínuo e livre. A tensão σ = E·α·ΔT vale para expansão totalmente impedida, elástica, sem fluência nem fissura: é o teto ideal, não a tensão de uma ponte real. O valor muda com o concreto e o clima. Há pontes sem junta (integrais), em que o movimento é absorvido pela própria estrutura; por isso o vídeo fala da fresta que o espectador vê, não de toda ponte. As frestas do desenho não estão em escala.",
+  "nota": "ΔL = α·L·ΔT, trecho contínuo e livre. A tensão σ = E·α·ΔT vale para expansão totalmente impedida, elástica, sem fluência nem fissura: é o teto ideal, não a tensão de uma ponte real. O valor muda com o concreto e o clima. Há pontes sem junta (integrais), em que o movimento é absorvido pela própria estrutura; por isso o vídeo fala da fresta que o espectador vê, não de toda ponte. As frestas do desenho não estão em escala. Dentes e apoio de borracha são tipos comuns, não obrigatórios. Barulho ou vão, sozinhos, não dizem se a junta está boa nem se há defeito: quem diz é a inspeção.",
   "fontes": [
    "NBR 6118: coeficiente de dilatação térmica do concreto armado de 1e-5 por grau",
    "DNIT 092/2006-ES: juntas de dilatação em pontes rodoviárias",
-   "Lei de Hooke com deformação térmica impedida (resistência dos materiais)"
+   "Lei de Hooke com deformação térmica impedida (resistência dos materiais)",
+   "FHWA, exemplo de projeto de ponte integral, sem junta. https://www.fhwa.dot.gov/Bridge/lrfd/pscus71.cfm",
+   "DNIT, juntas de dilatação e segurança de pontes. https://www.gov.br/dnit/pt-br/assuntos/noticias/juntas-de-dilatacao-reforcam-seguranca-e-integridade-estrutural-de-pontes-e-viadutos"
   ]
  },
  "cenas": [
@@ -72,7 +74,7 @@
    ]
   },
   {
-   "fala": "Spoiler: sem esse rasgo, essa ponte ia se machucar sozinha.",
+   "fala": "Spoiler: nessa ponte, ele foi projetado pra estar aí.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -167,7 +169,8 @@
     "tipo": "junta",
     "modo": "forca",
     "valor": "+70 kgf",
-    "rotulo": "POR cm², SE NADA CEDESSE"
+    "rotulo": "POR cm², SE NADA CEDESSE",
+    "tela": "MODELO IDEAL"
    },
    "som": [
     "raiox",
@@ -218,7 +221,7 @@
    ]
   },
   {
-   "fala": "Em ponte grande, a fresta ganha uns dentes de aço, que nem dois pentes encaixados.",
+   "fala": "Em ponte grande, a fresta pode ganhar uns dentes de aço, que nem dois pentes encaixados.",
    "visual": {
     "tipo": "junta",
     "modo": "dentes",
@@ -240,7 +243,7 @@
    ]
   },
   {
-   "fala": "E embaixo tem um apoio de borracha, pra ponte poder se mexer.",
+   "fala": "E embaixo pode ter um apoio de borracha, pra ponte poder se mexer.",
    "visual": {
     "tipo": "junta",
     "modo": "frio"
@@ -250,21 +253,33 @@
    ]
   },
   {
-   "fala": "Então não é defeito. É a folga que deixa a ponte respirar.",
+   "fala": "E existe ponte projetada sem junta nenhuma. Aí a estrutura inteira absorve o movimento.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então, junta projetada não é trinca. É a folga que deixa a ponte respirar.",
    "visual": {
     "tipo": "veredito",
-    "texto": "NÃO É DEFEITO",
-    "cor": "verde"
+    "texto": "JUNTA PROJETADA ≠ TRINCA",
+    "cor": "amarelo"
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "O problema é quando a fresta entope de terra, porque aí ela trava.",
+   "fala": "Mas se ela abre demais, gasta, entope, ou começa um barulho novo, aí é caso de inspeção.",
    "visual": {
     "tipo": "junta",
-    "modo": "trava"
+    "modo": "carro",
+    "tela": "PEDE INSPEÇÃO"
    },
    "som": [
     "derrota"
@@ -323,10 +338,32 @@
     14,
     15,
     16,
-    18
+    18,
+    19
    ],
    "fontes": [
     1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    1,
+    18,
+    19
+   ],
+   "fontes": [
+    1,
+    4
    ]
   }
  ],

@@ -15,12 +15,14 @@ CX = W / 2
 
 
 def _tela(ctx, v, t, y=300, tam=104, c='amarelo'):
+    if v.get('rodape'):
+        texto(ctx, v['rodape'], CX, 1262, 44, 'branco', contorno=10)
     s = (v.get('tela') or '').strip()
     if not s:
         return
     k = pop(t, .4)
     ctx.save(); ctx.translate(CX, y); ctx.scale(k, k); ctx.translate(-CX, -y)
-    linhas = _quebra(ctx, s, tam, W - 120)
+    linhas = _quebra(ctx, s, tam, 900)
     for i, l in enumerate(linhas):
         texto(ctx, l, CX, y + (i - (len(linhas) - 1) / 2) * tam * 1.05, tam, c, contorno=18, largura_max=W - 100)
     ctx.restore()
@@ -59,7 +61,7 @@ def gancho_terra(ctx, t, dur, v):
         for i in range(6):
             a = t * .9 + i * math.pi / 3
             vaca(ctx, CX + math.cos(a) * 380, 800 + math.sin(a) * 380 + 40, 110, t + i)
-    _tela(ctx, v, t, y=290)
+    _tela(ctx, v, t, y=270, tam=86)
 
 
 def cena_boneco(ctx, t, dur, v):
@@ -110,14 +112,14 @@ def multidao(ctx, t, dur, v):
     for r in range(rows):
         for c in range(cols):
             x = 110 + c * (W - 220) / (cols - 1) + (35 if r % 2 else 0)
-            y = 470 + r * 175
+            y = 520 + r * 168
             atraso = rnd.uniform(.2, .9)
             boneco(ctx, x, y, 170, 'surpreso' if t > atraso else 'feliz', None, t + r + c,
                    cor_corpo=['ciano', 'rosa', 'laranja', 'verde', 'amarelo'][(r + c) % 5])
             if v.get('puns') and t > atraso:
                 tt = clamp((t - atraso) / .8)
                 nuvem(ctx, x - 45, y - 30 - 50 * tt, 26 + 30 * tt, 'verde', t, seed=r * 7 + c, alfa=1 - .6 * tt, lw=5)
-    texto(ctx, '× 8 BILHÕES', CX, 300, 110, 'amarelo', contorno=18)
+    texto(ctx, '× 8 BILHÕES', CX, 250, 110, 'amarelo', contorno=18)
 
 
 def cubo_predio(ctx, t, dur, v):
@@ -136,7 +138,7 @@ def cubo_predio(ctx, t, dur, v):
     if k > .9:
         xm = max(70, xc - largura * .5 - 45); y0 = chao - .29 * largura; y1 = y0 - ev
         seta(ctx, xm, y0, xm, y1, 'amarelo', lw=10); seta(ctx, xm, y1, xm, y0, 'amarelo', lw=10)
-        texto(ctx, f"{lado_m} m", max(150, xm + 40), y1 - 70, 90, 'amarelo', contorno=16)
+        texto(ctx, f"{lado_m} m", max(172, xm + 40), y1 - 70, 90, 'amarelo', contorno=16)
     if v.get('andares'):
         kk = ease_out_back(clamp((t - .2) / .6))
         h_pred = v['andares'] * 3.0 * px_m * kk
@@ -362,7 +364,7 @@ def laje_carga(ctx, t, dur, v):
             xc = CX if pos == 'meio' else PAREDE_D
         queda = 0.0
         if v.get('gancho') and not v.get('final'):
-            queda = (1 - ease_out_cubic(t / .45)) * -500
+            queda = (1 - ease_out_cubic(t / .45)) * -170      # entra por baixo do título
         topo = caixa_agua(ctx, xc, LAJE_Y + yb(xc) + queda, larg)
         texto(ctx, '1.000 L', xc, topo - 40, 56, 'branco', contorno=12)
         if raiox:
@@ -380,7 +382,7 @@ def laje_carga(ctx, t, dur, v):
     elif pos != 'nenhuma' and not v.get('gente'):
         boneco(ctx, CX - 160, CHAO, 230, v.get('cara', 'feliz'), None, t)
     if v.get('esquema'):
-        texto(ctx, 'esquema sem escala', W - 40, CHAO - 26, 40, 'cinza', ancora='direita', contorno=8)
+        texto(ctx, 'esquema sem escala', W - 64, CHAO - 26, 40, 'cinza', ancora='direita', contorno=8)
     if v.get('tela'):
         _tela(ctx, v, t, y=250, tam=110)
 
@@ -392,7 +394,7 @@ def balanca_caixa(ctx, t, dur, v):
     # balança
     ret_arredondado(ctx, CX - 330, 1040, 660, 120, 30); preencher(ctx, '#B9BED1', lw=9)
     ret_arredondado(ctx, CX - 190, 1070, 380, 64, 16); preencher(ctx, '#101020', lw=6)
-    k = ease_out_cubic(t / max(.6, dur * .6))
+    k = ease_out_cubic(t / max(.5, min(1.0, dur * .25)))      # o número para antes de ser falado
     texto(ctx, f"{_num(v['kg'] * k)} kg", CX, 1102, 52, 'verde', contorno=0)
     if v.get('rotulo'):
         texto(ctx, v['rotulo'], CX, 1215, 60, 'ciano', contorno=12)
@@ -400,7 +402,7 @@ def balanca_caixa(ctx, t, dur, v):
     caixa_agua(ctx, CX, 1040, larg * k2)
     if v.get('pessoas'):
         n = v['pessoas']
-        texto(ctx, f'+ DE {n} PESSOAS', CX, 300, 120, 'amarelo', contorno=18)
+        texto(ctx, f'+ DE {n} PESSOAS', CX, 245, 104, 'amarelo', contorno=18); texto(ctx, v.get('rodape', ''), CX, 335, 44, 'branco', contorno=10)
         for i in range(n):
             if t > .2 + i * .05:
                 fila, col = divmod(i, 7)
@@ -732,7 +734,7 @@ def duelo(ctx, t, dur, v):
             texto(ctx, v['vantagem'], DUELO_X[0], 850, 120 * pop(t - .6, .3), 'verde', contorno=20)
         _placas(ctx, pecas)
     elif m == 'aperto':
-        texto(ctx, 'CORTE EM RAIO-X', CX, 460, 58, 'raiox_linha', contorno=12)
+        texto(ctx, 'CORTE EM RAIO-X', CX, 450, 58, 'raiox_linha', contorno=12); texto(ctx, 'um aro simples em cada · ilustrativo', CX, 508, 42, 'branco', contorno=9)
         incha = 1 + .05 * k * (1 + .3 * math.sin(t * 6)); lado = 340
         for x, p in zip(DUELO_X, pecas):
             if p == 'redondo':

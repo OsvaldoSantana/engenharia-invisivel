@@ -42,3 +42,10 @@ Pedido do Osvaldo: num caso real, a foto faz a pessoa lembrar do caso pelo notic
 ## EI-004 — duelo (22/12/2026)
 - Cena `duelo`, reutilizável, com 9 modos (frente, corte, carga, flamba, aperto, agua, forma, placar, campeao). Hoje as peças são pilar quadrado e redondo; outro duelo pede só o desenho da peça nova.
 - Os números ditos vêm de conta: 30 cm de lado contra 34 cm de diâmetro com a mesma área, e 4,7% a mais de inércia no quadrado. A correnteza fica sem percentual, porque o coeficiente não foi conferido em fonte.
+
+## Escuta por segundo programa, tempo por palavra e procedência (26/12/2026)
+
+- O relatório de cada vídeo traz `palavras` (início e fim de cada palavra da legenda) e `procedencia` (voz, fonte, desenho e som, com licença e hash). O artefato leva também a legenda em `.vtt`.
+- `python scripts/ouvir.py PASTA` transcreve o MP4 sem ver o roteiro e lista as trocas, destacando números e unidades. É apoio ao revisor: não homologa nem reprova sozinho.
+- Texto central respeita 5% de margem de cada lado; um teste desenha todas as cenas da fila e reprova texto perto da borda.
+- **Em aberto:** "viga" é ouvida como "vida" por dois programas. Quatro grafias testadas não mudaram isso. A legenda mostra a palavra certa; falta escuta humana ou decisão de trocar o termo.
