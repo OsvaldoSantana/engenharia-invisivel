@@ -1,4 +1,7 @@
-"""Kaggle (GPU): voz própria do canal, em português do Brasil com sotaque natural, sem ser a voz de ninguém.
+"""SUSPENSO em 26/12/2026: main() para antes de qualquer download. A base abaixo não tem autorização específica para voz
+sintética. Fica só como registro do método. Para um treino novo, ver o portão em docs/M1_VOZ.md.
+
+Kaggle (GPU): voz própria do canal, em português do Brasil com sotaque natural, sem ser a voz de ninguém.
 
 Base: Common Voice 22 (CC0-1.0), gravado por voluntários que doaram a voz ao domínio público. Nenhum áudio de
 deputado, podcast ou YouTube. A regra do Common Voice proíbe identificar falante: aqui eles são só B00, B01…
@@ -30,6 +33,9 @@ BRASIL = re.compile(r'brasil|paul|sul|ga[uú]ch|carioc|minei|neutro|parana|catar
 MIN_FALANTE, TETO_FALANTE = 8 * 60, 20 * 60
 PESO_NE = 0.6
 MAX_EPOCAS, TEMPO = 400, '00:08:45:00'
+
+
+AUTORIZADO = False      # só muda com base nova, direitos conferidos por pessoa e revisão independente
 
 
 def grupo(linha):
@@ -92,6 +98,8 @@ def sh(cmd, **kw):
 
 
 def main():
+    if not AUTORIZADO:
+        raise SystemExit('treino suspenso: base sem autorização específica para voz sintética; nada foi baixado')
     import urllib.request
     import numpy as np
     import torch

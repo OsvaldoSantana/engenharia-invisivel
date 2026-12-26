@@ -1,43 +1,30 @@
-name: Voz própria (Kaggle)
-# disparar: envia o caderno e confirma que entrou na fila. conferir: estado e, se terminou, só o relatório agregado.
-# Nenhum áudio, checkpoint ou log sai do Kaggle: este repositório é público.
+name: Voz própria (estado)
+# Só consulta: estado do caderno e, se terminou, os números agregados que passam pelo filtro de src/ei/homologacao_voz.py.
+# Treino, áudio, checkpoint, log e base não têm rota no Actions. Para abrir uma, ver docs/M1_VOZ.md.
 on:
   workflow_dispatch:
-    inputs:
-      acao:
-        type: choice
-        options: [disparar, conferir]
-        required: true
 permissions:
   contents: read
 concurrency:
   group: voz-propria
 jobs:
-  voz:
+  estado:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          ACAO: ${{ inputs.acao }}
           ID: osvaldosantana/ei-voz-propria
         run: |
           set -e
           pip install -q "kaggle>=1.8" six
-          estado() { kaggle kernels status "$ID" 2>&1 | tail -1 || true; }
-          if [ "$ACAO" = disparar ]; then
-            case "$(estado)" in *RUNNING*|*QUEUED*) echo "::error::já está rodando"; exit 1;; esac
-            kaggle kernels push -p kaggle/voz-propria --accelerator NvidiaTeslaT4
-            sleep 240
+          S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1 || true)
+          echo "::notice title=Estado::${S:-desconhecido}"
+          if [ "$S" = COMPLETE ]; then
+            T=$(mktemp -d); kaggle kernels output "$ID" -p "$T" --file-pattern '^relatorio\.json$' -q >/dev/null 2>&1 || true
+            PYTHONPATH=src python -m ei.homologacao_voz resumo "$T/relatorio.json"
           fi
-          S=$(estado); echo "::notice title=Estado::$S"
-          case "$S" in
-            *COMPLETE*|*ERROR*)
-              mkdir -p saida; kaggle kernels output "$ID" -p saida --file-pattern '^relatorio\.json$' -q || true
-              rm -f saida/*.log; cat saida/relatorio.json || echo "sem relatório";;
-          esac
-          case "$S" in *ERROR*|*CANCEL*) exit 1;; esac

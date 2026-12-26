@@ -72,7 +72,7 @@ O Osvaldo perguntou se os sites do governo não tinham o arquivo, e têm. O **Ar
 ### Suspensão (26/12/2026)
 
 - **Resultado:** a sessão 2 terminou no Kaggle (época 348, passo 89.846). O processo do GitHub acabou em falha porque só espera 5h30. As 5 amostras ficaram com semelhança de 0,925 a 0,987 com falantes da base, acima do limite de 0,90.
-- **Decisão:** a voz não entra na produção e o treino com essa base para. As falas são públicas, mas não há consentimento dos falantes para gerar voz sintética. O `kaggle-kernel.yml` recusa `kaggle/treino-voz`.
+- **Decisão:** a voz não entra na produção e o treino com essa base para. As falas são públicas, mas não há consentimento dos falantes para gerar voz sintética. O workflow que enviava qualquer pasta ao Kaggle foi removido.
 - **Produção:** segue a Piper faber, com hash conferido.
 - **Voz nova:** só com base consentida, licenciada ou sintética original, e aprovada por `src/ei/homologacao_voz.py`: 50 frases inéditas ou mais, 20 termos técnicos, erro de transcrição comparado com a faber, pior semelhança abaixo de 0,90, teste cego e hash.
 
@@ -84,3 +84,16 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 - **Método** (`kaggle/voz-propria`): Piper com vários falantes a partir da faber. Os nordestinos formam um grupo só; os outros brasileiros entram separados, até 20 min cada. A voz do canal é a média dos vetores, com 60% no grupo nordestino.
 - **Avaliação:** 60 falas do canal fora do treino, erro de transcrição contra a faber e pior semelhança com qualquer doador. Depois, teste cego e `src/ei/homologacao_voz.py`. A produção segue com a faber.
 - **Privacidade:** áudio e checkpoint ficam no Kaggle privado; aqui só sai o relatório agregado.
+
+### Voz suspensa e rotas fechadas (26/12/2026, depois do QA independente)
+
+**Não há voz nova homologada nem treino liberado.** A produção segue com a Piper faber.
+
+- **Execução 51898364924:** não será promovida, distribuída nem repetida. A base tem licença CC0, mas não traz autorização específica de adulto para voz sintética comercial.
+- **Rotas removidas do Actions:** envio de caderno, coleta de falas, preparo da base, publicação de dataset, cópia de checkpoint e download de amostras ou logs. Sobrou `voz-propria.yml`, que só consulta o estado e mostra números agregados por lista fechada. Um teste reprova qualquer workflow que reabra essas rotas.
+- **Cadernos:** os três param antes do primeiro download.
+- **Os cinco artefatos antigos continuam no GitHub**, públicos, até o titular decidir.
+
+**O que o código confere** (`src/ei/homologacao_voz.py`): registro por pessoa com hash do material e da evidência; o material usado é o registrado (`conferir_entrada`, antes e depois de baixar); 60 frases diferentes; 20 termos dentro delas; semelhança medida para cada pessoa do registro; falantes de teste separados; hash do modelo real.
+
+**O que o código não prova:** que a pessoa existe, é adulta e autorizou. Passar no portão não homologa. Antes de qualquer treino novo faltam: autorização de cada adulto conferida por pessoa e guardada fora do repositório, caderno redesenhado (avaliação por pessoa, modelo final sem vetores individuais, retomada provada) e revisão independente dos dois.
