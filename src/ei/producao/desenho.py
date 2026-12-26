@@ -213,7 +213,7 @@ def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano',
     if acao == 'tapa_nariz':
         ctx.arc(x0 + .05 * s, hy + .03 * s, .045 * s, 0, 2 * math.pi); preencher(ctx, 'pele', lw=lw * .8)
     if acao == 'segura_copo':
-        copo(ctx, x0 + .3 * s, ombro_y - .12 * s, s * .32, nivel=0.25)
+        copo(ctx, x0 + .3 * s, ombro_y - .12 * s, s * .2, nivel=0.95)
     ctx.restore()
 
 

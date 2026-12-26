@@ -41,7 +41,7 @@
     "formula": "pressao * pi * diametro ** 2 / 4"
    }
   },
-  "nota": "Pressão de 90 psi (620 kPa): valor alto citado em patente de fundo de lata, para bebida quente ou agitada; gelada é bem menor. Força = pressão × área do círculo de 6,6 cm, sobre o fundo inteiro. Parede: cerca de 0,004 polegada, 0,1 mm. O arco funciona principalmente por compressão e se apoia no anel; acima do limite ele vira de uma vez. Comparação com ponte em arco é de ideia, não de cálculo.",
+  "nota": "Pressão de 90 psi (620 kPa): valor alto citado em patente de fundo de lata; gelada é bem menor. Força = pressão × área do círculo de 6,6 cm, sobre o fundo inteiro. Parede: cerca de 0,004 polegada, 0,1 mm. O arco funciona principalmente por compressão e se apoia no anel; acima do limite ele vira de uma vez. Comparação com ponte em arco é de ideia, não de cálculo.",
   "fontes": [
    "US 6131761 A, Can Bottom Having Improved Strength: pressão até 90 psi, diâmetro de 2,6 pol, fundo côncavo para resistir à inversão",
    "US 4953738 A, One Piece Can Body with Domed Bottom: parede de cerca de 0,004 pol; o fundo abaulado permite metal mais fino",
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "fala": "E o motivo está preso dentro dela: o gás.",
+   "fala": "E o motivo fica preso na lata cheia: o gás.",
    "visual": {
     "tipo": "lata",
     "modo": "frente",
@@ -226,7 +226,8 @@
    "visual": {
     "tipo": "lata",
     "modo": "plano",
-    "tela": "FUNDO RETO"
+    "tela": "FUNDO RETO",
+    "_reto": true
    },
    "som": [
     "suspense"
@@ -311,7 +312,7 @@
    "visual": {
     "tipo": "lata",
     "modo": "plano",
-    "tela": "NÃO ESQUENTE NEM FURE"
+    "tela": "NÃO ESQUENTE, NÃO FURE, NÃO CONGELE"
    },
    "som": [
     "suspense"

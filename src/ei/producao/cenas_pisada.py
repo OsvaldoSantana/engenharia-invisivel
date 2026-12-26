@@ -34,6 +34,8 @@ def pisada(ctx, t, dur, v):
     if m == 'duelo':
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#7A5230', lw=8); _elefante(ctx, 330, 1130, 520, t); _salto(ctx, 790, 1130, 210)
         texto(ctx, v.get('lado_a', 'ELEFANTE'), 330, 560, 66, 'cinza', contorno=12, largura_max=560); texto(ctx, v.get('lado_b', 'SALTO FINO'), 885, 850, 60, 'vermelho', contorno=12, largura_max=262)
+        if v.get('lado_b'):
+            texto(ctx, 'UMA PESSOA DE', 885, 780, 44, 'branco', contorno=10, largura_max=300)
     elif m == 'marcas':
         texto(ctx, 'A MARCA NO CHÃO', CX, 440, 58, 'branco', contorno=12)
         ctx.new_path(); ctx.arc(330, 780, 230 * k + 1, 0, 2 * math.pi); preencher(ctx, '#8D93A8', lw=9)
@@ -49,7 +51,7 @@ def pisada(ctx, t, dur, v):
             ctx.new_path(); ctx.arc(190 + i * 110, 896, 42, math.pi, 2 * math.pi); preencher(ctx, '#E8E2C8', lw=7)
         _salto(ctx, 798, 897, 240)
         if v.get('lado_a') and t > .3:
-            texto(ctx, v['lado_a'], 300, 440, 84 * pop(t - .3, .3), 'cinza', contorno=14, largura_max=420); texto(ctx, v['lado_b'], 820, 440, 84 * pop(t - .3, .3), 'vermelho', contorno=14, largura_max=420); texto(ctx, v.get('rotulo', ''), CX, 515, 46, 'branco', contorno=10)
+            texto(ctx, v['lado_a'], 300, 440, 84 * pop(t - .3, .3), 'cinza', contorno=14, largura_max=420); texto(ctx, v['lado_b'], 820, 440, 84 * pop(t - .3, .3), 'vermelho', contorno=14, largura_max=420); [texto(ctx, v.get('rotulo', ''), x, 515, 46, 'branco', contorno=10) for x in ((300, 820) if v['lado_b'] else (300,))]
     elif m == 'espalha':
         ctx.rectangle(0, 900, W, H); preencher(ctx, '#7A5230', lw=8)
         for x, larg, c, L in ((290, 90, 'vermelho', 190), (770, 380, 'verde', 60)):

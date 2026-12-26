@@ -96,7 +96,8 @@
   {
    "id": "A2",
    "cenas": [
-    5
+    5,
+    8
    ],
    "diz": [
     "cabine"
@@ -191,7 +192,8 @@
    "visual": {
     "tipo": "elevador",
     "modo": "poco",
-    "tela": "VAZIO SOBE?"
+    "tela": "VAZIO SOBE?",
+    "sobe": "cima"
    },
    "som": [
     "boom"
@@ -200,16 +202,16 @@
   {
    "fala": "Spoiler: tem uma coisa escondida do outro lado do cabo.",
    "visual": {
-    "tipo": "boneco",
-    "expressao": "surpreso",
-    "acao": "aponta"
+    "tipo": "elevador",
+    "modo": "poco",
+    "contra": "???"
    },
    "som": [
     "suspense"
    ]
   },
   {
-   "fala": "Todo mundo acha que o motor puxa a cabine inteira.",
+   "fala": "Muita gente acha que o motor puxa a cabine inteira.",
    "visual": {
     "tipo": "boneco",
     "expressao": "desdem",
@@ -275,7 +277,9 @@
     "modo": "gangorra",
     "_pende": 0.6,
     "cabine": "CABINE",
-    "contra": "+ 50%"
+    "contra": "CONTRAPESO",
+    "valor": "CABINE + MEIA LOTAÇÃO",
+    "rotulo": "É O PESO DO OUTRO LADO"
    },
    "som": [
     "suspense"
@@ -287,7 +291,7 @@
     "tipo": "elevador",
     "modo": "gangorra",
     "_pende": 1,
-    "cabine": "",
+    "cabine": "1.000 kg",
     "contra": "1.300 kg"
    },
    "som": [

@@ -55,13 +55,13 @@ class TestFatos(unittest.TestCase):
                 ('004', lambda r: r['calculos']['resultados']['vantagem'].update(formula='__import__("os").getpid() + lado'), 'nome inexistente'),
                 ('004', lambda r: r['afirmacoes'][0].update(tolerancia=9), 'chave desconhecida'), ('004', lambda r: r['afirmacoes'][0].update(cenas=[99]), 'cena inexistente'),
                 ('004', lambda r: r['afirmacoes'][0].update(fontes=[99]), 'fonte inexistente'), ('004', lambda r: r['cenas'][8]['visual'].update(vantagem='+15%'), '15 % não bate'),
-                ('004', lambda r: r['calculos']['entradas']['lado'].pop('hipotese'), 'sem fonte nem hipótese'), ('004', lambda r: r['cenas'][20].update(fala='Aguenta vinte por cento a mais.'), '20 % não bate'),
+                ('004', lambda r: r['calculos']['entradas']['lado'].pop('hipotese'), 'sem fonte nem hipótese'), ('004', lambda r: r['cenas'][18].update(fala='Aguenta vinte por cento a mais.'), '20 % não bate'),
                 ('001', lambda r: r['afirmacoes'][-1].update(compara='0.7'), 'comparação inválida')):
             with self.subTest(trecho=trecho, n=n):
                 r = self.ler(n); muda(r); self.reprova(r, trecho)
 
     def test_contraprovas_r02(self):
-        for fala, trecho in (('Mil litros pesam meia tonelada.', '0.5 t não bate'), ('Mil litros pesam mil newtons.', '1000 ?newtons não bate'), ('Mil litros pesam mil watts.', '?watts não bate'),
+        for fala, trecho in (('Mil litros pesam meia tonelada.', '0.5 t não bate'), ('Mil litros pesam mil newtons.', '1000 ?newtons não bate'), ('Mil litros pesam mil watts.', '1000 W não bate'),
                              ('Mil litros pesam mil pascals.', '?pascals não bate'), ('Mil litros pesam uma tonelada e meia.', 'não bate')):
             with self.subTest(fala):
                 r = self.ler('002'); r['cenas'][3]['fala'] = fala; self.reprova(r, trecho)

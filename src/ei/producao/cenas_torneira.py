@@ -19,6 +19,14 @@ def _torneira(ctx, x, y):
     ctx.rectangle(x - 118, y - 150, 36, 66); preencher(ctx, '#8D93A8', lw=8); ret_arredondado(ctx, x - 190, y - 186, 180, 42, 20); preencher(ctx, 'vermelho', lw=8)
 
 
+def _balde(ctx, t, dur):
+    k = ease_out_cubic(clamp(t / max(.8, dur * .45))); x0, x1, y0, y1 = CX - 230, CX + 230, 640, 1130
+    ctx.move_to(x0, y0); ctx.line_to(x1, y0); ctx.line_to(x1 - 60, y1); ctx.line_to(x0 + 60, y1); ctx.close_path(); preencher(ctx, '#5A6078', lw=10)
+    yy = y1 - 12 - (y1 - y0 - 40) * k; q = (yy - y0) / (y1 - y0) * 60 + 14
+    ctx.move_to(x0 + q, yy); ctx.line_to(x1 - q, yy); ctx.line_to(x1 - 72, y1 - 12); ctx.line_to(x0 + 72, y1 - 12); ctx.close_path(); preencher(ctx, 'ciano', lw=0)
+    ctx.new_path(); ctx.arc(CX, y0, 230, math.pi, 2 * math.pi); preencher(ctx, None, lw=12, stroke=cor('cinza')); _gota(ctx, CX, 560 + 60 * ((t * 1.5) % 1), 20)
+
+
 def torneira(ctx, t, dur, v):
     from .cenas import _tela
     m = v.get('modo', 'pinga')
@@ -44,13 +52,12 @@ def torneira(ctx, t, dur, v):
         seta(ctx, CX, y - 10, CX, y + 120 * k, 'vermelho', lw=18)
         if v.get('cai'):
             texto(ctx, 'O PESO GANHA', CX, 480 + 150, 74, 'vermelho', contorno=14)
+    elif m == 'balde' and v.get('_dois'):
+        for i, dx in enumerate((-250, 250)):
+            ctx.save(); ctx.translate(CX + dx, 1010); ctx.scale(.8, .8); ctx.translate(-CX, -950); _balde(ctx, t, dur); ctx.restore()
+        texto(ctx, v.get('valor', ''), CX, 440, 120, 'amarelo', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 550, 62, 'branco', contorno=12)
     elif m == 'balde':
-        k = ease_out_cubic(clamp(t / max(.8, dur * .45))); x0, x1, y0, y1 = CX - 230, CX + 230, 640, 1130
-        ctx.move_to(x0, y0); ctx.line_to(x1, y0); ctx.line_to(x1 - 60, y1); ctx.line_to(x0 + 60, y1); ctx.close_path(); preencher(ctx, '#5A6078', lw=10)
-        yy = y1 - 12 - (y1 - y0 - 40) * k; q = (yy - y0) / (y1 - y0) * 60 + 14
-        ctx.move_to(x0 + q, yy); ctx.line_to(x1 - q, yy); ctx.line_to(x1 - 72, y1 - 12); ctx.line_to(x0 + 72, y1 - 12); ctx.close_path(); preencher(ctx, 'ciano', lw=0)
-        ctx.new_path(); ctx.arc(CX, y0, 230, math.pi, 2 * math.pi); preencher(ctx, None, lw=12, stroke=cor('cinza')); _gota(ctx, CX, 560 + 60 * ((t * 1.5) % 1), 20)
-        texto(ctx, v.get('valor', ''), CX, 880, 130, 'amarelo', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 1200, 62, 'branco', contorno=12)
+        _balde(ctx, t, dur); texto(ctx, v.get('valor', ''), CX, 880, 130, 'amarelo', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 1200, 62, 'branco', contorno=12)
     elif m == 'caixas':
         n = v.get('n', 8)
         for i in range(n):

@@ -46,8 +46,8 @@ def lata(ctx, t, dur, v):
         if v.get('valor') and t > .3:
             texto(ctx, v['valor'], CX, 315, 130 * pop(t - .3, .3), 'amarelo', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 432, 50, 'branco', contorno=11)
     elif m == 'plano':
-        ctx.rectangle(0, 1130, W, H); preencher(ctx, '#4A3560', lw=8); b = 60 * k
-        ctx.save(); ctx.translate(CX, 1130); ctx.rotate(.09 * math.sin(t * 5) * k); _lata(ctx, 0, -640, -b * .9, 200, -b, '#D9DCE6'); ctx.restore()
+        ctx.rectangle(0, 1130, W, H); preencher(ctx, '#4A3560', lw=8); b = 0 if v.get('_reto') else 60 * k
+        ctx.save(); ctx.translate(CX, 1130); ctx.rotate(.09 * math.sin(t * 5) * k * (b > 0)); _lata(ctx, 0, -640, -b * .9, 200, -b, '#D9DCE6'); ctx.restore()
         for dx in (-90, 0, 90):
             seta(ctx, CX + dx, 860, CX + dx, 1010, 'vermelho', lw=16)
     elif m == 'arco':

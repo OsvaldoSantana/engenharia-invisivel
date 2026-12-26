@@ -2,7 +2,7 @@
  "id": "ei-001-pum-mundial",
  "formula": "F6",
  "titulo": "E se todo mundo do planeta peidasse ao mesmo tempo? 💨🌍",
- "descricao": "Um pum mundial na ponta do lápis: volume, o que tem dentro e quem ganha essa disputa. (Spoiler: não somos nós.) Tudo é estimativa: 50 mL por pum junta dois estudos, um deles com 10 pessoas, e o metano do gado usa dados de 2011. Compara todo o gás humano com só o metano do gado.",
+ "descricao": "Um pum mundial na ponta do lápis: volume, o que tem dentro e quem ganha essa disputa. (Spoiler: não somos nós.) Tudo é estimativa: a conta usa 50 mL por pum, e um estudo com 10 pessoas mediu 90 mL. O metano do gado usa dados de 2011. Compara todo o gás humano com só o metano do gado.",
  "tags": [
   "e se",
   "curiosidades",
@@ -19,9 +19,9 @@
     "hipotese": "população arredondada"
    },
    "flatus_dia": {
-    "valor": 705,
+    "valor": 700,
     "unidade": "mL/dia",
-    "fonte": 0
+    "fonte": 1
    },
    "episodios_dia": {
     "valor": 14,
@@ -43,16 +43,6 @@
     "unidade": "kg/m3",
     "hipotese": "gás a 20 °C e 1 atm"
    },
-   "massa_ar": {
-    "valor": 5.15e+18,
-    "unidade": "kg",
-    "hipotese": "massa da atmosfera, valor usual"
-   },
-   "dens_ar": {
-    "valor": 1.2,
-    "unidade": "kg/m3",
-    "hipotese": "ar ao nível do mar"
-   },
    "andar": {
     "valor": 3,
     "unidade": "m",
@@ -67,38 +57,38 @@
     "valor": 2011,
     "unidade": "data",
     "fonte": 3
+   },
+   "pum_tomlin": {
+    "valor": 90,
+    "unidade": "mL",
+    "fonte": 0
    }
   },
   "resultados": {
    "pum": {
-    "valor": 50.36,
+    "valor": 50.0,
     "unidade": "mL/pessoa",
     "formula": "flatus_dia / episodios_dia"
    },
    "litros": {
-    "valor": 402860000.0,
+    "valor": 400000000.0,
     "unidade": "L",
     "formula": "pessoas * pum"
    },
    "volume": {
-    "valor": 402860.0,
+    "valor": 400000.0,
     "unidade": "m3",
     "formula": "litros"
    },
    "lado": {
-    "valor": 73.86,
+    "valor": 73.68,
     "unidade": "m",
     "formula": "volume ** (1 / 3)"
    },
    "andares_cubo": {
-    "valor": 24.62,
+    "valor": 24.56,
     "unidade": "andares",
     "formula": "lado / andar"
-   },
-   "ar": {
-    "valor": 4.2917e+18,
-    "unidade": "m3",
-    "formula": "massa_ar / dens_ar"
    },
    "metano": {
     "valor": 307600000.0,
@@ -106,18 +96,18 @@
     "formula": "metano_enterico * fracao_gado / dens_metano"
    },
    "razao": {
-    "valor": 763.5,
+    "valor": 769,
     "unidade": "x/dia",
     "formula": "metano / volume"
    }
   },
   "fontes": [
-   "Tomlin J, Lowis C, Read NW. Gut 1991;32:665-669 (PubMed 1648028): 10 voluntários em dieta com feijão, mediana de 705 mL em 24 h, faixa de 476 a 1.491 mL",
-   "Hasler WL. 2006, PMC5350578: cerca de 14 episódios por dia em homens saudáveis",
+   "Tomlin J, Lowis C, Read NW. Gut 1991;32:665-669 (PubMed 1648028): 10 voluntários em dieta com feijão; volume por pum de 33 a 125 mL, mediana de 90 mL",
+   "Hasler WL. 2006, PMC5350578: de 600 a 700 mL por dia e cerca de 14 episódios por dia, o que dá de 43 a 50 mL por episódio",
    "FAO, Enteric methane: o gado bovino responde por cerca de 75% do metano entérico",
    "Wolf J et al. 2017 (PubMed 28959823): 119,1 ± 18,2 Tg de metano da pecuária em 2011, entérico mais esterco; entérico adotado 100 Tg/ano"
   ],
-  "nota": "Tudo é ordem de grandeza. 50 mL = 705/14 junta dois estudos diferentes; não é média do planeta. 4,3e18 m³ é o volume que a massa da atmosfera ocuparia com a densidade do ar ao nível do mar. O gado entra só com metano; os humanos, com todos os gases. Entérico de 85 a 115 Tg/ano muda a razão de 650 a 880. A chama é ilustração: a mistura só queima em condições adequadas."
+  "nota": "Tudo é ordem de grandeza. 50 mL = 700/14, com o volume e o número de episódios da mesma revisão (Hasler); com os 90 mL medidos por Tomlin, as vacas ainda ganham por mais de 400 vezes por dia. O gado entra só com metano; os humanos, com todos os gases. Entérico de 85 a 115 Tg/ano muda a razão de 650 a 880. A chama é ilustração: a mistura só queima em condições adequadas."
  },
  "cenas": [
   {
@@ -156,7 +146,7 @@
    ]
   },
   {
-   "fala": "Juntando dois estudos, dá uns cinquenta mililitros por pum.",
+   "fala": "Numa estimativa, uns cinquenta mililitros por pum. Teve estudo que mediu noventa.",
    "visual": {
     "tipo": "copinho",
     "ml": 50
@@ -166,7 +156,7 @@
    ]
   },
   {
-   "fala": "É menos que um copinho de café. Parece nada, né?",
+   "fala": "É um copinho de café, daqueles de plástico. Parece nada, né?",
    "visual": {
     "tipo": "boneco",
     "expressao": "desdem",
@@ -267,18 +257,7 @@
    ]
   },
   {
-   "fala": "Com a densidade aqui de baixo, o ar do planeta daria uns quatro bilhões de bilhões de metros cúbicos.",
-   "visual": {
-    "tipo": "terra_atmosfera",
-    "zoom": "raiox",
-    "tela": "VOLUME EQUIVALENTE: ≈ 4,3 BILHÕES DE BILHÕES m³"
-   },
-   "som": [
-    "raiox"
-   ]
-  },
-  {
-   "fala": "O nosso cubo vira um pinguinho que ninguém consegue achar.",
+   "fala": "No ar do planeta inteiro, o nosso cubo vira um pinguinho que ninguém consegue achar.",
    "visual": {
     "tipo": "cubo_some"
    },
@@ -352,7 +331,7 @@
    ]
   },
   {
-   "fala": "E enquanto você via esse vídeo, elas já soltaram mais da metade do pum mundial.",
+   "fala": "E enquanto você via esse vídeo, elas já soltaram um bom pedaço do pum mundial.",
    "visual": {
     "tipo": "gancho_terra",
     "tela": "",
@@ -380,7 +359,8 @@
     4
    ],
    "diz": [
-    "pum"
+    "pum",
+    "pum_tomlin"
    ],
    "fontes": [
     0,
@@ -425,18 +405,9 @@
    "maior_que": "andares_predio"
   },
   {
-   "id": "A7",
-   "cenas": [
-    13
-   ],
-   "diz": [
-    "ar"
-   ]
-  },
-  {
    "id": "A8",
    "cenas": [
-    17
+    16
    ],
    "diz": [
     "metano",
@@ -450,7 +421,7 @@
   {
    "id": "A9",
    "cenas": [
-    18
+    17
    ],
    "compara": "razao",
    "maior_que": 750
@@ -458,7 +429,7 @@
   {
    "id": "A10",
    "cenas": [
-    19
+    18
    ],
    "fontes": [
     2
@@ -477,10 +448,10 @@
   {
    "id": "A12",
    "cenas": [
-    21
+    20
    ],
    "compara": "metano * duracao_s / volume",
-   "maior_que": 0.5,
+   "maior_que": 0.3,
    "menor_que": 1
   }
  ],

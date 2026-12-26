@@ -39,7 +39,7 @@ def porta(ctx, t, dur, v):
         _planta(ctx, .75 * ease_in_out(clamp((t - .3) / 1.2)) if v.get('gira') else 0); texto(ctx, 'A PORTA VISTA DE CIMA', CX, 1060, 56, 'branco', contorno=12)
         texto(ctx, 'dobradiça', EX + 20, EY + 100, 54, 'amarelo', contorno=10)
     elif m == 'empurra':
-        a = 0 if d == 0 else .32 * ease_in_out(clamp((t - .5) / 1.0)); _planta(ctx, a)
+        a = 0 if d == 0 else (.03 if v.get('_dura') else .32) * ease_in_out(clamp((t - .5) / 1.0)); _planta(ctx, a)
         _mao(ctx, d, a, v.get('tam', 90), 'vermelho' if d < 75 else 'verde', v.get('valor', ''))
         if v.get('medida'):
             seta(ctx, EX + d * PX / 2, EY - 330, EX, EY - 330, 'ciano', lw=10); seta(ctx, EX + d * PX / 2, EY - 330, EX + d * PX, EY - 330, 'ciano', lw=10)
@@ -48,7 +48,7 @@ def porta(ctx, t, dur, v):
             texto(ctx, 'NÃO GIRA', CX + 60, 1080, 120, 'vermelho', contorno=20)
     elif m == 'compara':
         for y, dd, c, val, tam in ((640, 75, 'verde', '2 kgf', 80), (1010, 15, 'vermelho', '10 kgf', 160)):
-            ctx.save(); ctx.translate(0, y - EY); _planta(ctx, 0); _mao(ctx, dd, 0, tam * k + 8, c); ctx.restore(); texto(ctx, val, 700 if dd == 15 else 520, y + 100, 100, c, contorno=16)
+            ctx.save(); ctx.translate(0, y - EY); _planta(ctx, 0); _mao(ctx, dd, 0, tam * k + 8, c); ctx.restore(); texto(ctx, val, 520 if dd == 15 else 690, y + 100, 100, c, contorno=16)
     elif m == 'conta':
         for y, a, b, c in ((640, '2 kgf', '75 cm', 'verde'), (900, '10 kgf', '15 cm', 'vermelho')):
             texto(ctx, a, 300, y, 104, c, contorno=16, largura_max=360); texto(ctx, '×', 530, y, 84, 'branco', contorno=12); texto(ctx, b, 760, y, 104, 'ciano', contorno=16, largura_max=360)
@@ -63,13 +63,13 @@ def porta(ctx, t, dur, v):
             ctx.new_path(); ctx.arc_negative(EX, EY, dd * PX, 0, -max(a, .02)); preencher(ctx, None, lw=16, stroke=cor(c))
         texto(ctx, 'anda mais, força menor', 640, 1000, 58, 'verde', contorno=12); texto(ctx, 'anda menos, força maior', 640, 1090, 58, 'vermelho', contorno=12)
     elif m == 'chave':
-        g = -.25 + .5 * ease_in_out(clamp(t / 1.4)); ctx.save(); ctx.translate(250, 780); ctx.rotate(g)
+        g = .25 - .5 * ease_in_out(clamp(t / 1.4)); ctx.save(); ctx.translate(250, 780); ctx.rotate(g)
         ret_arredondado(ctx, 0, -34, 640, 68, 30); preencher(ctx, 'cinza', lw=10); ctx.arc(0, 0, 105, 0, 2 * math.pi); preencher(ctx, 'cinza', lw=10); ctx.restore()
         ctx.save(); ctx.translate(250, 780); ctx.rotate(g); ctx.move_to(62, 0)
         for i in range(1, 6):
             ctx.line_to(62 * math.cos(i * math.pi / 3), 62 * math.sin(i * math.pi / 3))
         ctx.close_path(); preencher(ctx, 'amarelo', lw=9); ctx.restore()
-        x, y = 250 + 600 * math.cos(g), 780 + 600 * math.sin(g); seta(ctx, x, y - 220, x, y - 50, 'verde', lw=24)
+        x, y = 250 + 600 * math.cos(g), 780 + 600 * math.sin(g); seta(ctx, x, y + 230, x, y + 60, 'verde', lw=24)
     elif m == 'gangorra':
         ctx.rectangle(0, 1160, W, H); preencher(ctx, '#3A9A4A', lw=8); g = .05 * math.sin(t * 3); ctx.move_to(420, 960); ctx.line_to(340, 1160); ctx.line_to(500, 1160); ctx.close_path(); preencher(ctx, 'laranja', lw=9)
         ctx.save(); ctx.translate(420, 950); ctx.rotate(g); ctx.rectangle(-300, -20, 860, 40); preencher(ctx, '#C98B4E', lw=9)

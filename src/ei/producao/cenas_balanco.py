@@ -37,7 +37,7 @@ def balanco(ctx, t, dur, v):
     raiox_fundo(ctx, W, H, t) if rx else fundo(ctx, W, H, '#16305E', '#4C8AD0', t=t, bolinhas=False)
     ctx.rectangle(0, CHAO, W, H); preencher(ctx, cor('laranja', .12) if rx else '#3A9A4A', lw=8)
     if m in ('vento', 'medida', 'pendulo'):
-        amp = v.get('_amp', 70); top = amp * s if m != 'medida' else 90 * ease_out_cubic(clamp(t / .9)); x, y = _torre(ctx, CX + 60, 190, 700, top, rx=rx, bola=-34 * math.sin(t * 2.1 - .5) * (amp / 40) if rx else None)
+        amp = v.get('_amp', 70); top = amp * (s if rx else .5 + .5 * s) if m != 'medida' else 90 * ease_out_cubic(clamp(t / .9)); x, y = _torre(ctx, CX + 60, 190, 700, top, rx=rx, bola=-34 * math.sin(t * 2.1 - .5) * (amp / 40) if rx else None)
         for i in range(4):
             q = (t * .8 + i * .27) % 1; seta(ctx, 40 + 200 * q, 560 + i * 130, 160 + 200 * q, 560 + i * 130, 'branco', lw=10)
         if m == 'medida':
@@ -49,8 +49,8 @@ def balanco(ctx, t, dur, v):
         else:
             boneco(ctx, 200, CHAO, 250, 'surpreso', 'aponta', t)
     elif m == 'duro':
-        for x, a, nome, c in ((290, 0, 'DURO DEMAIS', 'vermelho'), (790, 60, 'COM MOLEJO', 'verde')):
-            _torre(ctx, x, 150, 560, a * s, '#7A7F92' if not a else '#5A6E9E'); texto(ctx, nome, x, 500, 56, c, contorno=12, largura_max=460)
+        for x, a, nome, c in ((290, 14, 'DURO DEMAIS', 'vermelho'), (790, 60, 'COM MOLEJO', 'verde')):
+            _torre(ctx, x, 150, 560, a * s, '#7A7F92' if a < 20 else '#5A6E9E'); texto(ctx, nome, x, 500, 56, c, contorno=12, largura_max=460)
     elif m == 'cama':
         x = 40 * s; ctx.save(); ctx.translate(x, 0); ctx.rectangle(160, 480, 760, 640); preencher(ctx, '#E8E2C8', lw=10); ctx.rectangle(250, 560, 240, 200); preencher(ctx, '#9ADCFF', lw=8)
         ctx.move_to(700, 480); ctx.line_to(700 - x * 1.6, 640); preencher(ctx, None, lw=7); ctx.new_path(); ctx.arc(700 - x * 1.6, 670, 44, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=8); boneco(ctx, 480, 1110, 330, v.get('cara', 'surpreso'), None, t); ctx.restore()

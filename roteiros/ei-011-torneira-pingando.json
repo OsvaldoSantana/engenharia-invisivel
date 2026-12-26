@@ -2,7 +2,7 @@
  "id": "ei-011-torneira-pingando",
  "formula": "F3",
  "titulo": "Quanta água uma torneira pingando joga fora? 🚰",
- "descricao": "Uma gota por segundo parece nada. A conta usa a gota de torneira adotada pelo USGS, um quarto de mililitro; na sua torneira o tamanho e o ritmo mudam, e o total muda junto.",
+ "descricao": "Uma gota por segundo parece nada. A conta usa a gota de torneira adotada pelo USGS, um quarto de mililitro. Na sua torneira o tamanho e o ritmo mudam, e o total muda junto: há contas oficiais que dão mais.",
  "tags": [
   "torneira pingando",
   "desperdício de água",
@@ -85,7 +85,7 @@
     "formula": "caixas * metade"
    }
   },
-  "nota": "Gota de 0,25 mL é estimativa do USGS para torneira (outra página do próprio USGS usa 0,33 mL). Uma gota por segundo, sem parar, por 365 dias. A gota cai quando o peso passa da força da tensão superficial na borda; é explicação qualitativa. A vedação gasta é causa comum, não a única.",
+  "nota": "Gota de 0,25 mL é estimativa do USGS para torneira. Uma gota por segundo, sem parar, por 365 dias. A gota cai quando o peso passa da força da tensão superficial na borda; é explicação qualitativa. A vedação gasta é causa comum, não a única.",
   "fontes": [
    "USGS, Drip Calculator: 1 litro = 4.000 gotas de torneira (0,25 mL cada). https://water.usgs.gov/edu/activity-drip.html",
    "Tensão superficial e gota pendente: a gota se solta quando o peso supera a força na borda (mecânica dos fluidos)"
@@ -187,9 +187,11 @@
   {
    "fala": "Spoiler: dá pra encher caixa-d'água com isso.",
    "visual": {
-    "tipo": "boneco",
-    "expressao": "surpreso",
-    "acao": "aponta"
+    "tipo": "torneira",
+    "modo": "caixas",
+    "n": 4,
+    "valor": "",
+    "rotulo": ""
    },
    "som": [
     "pop"
@@ -257,7 +259,7 @@
     "tipo": "contador",
     "valor": 80,
     "sufixo": " MIL",
-    "rotulo": "GOTAS POR DIA, NO MÍNIMO",
+    "rotulo": "GOTAS POR DIA, E PASSA DISSO",
     "icone": "nuvem_nao"
    },
    "som": [
@@ -284,7 +286,8 @@
     "tipo": "torneira",
     "modo": "balde",
     "valor": "2 BALDES",
-    "rotulo": "E AINDA SOBRA"
+    "rotulo": "E AINDA SOBRA",
+    "_dois": true
    },
    "som": [
     "boom"
@@ -318,7 +321,7 @@
    ]
   },
   {
-   "fala": "E ninguém percebe, porque ela nunca faz uma poça.",
+   "fala": "E quase ninguém liga, porque a água vai direto pro ralo e some.",
    "visual": {
     "tipo": "boneco",
     "expressao": "desdem",
@@ -408,7 +411,5 @@
    ]
   }
  ],
- "frases_sensiveis": {
-  "E ninguém percebe, porque ela nunca faz uma poça.": "jeito de falar: a água vai direto para o ralo"
- }
+ "frases_sensiveis": {}
 }

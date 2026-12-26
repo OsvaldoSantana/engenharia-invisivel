@@ -53,17 +53,17 @@ def tabua(ctx, t, dur, v):
         for s_ in (-1, 1):
             seta(ctx, CX + s_ * (250 + d), 795 + fl * .7, CX + s_ * 60, 800 + fl, 'vermelho', lw=20)
             seta(ctx, CX + s_ * 60, 905 + fl, CX + s_ * (250 + d), 890 + fl * .7, 'verde', lw=20)
-        texto(ctx, 'ESPREME', CX, 500, 84, 'vermelho', contorno=14); texto(ctx, 'ESTICA', CX, 1110, 84, 'verde', contorno=14)
+        texto(ctx, 'PESO', CX, 510, 54, 'branco', contorno=12); texto(ctx, 'ESPREME', 270, 680, 76, 'vermelho', contorno=14); texto(ctx, 'ESTICA', CX, 1110, 84, 'verde', contorno=14)
     elif m == 'corte':
         for x, (bw, bh), nome, c in ((290, (360, 120), 'DEITADA', 'laranja'), (790, (120, 360), 'EM PÉ', 'ciano')):
             for i in range(24):
                 a = abs((i + .5) / 12 - 1); y = 760 - bh / 2 + bh * i / 24
-                ctx.rectangle(x - bw / 2, y, bw, bh / 24 + 1); ctx.set_source_rgba(1, .85 * (1 - a * bh / 360) + .1, .15, .25 + .75 * a * bh / 360); ctx.fill()
+                ctx.rectangle(x - bw / 2, y, bw, bh / 24 + 1); ctx.set_source_rgba(1, .72, .12, .12 + .88 * a * bh / 360); ctx.fill()
             ctx.rectangle(x - bw / 2, 760 - bh / 2, bw, bh); preencher(ctx, None, lw=8, stroke=cor('raiox_linha'))
             ctx.move_to(x - 210, 760); ctx.line_to(x + 210, 760); ctx.set_dash([16, 12]); preencher(ctx, None, lw=5, stroke=cor('branco')); ctx.set_dash([])
             seta(ctx, x + bw / 2 + 30, 760, x + bw / 2 + 30, 760 - bh / 2, 'amarelo', lw=12)
             texto(ctx, nome, x, 1040, 66, c, contorno=12)
-        texto(ctx, 'na dobra, o meio quase não estica', CX, 1130, 52, 'branco', contorno=10)
+        texto(ctx, 'mais cor = mais esforço na dobra', CX, 1130, 52, 'branco', contorno=10)
         if v.get('vezes') and t > .3:
             texto(ctx, v['vezes'], CX, 480, 170 * pop(t - .3, .35), 'amarelo', contorno=24)
     elif m == 'tomba':
