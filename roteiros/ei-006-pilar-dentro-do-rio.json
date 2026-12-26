@@ -1,0 +1,251 @@
+{
+ "id": "ei-006-pilar-dentro-do-rio",
+ "formula": "F5",
+ "titulo": "Como fazem um pilar de ponte DENTRO do rio? 🌊",
+ "descricao": "Ninguém concreta o pilar no meio da correnteza. Primeiro fazem um buraco seco dentro do rio. Veja a obra por dentro, passo a passo.",
+ "tags": [
+  "pilar de ponte",
+  "ponte",
+  "rio",
+  "ensecadeira",
+  "engenharia",
+  "como é feito",
+  "obra",
+  "construção"
+ ],
+ "calculos": {
+  "entradas": {
+   "profundidade_m": 5,
+   "peso_agua_t_m3": 1.0
+  },
+  "resultados": {
+   "pressao_no_fundo_t_m2": 5.0
+  },
+  "nota": "Pressão hidrostática p = γ·h, água parada; a correnteza soma. Sequência de uma ensecadeira com selo de concreto e fundação em estacas; é um dos métodos, usado em água rasa ou média. Em água funda usa-se tubulão, camisa metálica ou bloco pré-moldado. As escoras e a espessura do selo estão fora de escala.",
+  "fontes": [
+   "Caltrans, Foundation Manual, cap. 12 (2015): ensecadeira e selo de concreto lançado por tubo tremonha",
+   "Iowa DOT, Standard Specifications 2405: sapata e pilar executados a seco dentro da ensecadeira",
+   "DNIT 121/2009-ES: fundações de pontes e viadutos",
+   "Hidrostática: p = γ·h"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Como fazem um pilar de ponte dentro do rio?",
+   "visual": {
+    "tipo": "rio",
+    "modo": "rio",
+    "tela": "DENTRO DO RIO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: dá pra trabalhar no seco, com o rio passando do lado.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Não, ninguém seca o rio inteiro. Secam só um quadradinho.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "rio"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Primeiro, um guindaste crava placas de aço no fundo, uma encaixada na outra.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "cravar",
+    "tela": "1. PAREDE DE AÇO"
+   },
+   "som": [
+    "boom",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Vira uma caixa sem tampa no meio da água. O nome é ensecadeira.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "cravar"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que ela ainda tá cheia. E a obra começa assim mesmo.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "cavar",
+    "tela": "2. CAVAR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Eles cavam o fundo e cravam estacas até chegar em terreno firme.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "cavar"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora a parte mais doida: jogam concreto debaixo d'água.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "selo",
+    "tela": "3. CONCRETO NA ÁGUA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O concreto desce por um tubo até o fundo, e empurra a água pra cima.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "selo"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E ele endurece ali mesmo. Concreto não seca, ele reage com a água.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Esse tampão fecha o fundo. Aí sim ligam a bomba.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "bombear",
+    "tela": "4. TIRAR A ÁGUA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Sai a água de dentro, e o rio continua do lado de fora.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "bombear"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x, porque agora o rio quer entrar.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "pressao",
+    "valor": "O RIO EMPURRA", "rotulo": "DOS DOIS LADOS"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com cinco metros de água, lá no fundo são cinco toneladas em cada metro quadrado.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "pressao"
+   },
+   "som": [
+    "raiox",
+    "boom"
+   ]
+  },
+  {
+   "fala": "É por isso que tem essas escoras atravessadas. Sem elas, a parede fecha.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "pressao",
+    "tela": "ESCORAS"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "Lá embaixo, no seco, montam a base e o esqueleto de aço.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "armar",
+    "tela": "5. FERRO"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Depois é pilar normal: fôrma, concreto, e vai subindo.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "subir",
+    "tela": "6. SUBIR"
+   },
+   "som": [
+    "pop",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Passou da água? Deixam o rio entrar e arrancam as placas.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "soltar",
+    "tela": "7. DEVOLVER O RIO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E fica só o pilar, como se tivesse nascido ali.",
+   "visual": {
+    "tipo": "rio",
+    "modo": "pronto"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você entraria nessa caixa, com o rio do lado?",
+   "visual": {
+    "tipo": "rio",
+    "modo": "rio",
+    "tela": "VOCÊ ENTRAVA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}

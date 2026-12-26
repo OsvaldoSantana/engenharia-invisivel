@@ -1,0 +1,257 @@
+{
+ "id": "ei-005-fresta-da-ponte",
+ "formula": "F3",
+ "titulo": "Por que a ponte tem um rasgo no asfalto? 🌉",
+ "descricao": "Aquele tum-tum do carro na ponte não é defeito. É a fresta que deixa a ponte esticar no calor sem se quebrar.",
+ "tags": [
+  "junta de dilatação",
+  "ponte",
+  "engenharia",
+  "por que a ponte tem fresta",
+  "concreto",
+  "curiosidades",
+  "dilatação térmica"
+ ],
+ "calculos": {
+  "entradas": {
+   "coef_dilatacao_por_C": 1e-05,
+   "trecho_m": 100,
+   "variacao_C": 30,
+   "modulo_concreto_GPa": 25
+  },
+  "resultados": {
+   "alongamento_cm": 3.0,
+   "tensao_impedida_MPa": 7.5,
+   "tensao_impedida_kgf_cm2": 76.5
+  },
+  "nota": "ΔL = α·L·ΔT, trecho contínuo e livre. A tensão σ = E·α·ΔT vale para expansão totalmente impedida, elástica, sem fluência nem fissura: é o teto ideal, não a tensão de uma ponte real. O valor muda com o concreto e o clima. Há pontes sem junta (integrais), em que o movimento é absorvido pela própria estrutura; por isso o vídeo fala da fresta que o espectador vê, não de toda ponte. As frestas do desenho não estão em escala.",
+  "fontes": [
+   "NBR 6118: coeficiente de dilatação térmica do concreto armado de 1e-5 por grau",
+   "DNIT 092/2006-ES: juntas de dilatação em pontes rodoviárias",
+   "Lei de Hooke com deformação térmica impedida (resistência dos materiais)"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Por que a ponte tem um rasgo no asfalto?",
+   "visual": {
+    "tipo": "junta",
+    "modo": "carro",
+    "tela": "ISSO É DEFEITO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: sem esse rasgo, a ponte se machuca sozinha.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Você já sentiu. O carro passa em cima e faz tum-tum.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "carro"
+   },
+   "som": [
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ali acaba um pedaço da ponte e começa outro. E eles não se encostam.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "carro",
+    "tela": "DOIS PEDAÇOS"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O motivo é o sol. No calor, o concreto estica.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "sol",
+    "tela": "CALOR"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "Num trecho de cem metros, trinta graus a mais dão uns três centímetros.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "regua"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Três centímetros em cem metros. Parece quase nada.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 3,
+    "rotulo": "EM 100 METROS DE PONTE",
+    "sufixo": " cm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Mas tenta segurar essa ponte pra ver.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Sem espaço, um pedaço empurra o outro.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "forca",
+    "valor": "⟵ ⟶",
+    "rotulo": "SEM ESPAÇO PARA ESTICAR"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Travada de tudo, a conta passa de setenta quilos em cada centímetro quadrado.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "forca",
+    "valor": "+70 kg"
+   },
+   "som": [
+    "raiox",
+    "boom"
+   ]
+  },
+  {
+   "fala": "É um adulto inteiro em pé em cima da sua unha. Em cada pedacinho da ponte.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Aí alguma coisa cede. Trinca, esmaga a borda, empurra o apoio.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "trava",
+    "tela": "CEDEU"
+   },
+   "som": [
+    "fogo",
+    "boom"
+   ]
+  },
+  {
+   "fala": "De noite esfria, a ponte encolhe, e a fresta abre de novo.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "frio",
+    "tela": "FRIO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Então ela fica nisso todo dia. Estica, encolhe, estica, encolhe.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "sol"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Em ponte grande, a fresta ganha uns dentes de aço, que nem dois pentes encaixados.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "dentes",
+    "tela": "DENTES DE AÇO"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Os dentes deslizam, e a roda do carro não cai no buraco.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "dentes"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E embaixo tem um apoio de borracha, pra ponte poder se mexer.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "frio"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então não é defeito. É a folga que deixa a ponte respirar.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "NÃO É DEFEITO",
+    "cor": "verde"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "O problema é quando a fresta entope de terra, porque aí ela trava.",
+   "visual": {
+    "tipo": "junta",
+    "modo": "trava"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Agora me conta: na sua cidade, qual ponte faz mais tum-tum?",
+   "visual": {
+    "tipo": "junta",
+    "modo": "carro",
+    "tela": "TUM-TUM"
+   },
+   "som": [
+    "pop",
+    "pop"
+   ]
+  }
+ ]
+}

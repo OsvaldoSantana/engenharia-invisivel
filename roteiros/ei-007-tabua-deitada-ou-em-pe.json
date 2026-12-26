@@ -1,0 +1,273 @@
+{
+ "id": "ei-007-tabua-deitada-ou-em-pe",
+ "formula": "F2",
+ "titulo": "Tábua deitada ou em pé: qual aguenta mais? 🪵",
+ "descricao": "A mesma tábua, a mesma pessoa em cima. Só virar de lado deixa nove vezes mais dura. O raio-x mostra o porquê.",
+ "tags": [
+  "tábua deitada ou em pé",
+  "viga",
+  "madeira",
+  "engenharia",
+  "resistência",
+  "viga i",
+  "obra"
+ ],
+ "calculos": {
+  "entradas": {
+   "secao_cm": [
+    5,
+    15
+   ],
+   "vao_m": 3,
+   "pessoa_kg": 80,
+   "modulo_madeira_GPa": 10
+  },
+  "resultados": {
+   "razao_rigidez": 9,
+   "razao_resistencia_flexao": 3,
+   "flecha_deitada_cm": 2.82,
+   "flecha_em_pe_mm": 3.14
+  },
+  "nota": "Viga biapoiada com carga no meio, madeira elástica e sem defeito, peso próprio desprezado: δ = P·L³/(48·E·I). Rigidez ∝ b·h³/12, resistência à flexão ∝ b·h²/6. Em pé vale só com a tábua travada contra tombamento e flambagem lateral. A flecha do desenho está ampliada. Os números são de exemplo, não servem para dimensionar.",
+  "fontes": [
+   "Resistência dos materiais: flexão de viga biapoiada (Euler-Bernoulli)",
+   "NBR 7190: ordem de grandeza do módulo de elasticidade de madeira estrutural",
+   "Geometria: inércia e módulo resistente do retângulo"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Tábua deitada ou em pé: qual aguenta mais?",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "frente",
+    "tela": "DEITADA OU EM PÉ?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "É a mesma tábua. A mesma madeira. Só muda o lado.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Quinze centímetros de um lado, cinco do outro.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "medidas",
+    "tela": "MESMA MADEIRA"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Apoia nas duas pontas, com três metros de vão, e sobe uma pessoa de oitenta quilos.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "frente"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Deitada, ela afunda quase três centímetros.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "carga",
+    "valores": [
+     "2,8 cm",
+     ""
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Em pé, afunda três milímetros. Quase nem mexe.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "carga",
+    "valores": [
+     "2,8 cm",
+     "3 mm"
+    ]
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Nove vezes menos. Com a mesma tábua.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 9,
+    "rotulo": "VEZES MAIS DURA",
+    "sufixo": "×"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x pra ver o que acontece dentro da madeira.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "raiox"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Quando a tábua entorta, a parte de cima é espremida.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "raiox",
+    "tela": "EM CIMA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E a parte de baixo é esticada, que nem elástico.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "raiox",
+    "tela": "EMBAIXO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bem no meio, não acontece quase nada. Aquela madeira tá de folga.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "corte"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então o que segura o peso é a madeira longe do meio.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "corte"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Deitada, tá tudo pertinho do meio. Em pé, tem madeira lá longe.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "corte"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E altura é covardia: virou de lado, a altura triplicou, e ela ficou nove vezes mais dura.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "corte",
+    "vezes": "9×"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Pra quebrar, a diferença é menor. Em pé, ela aguenta o triplo do peso.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "corte",
+    "vezes": "3× O PESO"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só tem um porém. Em pé, ela tomba fácil.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "tomba",
+    "tela": "MAS..."
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Por isso, no telhado, as peças ficam em pé e travadas dos lados.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "medidas"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E olha a malandragem: se o meio não trabalha, dá pra tirar quase todo o meio.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "viga_i"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Nasceu a viga em forma de i, essa de aço que você vê em galpão.",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "viga_i",
+    "tela": "TIRA O MEIO"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Resumindo: pra segurar peso, a tábua deitada perde feio.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "EM PÉ, E TRAVADA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E aí, já viu alguém botar a tábua do lado errado?",
+   "visual": {
+    "tipo": "tabua",
+    "modo": "frente",
+    "tela": "DO LADO ERRADO?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}
