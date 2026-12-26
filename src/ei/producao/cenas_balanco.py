@@ -43,7 +43,7 @@ def balanco(ctx, t, dur, v):
         if m == 'medida':
             for xx in (CX + 60, CX + 150):
                 ctx.move_to(xx, 420); ctx.line_to(xx, 480); preencher(ctx, None, lw=8, stroke=cor('amarelo'))
-            seta(ctx, CX + 60, 450, CX + 60 + top, 450, 'amarelo', lw=12); texto(ctx, v.get('valor', ''), CX + 60, 340, 110, 'amarelo', contorno=18); texto(ctx, v.get('altura', ''), 905, 850, 66, 'ciano', contorno=14, largura_max=220)
+            seta(ctx, CX + 60, 450, CX + 60 + top, 450, 'amarelo', lw=12); texto(ctx, v.get('regra', ''), CX, 235, 46, 'ciano', contorno=10); texto(ctx, v.get('valor', ''), CX + 60, 340, 110, 'amarelo', contorno=18); texto(ctx, v.get('altura', ''), 905, 850, 66, 'ciano', contorno=14, largura_max=220)
         elif rx:
             texto(ctx, v.get('valor', ''), CX, 340, 110, 'amarelo', contorno=18); texto(ctx, v.get('nome', ''), CX, 425, 50, 'branco', contorno=11)
         else:
