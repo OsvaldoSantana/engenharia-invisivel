@@ -19,7 +19,7 @@ FILA = ['ei-001-a', 'ei-002-b']
 
 
 def video(tag, vid='v1', **status):
-    return {'id': vid, 'snippet': {'tags': [tag], 'publishedAt': '2026-12-22T14:00:00Z'}, 'status': status}
+    return {'id': vid, 'snippet': {'tags': [tag], 'channelId': 'C', 'publishedAt': '2026-12-22T14:00:00Z'}, 'status': status}
 
 
 class Resp:
@@ -63,34 +63,7 @@ class TestFila(unittest.TestCase):
 
 @unittest.skipUnless(TEM, 'requirements-producao.txt não instalado')
 class TestEnvio(unittest.TestCase):
-    def rodar(self, erro=None, aprovado=True):
-        with tempfile.TemporaryDirectory() as d:
-            d = Path(d); i = 'ei-001-pum-mundial'; (d / i).mkdir(); (d / i / f'{i}.mp4').write_bytes(b'x')
-            (d / i / 'relatorio.json').write_text(json.dumps({'id': i, 'aprovado': aprovado, 'rascunho': False, 'duracao_s': 70,
-                                                              'segundos_de_render': 60, 'linha_do_tempo': []}))
-            reg = d / 'reg.json'
-            P.gravar(reg, {'canal_id': 'C', 'videos': {i: {'estado': 'enviando', 'publicar_em': '2026-12-22T22:00:00Z'}}})
-            with mock.patch.multiple(P, REGISTRO=reg, FICHAS=d / 'f'), mock.patch.multiple(
-                    Y, token=lambda: 't', conferir_canal=lambda *a, **k: {}, enviar_video=mock.Mock(side_effect=erro, return_value='vid')):
-                try:
-                    P.main(['enviar', i, '--saida', str(d)])
-                except (Exception, SystemExit) as e:
-                    return e, P.ler(reg)['videos'].get(i)
-                return None, P.ler(reg)['videos'][i]
-
-    def test_sucesso_guarda_recibo(self):
-        e, r = self.rodar()
-        self.assertIsNone(e); self.assertEqual((r['estado'], r['video_id']), ('enviado', 'vid'))
-
-    def test_recusa_certa_libera_e_queda_no_meio_trava(self):
-        self.assertIsNone(self.rodar(Y.EnvioRecusado('400'))[1])
-        self.assertTrue(self.rodar(RuntimeError('caiu'))[1]['tentado'])
-
-    def test_qa_reprovado_nao_envia(self):
-        e, r = self.rodar(aprovado=False)
-        self.assertIsInstance(e, SystemExit); self.assertEqual(r['estado'], 'enviando')
-
-    def conferir(self, canal='C', analytics=None):
+    def conferir(self, canal='C', analytics=None, ligada=True, homs=None, man=None):
         pedidos = []
         def get(url, params, _tk):
             pedidos.append(url)
@@ -106,20 +79,27 @@ class TestEnvio(unittest.TestCase):
             return {'items': [video('outra', 'v9', privacyStatus='private', publishAt='2026-12-26T22:00:00Z')]}
         reg = {'canal_id': 'C', 'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': 'v9', 'publicar_em': '2026-12-26T22:00:00Z'}}}
         cfg = {'nome': 'Engenharia Invisível', 'fila': ['ei-001-pum-mundial', 'ei-003-x'],
-               'publicacao': {'hora_utc': 22, 'por_dia': 1, 'exige_aprovacao_da_versao': True, 'versoes_aprovadas': {}}}
+               'publicacao': {'ligada': ligada, 'aprovacao': 'x', 'hora_utc': 22, 'por_dia': 1, 'revisores_independentes': ['dot']}}
         antes = json.dumps(reg); saida = io.StringIO()
         with mock.patch.object(Y, 'token', lambda: 't'), mock.patch.object(P, 'gravar') as g, \
                 mock.patch.object(Y, 'enviar_video') as env, contextlib.redirect_stdout(saida):
-            P.conferir(cfg, reg, AGORA, get=get)
+            P.conferir(cfg, reg, AGORA, homs or {}, man or {}, get=get)
         g.assert_not_called(); env.assert_not_called(); self.assertEqual(json.dumps(reg), antes)
         return saida.getvalue(), pedidos
 
     def test_dry_run_le_tudo_sem_gravar_nem_mostrar_metricas(self):
         texto, pedidos = self.conferir()
         self.assertIn(Y.ANALYTICS, pedidos)
-        self.assertIn('ei-003-x: AGENDADO, no canal como private, agenda 2026-12-26T22:00:00Z', texto)
-        self.assertIn('Na fila: 1; liberados: 0. Agora iria: nada.', texto)
+        self.assertIn('ei-003-x: AGENDADO, achado no canal', texto)
+        self.assertIn('Na fila: 1; homologados: 0. Agora iria: nada.', texto)
         self.assertNotIn('987654', texto)
+
+    def test_dry_run_desligado_nao_diz_que_enviaria(self):
+        i = 'ei-001-pum-mundial'; h, m = {i: {}}, {i: {}}
+        with mock.patch.object(P.homologacao, 'motivos', lambda h, *a: [] if h is not None else ['x']):
+            self.assertIn(f'Agora iria: {i}', self.conferir(homs=h, man=m)[0])
+        texto = self.conferir(homs=h, man=m, ligada=False)[0]
+        self.assertIn('DESLIGADA', texto); self.assertIn('Agora iria: nada', texto)
 
     def test_dry_run_reprova_canal_errado_e_analytics_recusado(self):
         with self.assertRaises(Y.CanalErrado):

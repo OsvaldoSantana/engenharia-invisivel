@@ -1,4 +1,4 @@
-# Autoriza o canal Engenharia Invisivel e grava os 3 segredos no GitHub. Nenhuma chave aparece na tela.
+# Autoriza o canal Engenharia Invisivel e grava a autorizacao no GitHub, num segredo unico (YT_OAUTH). Nenhuma chave aparece na tela.
 # Uso: .\autorizar_youtube.ps1 -Json "C:\caminho\client_secret_....json"   (cliente OAuth "App para computador", so deste canal)
 # O caminho e obrigatorio: o script nao procura JSON sozinho, nao apaga nem altera arquivo nenhum.
 param([Parameter(Mandatory = $true)][string]$Json)
@@ -58,10 +58,14 @@ $r = Invoke-RestMethod -Uri "https://www.googleapis.com/youtube/v3/channels?part
 $id = @($r.items)[0].id
 if ($id -cne $Canal) { throw "Voce autorizou outro canal ($id). Nada foi gravado. Rode de novo e escolha Engenharia Invisivel." }
 
-$segredos = [ordered]@{ YT_CLIENT_ID = $cliente.client_id; YT_CLIENT_SECRET = $cliente.client_secret; YT_REFRESH_TOKEN = $t.refresh_token }
-foreach ($n in $segredos.Keys) { $segredos[$n] | gh secret set $n -R $Repo; if ($LASTEXITCODE -ne 0) { throw "O GitHub recusou o segredo $n." } }
-$nomes = @(gh secret list -R $Repo | ForEach-Object { ($_ -split '\s+')[0] })
-$ausentes = @($segredos.Keys | Where-Object { $nomes -notcontains $_ })
-if ($ausentes.Count) { throw "O GitHub nao lista: $($ausentes -join ', ')." }
-Write-Host "Tudo certo: canal $id conferido e os tres segredos YT_* gravados em $Repo. Avise o Claude." -ForegroundColor Green
+# Um segredo so: o GitHub troca o valor inteiro ou mantem o anterior. Nada e apagado.
+$antes = @((gh secret list -R $Repo --json name,updatedAt | ConvertFrom-Json) | Where-Object { $_.name -eq 'YT_OAUTH' })[0]
+if ($LASTEXITCODE -ne 0) { throw 'Nao consegui ler a lista de segredos. Nada foi gravado.' }
+$valor = @{ YT_CLIENT_ID = $cliente.client_id; YT_CLIENT_SECRET = $cliente.client_secret; YT_REFRESH_TOKEN = $t.refresh_token } | ConvertTo-Json -Compress
+$valor | gh secret set YT_OAUTH -R $Repo
+if ($LASTEXITCODE -ne 0) { throw 'O GitHub recusou a gravacao. Se ja havia uma autorizacao, ela continua valendo. Rode de novo.' }
+$depois = @((gh secret list -R $Repo --json name,updatedAt | ConvertFrom-Json) | Where-Object { $_.name -eq 'YT_OAUTH' })[0]
+if ($LASTEXITCODE -ne 0 -or -not $depois) { throw 'Gravei, mas nao consegui confirmar na lista do GitHub. Confira antes de usar.' }
+if ($antes -and $antes.updatedAt -eq $depois.updatedAt) { throw 'A data do segredo nao mudou: a gravacao nao foi confirmada. Rode de novo.' }
+Write-Host "Tudo certo: canal $id conferido e YT_OAUTH gravado em $Repo. Avise o Claude." -ForegroundColor Green
 Write-Host "O JSON continua em $Json. Guarde em lugar seguro ou apague voce mesmo."
