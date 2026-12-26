@@ -5,7 +5,7 @@ from . import W, H
 from .desenho import boneco, clamp, cor, ease_in_out, ease_out_back, fundo, pop, preencher, raiox_fundo, ret_arredondado, seta, texto
 
 CX = W / 2
-Y_RODAPE = 1212
+Y_RODAPE = 1200
 AGUA, LEITO, CAVA, BASE = 640, 1010, 1110, 1290     # níveis em px
 E0, E1 = 260, 820                                   # paredes de aço
 
