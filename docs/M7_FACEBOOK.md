@@ -9,7 +9,9 @@
 - **Duração: 3 a 90 s.** `python -m ei.redes.facebook estoque` mostra quem passa. Em 26/12, EI-001 (90,7 s) e EI-004 (104,3 s) ficam de fora.
 - **A conferir no próximo render:** GOP, áudio estéreo e quadros por segundo fixos no MP4 real.
 - **Legenda:** a mesma do Instagram, de `config/redes.json` (PR 82). MP4 original, sem marca d'água de outra rede.
-- **Conferir o Facebook (dry-run)** reprova token pessoal, de outra Página ou de Página fora do ar.
+- **Identidade:** nome de Página se repete. Antes de qualquer leitura, `config/facebook.json` precisa do ID, do endereço e de quem confirmou os dois na própria Página (`confirmado`: por, em, evidencia). A conferência exige os três iguais: ID, endereço e nome.
+- **Conferir o Facebook (dry-run)** reprova token pessoal, de outra Página ou de Página fora do ar. Não segue redirecionamento e mostra só o código numérico do erro.
+- **EI-001 e EI-004** precisam de versão editorial própria de até 90 s, com roteiro e homologação próprios. Não truncar.
 
 Falta: Página criada e ID registrado, app da Meta e token do canal, conferência verde, homologação própria e reserva antes do envio.
 
