@@ -61,9 +61,22 @@ class TestEstado(unittest.TestCase):
             r = json.loads(json.dumps(reg)); P.conciliar(r, [v(velho)], {}, 'C'); self.assertNotIn('video_id', r['videos'][i]); self.assertEqual(P.situacao(r['videos'][i], agora), 'AGUARDA_SUBSTITUTO')
             r = json.loads(json.dumps(reg)); P.conciliar(r, [v(velho), v('NOVO', publishAt='2026-12-26T22:00:00Z')], {}, 'C')
             self.assertEqual((r['videos'][i]['video_id'], r['videos'][i]['estado'], P.situacao(r['videos'][i], agora)), ('NOVO', 'enviado', 'AGENDADO'))
-        for ruim in (v(velho, 'public'), v(velho, publishAt='2026-12-26T22:00:00Z')):
-            with self.assertRaises(P.ReciboDivergente):
-                P.conciliar(json.loads(json.dumps(reg)), [ruim], {}, 'C')
+
+    def test_retido_so_passa_se_for_visto_privado_no_canal_certo(self):
+        """QA do #81: ausência na leitura e ID de outro canal passavam. Na dúvida, para."""
+        velho = 'jguxt5T9418'; base = {'videos': {'ei-003-x': {'estado': 'aguarda_substituto'}}, 'retidos': {velho: {}}}; prova = {'em': '2026-12-27T10:00:00Z', 'por': 'dot', 'evidencia': 'captura do Studio'}
+        def v(canal='C', **st):
+            return {'id': velho, 'snippet': {'title': 'T', 'tags': ['ei-003-x'], 'channelId': canal, 'publishedAt': 'x'}, 'status': {'privacyStatus': 'private', **st}}
+        def roda(videos, canal='C', **muda):
+            P.conciliar({**json.loads(json.dumps(base)), **muda}, videos, {}, canal)
+        roda([v()]); roda([], retidos={velho: {'exclusao_comprovada': prova}})
+        for nome, args, muda in (('ausente', [[]], {}), ('outro canal', [[v('OUTRO')]], {}), ('canal desconhecido', [[v()], None], {}), ('público', [[v(privacyStatus='public')]], {}),
+                                 ('não listado', [[v(privacyStatus='unlisted')]], {}), ('agendado', [[v(publishAt='2026-12-26T22:00:00Z')]], {}), ('sem status', [[{**v(), 'status': {}}]], {}),
+                                 ('repetido com um público', [[v(), v(privacyStatus='public')]], {}), ('excluído que voltou', [[v()]], {'retidos': {velho: {'exclusao_comprovada': prova}}}),
+                                 ('exclusão sem prova', [[]], {'retidos': {velho: {'exclusao_comprovada': True}}}), ('exclusão sem evidência', [[]], {'retidos': {velho: {'exclusao_comprovada': {**prova, 'evidencia': ' '}}}}),
+                                 ('de volta no episódio', [[v()]], {'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': velho}}})):
+            with self.subTest(nome), self.assertRaises(P.ReciboDivergente):
+                roda(*args, **muda)
 
     def test_recibo_do_studio_ocupa_o_dia(self):
         reg = {'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': 'v', 'publicar_em': '2026-12-26T22:00:00Z'}}}

@@ -72,16 +72,44 @@ def _normal(x):
     return youtube._norm(x)
 
 
+def conferir_retidos(reg, videos, canal_id):
+    """Vídeo retirado por erro tem que ser VISTO no canal certo, em privado e sem agendamento. Na dúvida, para tudo.
+
+    Ausência na leitura não é prova de nada (a lista do YouTube às vezes omite vídeo). Só deixa de ser exigido com
+    'exclusao_comprovada': {'em', 'por', 'evidencia'} gravada por PR; e, se voltar a aparecer, também para."""
+    achados = {}
+    for v in videos:
+        achados.setdefault(v['id'], []).append(v)
+    for vid, r in (reg.get('retidos') or {}).items():
+        def falha(motivo):
+            raise ReciboDivergente(f'{vid}: vídeo retido {motivo}; nada será enviado até conferir no Studio')
+        if any(e.get('video_id') == vid for e in reg['videos'].values()):
+            falha('voltou a ser o vídeo de um episódio no registro')
+        x = r.get('exclusao_comprovada') if isinstance(r, dict) else None; vistos = achados.get(vid, [])
+        if x is not None:
+            if not isinstance(x, dict) or not homologacao.quando(x.get('em')) or not all(isinstance(x.get(k), str) and x[k].strip() for k in ('por', 'evidencia')):
+                falha('com exclusão mal registrada')
+            if vistos:
+                falha('dado como excluído apareceu no canal')
+            continue
+        if not vistos:
+            falha('não apareceu na leitura do canal')
+        for v in vistos:
+            if not canal_id or (v.get('snippet') or {}).get('channelId') != canal_id:
+                falha('não é deste canal, ou o canal não foi conferido')
+            s = v.get('status') or {}
+            if s.get('privacyStatus') != 'private' or s.get('publishAt'):
+                falha('está público, não listado ou agendado')
+
+
 def conciliar(reg, videos, titulos=None, canal_id=None):
     """Põe no registro o que o canal já tem. Devolve os IDs cujo envio segue incerto.
 
     Recibo manual (sem a etiqueta) só é confirmado se o título do vídeo for o do roteiro. Etiqueta de outro episódio
     no vídeo do recibo é erro: para tudo."""
-    titulos = titulos or {}; dono = {e['video_id']: i for i, e in reg['videos'].items() if e.get('video_id')}
+    conferir_retidos(reg, videos, canal_id); titulos = titulos or {}; dono = {e['video_id']: i for i, e in reg['videos'].items() if e.get('video_id')}
     for v in videos:
-        if v['id'] in (reg.get('retidos') or {}):      # retirado por erro: fica no canal em privado e não conta como o vídeo do episódio
-            if v['status'].get('privacyStatus') != 'private' or v['status'].get('publishAt'):
-                raise ReciboDivergente(f"{v['id']}: vídeo retido está público ou agendado no canal; tirar do ar antes de qualquer envio")
+        if v['id'] in (reg.get('retidos') or {}):      # já conferido acima; não conta como o vídeo do episódio
             continue
         if canal_id and v['snippet'].get('channelId') != canal_id:
             raise ReciboDivergente('o registro aponta para um vídeo que não é deste canal; nada foi enviado')
