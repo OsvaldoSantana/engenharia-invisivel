@@ -33,8 +33,8 @@ def desenhar(ctx, grupos, t, largura):
             return
         ativo = passados[-1]
     pals = [w[0].upper() for w in ativo]
-    esp = TAM * .42
     larg = [largura_texto(ctx, p, TAM) for p in pals]
+    esp = TAM * .42 + .05 * max(larg)      # a palavra falada cresce 10%: sem esta folga ela encosta na vizinha
     total = sum(larg) + esp * (len(pals) - 1)
     escala = min(1.0, (largura - 200) / total) if total else 1
     x = largura / 2 - total * escala / 2

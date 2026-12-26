@@ -1,0 +1,414 @@
+{
+ "id": "ei-011-torneira-pingando",
+ "formula": "F3",
+ "titulo": "Quanta água uma torneira pingando joga fora? 🚰",
+ "descricao": "Uma gota por segundo parece nada. A conta usa a gota de torneira adotada pelo USGS, um quarto de mililitro; na sua torneira o tamanho e o ritmo mudam, e o total muda junto.",
+ "tags": [
+  "torneira pingando",
+  "desperdício de água",
+  "casa",
+  "engenharia",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "gota": {
+    "valor": 0.25,
+    "unidade": "mL",
+    "fonte": 0
+   },
+   "ritmo": {
+    "valor": 1,
+    "unidade": "1/s",
+    "hipotese": "uma gota por segundo"
+   },
+   "dia": {
+    "valor": 1,
+    "unidade": "dia",
+    "hipotese": "um dia"
+   },
+   "ano": {
+    "valor": 1,
+    "unidade": "ano",
+    "hipotese": "um ano de 365 dias"
+   },
+   "caixa": {
+    "valor": 1000,
+    "unidade": "L",
+    "hipotese": "caixa de mil litros"
+   },
+   "balde": {
+    "valor": 10,
+    "unidade": "L",
+    "hipotese": "balde comum"
+   },
+   "metade": {
+    "valor": 0.5,
+    "unidade": "fração",
+    "hipotese": "metade do ritmo"
+   }
+  },
+  "resultados": {
+   "por_dia": {
+    "valor": 21.6,
+    "unidade": "L",
+    "formula": "gota * ritmo * dia"
+   },
+   "gotas_dia": {
+    "valor": 86400,
+    "unidade": "gotas",
+    "formula": "ritmo * dia"
+   },
+   "por_ano": {
+    "valor": 7884,
+    "unidade": "L",
+    "formula": "gota * ritmo * ano"
+   },
+   "caixas": {
+    "valor": 7.884,
+    "unidade": "caixas",
+    "formula": "gota * ritmo * ano / caixa"
+   },
+   "baldes": {
+    "valor": 2.16,
+    "unidade": "baldes",
+    "formula": "gota * ritmo * dia / balde"
+   },
+   "meio_ano": {
+    "valor": 3942,
+    "unidade": "L",
+    "formula": "por_ano * metade"
+   },
+   "meias_caixas": {
+    "valor": 3.942,
+    "unidade": "caixas",
+    "formula": "caixas * metade"
+   }
+  },
+  "nota": "Gota de 0,25 mL é estimativa do USGS para torneira (outra página do próprio USGS usa 0,33 mL). Uma gota por segundo, sem parar, por 365 dias. A gota cai quando o peso passa da força da tensão superficial na borda; é explicação qualitativa. A vedação gasta é causa comum, não a única.",
+  "fontes": [
+   "USGS, Drip Calculator: 1 litro = 4.000 gotas de torneira (0,25 mL cada). https://water.usgs.gov/edu/activity-drip.html",
+   "Tensão superficial e gota pendente: a gota se solta quando o peso supera a força na borda (mecânica dos fluidos)"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "gota"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "ritmo"
+   ],
+   "compara": "gotas_dia",
+   "maior_que": 80000
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "por_dia"
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "balde"
+   ],
+   "compara": "baldes",
+   "maior_que": 2
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "ano",
+    "caixas",
+    "caixa"
+   ],
+   "compara": "por_ano",
+   "maior_que": 7800
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "meio_ano",
+    "metade",
+    "meias_caixas"
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Uma torneira pingando joga fora quanta água?",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "pinga",
+    "tela": "QUANTA ÁGUA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: dá pra encher caixa-d'água com isso.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A gota é tão pequena que a gente nem liga.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "pinga",
+    "cara": "feliz"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Um serviço do governo americano estima a gota de torneira em um quarto de mililitro.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "pinga",
+    "valor": "0,25 mL",
+    "rotulo": "UMA GOTA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. A água forma uma pele, e essa pele fica pendurada na borda.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "gota"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A gota vai engordando, engordando, até ficar pesada demais.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "gota",
+    "tela": "ENGORDANDO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí o peso ganha, ela cai, e já começa outra.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "gota",
+    "cai": true
+   },
+   "som": [
+    "whoosh",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Uma gota por segundo dá mais de oitenta mil gotas num dia só.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 80,
+    "sufixo": " MIL",
+    "rotulo": "GOTAS POR DIA, NO MÍNIMO",
+    "icone": "nuvem_nao"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Juntando tudo, são quase vinte e dois litros por dia.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "balde",
+    "valor": "≈ 22 L",
+    "rotulo": "POR DIA"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É mais que dois baldes de dez litros. Todo dia, no ralo.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "balde",
+    "valor": "2 BALDES",
+    "rotulo": "E AINDA SOBRA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora deixa pingando o ano todo. Passa de sete mil e oitocentos litros.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "caixas",
+    "n": 8,
+    "valor": "7.800 L",
+    "rotulo": "EM UM ANO"
+   },
+   "som": [
+    "suspense",
+    "boom"
+   ]
+  },
+  {
+   "fala": "São quase oito caixas-d'água de mil litros. Por uma torneira só.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "caixas",
+    "n": 8,
+    "valor": "QUASE 8",
+    "rotulo": "CAIXAS DE MIL LITROS"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E ninguém percebe, porque ela nunca faz uma poça.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": null
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O truque não é o tamanho da gota. É que ela não para.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ELA NÃO PARA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Se o pingo fosse na metade desse ritmo, ainda seriam uns quatro mil litros por ano.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "caixas",
+    "n": 4,
+    "valor": "≈ 4 MIL L",
+    "rotulo": "NA METADE DO RITMO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E por que ela pinga? Muitas vezes é uma peça de vedação gasta lá dentro.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "pinga",
+    "tela": "PEÇA GASTA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Uma pecinha de borracha ou cerâmica, que fecha a passagem da água.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ela gasta um pouquinho, sobra um caminho, e a água acha.",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "pinga",
+    "ritmo": 1.4
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Então não é só um barulhinho chato. É caixa-d'água indo pro ralo.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "É ÁGUA QUE VAI EMBORA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: tem alguma pingando aí agora?",
+   "visual": {
+    "tipo": "torneira",
+    "modo": "pinga",
+    "tela": "TEM UMA AÍ?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "E ninguém percebe, porque ela nunca faz uma poça.": "jeito de falar: a água vai direto para o ralo"
+ }
+}

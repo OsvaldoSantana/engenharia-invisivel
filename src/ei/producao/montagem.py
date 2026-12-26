@@ -145,10 +145,11 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     ff = shutil.which('ffmpeg')
     if not ff:
         raise RuntimeError('ffmpeg não encontrado')
+    # Sem lista de edição e com áudio a 128 kbps, como o Instagram pede. O atrim deixa o começo do AAC no lugar dos 21 ms cortados: sincronia igual.
     cmd = [ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{ow}x{oh}', '-r', str(FPS), '-i', '-',
            '-i', str(wav), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
-           '-af', 'loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.75:attack=1:release=50:level=false', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
-           '-movflags', '+faststart', '-shortest', str(mp4)]
+           '-af', 'loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.75:attack=1:release=50:level=false,aresample=48000,atrim=start_sample=1024', '-bf', '0', '-flags', '+cgop', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+           '-use_editlist', '0', '-movflags', '+faststart', '-shortest', str(mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, ow, oh)
     ctx = cairo.Context(surf)

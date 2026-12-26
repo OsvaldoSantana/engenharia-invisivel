@@ -65,10 +65,10 @@ def gancho_terra(ctx, t, dur, v):
 
 
 def cena_boneco(ctx, t, dur, v):
-    fundo(ctx, W, H, 'noite1', 'roxo', t=t)
+    fundo(ctx, W, H, *v.get('fundo', ('noite1', 'roxo')), t=t)
     k = pop(t, .35)
     ctx.save(); ctx.translate(CX, 1180); ctx.scale(k, k); ctx.translate(-CX, -1180)
-    boneco(ctx, CX, 1180, 820, v.get('expressao', 'feliz'), v.get('acao'), t)
+    boneco(ctx, CX, 1180, 820, v.get('expressao', 'feliz'), v.get('acao'), t, cor_corpo=v.get('cor', 'ciano'), epi=bool(v.get('epi')))
     ctx.restore()
     if v.get('acao') == 'tapa_nariz':
         for i in range(3):
