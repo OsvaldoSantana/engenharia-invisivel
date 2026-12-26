@@ -1,0 +1,317 @@
+{
+ "id": "ei-008-tampa-de-bueiro-redonda",
+ "formula": "F3",
+ "titulo": "Por que a tampa do bueiro é redonda? 🕳️",
+ "descricao": "Tem a ver com um atalho que todo quadrado tem e o círculo não. As medidas são de exemplo: tampa de 60 cm e buraco de 56 cm. É uma das razões, não a única.",
+ "tags": [
+  "bueiro",
+  "tampa redonda",
+  "geometria",
+  "engenharia",
+  "curiosidades",
+  "cidade"
+ ],
+ "calculos": {
+  "entradas": {
+   "tampa_cm": 60,
+   "buraco_cm": 56
+  },
+  "resultados": {
+   "diagonal_buraco_cm": 79.2
+  },
+  "nota": "Medidas de exemplo. A tampa redonda não passa porque o buraco tem uma borda de apoio e é menor que ela em qualquer direção. Há outras razões citadas para o formato (poço circular, rolar, encaixar sem girar) e há tampas quadradas em uso. Largura constante: círculo e triângulo de Reuleaux, entre outros.",
+  "fontes": [
+   "Science News, Rolling with Reuleaux: tampa circular não passa na abertura; qualquer forma de largura constante serve",
+   "Grinnell College (Chamberland): curvas de largura constante, tampa rola e encaixa em qualquer posição",
+   "Geometria: diagonal do quadrado = lado × raiz de 2"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "cenas": [
+    2,
+    3
+   ],
+   "hipotese": "tampa de 60 cm e buraco de 56 cm"
+  },
+  {
+   "cenas": [
+    6
+   ],
+   "fontes": [
+    2
+   ],
+   "conta": "buraco_cm * 2 ** 0.5",
+   "igual": "diagonal_buraco_cm",
+   "tolerancia": 0.005
+  },
+  {
+   "cenas": [
+    1,
+    7
+   ],
+   "conta": "tampa_cm / diagonal_buraco_cm",
+   "min": 0,
+   "max": 0.99
+  },
+  {
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    0
+   ],
+   "conta": "tampa_cm / buraco_cm",
+   "min": 1.01,
+   "max": 2
+  },
+  {
+   "cenas": [
+    13,
+    14
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a tampa do bueiro é redonda?",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "rua",
+    "tela": "POR QUE REDONDA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a quadrada consegue cair dentro do próprio buraco.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "cair"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Pensa numa tampa quadrada, com sessenta centímetros de lado.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "lados",
+    "forma": "quadrada",
+    "medida": "tampa",
+    "desce": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O buraco é um pouco menor, pra ela ter onde apoiar. Uns cinquenta e seis.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "lados",
+    "forma": "quadrada",
+    "medida": "buraco",
+    "tampa": false
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Deitada, ela encaixa e fica ali quietinha.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "lados",
+    "forma": "quadrada",
+    "desce": true
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que todo quadrado tem um atalho: a diagonal.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "diagonal",
+    "tela": "O ATALHO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Nesse buraco, a diagonal tem setenta e nove centímetros.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "diagonal",
+    "valor": true
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Põe a tampa em pé, vira pra diagonal, e ela desce inteira.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "cair",
+    "raiox": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Imagina essa chapa de ferro caindo com alguém trabalhando lá embaixo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora tenta fazer isso com a redonda.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "lados",
+    "desce": true,
+    "tela": "E A REDONDA?"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Mede de um lado, mede do outro, mede torto. A largura é sempre a mesma.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "larguras"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Sessenta na tampa, cinquenta e seis no buraco. Em qualquer posição.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "larguras",
+    "buraco": true
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Ela não tem diagonal pra usar de atalho. Com a borda no lugar, não tem jeito de passar.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "larguras",
+    "buraco": true,
+    "raiox": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E ainda vem com bônus. Ela é pesada, mas dá pra levar rolando.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "rolar",
+    "tela": "BÔNUS 1"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E na hora de fechar, qualquer giro encaixa.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "encaixe",
+    "tela": "BÔNUS 2"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Mas calma, você já viu tampa quadrada na rua.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "rua",
+    "forma": "quadrada",
+    "tela": "E ESSA AQUI?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Existe mesmo. Aí o cuidado pra ela não cair tem que vir de outro lugar.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E o círculo nem é o único. Esse triângulo gordinho também tem sempre a mesma largura.",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "reuleaux"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então não é enfeite. É geometria segurando ferro.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "É GEOMETRIA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: na sua rua, a tampa é redonda ou quadrada?",
+   "visual": {
+    "tipo": "tampa",
+    "modo": "rua",
+    "final": true,
+    "tela": "REDONDA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}

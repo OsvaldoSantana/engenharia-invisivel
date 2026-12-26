@@ -1,0 +1,328 @@
+{
+ "id": "ei-010-macaneta-longe-da-dobradica",
+ "formula": "F3",
+ "titulo": "Por que a maçaneta fica longe da dobradiça? 🚪",
+ "descricao": "Uma conta de multiplicar explica a porta, a chave comprida e a gangorra. Os números são de exemplo.",
+ "tags": [
+  "porta",
+  "maçaneta",
+  "torque",
+  "alavanca",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "forca_macaneta_kgf": 2,
+   "dist_macaneta_cm": 75,
+   "dist_perto_cm": 15
+  },
+  "resultados": {
+   "torque_kgf_cm": 150,
+   "forca_perto_kgf": 10,
+   "razao": 5
+  },
+  "nota": "Força perpendicular à porta, mesmo giro resistente nos dois casos. Dois quilos é um valor de exemplo; 'quilo' aqui é quilograma-força. Trabalho igual, sem contar a mola nem a folga: a força cai e o caminho cresce na mesma razão.",
+  "fontes": [
+   "Estática: momento = força × distância perpendicular ao eixo",
+   "Conservação do trabalho: força × caminho igual nos dois pontos"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "hipotese": "2 kgf na maçaneta, a 75 cm; segundo ponto a 15 cm"
+  },
+  {
+   "cenas": [
+    7
+   ],
+   "fontes": [
+    0
+   ],
+   "conta": "forca_macaneta_kgf * dist_macaneta_cm / dist_perto_cm",
+   "igual": "forca_perto_kgf"
+  },
+  {
+   "cenas": [
+    7,
+    8
+   ],
+   "conta": "dist_macaneta_cm / dist_perto_cm",
+   "igual": "razao"
+  },
+  {
+   "cenas": [
+    9,
+    10,
+    11
+   ],
+   "fontes": [
+    0
+   ],
+   "conta": "forca_macaneta_kgf * dist_macaneta_cm",
+   "igual": "torque_kgf_cm"
+  },
+  {
+   "cenas": [
+    10
+   ],
+   "conta": "forca_perto_kgf * dist_perto_cm",
+   "igual": "torque_kgf_cm"
+  },
+  {
+   "cenas": [
+    12,
+    13,
+    16,
+    17,
+    18
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "cenas": [
+    14,
+    15
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a maçaneta fica longe da dobradiça?",
+   "visual": {
+    "tipo": "porta",
+    "modo": "frente",
+    "tela": "POR QUE AÍ?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: do outro lado, a porta ia parecer emperrada.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Olha a porta de cima. A dobradiça é o ponto que não sai do lugar.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "cima"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O resto todo gira em volta dela.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "cima",
+    "gira": true
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Vamos supor que, na maçaneta, dois quilos de força já abrem a porta.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 75,
+    "tam": 70,
+    "valor": "2 kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ela fica a setenta e cinco centímetros da dobradiça.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 75,
+    "tam": 70,
+    "medida": true
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Agora empurra bem pertinho, a quinze centímetros.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 15,
+    "tam": 170,
+    "medida": true
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí precisa de dez quilos. Cinco vezes mais.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 15,
+    "tam": 170,
+    "valor": "10 kg"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "É a mesma porta e o mesmo giro. Só mudou o lugar da mão.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "compara"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x nessa conta. É força vezes distância.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "conta"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Dois vezes setenta e cinco, cento e cinquenta. Dez vezes quinze, cento e cinquenta também.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "conta",
+    "resultado": true
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Esse número tem nome: torque. É ele que faz as coisas girarem.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "TORQUE",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E empurrar bem em cima da dobradiça? Aí a distância é zero.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 0,
+    "tam": 220
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Faz a força que quiser. A porta continua parada.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 0,
+    "tam": 220,
+    "tela": "ZERO"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Só que nada vem de graça. Na maçaneta, a mão faz menos força, mas anda mais.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "arco"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Cinco vezes menos força, cinco vezes mais caminho.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "arco",
+    "tela": "TROCA JUSTA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "É por isso que chave comprida ajuda com parafuso teimoso.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "chave"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E que um adulto e uma criança conseguem equilibrar uma gangorra.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "gangorra"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No fundo é tudo a mesma ideia. Longe do eixo, a força rende mais.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "LONGE DO EIXO RENDE MAIS",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: já empurrou uma porta do lado errado?",
+   "visual": {
+    "tipo": "porta",
+    "modo": "frente",
+    "final": true,
+    "tela": "LADO ERRADO?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}
