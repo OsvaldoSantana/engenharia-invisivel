@@ -33,8 +33,14 @@ class TestPagina(unittest.TestCase):
                      {'url': 'https://www.facebook.com/'}, {'confirmado': None}, {'confirmado': {'por': 'x', 'em': '', 'evidencia': 'y'}}):
             with self.subTest(muda=muda), self.assertRaises(F.Reprovado):
                 F.conferir_pagina('t', {**PAG, **muda}, mock.Mock(side_effect=AssertionError))
-        with self.assertRaises(F.Reprovado):      # o arquivo de hoje ainda não tem Página confirmada
-            F.conferir_registro(F.ler(F.CONFIG)['pagina'])
+
+    def test_pagina_real_registrada(self):
+        real = F.ler(F.CONFIG)['pagina']; self.assertIsNotNone(F._endereco(real['url']))      # o ID do endereço não é o ID da Página na API
+        p = {**real, 'confirmado': PAG['confirmado']}; r = {'id': real['id'], 'name': real['nome'], 'link': real['url']}
+        self.assertEqual(F.conferir_pagina('t', p, api(**r)), real['id'])
+        for muda in ({'id': F._endereco(real['url'])}, {'name': 'Histórias da Tronqueira'}, {'link': 'https://www.facebook.com/outra'}):
+            with self.assertRaises(F.Reprovado):
+                F.conferir_pagina('t', p, api(**{**r, **muda}))
 
     def test_cada_desvio_reprova(self):
         for muda in ({'name': 'Histórias da Tronqueira'}, {'name': None}, {'category': None}, {'category': ['x']}, {'id': None}, {'id': 55001}, {'link': None},
