@@ -1,0 +1,526 @@
+{
+ "id": "ei-035-risco-do-pneu",
+ "formula": "F3",
+ "titulo": "Pra que servem os riscos do pneu? 🛞",
+ "descricao": "No seco, o pneu liso agarra mais; na chuva, são os riscos que tiram a água do caminho. A conta supõe pneu de 17,5 cm de largura, 2 mm de água na pista e 80 km/h. Na chuva, reduza a velocidade.",
+ "tags": [
+  "pneu",
+  "aquaplanagem",
+  "chuva",
+  "trânsito",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "largura": {
+    "valor": 17.5,
+    "unidade": "cm",
+    "hipotese": "largura de exemplo da banda de rodagem"
+   },
+   "lamina": {
+    "valor": 2,
+    "unidade": "mm",
+    "hipotese": "lâmina de água de exemplo"
+   },
+   "rapido": {
+    "valor": 80,
+    "unidade": "km/h",
+    "hipotese": "velocidade de exemplo"
+   },
+   "devagar": {
+    "valor": 40,
+    "unidade": "km/h",
+    "hipotese": "metade da velocidade de exemplo"
+   },
+   "garrafa": {
+    "valor": 2,
+    "unidade": "L",
+    "hipotese": "garrafa grande de dois litros"
+   },
+   "segundo": {
+    "valor": 1,
+    "unidade": "s",
+    "hipotese": "intervalo da comparação"
+   },
+   "moeda": {
+    "valor": 1.95,
+    "unidade": "mm",
+    "fonte": 7
+   },
+   "sulco_min": {
+    "valor": 1.6,
+    "unidade": "mm",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "vazao": {
+    "valor": 7.78,
+    "unidade": "L/s",
+    "formula": "largura * lamina * rapido"
+   },
+   "vazao_devagar": {
+    "valor": 3.89,
+    "unidade": "L/s",
+    "formula": "largura * lamina * devagar"
+   },
+   "volume": {
+    "valor": 7.78,
+    "unidade": "L",
+    "formula": "vazao * segundo"
+   },
+   "volume_devagar": {
+    "valor": 3.89,
+    "unidade": "L",
+    "formula": "vazao_devagar * segundo"
+   },
+   "garrafas": {
+    "valor": 3.89,
+    "unidade": "garrafas",
+    "formula": "volume / garrafa"
+   },
+   "razao": {
+    "valor": 0.5,
+    "unidade": "x",
+    "formula": "vazao_devagar / vazao"
+   }
+  },
+  "nota": "Água varrida pela banda: 0,175 m × 0,002 m × 22,22 m/s = 0,00778 m³/s = 7,78 L/s; a 40 km/h, 3,89 L/s. Vale para um pneu da frente rodando reto; o de trás pega a pista em parte já varrida. É a água no caminho do pneu, e não a capacidade do sulco: um pneu novo tira bem mais (até 30 L/s a 80 km/h, segundo o fabricante lido) e o gasto, bem menos. Parte sai pela rugosidade do asfalto. A aquaplanagem depende de água, velocidade, pressão, sulco e piso; NASA: Vp = 10,35·√p (mph, psi) quando a água cobre o sulco. O vídeo não promete velocidade livre de aquaplanagem. No seco, a vantagem do liso é do pneu de corrida em bom estado; pneu de rua gasto não vira pneu de corrida. Desenhos sem escala, menos a moeda e a lâmina de água. Limite legal: 1,6 mm ou o indicador de desgaste, o que vier antes.",
+  "fontes": [
+   "Resolução CONTRAN nº 913, de 28/03/2022, art. 4º. Lido: fica proibida a circulação com pneu cujo desgaste tenha atingido os indicadores ou cuja profundidade remanescente da banda de rodagem seja inferior a 1,6 mm; a constatação é visual, pelos indicadores de desgaste. https://www.normasbrasil.com.br/norma/resolucao-913-2022_429689.html",
+   "NASA TN D-2056 (Horne e Dreher, 1963). Lido: acima de uma velocidade a sustentação da água iguala o peso sobre o pneu (Vp = 10,35·√p, mph e psi), para pneu liso ou água mais funda que o sulco; pneu com sulcos em geral precisa de velocidade maior e de mais água. https://ntrs.nasa.gov/api/citations/19640000612/downloads/19640000612.pdf",
+   "Continental, página técnica de aquaplanagem. Lido: a função principal do desenho é expulsar a água; pneu novo desloca até 30 litros por segundo a 80 km/h e muito menos conforme gasta; mais velocidade, menos tempo para escoar; na chuva, reduzir e aumentar a distância. https://www.continental-tires.com/products/b2c/tire-knowledge/aquaplaning/",
+   "Motor1, por que o pneu de corrida é liso. Lido: no seco o sulco não é necessário e a superfície inteira toca o asfalto; na chuva as categorias trocam por pneus com sulcos; pneu de rua careca não é slick. https://motor1.com/features/806642/why-racing-tires-are-smooth/",
+   "AutoPapo, pneu de Fórmula 1. Lido: quanto mais liso, maior a área de contato e mais aderência no seco; liso não escoa a água e o carro aquaplana. https://autopapo.com.br/noticia/pneu-formula-1-funcionamento/",
+   "AIP Publishing, estudo sobre a água nos sulcos. Lido: a água se acumula na frente do pneu e gera força de sustentação; os sulcos levam a água para fora do contato. https://publishing.aip.org/publications/latest-content/complex-fluid-dynamics-may-explain-hydroplaning/",
+   "Detran-PR, apostila de direção defensiva. Lido: na aquaplanagem o veículo flutua na água e o condutor perde o controle; os sulcos escoam a água, mínimo de 1,6 mm; na chuva, reduzir a velocidade e aumentar a distância. https://www.detran.pr.gov.br/arquivos/File/habilitacao/apostilas/direcaodefensiva.pdf",
+   "Banco Central, segunda família de moedas. Lido: moeda de 1 real com 1,95 mm de espessura. https://www.bcb.gov.br/dinheirobrasileiro/segunda-familia-moedas.html",
+   "AutoPapo, TWI. Lido: o indicador de desgaste fica no fundo dos sulcos; quando a banda chega nele, o pneu precisa ser trocado. https://autopapo.com.br/blog-do-boris/twi-do-pneu-significa-verificar/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "fontes": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    9,
+    10
+   ],
+   "fontes": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "largura"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "lamina",
+    "moeda"
+   ],
+   "fontes": [
+    7
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    6
+   ],
+   "compara": "lamina / moeda",
+   "maior_que": 0.95,
+   "menor_que": 1.05
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "rapido",
+    "vazao",
+    "volume"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "compara": "volume",
+   "menor_que": 8,
+   "maior_que": 7
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "garrafas",
+    "garrafa",
+    "segundo"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    8
+   ],
+   "compara": "garrafas",
+   "menor_que": 4,
+   "maior_que": 3.5
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    6
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "rapido",
+    "devagar",
+    "volume",
+    "volume_devagar",
+    "razao"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "sulco_min"
+   ],
+   "fontes": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    15
+   ],
+   "compara": "sulco_min / moeda",
+   "menor_que": 1,
+   "maior_que": 0.7
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "A17",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "A18",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Pra que servem os riscos do pneu?",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "roda",
+    "tela": "PRA QUÊ?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "No asfalto seco, eles podem até atrapalhar.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "roda",
+    "seco": true,
+    "tela": "ATRAPALHA?"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Olha o pneu de corrida pra pista seca: liso, liso.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "roda",
+    "seco": true,
+    "liso": true,
+    "tela": "LISO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Assim encosta mais borracha no chão, e ele agarra mais.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "pegada"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que aí chove, e a água se mete entre o pneu e o asfalto.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "chuva"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora ver quanta água é. Vamos supor um pneu com dezessete centímetros e meio de largura.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "faixa",
+    "valor": "17,5 cm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E dois milímetros de água na pista: a grossura de uma moeda de um real.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "moeda",
+    "tela": "2 mm DE ÁGUA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A oitenta quilômetros por hora, ele tem que tirar da frente quase oito litros por segundo.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "litros",
+    "valor": "quase 8 L",
+    "rotulo": "por segundo",
+    "vel": "a 80 km/h"
+   },
+   "som": [
+    "whoosh",
+    "boom"
+   ]
+  },
+  {
+   "fala": "São quase quatro garrafas de dois litros, a cada segundo.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "garrafas",
+    "_n": 3.89,
+    "tela": "A CADA SEGUNDO"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x, por baixo do pneu. A água entra nos riscos e escapa por eles.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "sulcos"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com a água saindo, a borracha volta a encostar no chão.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "corte"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Já no pneu careca, a água fica sem saída.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "corte",
+    "careca": true,
+    "tela": "PNEU CARECA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Ela se junta na frente, empurra pra cima, e o pneu sobe na água.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "lado",
+    "tela": "SUBIU!"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O nome é aquaplanagem. O carro esquia, e o motorista perde o controle.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "esquia",
+    "tela": "O CARRO ESQUIA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "E a pressa piora. A quarenta por hora, essa água cai pela metade.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "veloc",
+    "valores": [
+     "80 km/h",
+     "7,8 L",
+     "40 km/h",
+     "3,9 L"
+    ],
+    "tela": "METADE DA ÁGUA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Por isso a lei exige um mínimo de risco: um tiquinho menos que a grossura da moeda.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "twi",
+    "valor": "1,6 mm",
+    "tela": "LIMITE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E o pneu tem um dedo-duro: um calombinho no fundo do risco. Gastou até ele, troca.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "twi",
+    "gasta": true
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "E na rua, choveu? Reduz a velocidade e aumenta a distância.",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "longe",
+    "tela": "DEVAGAR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No fim, o risco mais perigoso do pneu é o que sumiu.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "O RISCO QUE SUMIU",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: como andam os riscos do seu pneu?",
+   "visual": {
+    "tipo": "pneu",
+    "modo": "roda",
+    "tela": "E O SEU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

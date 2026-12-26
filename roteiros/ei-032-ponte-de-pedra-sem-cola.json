@@ -1,0 +1,499 @@
+{
+ "id": "ei-032-ponte-de-pedra-sem-cola",
+ "formula": "F5",
+ "titulo": "Ponte de pedra SEM COLA: por que não cai? 🪨",
+ "descricao": "O aqueduto de Segóvia tem blocos de granito encaixados a seco há quase dois mil anos, com alguns arcos refeitos ao longo do tempo. A conta usa um palito reto de granito de 28 m; o valor de 8 kgf/cm² nos pilares, com vento, vem de um estudo de 1968.",
+ "tags": [
+  "ponte de pedra",
+  "arco romano",
+  "aqueduto de segóvia",
+  "pedra-chave",
+  "engenharia",
+  "roma antiga",
+  "como é feito"
+ ],
+ "calculos": {
+  "entradas": {
+   "altura": {
+    "valor": 28.1,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "andar": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "altura de um andar comum, com a laje"
+   },
+   "arcos": {
+    "valor": 166,
+    "unidade": "1",
+    "fonte": 1
+   },
+   "inicio": {
+    "valor": 112,
+    "unidade": "ano",
+    "fonte": 0
+   },
+   "hoje": {
+    "valor": 2026,
+    "unidade": "ano",
+    "hipotese": "ano do vídeo"
+   },
+   "lado": {
+    "valor": 1,
+    "unidade": "cm",
+    "hipotese": "palito imaginário de seção quadrada"
+   },
+   "densidade": {
+    "valor": 2560,
+    "unidade": "kg/m3",
+    "fonte": 3
+   },
+   "g": {
+    "valor": 9.80665,
+    "unidade": "m/s2",
+    "hipotese": "gravidade padrão"
+   },
+   "tensao_estudo": {
+    "valor": 8,
+    "unidade": "kgf/cm2",
+    "fonte": 2
+   },
+   "resistencia": {
+    "valor": 131,
+    "unidade": "MPa",
+    "fonte": 3
+   }
+  },
+  "resultados": {
+   "andares": {
+    "valor": 9.37,
+    "unidade": "andares",
+    "formula": "altura / andar"
+   },
+   "idade": {
+    "valor": 1914,
+    "unidade": "ano",
+    "formula": "hoje - inicio"
+   },
+   "peso_palito": {
+    "valor": 7.19,
+    "unidade": "kg",
+    "formula": "altura * lado * lado * densidade"
+   },
+   "tensao_palito": {
+    "valor": 7.19,
+    "unidade": "kgf/cm2",
+    "formula": "altura * densidade * g"
+   },
+   "resistencia_kgf": {
+    "valor": 1335.8,
+    "unidade": "kgf/cm2",
+    "formula": "resistencia * 1"
+   },
+   "quilos_estudo": {
+    "valor": 8,
+    "unidade": "kg/cm2",
+    "formula": "tensao_estudo / g"
+   },
+   "folga": {
+    "valor": 167,
+    "unidade": "x",
+    "formula": "resistencia_kgf / tensao_estudo"
+   }
+  },
+  "nota": "Tensão na base de uma coluna reta: σ = γ·h, que não depende da largura: 28,1 m × 2.560 kg/m³ = 7,19 kgf/cm². É ordem de grandeza: o aqueduto tem vãos, pilares que alargam na base e vento; o estudo de 1968 chegou a no máximo 8 kgf/cm² nos pilares. 1.300 kgf/cm² é a resistência mínima à compressão exigida pela ASTM C615 para granito de revestimento (131 MPa = 1.336 kgf/cm²), e não um ensaio da pedra de Segóvia; granito alterado resiste menos, e parede de blocos resiste menos que o bloco. 'Quilo' de aperto é quilograma-força. Sem cola vale para os blocos de granito: o canal do topo tem concreto de cal por dentro. A pedra-chave não é mais forte que as outras: é a última. Arco incompleto e sem molde: as pedras de baixo, quase deitadas, ficam; as do alto escorregam ou tombam. Nas pontas da arcada, quem segura o empuxo é o terreno ou um pilar robusto. Desenho do arco isolado sem escala; aqueduto com vão de 4,5 m, pilar de 2,4 m e 28,1 m de altura.",
+  "fontes": [
+   "Turismo de Segovia (site oficial), Historia del Acueducto: posterior a 112 d.C.; altura máxima 28,10 m na praça do Azoguejo; 167 arcos; 20.400 peças de granito unidas sem argamassa; levou água até o último terço do século XX. https://turismodesegovia.com/en/acueducto/historia-del-acueducto",
+   "Junta de Castilla y León, folheto do Acueducto: altura máxima do 'puente' 28,10 m; 167 arcos; 120 pilares; vão dos arcos 4,50 m; blocos 'colocados en seco, sin argamasa alguna'. https://jcyl.es/jcyl/patrimoniocultural/GuiaLugaresArqueologicos/wp-content/uploads/2022/11/Folleto-acueducto-2.pdf (o portal de turismo da mesma Junta escreve 166 arcos)",
+   "C. Fernández Casado, Informes de la Construcción 201 (CSIC, 1968): compressão nos pilares não passa de 8 kg/cm² na condição mais desfavorável de vento; pilar de 1,80 × 2,50 m no topo a 2,40 × 3,60 m na base; arcos reconstruídos no século XV e em 1868. https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/3880/4414/6139",
+   "ASTM C615-03, Standard Specification for Granite Dimension Stone, tabela 1: densidade mínima 2.560 kg/m³ e resistência mínima à compressão 131 MPa. https://softbank.iust.ac.ir/Railway/Codes/ASTM-standard/ (cópia da norma)",
+   "H. Petroski, Overarching Problems, American Scientist: arco feito de pedras em cunha (aduelas); molde de madeira até a pedra-chave, a última; só o arco completo sustenta o próprio peso; ele empurra os apoios. https://www.americanscientist.org/node/421",
+   "English Heritage, Amazing Arches (kit de Richborough): os romanos montavam o arco sobre cimbre de madeira, a pedra-chave por último, e então o cimbre era retirado. https://www.english-heritage.org.uk/siteassets/home/learn/teaching-resources/cross-curricular-learning/amazing-arches-pages-55-59-richborough-teachers-kit-ks2.pdf",
+   "EPFL, abóbada de granito a seco: só contato e peso próprio; segurança governada pela estabilidade, e não pela tensão; granito daquela obra com 290 MPa. https://infoscience.epfl.ch/server/api/core/bitstreams/cf518422-9170-44ee-9582-5ec6014198d0/content",
+   "MIT OCW 4.448, aula 2: alvenaria trabalha comprimida, considera-se resistência nula à tração; tensões baixas. https://ocw.mit.edu/courses/4-448-analysis-of-historic-structures-fall-2004/91d4142708ce9f8b106abca783f92dcf_lec2_masonry1.pdf",
+   "Wikipedia, Arch: em arcada, os arcos vizinhos contrabalançam o empuxo uns dos outros. https://en.wikipedia.org/wiki/Arch"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "altura",
+    "andares"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "compara": "arcos",
+   "maior_que": 160,
+   "fontes": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "idade"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    0,
+    1,
+    5
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6,
+    7,
+    8,
+    19
+   ],
+   "fontes": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "fontes": [
+    7
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "lado",
+    "altura",
+    "peso_palito"
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "tensao_estudo",
+    "quilos_estudo"
+   ],
+   "compara": "resistencia_kgf",
+   "maior_que": 1300,
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "fontes": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    4,
+    8
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que essa ponte sem cola não cai?",
+   "visual": {
+    "tipo": "arco",
+    "modo": "gancho",
+    "tela": "SEM COLA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a cola dela é o próprio peso.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "cola",
+    "rotulo": "PESO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Esse é o aqueduto de Segóvia, na Espanha. Levava água pra cidade.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "aqueduto",
+    "tela": "SEGÓVIA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Tem vinte e oito metros de altura. Um prédio de nove andares.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "predio",
+    "tela": "28 METROS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Os arcos são mais de cento e sessenta. Têm quase dois mil anos, e alguns já foram refeitos.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "muitos",
+    "tela": "MAIS DE 160",
+    "rotulo": "QUASE 2.000 ANOS"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Os blocos são encaixados a seco. Nada de massa.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "junta",
+    "tela": "SEM MASSA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O segredo é o formato: cada pedra é uma cunha, mais larga em cima.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "cunha"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra cair, ela teria que passar pelas vizinhas. E não cabe.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "presa"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. O peso desce, e cada pedra aperta a do lado, até o chão.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "fluxo"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Pedra é ótima no aperto. Fraca mesmo é no puxão.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "aperto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Quanto aperto? Imagina um palito de granito de um centímetro, da altura do aqueduto.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "palito",
+    "base": "1 cm × 1 cm",
+    "altura_txt": "28 m"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pesa uns sete quilos. É o aperto na pontinha de baixo.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "balanca",
+    "valor": "7 kg",
+    "rotulo": "PALITO DE GRANITO DE 28 m"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Nos pilares, um estudo achou até oito quilos por centímetro quadrado. Granito bom só esmaga acima de mil e trezentos.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "barras",
+    "valores": [
+     8,
+     1300
+    ],
+    "tela": "kgf por cm²"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O perigo é outro: faltar uma pedra.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "falta",
+    "tela": "FALTA UMA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Sem ela, ninguém trava ninguém. O arco desmonta.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "desaba"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Por isso a obra começa com um molde de madeira.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "molde",
+    "tela": "1. MOLDE"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "As pedras sobem pelos dois lados, apoiadas nele.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "sobe",
+    "tela": "2. PEDRAS"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "No topo entra a pedra-chave. O molde sai, e o arco se aperta sozinho.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "chave"
+   },
+   "som": [
+    "ding",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Só que o arco empurra os pés pra fora. Em Segóvia, o vizinho empurra de volta.",
+   "visual": {
+    "tipo": "arco",
+    "modo": "pes",
+    "tela": "EMPURRA PRO LADO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Resumindo: o peso é que prende as pedras.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "O PESO É A COLA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você passaria embaixo dessa ponte?",
+   "visual": {
+    "tipo": "arco",
+    "modo": "gancho",
+    "tela": "VOCÊ PASSARIA?",
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

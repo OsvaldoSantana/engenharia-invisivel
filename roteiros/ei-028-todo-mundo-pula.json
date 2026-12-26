@@ -1,0 +1,510 @@
+{
+ "id": "ei-028-todo-mundo-pula",
+ "formula": "F6",
+ "titulo": "E se a humanidade inteira pulasse junto? 🌍",
+ "descricao": "Oito bilhões de pessoas pulam ao mesmo tempo, no mesmo lugar. A conta divide o pulo de 30 cm pela diferença de massa entre a Terra e a gente, com 60 kg por pessoa como hipótese. Os números da fila do metrô são um exemplo.",
+ "tags": [
+  "e se",
+  "pulo",
+  "planeta Terra",
+  "física",
+  "ação e reação",
+  "Sergipe",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "pessoas": {
+    "valor": 8000000000.0,
+    "unidade": "pessoas",
+    "fonte": 0
+   },
+   "massa_pessoa": {
+    "valor": 60,
+    "unidade": "kg/pessoa",
+    "hipotese": "60 kg por pessoa, arredondado para baixo dos 62 kg médios do adulto (fonte 1); com crianças a média real é menor, o que reduz ainda mais o efeito"
+   },
+   "massa_terra": {
+    "valor": 5.9722e+24,
+    "unidade": "kg",
+    "fonte": 2
+   },
+   "salto": {
+    "valor": 30,
+    "unidade": "cm",
+    "hipotese": "quanto o corpo sobe num pulo de exemplo"
+   },
+   "atomo": {
+    "valor": 1e-10,
+    "unidade": "m",
+    "fonte": 4
+   },
+   "campo": {
+    "valor": 105,
+    "unidade": "m",
+    "fonte": 6
+   },
+   "aperto": {
+    "valor": 4,
+    "unidade": "pessoas/m2",
+    "hipotese": "multidão apertada, abaixo do limite de 5 por m² da fonte 7"
+   },
+   "sergipe": {
+    "valor": 21938.188,
+    "unidade": "km2",
+    "fonte": 8
+   },
+   "metro": {
+    "valor": 80000,
+    "unidade": "pessoas/h",
+    "hipotese": "linha lotada de exemplo, um pouco abaixo dos 86.400 a 97.200 por hora da fonte 10"
+   }
+  },
+  "resultados": {
+   "massa_total": {
+    "valor": 480000000.0,
+    "unidade": "t",
+    "formula": "pessoas * massa_pessoa"
+   },
+   "vezes_terra": {
+    "valor": 12442000000000.0,
+    "unidade": "x",
+    "formula": "massa_terra / massa_total"
+   },
+   "passo_terra": {
+    "valor": 2.411e-14,
+    "unidade": "m",
+    "formula": "salto / vezes_terra"
+   },
+   "vezes_menor": {
+    "valor": 4147,
+    "unidade": "x",
+    "formula": "atomo / passo_terra"
+   },
+   "passo_no_campo": {
+    "valor": 2.532,
+    "unidade": "cm",
+    "formula": "campo / vezes_menor"
+   },
+   "area": {
+    "valor": 2000,
+    "unidade": "km2",
+    "formula": "pessoas / aperto"
+   },
+   "lado": {
+    "valor": 44.72,
+    "unidade": "km",
+    "formula": "area ** 0.5"
+   },
+   "parte_sergipe": {
+    "valor": 0.09117,
+    "unidade": "fração",
+    "formula": "area / sergipe"
+   },
+   "fila": {
+    "valor": 11.42,
+    "unidade": "ano",
+    "formula": "pessoas / metro"
+   }
+  },
+  "nota": "Quantidade de movimento conservada e centro de massa parado: M·x = m·h, então x = h·m/M (o denominador exato é M + m; a diferença é de uma parte em 12 trilhões). População arredondada de 8,2 para 8 bilhões. Terra tratada como corpo rígido, todos no mesmo ponto e pulando na mesma direção; a Terra real se deforma. Espalhados pelo planeta, os impulsos se cancelam em grande parte, não por completo. Diâmetro do átomo: limite inferior da faixa de 0,1 a 0,5 nm; com átomo maior a razão só cresce. A fila supõe uma única linha, um sentido, 24 h por dia. Contorno de Sergipe simplificado, com o quadrado de 45 km na mesma escala.",
+  "fontes": [
+   "ONU, World Population Prospects 2024 (UN News, 11/07/2024): 'The global population reached nearly 8.2 billion by mid-2024'. https://news.un.org/en/story/2024/07/1151971",
+   "Walpole et al., The weight of nations, BMC Public Health 12:439 (2012): 'Average body mass globally was 62 kg' (adultos, 2005). https://www.biomedcentral.com/1471-2458/12/439",
+   "NASA NSSDC, Earth Fact Sheet: massa da Terra 5,9722 × 10^24 kg. https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "NASA Glenn, Newton's Third Law: 'for every action (force) in nature there is an equal and opposite reaction'. https://www.grc.nasa.gov/www/k-12/BGP/newton3.html",
+   "Diameter of an Atom (The Physics Factbook, hypertextbook.com), citando Brown, LeMay e Bursten: a maioria dos átomos tem diâmetro entre 1 × 10^-10 m e 5 × 10^-10 m. https://hypertextbook.com/facts/1996/MichaelPhillip.shtml",
+   "Live Science, What If Everyone On Earth Jumped at Once?: espalhados, os impulsos se cancelam; juntos, o recuo é minúsculo e tudo volta ao que era (cita o físico Rhett Allain). https://www.livescience.com/33383-everyone-on-earth-jumping-at-once.html",
+   "FIFA, Stadium Guidelines 5.3: campo recomendado de 105 m × 68 m. https://publications.fifa.com/es/football-stadiums-guidelines/technical-guideline/stadium-guidelines/pitch-dimensions-and-surrounding-areas",
+   "G. Keith Still, Static crowd density: 5 pessoas por m² é o limite superior para áreas de público em pé. https://gkstill.com/Support/crowd-density/CrowdDensity-1.html",
+   "IBGE, Cidades e Estados, Sergipe: 21.938,188 km². https://www.ibge.gov.br/cidades-e-estados/se/ ; Agência IBGE: 'Sergipe is the smallest state'. https://agenciadenoticias.ibge.gov.br/en/agencia-press-room/27739-ibge-updates-geographic-data-of-brazilian-states-and-municipalities.html",
+   "xkcd What If? nº 8, Everybody Jump: a Terra se mexe menos que a largura de um átomo; o problema é a multidão ir embora. https://what-if.xkcd.com/8/",
+   "Instituto de Engenharia, O Problema dos Transportes Urbanos de Passageiros no Brasil: metrô com trem de seis carros leva de 86.400 a 97.200 passageiros por hora por sentido no pico. https://www.institutodeengenharia.org.br/site/wp-content/uploads/2017/10/arqnot9025.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "pessoas",
+    "massa_pessoa",
+    "massa_total"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "vezes_terra"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "salto",
+    "vezes_terra"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "vezes_menor"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "passo_no_campo"
+   ],
+   "fontes": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    10,
+    17
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "aperto"
+   ],
+   "fontes": [
+    7
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "lado"
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    13
+   ],
+   "compara": "parte_sergipe",
+   "menor_que": 0.1,
+   "fontes": [
+    8
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    14
+   ],
+   "fontes": [
+    9
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "metro"
+   ],
+   "fontes": [
+    10
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "fila"
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "E se todo mundo pulasse ao mesmo tempo?",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "terra",
+    "tela": "E SE...?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a Terra sai mesmo do lugar. O pior vem depois.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "sai",
+    "tela": "ELA SE MEXE"
+   },
+   "som": [
+    "whoosh",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Só que espalhado pelo mundo não adianta: um lado cancela o outro.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "espalhado",
+    "tela": "SE CANCELA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Então junta a humanidade inteira num lugar. Agacha, e pula!",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "junta",
+    "tela": "TODO MUNDO JUNTO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Seu pé empurra o chão pra baixo, e o chão empurra você pra cima.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "pe",
+    "tela": "AÇÃO E REAÇÃO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Oito bilhões de pessoas, com sessenta quilos cada, dão quase quinhentos milhões de toneladas.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "massa",
+    "rotulo": "8 BILHÕES DE PESSOAS",
+    "valor": "480 MILHÕES t"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Só que a Terra tem doze trilhões de vezes mais massa.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "compara",
+    "valor": "12 TRILHÕES ×",
+    "rotulo": "MAIS MASSA QUE A GENTE"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Aí é só dividir: seu pulo de trinta centímetros, por doze trilhões.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "conta",
+    "valor": "30 cm",
+    "rotulo": "12 TRILHÕES"
+   },
+   "som": [
+    "raiox",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Dá um passinho quatro mil vezes menor que um átomo.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "atomo",
+    "valor": "4 MIL × MENOR"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Se o átomo fosse um campo de futebol, a Terra andaria dois centímetros e meio. Uma bolinha de gude.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "campo",
+    "valor": "2,5 cm",
+    "tela": "FAZ DE CONTA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E quando todo mundo cai, ela volta pro lugar.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "volta",
+    "tela": "VAI E VOLTA"
+   },
+   "som": [
+    "raiox",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Tá, mas onde cabe essa gente? Põe quatro por metro quadrado, bem apertadinho.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "vaga",
+    "valor": "4 POR m²"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vira um quadrado de quarenta e cinco quilômetros de lado.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "quadrado",
+    "valor": "45 km"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A humanidade em pé cabe em menos de um décimo de Sergipe!",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "sergipe"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora sim, o problema de verdade: voltar pra casa.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "casa",
+    "tela": "E AGORA?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Vamos supor o metrô lotado, levando oitenta mil pessoas por hora, sem parar nem de madrugada.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "metro",
+    "valor": "80 MIL PESSOAS",
+    "rotulo": "POR HORA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O último da fila só embarca daqui a onze anos.",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "fila",
+    "valor": "11 ANOS",
+    "rotulo": "NA FILA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Resumindo: a Terra volta rapidinho pro lugar. Quem demora é você.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "A TERRA VOLTA. E VOCÊ?",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você pularia, ou ficava só olhando?",
+   "visual": {
+    "tipo": "pulo",
+    "modo": "terra",
+    "final": true,
+    "tela": "VOCÊ PULARIA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

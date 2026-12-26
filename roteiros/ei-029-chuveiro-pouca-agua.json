@@ -1,0 +1,522 @@
+{
+ "id": "ei-029-chuveiro-pouca-agua",
+ "formula": "F3",
+ "titulo": "Por que MENOS água deixa o chuveiro MAIS quente? 🚿",
+ "descricao": "A resistência entrega o mesmo calor por segundo; com menos água passando, cada litro esquenta mais. Vale com a chave na mesma posição. Conta com um chuveiro de 5.500 W como exemplo, sem descontar as perdas. Teste a temperatura antes de entrar no banho.",
+ "tags": [
+  "chuveiro elétrico",
+  "banho quente",
+  "conta de luz",
+  "inverno",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "potencia": {
+    "valor": 5500,
+    "unidade": "W",
+    "hipotese": "chuveiro de exemplo; potência que existe em manual de fabricante (fonte 4)"
+   },
+   "calor_agua": {
+    "valor": 4.186,
+    "unidade": "kJ/kg/C",
+    "fonte": 3
+   },
+   "densidade": {
+    "valor": 1,
+    "unidade": "kg/L",
+    "hipotese": "1 litro de água tem cerca de 1 quilo"
+   },
+   "muita": {
+    "valor": 6,
+    "unidade": "L/min",
+    "hipotese": "vazão de exemplo; a faixa de conforto citada na fonte 5 é de 3 a 5 L/min"
+   },
+   "pouca": {
+    "valor": 3,
+    "unidade": "L/min",
+    "hipotese": "vazão de exemplo; a faixa de conforto citada na fonte 5 é de 3 a 5 L/min"
+   },
+   "media": {
+    "valor": 4,
+    "unidade": "L/min",
+    "hipotese": "vazão de exemplo; a faixa de conforto citada na fonte 5 é de 3 a 5 L/min"
+   },
+   "entrada": {
+    "valor": 18,
+    "unidade": "C",
+    "hipotese": "água fria de exemplo, dentro dos 17 a 21 °C de junho e julho da fonte 5"
+   }
+  },
+  "resultados": {
+   "sobe_muita": {
+    "valor": 13.14,
+    "unidade": "C",
+    "formula": "potencia / (muita * densidade * calor_agua)"
+   },
+   "sobe_pouca": {
+    "valor": 26.28,
+    "unidade": "C",
+    "formula": "potencia / (pouca * densidade * calor_agua)"
+   },
+   "sobe_media": {
+    "valor": 19.71,
+    "unidade": "C",
+    "formula": "potencia / (media * densidade * calor_agua)"
+   },
+   "dobro": {
+    "valor": 2,
+    "unidade": "x",
+    "formula": "sobe_pouca / sobe_muita"
+   },
+   "metade": {
+    "valor": 0.5,
+    "unidade": "x",
+    "formula": "pouca / muita"
+   },
+   "sai_muita": {
+    "valor": 31.14,
+    "unidade": "C",
+    "formula": "entrada + sobe_muita"
+   },
+   "sai_media": {
+    "valor": 37.71,
+    "unidade": "C",
+    "formula": "entrada + sobe_media"
+   },
+   "sai_pouca": {
+    "valor": 44.28,
+    "unidade": "C",
+    "formula": "entrada + sobe_pouca"
+   }
+  },
+  "nota": "Regime permanente: P = vazão × densidade × calor específico × ΔT. Vale para chuveiro resistivo comum, na mesma posição da chave e com a mesma tensão; modelo com controle eletrônico pode variar a potência. Perdas desprezadas (a eficiência medida na fonte 5 fica perto de 95%, o que tira cerca de 1 grau). A água de saída esfria mais um pouco até o corpo. O vídeo não trata de instalação, resistência, fiação nem aterramento. O desenho das gotas é esquemático: 8 porções de calor em 8 gotas ou em 4.",
+  "fontes": [
+   "USP, Instituto de Física, GREF, Eletromagnetismo, leitura 07: 'quanto menos água, mais aumenta o aquecimento'; 'A pressão da água liga os contatos elétricos através de um diafragma'. https://fep.if.usp.br/~profis/arquivo/gref/eletro07-2.pdf",
+   "Cemig, dicas para o inverno (Agência Minas), sobre abrir menos a torneira do chuveiro: 'Esse ajuste não consome mais energia porque o funcionamento do chuveiro não muda, mas a menor quantidade de água é aquecida mais rapidamente'; recomenda reduzir o tempo de banho. https://www.agenciaminas.mg.gov.br/news/pdf/111002.pdf",
+   "Ladeira e Zanella, Revista IPT v. 2, n. 9 (2018): no chuveiro convencional 'o funcionamento elétrico é constante uma vez acionado o aquecimento'. https://revista.ipt.br/revistaIPT/pt_BR/article/view/67/79",
+   "USP São Carlos, CDCC, Equivalente elétrico do calor: calor específico da água 1,0 cal/g°C e 1 cal = 4,186 J. https://sites.usp.br/cdcc/wp-content/uploads/sites/512/2019/07/EQUIVALENTE-ELÉTRICO-CALOR.pdf",
+   "Manual de fabricante de chuveiro elétrico (há modelo de 5.500 W em 127 V): 'A temperatura de saída da água também pode ser regulada através do registro de água'; 'pode aquecer a água a uma temperatura acima daquela adequada ao uso, podendo causar queimaduras'; supervisionar crianças e idosos. https://www.lorenzetti.com.br/manuais/advanced/manual.pdf",
+   "Melo, dissertação de mestrado, Universidade Federal de Itajubá (2003): conforto de banho de 36 a 39 °C com 3 a 5 L/min; água do reservatório estimada em 17 a 21 °C em junho e julho e 30 a 34 °C em janeiro (São Paulo); em dias frios é comum restringir o fluxo pelo registro; eficiência média de 95,4% no chuveiro de 5.200 W. https://repositorio.unifei.edu.br/jspui/bitstream/123456789/3744/1/Disserta%c3%a7%c3%a3o_200331191.pdf",
+   "Sociedade Brasileira de Pediatria, Queimaduras: testar a temperatura da água antes do banho da criança. https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/queimaduras/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    3
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "fontes": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "potencia"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "muita",
+    "sobe_muita"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "pouca",
+    "sobe_pouca"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "muita",
+    "pouca",
+    "sobe_muita",
+    "sobe_pouca",
+    "dobro",
+    "metade"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "entrada"
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "muita",
+    "sobe_muita",
+    "sai_muita"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "media",
+    "sai_media"
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "pouca",
+    "sai_pouca"
+   ],
+   "fontes": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    14
+   ],
+   "compara": "sai_pouca",
+   "maior_que": 44
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    15
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    16,
+    17
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que menos água deixa o chuveiro mais quente?",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "banho",
+    "tela": "MENOS ÁGUA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o chuveiro não muda. Quem muda é a água.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "calor",
+    "tela": "ELE NÃO MUDA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Olha só por dentro: a água fria encosta na resistência e sai quente.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "dentro"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ela solta o mesmo tanto de calor por segundo, com muita ou pouca água.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "ritmo",
+    "tela": "CALOR IGUAL"
+   },
+   "som": [
+    "raiox",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com muita água, ele se reparte entre um montão de gotas. Sai morna.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "reparte",
+    "n": 8,
+    "rotulo": "POUCO PRA CADA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com pouca água, sobra mais calor pra cada gota.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "reparte",
+    "n": 4,
+    "rotulo": "MUITO PRA CADA"
+   },
+   "som": [
+    "raiox",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É igual pizza: com menos gente na mesa, a fatia cresce.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "pizza",
+    "tela": "A MESMA PIZZA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora ver a conta, num chuveiro de exemplo, de cinco mil e quinhentos watts.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "potencia",
+    "valor": "5.500 W"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com seis litros por minuto, a água esquenta treze graus.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "jato",
+    "a": 1,
+    "px": 0.5,
+    "valor": "6 L",
+    "rotulo": "+13 °C"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Fecha até três litros por minuto? Vinte e seis graus!",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "jato",
+    "a": 0.5,
+    "px": 0.97,
+    "valor": "3 L",
+    "rotulo": "+26 °C"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Metade da água, dobro do aquecimento.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "dupla",
+    "esq": [
+     "6 L/min",
+     "+13 °C"
+    ],
+    "dir": [
+     "3 L/min",
+     "+26 °C"
+    ]
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E no inverno? Vamos supor que a água chegue a dezoito graus.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "inverno",
+    "valor": "18 °C"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Ganhou treze, sai a trinta e um. Banho morno, de dar raiva.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "escala",
+    "px": 31,
+    "valor": "31 °C",
+    "vazao": "6 L/min",
+    "cara": "triste"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Fecha um pouco, pra quatro litros por minuto, e sai a trinta e oito. Banho bom!",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "escala",
+    "px": 38,
+    "valor": "38 °C",
+    "vazao": "4 L/min",
+    "cara": "feliz",
+    "_acao": "comemora"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que três litros por minuto já passa de quarenta e quatro. Quente demais: testa antes!",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "escala",
+    "px": 44,
+    "valor": "44 °C",
+    "vazao": "3 L/min",
+    "cara": "surpreso"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Fechou demais? Ele desliga: falta pressão da água.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "desliga",
+    "tela": "DESLIGOU"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "E a conta de luz? Por minuto de banho, dá na mesma.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "luz",
+    "tela": "GASTO IGUAL"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra gastar menos luz, encurta o banho. O registro economiza água.",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "economia"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Resumindo: mesmo calor, menos água, banho mais quente.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "MENOS ÁGUA, MAIS QUENTE",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: aí em casa, registro aberto ou quase fechado?",
+   "visual": {
+    "tipo": "chuveiro",
+    "modo": "banho",
+    "final": true,
+    "tela": "E NA SUA CASA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "Olha só por dentro: a água fria encosta na resistência e sai quente.": "resistência aqui é a peça elétrica que aquece a água (fonte 0), não promessa de que algo aguenta"
+ }
+}
