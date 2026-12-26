@@ -72,14 +72,14 @@ class TestCasoRealEI003(unittest.TestCase):
         fontes = ' '.join(self.r['calculos']['fontes'])
         for oficial in ('Crea-RJ', 'TJRJ', '0229670-38.2016.8.19.0001'):
             self.assertIn(oficial, fontes)
-        self.assertIn('Segundo o Crea', self.r['cenas'][5]['fala']); self.assertIn('explicação do Crea', self.r['cenas'][13]['fala'])      # opinião técnica tem dono
+        self.assertIn('Segundo o conselho de engenharia', self.r['cenas'][5]['fala']); self.assertIn('explicação do conselho de engenharia', self.r['cenas'][13]['fala'])      # opinião técnica tem dono
 
     def test_nada_de_processo_penal_no_que_o_publico_ve_ou_ouve(self):
         """Erro de 26/12/2026: o vídeo citava a condenação de 2020, revertida em 2023. Vale para fala, tela, metadado e código do desenho."""
         import inspect
         import re
         from ei.producao import cenas
-        ruim = re.compile(r'conden|homic[ií]d|culpos|culpad|absolv|\br[ée]us?\b|crimin|\bpen(al|as?)\b|\bjusti[çc]a|respons[aá]ve|negligen|justica', re.I)
+        ruim = re.compile(r'conden|\bprocesso\b|homic[ií]d|culpos|culpad|absolv|\br[ée]us?\b|crimin|\bpen(al|as?)\b|\bjusti[çc]a|respons[aá]ve|negligen|justica', re.I)
         publico = [self.r['titulo'], *self.r['tags']] + [c['fala'] for c in self.r['cenas']] + [json.dumps(c['visual'], ensure_ascii=False) for c in self.r['cenas']]
         for t in publico + [inspect.getsource(cenas.ciclovia).replace('nada de processo ou culpa', '')]:
             self.assertIsNone(ruim.search(t), t[:200])
