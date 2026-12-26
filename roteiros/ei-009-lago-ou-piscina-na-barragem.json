@@ -1,0 +1,396 @@
+{
+ "id": "ei-009-lago-ou-piscina-na-barragem",
+ "formula": "F3",
+ "titulo": "Lago gigante ou piscina: qual empurra mais a barragem? 🌊",
+ "descricao": "Com a água parada e a mesma largura de parede, a força depende da fundura, não do tamanho do lago. Conta de exemplo: parede vertical, água só de um lado. Barragem de verdade soma água do outro lado, onda, terremoto e água por baixo, e quem calcula é o projeto.",
+ "tags": [
+  "barragem",
+  "represa",
+  "pressão da água",
+  "física",
+  "engenharia",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "fundura": {
+    "valor": 10,
+    "unidade": "m",
+    "hipotese": "fundura de exemplo"
+   },
+   "agua": {
+    "valor": 1,
+    "unidade": "tf/m3",
+    "fonte": 2
+   },
+   "dobro": {
+    "valor": 2,
+    "unidade": "x",
+    "hipotese": "o dobro da fundura"
+   },
+   "carro": {
+    "valor": 1,
+    "unidade": "tf",
+    "hipotese": "peso de um carro popular, arredondado"
+   },
+   "tapete": {
+    "valor": 1,
+    "unidade": "m2",
+    "hipotese": "área de comparação"
+   }
+  },
+  "resultados": {
+   "pressao": {
+    "valor": 10,
+    "unidade": "tf/m2",
+    "formula": "fundura * agua"
+   },
+   "carros": {
+    "valor": 10,
+    "unidade": "carros",
+    "formula": "pressao * tapete / carro"
+   },
+   "empurrao": {
+    "valor": 50,
+    "unidade": "tf/m",
+    "formula": "agua * fundura ** 2 / 2"
+   },
+   "empurrao_dobro": {
+    "valor": 200,
+    "unidade": "tf/m",
+    "formula": "agua * (dobro * fundura) ** 2 / 2"
+   },
+   "razao": {
+    "valor": 4,
+    "unidade": "x",
+    "formula": "empurrao_dobro / empurrao"
+   }
+  },
+  "nota": "Água parada, parede vertical, água de um lado só, por metro de largura: p = γ·h e F = γ·h²/2 (10 m: 98,07 kPa e 490,3 kN/m; 20 m: 1.961 kN/m). Lago e piscina com a mesma fundura e a mesma largura de parede. Sem a pressão do ar, que age dos dois lados. \"Um palmo\" é o comprimento do lago, em desenho sem escala. Barragem real soma água de jusante, subpressão, onda, sismo e sedimento.",
+  "fontes": [
+   "OpenStax, University Physics v. 1, cap. 14: a força na barragem depende da fundura média e das dimensões da parede, não da extensão do reservatório; a barragem é mais grossa embaixo porque a pressão cresce",
+   "OpenStax, College Physics 2e, seção 11.4: pressão média e força numa barragem",
+   "USGS, TWRI livro 3, cap. B2: pressão hidrostática p = γ·h. https://pubs.usgs.gov/twri/twri3-b2/pdf/twri_3-B2_a.pdf",
+   "USACE, EM 1110-2-2200, cap. 3: cargas numa barragem de gravidade (água dos dois lados, subpressão, sismo, onda). https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-2200.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "fundura",
+    "pressao"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "carros",
+    "tapete"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8,
+    9,
+    10
+   ],
+   "diz": [
+    "empurrao"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    13,
+    14
+   ],
+   "diz": [
+    "dobro",
+    "razao"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "empurrao",
+    "empurrao_dobro"
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    16,
+    17
+   ],
+   "fontes": [
+    3
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "O que empurra mais uma barragem: um lago gigante ou uma piscina?",
+   "visual": {
+    "tipo": "represa",
+    "modo": "duelo",
+    "tela": "QUAL EMPURRA MAIS?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: com a mesma fundura e a mesma largura de parede, dá empate.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "duelo",
+    "setas": true
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Parece mentira. O lago tem muito mais água.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas a parede só sente a água que encosta nela.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "perfil"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Com a água parada, a pressão em cada ponto depende da fundura, não da quantidade.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "perfil",
+    "tela": "É A FUNDURA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Lá em cima, quase nada. Quanto mais fundo, mais ela empurra.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "perfil",
+    "raiox": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A dez metros de fundura, são dez toneladas de força em cada metro quadrado.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "perfil",
+    "valor": "10 tf",
+    "rotulo": "POR m², NO FUNDO"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É como o peso de uns dez carros populares num tapetinho de um metro quadrado.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 10,
+    "rotulo": "CARROS EM 1 m², SÓ PRA COMPARAR",
+    "icone": "nuvem_nao"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Somando de cima até embaixo, numa parede em pé, dá cinquenta toneladas de força em cada metro de largura.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "soma",
+    "valor": "50 tf",
+    "rotulo": "POR METRO DE LARGURA"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E agora a parte doida. Encurta o lago até sobrar um palmo, sem mexer na fundura.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "palmo",
+    "tela": "UM PALMO DE COMPRIMENTO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Mesma fundura, mesma largura de parede. O empurrão da água é o mesmo.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "palmo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Por isso muita barragem é fina em cima e gorda embaixo.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "forma"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Ela engorda onde a água empurra mais.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "forma",
+    "tela": "ENGORDA EMBAIXO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E se a fundura dobrar? A força total não dobra. Fica quatro vezes maior.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "dobra",
+    "tela": "O DOBRO DE FUNDURA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Porque tem o dobro de parede molhada, e o dobro de pressão no fundo.",
+   "visual": {
+    "tipo": "represa",
+    "modo": "dobra"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "De cinquenta, pula pra duzentas toneladas de força em cada metro de largura.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 200,
+    "rotulo": "POR METRO DE LARGURA",
+    "icone": "nuvem_nao",
+    "sufixo": " tf"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que isso é com a água parada, e só de um lado da parede.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "MAS TEM MAIS"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Na barragem de verdade, entram na conta a água do outro lado, onda, terremoto e água passando por baixo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então, pra mesma parede, não é o tamanho do lago que manda. É a fundura.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "QUEM MANDA É A FUNDURA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você tinha apostado no lago?",
+   "visual": {
+    "tipo": "represa",
+    "modo": "duelo",
+    "final": true,
+    "tela": "APOSTOU EM QUAL?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}
