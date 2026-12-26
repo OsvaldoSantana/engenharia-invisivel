@@ -840,8 +840,12 @@ def duelo(ctx, t, dur, v):
     _tela(ctx, v, t, y=270, tam=100)
 
 
+from .cenas_junta import junta  # noqa: E402
+from .cenas_rio import rio  # noqa: E402
+from .cenas_tabua import tabua  # noqa: E402
+
 CENAS = {
-    'duelo': duelo, 'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
+    'junta': junta, 'rio': rio, 'tabua': tabua, 'duelo': duelo, 'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
     'multidao': multidao, 'cubo_predio': cubo_predio, 'raiox_barriga': raiox_barriga, 'raiox_bolhas': raiox_bolhas,
     'chama': cena_chama, 'terra_atmosfera': terra_atmosfera, 'cubo_some': cubo_some, 'dois_bonecos': dois_bonecos,
     'virada': virada, 'vaca_contador': vaca_contador, 'barras': barras, 'vaca_arroto': vaca_arroto, 'placar': placar,
