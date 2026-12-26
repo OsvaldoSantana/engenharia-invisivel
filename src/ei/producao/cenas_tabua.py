@@ -5,7 +5,8 @@ from . import W, H
 from .desenho import boneco, clamp, cor, ease_in_out, ease_out_back, ease_out_cubic, fundo, pop, preencher, raiox_fundo, seta, texto
 
 CX = W / 2
-LINHAS = ((720, 'DEITADA', 'laranja', 26, 30), (1090, 'EM PÉ', 'ciano', 78, 4))    # y, nome, cor, altura em px, flecha em px
+Y_RODAPE = 1222
+LINHAS = ((700, 'DEITADA', 'laranja', 26, 30), (1050, 'EM PÉ', 'ciano', 78, 4))    # y, nome, cor, altura em px, flecha em px
 
 
 def _viga(ctx, y, h, flecha, c, borda=(.08, .07, .16), x0=170, x1=910):
@@ -75,4 +76,6 @@ def tabua(ctx, t, dur, v):
         for y in (540, 1000):
             ctx.rectangle(CX - 200, y, 400, 74); preencher(ctx, 'cinza', lw=10)
         texto(ctx, 'VIGA "I"', CX, 1160, 90, 'amarelo', contorno=16)
-    _tela(ctx, v, t, y=290)
+    if v.get('rodape'):      # acima da legenda, com folga para acento
+        texto(ctx, v['rodape'], CX, Y_RODAPE, 44, 'branco', contorno=10)
+    _tela(ctx, {**v, 'rodape': None}, t, y=290)
