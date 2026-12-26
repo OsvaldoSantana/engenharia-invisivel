@@ -67,8 +67,8 @@ class TestEstado(unittest.TestCase):
         velho = 'jguxt5T9418'; base = {'videos': {'ei-003-x': {'estado': 'aguarda_substituto'}}, 'retidos': {velho: {}}}; prova = {'em': '2026-12-27T10:00:00Z', 'por': 'dot', 'evidencia': 'captura do Studio'}
         def v(canal='C', **st):
             return {'id': velho, 'snippet': {'title': 'T', 'tags': ['ei-003-x'], 'channelId': canal, 'publishedAt': 'x'}, 'status': {'privacyStatus': 'private', **st}}
-        def roda(videos, canal='C', **muda):
-            P.conciliar({**json.loads(json.dumps(base)), **muda}, videos, {}, canal)
+        def roda(lidos, canal='C', **muda):
+            P.conciliar({**json.loads(json.dumps(base)), **muda}, lidos, {}, canal)
         roda([v()]); roda([], retidos={velho: {'exclusao_comprovada': prova}})
         for nome, args, muda in (('ausente', [[]], {}), ('outro canal', [[v('OUTRO')]], {}), ('canal desconhecido', [[v()], None], {}), ('público', [[v(privacyStatus='public')]], {}),
                                  ('não listado', [[v(privacyStatus='unlisted')]], {}), ('agendado', [[v(publishAt='2026-12-26T22:00:00Z')]], {}), ('sem status', [[{**v(), 'status': {}}]], {}),
