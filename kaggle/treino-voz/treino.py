@@ -8,6 +8,8 @@ Sessão limitada por tempo; o last.ckpt fica na saída para a próxima sessão r
 Saída: treino/ (checkpoints), voz/ (onnx + json do último checkpoint), amostras/ (frases do canal),
 relatorio_treino.json.
 """
+raise SystemExit('suspenso em 26/12/2026: base com pessoas reais sem autorização para voz sintética; nada foi baixado')
+
 import csv
 import glob
 import json

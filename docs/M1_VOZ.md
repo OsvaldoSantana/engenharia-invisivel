@@ -85,9 +85,15 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 - **Avaliação:** 60 falas do canal fora do treino, erro de transcrição contra a faber e pior semelhança com qualquer doador. Depois, teste cego e `src/ei/homologacao_voz.py`. A produção segue com a faber.
 - **Privacidade:** áudio e checkpoint ficam no Kaggle privado; aqui só sai o relatório agregado.
 
-### Portão de direitos (26/12/2026, depois do QA independente)
+### Voz suspensa e rotas fechadas (26/12/2026, depois do QA independente)
 
-- **A execução 51898364924 não será promovida, distribuída nem repetida.** A base (espelho do Common Voice) tem licença CC0, mas não traz autorização específica de adulto para voz sintética comercial. O resultado, se sair, serve só para saber se o método funciona.
-- **Falhas do método a corrigir antes de outra base:** o grupo nordestino foi medido pela média, não pessoa a pessoa; os falantes de teste não foram separados dos de treino; o modelo com vários falantes guarda o vetor de cada um; a retomada não foi provada.
-- **Treino novo:** `voz-propria.yml` só dispara com `kaggle/voz-propria/direitos.json` aprovado por `python -m ei.homologacao_voz treino`: cada fonte com hash, licença, evidência, falante adulto e autorização para voz sintética comercial, ou base sem pessoa real.
-- **Voz pronta:** 60 frases inéditas, 20 termos técnicos, erro comparado com a faber, semelhança doador a doador, falantes de teste separados, modelo sem vetores individuais, teste cego e hash.
+**Não há voz nova homologada nem treino liberado.** A produção segue com a Piper faber.
+
+- **Execução 51898364924:** não será promovida, distribuída nem repetida. A base tem licença CC0, mas não traz autorização específica de adulto para voz sintética comercial.
+- **Rotas removidas do Actions:** envio de caderno, coleta de falas, preparo da base, publicação de dataset, cópia de checkpoint e download de amostras ou logs. Sobrou `voz-propria.yml`, que só consulta o estado e mostra números agregados por lista fechada. Um teste reprova qualquer workflow que reabra essas rotas.
+- **Cadernos:** os três param antes do primeiro download.
+- **Os cinco artefatos antigos continuam no GitHub**, públicos, até o titular decidir.
+
+**O que o código confere** (`src/ei/homologacao_voz.py`): registro por pessoa com hash do material e da evidência; o material usado é o registrado (`conferir_entrada`, antes e depois de baixar); 60 frases diferentes; 20 termos dentro delas; semelhança medida para cada pessoa do registro; falantes de teste separados; hash do modelo real.
+
+**O que o código não prova:** que a pessoa existe, é adulta e autorizou. Passar no portão não homologa. Antes de qualquer treino novo faltam: autorização de cada adulto conferida por pessoa e guardada fora do repositório, caderno redesenhado (avaliação por pessoa, modelo final sem vetores individuais, retomada provada) e revisão independente dos dois.

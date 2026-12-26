@@ -11,6 +11,8 @@ de 2 a 12 s, filtros (fala rápida/lenta demais ou repetida, aplauso/campainha, 
 falante (só fica o trecho cuja voz bate com a média do deputado; tira o presidente da sessão
 anunciando o orador). Teto de fala por falante igual ao da coleta (12%).
 """
+raise SystemExit('suspenso em 26/12/2026: base com pessoas reais sem autorização para voz sintética; nada foi baixado')
+
 import glob
 import json
 import os
