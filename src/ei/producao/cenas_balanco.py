@@ -24,10 +24,14 @@ def _torre(ctx, x, w, h, top, c='#5A6E9E', rx=False, bola=None):
     return pts[-1]
 
 
+def _aviso(ctx):
+    texto(ctx, 'MOVIMENTO AMPLIADO · SEM ESCALA', CX, 165, 46, 'branco', contorno=10)
+
+
 def balanco(ctx, t, dur, v):
     if v.get('_perto'):      # mesma cena, câmera mais perto
         ctx.save(); ctx.translate(0, 1000); ctx.scale(1.18, 1.18); ctx.translate(0, -1000)
-        balanco(ctx, t, dur, {**v, '_perto': None}); ctx.restore(); return
+        balanco(ctx, t, dur, {**v, '_perto': None, '_sem_aviso': True}); ctx.restore(); _aviso(ctx); return
     from .cenas import _tela
     m = v.get('modo', 'vento'); rx = m == 'pendulo'; s = math.sin(t * 2.1)
     raiox_fundo(ctx, W, H, t) if rx else fundo(ctx, W, H, '#16305E', '#4C8AD0', t=t, bolinhas=False)
@@ -50,4 +54,6 @@ def balanco(ctx, t, dur, v):
     elif m == 'cama':
         x = 40 * s; ctx.save(); ctx.translate(x, 0); ctx.rectangle(160, 480, 760, 640); preencher(ctx, '#E8E2C8', lw=10); ctx.rectangle(250, 560, 240, 200); preencher(ctx, '#9ADCFF', lw=8)
         ctx.move_to(700, 480); ctx.line_to(700 - x * 1.6, 640); preencher(ctx, None, lw=7); ctx.new_path(); ctx.arc(700 - x * 1.6, 670, 44, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=8); boneco(ctx, 480, 1110, 330, v.get('cara', 'surpreso'), None, t); ctx.restore()
+    if m != 'cama' and not v.get('_sem_aviso'):      # 40 cm em 200 m seriam 1,4 px neste desenho
+        _aviso(ctx)
     _tela(ctx, v, t, y=270)

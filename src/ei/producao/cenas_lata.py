@@ -44,7 +44,7 @@ def lata(ctx, t, dur, v):
         for dx in (-100, 0, 100):
             seta(ctx, CX + dx, 880, CX + dx, (1010 if dx == 0 else 1030) + p, 'vermelho', lw=18); seta(ctx, CX + dx, 620, CX + dx, 510 - p, 'vermelho', lw=12)
         if v.get('valor') and t > .3:
-            texto(ctx, v['valor'], CX, 330, 130 * pop(t - .3, .3), 'amarelo', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 420, 52, 'branco', contorno=11)
+            texto(ctx, v['valor'], CX, 315, 130 * pop(t - .3, .3), 'amarelo', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 432, 50, 'branco', contorno=11)
     elif m == 'plano':
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#4A3560', lw=8); b = 60 * k
         ctx.save(); ctx.translate(CX, 1130); ctx.rotate(.09 * math.sin(t * 5) * k); _lata(ctx, 0, -640, -b * .9, 200, -b, '#D9DCE6'); ctx.restore()
@@ -58,4 +58,6 @@ def lata(ctx, t, dur, v):
             for s in (-1, 1):
                 seta(ctx, CX + s * 345, y + 70, CX + s * 420, y + 118, 'verde', lw=16)
             texto(ctx, nome, CX, y + 105, 54, 'branco', contorno=12)
+    if v.get('aviso'):
+        texto(ctx, v['aviso'], CX, 165, 46, 'branco', contorno=10)
     _tela(ctx, v, t, y=270)

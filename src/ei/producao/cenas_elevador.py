@@ -42,5 +42,5 @@ def elevador(ctx, t, dur, v):
         ctx.restore()
         texto(ctx, v.get('cabine', ''), 270, 1180, 72, 'ciano', contorno=14, largura_max=420); texto(ctx, v.get('contra', ''), 810, 1180, 72, 'laranja', contorno=14, largura_max=420)
         if v.get('valor') and t > .5:
-            texto(ctx, v['valor'], CX, 430, 130 * pop(t - .5, .3), 'verde', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 520, 52, 'branco', contorno=11)
+            texto(ctx, v['valor'], CX, 385, 120 * pop(t - .5, .3), 'verde', contorno=22); texto(ctx, v.get('rotulo', ''), CX, 485, 50, 'branco', contorno=11)
     _tela(ctx, v, t, y=270)

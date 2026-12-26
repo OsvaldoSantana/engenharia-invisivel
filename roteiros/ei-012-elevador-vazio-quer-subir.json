@@ -2,7 +2,7 @@
  "id": "ei-012-elevador-vazio-quer-subir",
  "formula": "F3",
  "titulo": "Por que o elevador vazio quer SUBIR? 🛗",
- "descricao": "Do outro lado do cabo tem um contrapeso, e ele pesa mais que a cabine vazia. Os números são de um elevador de exemplo, com cabo e contrapeso. Existem outros tipos. Freio e manutenção são outro assunto: não mexa em elevador.",
+ "descricao": "Do outro lado do cabo tem um contrapeso, e ele pesa mais que a cabine vazia. Exemplo: cabine de 1.000 kg, 8 pessoas de 75 kg e contrapeso com 50% da carga, uma opção de projeto entre outras. Os 300 kg (cerca de 2,9 kN de força) são só o desequilíbrio parado, sem aceleração, atrito nem peso dos cabos: não é a potência do motor. Existem outros tipos de elevador. Manutenção é com técnico.",
  "tags": [
   "elevador",
   "contrapeso",
@@ -109,6 +109,7 @@
    ],
    "diz": [
     "lotacao",
+    "pessoa",
     "carga"
    ]
   },
@@ -180,7 +181,8 @@
    ],
    "fontes": [
     1
-   ]
+   ],
+   "hipotese": "modelo ideal, parado: sem aceleração, atrito, cabos e eficiência"
   }
  ],
  "cenas": [
@@ -253,7 +255,7 @@
    ]
   },
   {
-   "fala": "Com oito pessoas dentro, são mais seiscentos.",
+   "fala": "Com oito pessoas de setenta e cinco quilos, são mais seiscentos.",
    "visual": {
     "tipo": "elevador",
     "modo": "gangorra",
@@ -267,7 +269,7 @@
    ]
   },
   {
-   "fala": "E quanto pesa o contrapeso? A cabine, mais metade da lotação.",
+   "fala": "E o contrapeso? Nesse exemplo, ele pesa a cabine mais metade da lotação.",
    "visual": {
     "tipo": "elevador",
     "modo": "gangorra",
@@ -280,7 +282,7 @@
    ]
   },
   {
-   "fala": "Nesse exemplo, mil e trezentos quilos.",
+   "fala": "Dá mil e trezentos quilos.",
    "visual": {
     "tipo": "elevador",
     "modo": "gangorra",
@@ -320,7 +322,7 @@
    ]
   },
   {
-   "fala": "Com quatro pessoas, empata. Mil e trezentos de cada lado.",
+   "fala": "Com quatro pessoas dessas, empata. Mil e trezentos de cada lado.",
    "visual": {
     "tipo": "elevador",
     "modo": "gangorra",
@@ -364,7 +366,7 @@
    ]
   },
   {
-   "fala": "Bora de raio-x nessa ideia. O motor não levanta mil e seiscentos quilos.",
+   "fala": "Bora de raio-x nessa ideia. O motor não carrega sozinho os mil e seiscentos quilos.",
    "visual": {
     "tipo": "elevador",
     "modo": "gangorra",
@@ -378,13 +380,16 @@
    ]
   },
   {
-   "fala": "Parado, ele só precisa vencer a diferença. Trezentos, no pior caso.",
+   "fala": "No modelo ideal, o que sobra é o desequilíbrio. Trezentos quilos. Na vida real, soma arranque, atrito e o peso do cabo.",
    "visual": {
-    "tipo": "contador",
-    "valor": 300,
-    "sufixo": " kg",
-    "rotulo": "SÓ A DIFERENÇA",
-    "icone": "nuvem_nao"
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "carga": 8,
+    "_pende": -1,
+    "cabine": "1.600 kg",
+    "contra": "1.300 kg",
+    "valor": "300 kg",
+    "rotulo": "MODELO IDEAL · SÓ DESEQUILÍBRIO"
    },
    "som": [
     "tique",
@@ -392,7 +397,7 @@
    ]
   },
   {
-   "fala": "Por isso um motor menor dá conta, e gasta menos energia.",
+   "fala": "Mesmo assim, com contrapeso o motor faz menos força. E costuma gastar menos energia.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -403,12 +408,12 @@
    ]
   },
   {
-   "fala": "E quem não deixa ele sair andando sozinho é o freio.",
+   "fala": "E pra ele não sair andando sozinho, tem freio e outros dispositivos de segurança. Ali, só técnico mexe.",
    "visual": {
     "tipo": "elevador",
     "modo": "poco",
     "parado": true,
-    "tela": "FREIO"
+    "tela": "SÓ TÉCNICO"
    },
    "som": [
     "pop"

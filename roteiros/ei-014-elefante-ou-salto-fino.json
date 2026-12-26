@@ -2,7 +2,7 @@
  "id": "ei-014-elefante-ou-salto-fino",
  "formula": "F3",
  "titulo": "Elefante ou salto fino: quem aperta mais o chão? 🐘👠",
- "descricao": "Não é o peso que marca o piso, é o peso dividido pela área. Conta de exemplo com os dois parados: elefante de cinco toneladas nas quatro patas e meio corpo num salto de um centímetro quadrado.",
+ "descricao": "Para marcar o piso, conta o peso e também a área onde ele se espalha. Conta de exemplo com os dois parados: elefante de cinco toneladas, peso igual nas quatro patas de 40 cm, e metade de uma pessoa de 60 kg num salto de um centímetro quadrado. Andando, os números mudam. Fundação de casa depende de sondagem e projeto.",
  "tags": [
   "pressão",
   "elefante",
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "fala": "Só que o chão não sente o peso. Ele sente o peso espalhado.",
+   "fala": "Só que, pra marcar o chão, não conta só o peso. Conta a área onde ele se espalha.",
    "visual": {
     "tipo": "virada",
     "tela": "ESPALHADO"
@@ -272,13 +272,14 @@
    ]
   },
   {
-   "fala": "Parado, com todas as patas no chão, ele aperta com cerca de um quilo de força em cada centímetro quadrado.",
+   "fala": "Nesse exemplo, parado e com peso igual em cada pata, dá cerca de um quilo de força por centímetro quadrado.",
    "visual": {
     "tipo": "pisada",
     "modo": "afunda",
     "lado_a": "≈ 1 kgf",
     "lado_b": "",
-    "rotulo": "EM CADA cm²"
+    "rotulo": "EM CADA cm²",
+    "aviso": "EXEMPLO PARADO · ÁREA APROXIMADA"
    },
    "som": [
     "ding"
@@ -291,7 +292,8 @@
     "modo": "afunda",
     "lado_a": "≈ 1 kgf",
     "lado_b": "30 kgf",
-    "rotulo": "EM CADA cm²"
+    "rotulo": "EM CADA cm²",
+    "aviso": "EXEMPLO PARADO · ÁREA APROXIMADA"
    },
    "som": [
     "tique",
@@ -299,7 +301,7 @@
    ]
   },
   {
-   "fala": "O salto aperta umas trinta vezes mais que o elefante.",
+   "fala": "Nessa conta, o salto aperta umas trinta vezes mais.",
    "visual": {
     "tipo": "contador",
     "valor": 30,
@@ -323,7 +325,7 @@
    ]
   },
   {
-   "fala": "É por isso que salto marca piso de madeira e afunda na grama.",
+   "fala": "É por isso que salto fino pode marcar piso de madeira e afundar na grama.",
    "visual": {
     "tipo": "pisada",
     "modo": "afunda",
@@ -345,7 +347,7 @@
    ]
   },
   {
-   "fala": "Agora olha embaixo de uma casa. É a mesma conta.",
+   "fala": "Agora olha embaixo de uma casa. A ideia é parecida.",
    "visual": {
     "tipo": "virada",
     "tela": "E A CASA?"
@@ -376,7 +378,7 @@
    ]
   },
   {
-   "fala": "O tamanho dela depende do peso e do solo. Quem calcula é o projeto.",
+   "fala": "O tamanho dela depende da carga, do solo e de quanto ele cede. Quem define é a sondagem e o projeto.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -387,7 +389,7 @@
    ]
   },
   {
-   "fala": "Na hora de apertar o chão, quem ganha é o salto.",
+   "fala": "Então, nesse exemplo, quem aperta mais o chão é o salto.",
    "visual": {
     "tipo": "veredito",
     "texto": "ÁREA É TUDO",

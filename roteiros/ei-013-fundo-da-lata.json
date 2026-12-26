@@ -2,7 +2,7 @@
  "id": "ei-013-fundo-da-lata",
  "formula": "F3",
  "titulo": "Por que o fundo da lata é afundado? 🥫",
- "descricao": "O fundo da lata de bebida é um arco de metal, virado contra a pressão do gás. Os números são de exemplo, com a pressão alta que o fabricante considera. Não esquente, não fure e não congele lata fechada.",
+ "descricao": "O fundo da lata de bebida é curvo para dentro, contra a pressão do gás. A conta usa um caso de pressão alta de projeto (620 kPa acima da pressão de fora), não a pressão de um dia quente qualquer. A força é a soma no fundo inteiro, não num ponto. A ponte em arco é uma comparação: a lata é uma casca, com regras próprias. Não esquente, não fure e não congele lata fechada.",
  "tags": [
   "lata",
   "alumínio",
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "fala": "O metal da lateral é fininho. Um décimo de milímetro.",
+   "fala": "O metal da lateral é fininho. Perto de um décimo de milímetro.",
    "visual": {
     "tipo": "lata",
     "modo": "parede",
@@ -176,7 +176,7 @@
    ]
   },
   {
-   "fala": "É da espessura de uma folha de papel.",
+   "fala": "É quase uma folha de papel. Isso na lateral, o fundo é outra peça da história.",
    "visual": {
     "tipo": "boneco",
     "expressao": "surpreso",
@@ -197,12 +197,12 @@
    ]
   },
   {
-   "fala": "Num dia quente, passa de seis quilos de força em cada centímetro quadrado.",
+   "fala": "Num exemplo de pressão alta, usado no projeto da lata, passa de seis quilos de força em cada centímetro quadrado.",
    "visual": {
     "tipo": "lata",
     "modo": "pressao",
     "valor": "+6 kgf",
-    "rotulo": "POR cm², NUM CASO QUENTE"
+    "rotulo": "POR cm², EXEMPLO DE PRESSÃO ALTA"
    },
    "som": [
     "tique",
@@ -210,13 +210,12 @@
    ]
   },
   {
-   "fala": "Só no fundo, isso soma mais de duzentos quilos de força.",
+   "fala": "Somando o fundo inteiro, dá mais de duzentos quilos de força.",
    "visual": {
-    "tipo": "contador",
-    "valor": 200,
-    "sufixo": " kgf",
-    "rotulo": "EMPURRANDO O FUNDO",
-    "icone": "nuvem_nao"
+    "tipo": "lata",
+    "modo": "pressao",
+    "valor": "+200 kgf",
+    "rotulo": "SOMANDO O FUNDO INTEIRO"
    },
    "som": [
     "boom"
@@ -234,7 +233,7 @@
    ]
   },
   {
-   "fala": "Chapa reta e fina estufa. A lata ia ganhar uma barriga e ficar bamba.",
+   "fala": "Chapa reta e fina estufa mais fácil. A lata podia ganhar uma barriga e ficar bamba.",
    "visual": {
     "tipo": "lata",
     "modo": "plano"
@@ -255,28 +254,30 @@
    ]
   },
   {
-   "fala": "A saída foi a curva. É a mesma ideia da ponte em arco.",
+   "fala": "A saída foi a curva. A ideia lembra a ponte em arco.",
    "visual": {
     "tipo": "lata",
     "modo": "arco",
-    "tela": "A CURVA"
+    "tela": "A CURVA",
+    "aviso": "COMPARAÇÃO · DESENHO SEM ESCALA"
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "O gás aperta o arco, e o arco joga a força pro anel da borda.",
+   "fala": "O gás aperta a curva, e ela leva boa parte da força pro anel da borda.",
    "visual": {
     "tipo": "lata",
-    "modo": "arco"
+    "modo": "arco",
+    "aviso": "COMPARAÇÃO · DESENHO SEM ESCALA"
    },
    "som": [
     "whoosh"
    ]
   },
   {
-   "fala": "Em vez de dobrar, o metal trabalha espremido. E nisso ele é bom.",
+   "fala": "Em vez de só dobrar, o metal trabalha mais espremido. E nisso ele é bom.",
    "visual": {
     "tipo": "lata",
     "modo": "pressao"
@@ -286,7 +287,7 @@
    ]
   },
   {
-   "fala": "Assim dá pra usar uma chapa bem mais fina, em bilhões de latas.",
+   "fala": "Assim dá pra usar uma chapa mais fina, em bilhões de latas.",
    "visual": {
     "tipo": "virada",
     "tela": "BILHÕES DE LATAS"
@@ -306,11 +307,11 @@
    ]
   },
   {
-   "fala": "Mas tem limite. Com pressão demais, esse arco vira do avesso.",
+   "fala": "Mas tem limite. Com pressão demais, esse fundo pode virar do avesso. Por isso, nada de esquentar, furar ou congelar lata fechada.",
    "visual": {
     "tipo": "lata",
     "modo": "plano",
-    "tela": "TEM LIMITE"
+    "tela": "NÃO ESQUENTE NEM FURE"
    },
    "som": [
     "suspense"

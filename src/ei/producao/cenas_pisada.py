@@ -60,4 +60,6 @@ def pisada(ctx, t, dur, v):
             for i in range(n):
                 xx = x + (i - (n - 1) / 2) * 80; seta(ctx, xx, y, xx, y + L * k, c, lw=14 if n > 1 else 28)
             texto(ctx, 'COM SAPATA' if larg > 90 else 'SEM', x, 470, 60, c, contorno=12)
+    if v.get('aviso'):
+        texto(ctx, v['aviso'], CX, 165, 46, 'branco', contorno=10)
     _tela(ctx, v, t, y=270)
