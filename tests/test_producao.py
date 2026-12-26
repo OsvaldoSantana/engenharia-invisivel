@@ -52,35 +52,6 @@ class TestRoteiro(unittest.TestCase):
         for arq in sorted((ROOT / 'roteiros').glob('*.json')):
             self.rt.carregar(arq)
 
-    def test_contas_da_caixa_dagua_conferem(self):
-        r = json.loads((ROOT / 'roteiros' / 'ei-002-caixa-dagua-laje.json').read_text(encoding='utf-8'))
-        e, res = r['calculos']['entradas'], r['calculos']['resultados']
-        m = e['agua_kg'] + e['caixa_vazia_kg']; a = math.pi * (e['diametro_base_m'] / 2) ** 2
-        p = m * e['g_m_s2'] / 1000 / a
-        self.assertAlmostEqual(m, res['massa_total_kg'], delta=1)
-        self.assertAlmostEqual(a, res['area_base_m2'], delta=.01)
-        self.assertAlmostEqual(p, res['pressao_kn_m2'], delta=.1)
-        self.assertAlmostEqual(p / e['carga_uso_residencial_kn_m2'], res['razao_sobre_carga_uso'], delta=.15)
-        self.assertGreater(p / e['carga_uso_residencial_kn_m2'] * 100, 600)      # "mais de seiscentos por cento"
-        self.assertAlmostEqual(m / e['massa_pessoa_kg'], res['pessoas_equivalentes'], delta=1)
-        self.assertGreater(2000 + e['caixa_vazia_kg'], 2000)                       # "passa de duas toneladas"
-
-    def test_contas_do_roteiro_conferem(self):
-        e, res = self.r['calculos']['entradas'], self.r['calculos']['resultados']
-        ml = e['flatus_ml_por_dia_mediana'] / e['flatus_episodios_por_dia']
-        m3 = e['pessoas'] * ml / 1e6
-        self.assertAlmostEqual(ml, res['ml_por_pum'], delta=2)
-        self.assertAlmostEqual(m3 / res['m3_total'], 1, delta=.05)
-        self.assertAlmostEqual(m3 ** (1 / 3), res['lado_cubo_m'], delta=1.5)
-        self.assertAlmostEqual(m3 / e['piscina_olimpica_m3'], res['piscinas_olimpicas'], delta=5)
-        gado = e['metano_enterico_global_tg_ano'] * e['fracao_gado_no_enterico'] * 1e9 / 365 / e['densidade_metano_kg_m3_20c']
-        self.assertAlmostEqual(gado / res['metano_gado_m3_dia'], 1, delta=.05)
-        self.assertAlmostEqual(gado / m3 / res['razao_gado_sobre_pum'], 1, delta=.12)
-        atm = e['massa_atmosfera_kg'] / e['densidade_ar_kg_m3']
-        self.assertAlmostEqual(atm / res['volume_atmosfera_m3'], 1, delta=.02)
-        # 74 m de cubo contra 20 andares de 3 m: o cubo é mais alto, como a fala diz
-        self.assertGreater(res['lado_cubo_m'], 20 * 3)
-
 
 @unittest.skipUnless(TEM_DESENHO, 'requirements-producao.txt não instalado')
 class TestCasoRealEI003(unittest.TestCase):

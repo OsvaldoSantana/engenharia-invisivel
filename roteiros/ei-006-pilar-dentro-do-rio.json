@@ -2,7 +2,7 @@
  "id": "ei-006-pilar-dentro-do-rio",
  "formula": "F5",
  "titulo": "Como fazem um pilar de ponte DENTRO do rio? 🌊",
- "descricao": "Ninguém concreta o pilar no meio da correnteza. Primeiro fazem um buraco seco dentro do rio. Veja a obra por dentro, passo a passo.",
+ "descricao": "Um dos métodos para fazer pilar de ponte dentro d'água, em sete etapas: a ensecadeira. É serviço de equipe especializada, com projeto; o vídeo mostra a ideia, não ensina a executar.",
  "tags": [
   "pilar de ponte",
   "ponte",
@@ -15,11 +15,23 @@
  ],
  "calculos": {
   "entradas": {
-   "profundidade_m": 5,
-   "peso_agua_t_m3": 1.0
+   "fundo": {
+    "valor": 5,
+    "unidade": "m",
+    "hipotese": "profundidade de exemplo"
+   },
+   "peso_agua": {
+    "valor": 1,
+    "unidade": "tf/m3",
+    "fonte": 3
+   }
   },
   "resultados": {
-   "pressao_no_fundo_t_m2": 5.0
+   "pressao": {
+    "valor": 5,
+    "unidade": "tf/m2",
+    "formula": "fundo * peso_agua"
+   }
   },
   "nota": "Pressão hidrostática p = γ·h, água parada; a correnteza soma. Sequência de uma ensecadeira com selo de concreto e fundação em estacas; é um dos métodos, usado em água rasa ou média. Em água funda usa-se tubulão, camisa metálica ou bloco pré-moldado. As escoras e a espessura do selo estão fora de escala.",
   "fontes": [
@@ -53,7 +65,7 @@
    ]
   },
   {
-   "fala": "Não, ninguém seca o rio inteiro. Secam só um quadradinho.",
+   "fala": "Não, ninguém seca o rio inteiro. Num dos métodos, secam só um quadradinho.",
    "visual": {
     "tipo": "rio",
     "modo": "rio"
@@ -163,17 +175,20 @@
    "visual": {
     "tipo": "rio",
     "modo": "pressao",
-    "valor": "O RIO EMPURRA", "rotulo": "DOS DOIS LADOS"
+    "valor": "O RIO EMPURRA",
+    "rotulo": "DOS DOIS LADOS"
    },
    "som": [
     "raiox"
    ]
   },
   {
-   "fala": "Com cinco metros de água, lá no fundo são cinco toneladas em cada metro quadrado.",
+   "fala": "Com cinco metros de água parada, lá no fundo são cinco toneladas de força em cada metro quadrado.",
    "visual": {
     "tipo": "rio",
-    "modo": "pressao"
+    "modo": "pressao",
+    "valor": "5 tf",
+    "rotulo": "POR m², NO FUNDO"
    },
    "som": [
     "raiox",
@@ -181,7 +196,7 @@
    ]
   },
   {
-   "fala": "É por isso que tem essas escoras atravessadas. Sem elas, a parede fecha.",
+   "fala": "É por isso que tem essas escoras atravessadas. Sem elas, a parede pode fechar.",
    "visual": {
     "tipo": "rio",
     "modo": "pressao",
@@ -204,7 +219,7 @@
    ]
   },
   {
-   "fala": "Depois é pilar normal: fôrma, concreto, e vai subindo.",
+   "fala": "Depois é pilar normal: fôrma, concreto, e vai subindo. Tudo com projeto e equipe especializada.",
    "visual": {
     "tipo": "rio",
     "modo": "subir",
@@ -247,5 +262,49 @@
     "pop"
    ]
   }
- ]
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "fundo",
+    "pressao"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    15,
+    16,
+    17
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
 }
