@@ -37,7 +37,7 @@ class TestParecer(unittest.TestCase):
         """Mede o traço desenhado de verdade (letra + contorno), com câmera, quique e giro, da entrada ao fim da cena, e a legenda."""
         import cairocffi as cairo
         from ei.producao import H, desenho, legenda
-        achados, onde, feitos = [], [None], [0]
+        achados, onde, feitos, vazios = [], [None], [0], [0]
 
         class Espiao(cairo.Context):
             def text_path(self, s):
@@ -47,9 +47,9 @@ class TestParecer(unittest.TestCase):
                 """Caixa do caminho em pixels da tela, mais a metade do contorno na escala do momento."""
                 if getattr(self, 's', '').strip():
                     k = math.hypot(*self.user_to_device_distance(1, 0)) * self.get_line_width() / 2 if traco else 0
-                    self.save(); self.identity_matrix(); a, _, b, _ = self.path_extents(); self.restore(); a -= k; b += k
+                    self.save(); self.identity_matrix(); a, y0, b, y1 = self.path_extents(); self.restore(); vazios[0] += a == b == y0 == y1; a -= k; b += k
                     m = .05 if abs((a + b) / 2 - W / 2) < W * .008 else .02; feitos[0] += 1
-                    if b - a > 1 and (a < m * W - 1 or b > W - m * W + 1):
+                    if (a < m * W - 1 or b > W - m * W + 1):
                         achados.append((*onde[0], self.s, round(a), round(b)))
                 self.s = ''
 
@@ -58,7 +58,7 @@ class TestParecer(unittest.TestCase):
 
             def fill(self):
                 self._mede(False); return super().fill()
-        sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, 8)
+        sup = cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA, None)      # sem limite: numa tela pequena o Cairo descarta a letra que cai fora e nada seria medido
         for i in json.loads((RAIZ / 'config/canal.json').read_text(encoding='utf-8'))['fila']:
             for n, c in enumerate(ler(i[3:6])['cenas']):
                 dur = max(1.4, len(c['fala'].split()) / 2.8)
@@ -68,7 +68,7 @@ class TestParecer(unittest.TestCase):
                 pal = c['fala'].split(); passo = dur / len(pal); g = legenda.blocos([(p, k * passo, (k + 1) * passo) for k, p in enumerate(pal)])
                 for k in range(len(pal)):
                     onde[0] = (i[:6], n, 'legenda'); legenda.desenhar(Espiao(sup), g, (k + .5) * passo, W)
-        self.assertGreater(feitos[0], 3000); self.assertEqual(achados, [])
+        self.assertGreater(feitos[0], 9000); self.assertEqual(vazios, [0], 'texto não medido'); self.assertEqual(achados, [])
 
     def test_texto_largo_ou_na_borda_e_trazido_para_dentro(self):
         import cairocffi as cairo
