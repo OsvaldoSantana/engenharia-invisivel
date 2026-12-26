@@ -53,7 +53,7 @@ def _conta(u):
 
 
 # palavras que podem vir depois de um número sem serem unidade
-LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao'.split())
+LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao tambem'.split())
 MEDIDA = {'lado', 'largura', 'diametro', 'altura', 'fundura', 'comprimento', 'vao'}
 
 
