@@ -26,7 +26,7 @@ UNIDADE = '|'.join(re.escape(u) for u in sorted(MEDIDAS, key=len, reverse=True))
 CARDINAL = re.compile(r'zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezess\w+|dezoito|dezenove|\w+nta|vinte|cem|cento|\w+(?:c|z|nh)ent[oa]s|mil|\w+lhao|\w+lhoes')
 PLURAL = {x: x + 's' for x in 'quilo tonelada metro centimetro milimetro quilometro litro mililitro newton grau'.split()} | {'quilograma': 'quilos', 'quilogramas': 'quilos', 'vez': 'vezes'}
 UNIDADES = set(PLURAL.values())
-NUMERO = re.compile(CARDINAL.pattern + r'|menos|virgula|forca|segundos?|horas?|' + '|'.join([*PLURAL, *UNIDADES]) + r'|quadrados?|cubicos?|triplo|dobro|metade|minutos?')
+NUMERO = re.compile(CARDINAL.pattern + r'|menos|virgula|forca|segundos?|horas|' + '|'.join([*PLURAL, *UNIDADES]) + r'|quadrados?|cubicos?|triplo|dobro|metade|minutos?')
 
 
 def _extenso(inteiro, fracao=''):
