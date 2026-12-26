@@ -163,7 +163,8 @@
    "visual": {
     "tipo": "rio",
     "modo": "pressao",
-    "valor": "O RIO EMPURRA", "rotulo": "DOS DOIS LADOS"
+    "valor": "O RIO EMPURRA",
+    "rotulo": "DOS DOIS LADOS"
    },
    "som": [
     "raiox"
@@ -181,7 +182,7 @@
    ]
   },
   {
-   "fala": "É por isso que tem essas escoras atravessadas. Sem elas, a parede fecha.",
+   "fala": "É por isso que tem essas escoras atravessadas. Sem elas, a parede pode fechar.",
    "visual": {
     "tipo": "rio",
     "modo": "pressao",
@@ -245,6 +246,43 @@
    },
    "som": [
     "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    3
+   ],
+   "conta": "profundidade_m * peso_agua_t_m3",
+   "igual": "pressao_no_fundo_t_m2"
+  },
+  {
+   "cenas": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "cenas": [
+    15,
+    16,
+    17
+   ],
+   "fontes": [
+    1
    ]
   }
  ]

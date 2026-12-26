@@ -140,7 +140,7 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError('ffmpeg falhou')
-    relatorio = qa(roteiro, cenas, total, mp4)
+    relatorio = qa(roteiro, cenas, total, mp4, rascunho)
     relatorio['creditos_fotos'] = creditos
     relatorio['linha_do_tempo'] = linha_do_tempo(roteiro, cenas)
     if creditos:
@@ -179,12 +179,29 @@ def avaliar(m, total, cenas):
     }
 
 
-def qa(roteiro, cenas, total, mp4):
-    m = medir(mp4)
-    itens = avaliar(m, total, cenas)
+def sondar(mp4):
+    """O que o FFprobe lê do arquivo pronto, não o que o código pediu."""
+    o = json.loads(subprocess.run([shutil.which('ffprobe'), '-v', 'error', '-show_streams', '-of', 'json', str(mp4)],
+                                  capture_output=True, text=True, check=True).stdout)['streams']
+    v = next(x for x in o if x['codec_type'] == 'video'); a = next(x for x in o if x['codec_type'] == 'audio')
+    return {'video': v['codec_name'], 'audio': a['codec_name'], 'largura': v['width'], 'altura': v['height'], 'fps': v['avg_frame_rate'],
+            'fps_nominal': v['r_frame_rate'], 'duracao_video_s': float(v['duration']), 'duracao_audio_s': float(a['duration'])}
+
+
+def avaliar_arquivo(s, total, rascunho=False):
+    e = 2 if rascunho else 1
+    return {'h264_aac_1080x1920': (s['video'], s['audio'], s['largura'], s['altura']) == ('h264', 'aac', W // e, H // e),
+            'fps_30_constante': s['fps'] == s['fps_nominal'] == f'{FPS}/1',
+            'audio_e_video_juntos': abs(s['duracao_video_s'] - s['duracao_audio_s']) <= .1 and abs(s['duracao_video_s'] - total) <= .1}
+
+
+def qa(roteiro, cenas, total, mp4, rascunho=False):
+    from .fatos import conferir
+    m = medir(mp4); s = sondar(mp4); problemas = conferir(roteiro, s['duracao_video_s'])
+    itens = {**avaliar(m, total, cenas), **avaliar_arquivo(s, total, rascunho), 'fatos_conferidos': not problemas}
     return {'id': roteiro['id'], 'duracao_s': round(total, 2), 'cenas': len(cenas),
             'cenas_com_alinhamento_aproximado': [c['i'] for c in cenas if c['alinhamento_aproximado']],
-            'medicoes': m, 'qa': itens, 'aprovado': all(itens.values())}
+            'medicoes': m, 'arquivo': s, 'problemas_de_fato': problemas, 'qa': itens, 'aprovado': all(itens.values())}
 
 
 def main():

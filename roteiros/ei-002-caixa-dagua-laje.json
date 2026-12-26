@@ -1,55 +1,348 @@
 {
-  "id": "ei-002-caixa-dagua-laje",
-  "formula": "F2",
-  "titulo": "Isso aguenta? A caixa-d'água de mil litros em cima da laje 💧🏠",
-  "descricao": "A conta de verdade: quanto pesa uma caixa cheia, pra quanto uma laje de casa é calculada e por que o lugar onde você apoia muda tudo.",
-  "tags": ["isso aguenta", "caixa d'água", "laje", "engenharia", "obra", "construção"],
-  "calculos": {
-    "entradas": {
-      "agua_kg": 1000,
-      "caixa_vazia_kg": 16.7,
-      "diametro_base_m": 1.16,
-      "carga_uso_residencial_kn_m2": 1.5,
-      "g_m_s2": 9.81,
-      "massa_pessoa_kg": 75,
-      "caixa2000_diametro_base_m": 1.66
-    },
-    "resultados": {
-      "massa_total_kg": 1017,
-      "area_base_m2": 1.06,
-      "pressao_kn_m2": 9.4,
-      "carga_uso_kg_m2": 150,
-      "razao_sobre_carga_uso": 6.3,
-      "percentual_carga_uso": 630,
-      "pessoas_equivalentes": 13
-    },
-    "fontes": [
-      "ABNT NBR 6120 (ações para o cálculo de estruturas): carga de uso de 1,5 kN/m² em edifícios residenciais, via material didático PUCRS (Giugliani, Cargas atuantes sobre estruturas)",
-      "Fortlev, caixa d'água 1000 L modelo 02010007: diâmetro da base 1,16 m; peso vazia 16,7 kg (fichas de varejistas)",
-      "Fortlev, caixa 2000 L: diâmetro da base 1,66 m"
-    ],
-    "nota": "A comparação é local (kN/m² naquele trecho) e não afirma colapso: a laje tem coeficientes de segurança e redistribui carga. O roteiro diz isso uma vez (cena 11)."
+ "id": "ei-002-caixa-dagua-laje",
+ "formula": "F2",
+ "titulo": "Quanto pesa uma caixa-d'água de mil litros em cima da laje? 💧🏠",
+ "descricao": "A conta do peso, por onde ele desce até o chão e por que só o projeto da casa diz se o lugar serve. Este vídeo não avalia a sua laje: antes de instalar ou trocar a caixa, chame um engenheiro.",
+ "tags": [
+  "caixa d'água",
+  "quanto pesa",
+  "laje",
+  "engenharia",
+  "obra",
+  "construção"
+ ],
+ "calculos": {
+  "entradas": {
+   "agua_L": 1000,
+   "densidade_agua_kg_L": 1,
+   "caixa_vazia_kg": 16.7,
+   "diametro_base_m": 1.16,
+   "massa_pessoa_kg": 75
   },
-  "cenas": [
-    {"fala": "Dá pra colocar uma caixa-d'água de mil litros em cima da laje?", "visual": {"tipo": "laje_carga", "posicao": "meio", "percentual": 630, "gancho": true, "tela": "ISSO AGUENTA?"}, "som": ["boom"]},
-    {"fala": "Quase todo mundo faz isso. Bora ver se a conta fecha.", "visual": {"tipo": "boneco", "expressao": "feliz", "acao": "aponta"}, "som": ["pop"]},
-    {"fala": "Mil litros de água pesam mil quilos.", "visual": {"tipo": "balanca_caixa", "kg": 1000}, "som": ["tique", "ding"]},
-    {"fala": "É como umas treze pessoas em pé, espremidas numa rodinha.", "visual": {"tipo": "balanca_caixa", "kg": 1000, "pessoas": 13}, "som": ["pop"]},
-    {"fala": "Porque a base da caixa tem só um metro e dezesseis de largura.", "visual": {"tipo": "medida_base", "diametro_m": 1.16}, "som": ["whoosh"]},
-    {"fala": "Dá quase uma tonelada apoiada em pouco mais de um metro quadrado.", "visual": {"tipo": "medida_base", "diametro_m": 1.16, "area": true}, "som": ["pop"]},
-    {"fala": "Agora a laje. Uma laje de casa é calculada pra uns cento e cinquenta quilos por metro quadrado.", "visual": {"tipo": "laje_carga", "posicao": "nenhuma", "percentual": 100}, "som": ["whoosh"]},
-    {"fala": "Gente andando, móvel, essas coisas do dia a dia. Fora o peso dela mesma.", "visual": {"tipo": "laje_carga", "posicao": "nenhuma", "percentual": 100, "gente": true}, "som": []},
-    {"fala": "Com a caixa no meio da laje, aquele pedaço recebe umas seis vezes mais.", "visual": {"tipo": "laje_carga", "posicao": "meio", "percentual": 630}, "som": ["boom"]},
-    {"fala": "Mais de seiscentos por cento da carga pra que ela foi feita.", "visual": {"tipo": "contador", "valor": 630, "rotulo": "DA CARGA DE PROJETO", "icone": "nuvem_nao", "sufixo": "%"}, "som": ["tique", "ding"]},
-    {"fala": "Ela não desaba na hora, porque tem margem de segurança.", "visual": {"tipo": "laje_carga", "posicao": "meio", "percentual": 630, "flecha": 0.4}, "som": []},
-    {"fala": "Mas pode trincar, embarrigar, e o problema aparece com o tempo.", "visual": {"tipo": "laje_carga", "posicao": "meio", "percentual": 630, "flecha": 1.0, "rachar": true}, "som": ["fogo"]},
-    {"fala": "Agora a mesma caixa, só que em cima da parede.", "visual": {"tipo": "laje_carga", "posicao": "parede", "percentual": 60, "move": true}, "som": ["whoosh"]},
-    {"fala": "Bora de raio-x. O peso desce direto pela parede até a fundação.", "visual": {"tipo": "laje_carga", "posicao": "parede", "percentual": 60, "raiox": true}, "som": ["raiox"]},
-    {"fala": "E a laje quase nem sente.", "visual": {"tipo": "laje_carga", "posicao": "parede", "percentual": 60}, "som": ["ding"]},
-    {"fala": "Então, aguenta? Depende de onde você coloca.", "visual": {"tipo": "veredito", "texto": "DEPENDE DE ONDE", "cor": "amarelo"}, "som": ["boom"]},
-    {"fala": "No meio do vão, não é pra fazer. De boa mesmo é em cima de parede ou viga.", "visual": {"tipo": "veredito", "duplo": true}, "som": ["pop", "ding"]},
-    {"fala": "E caixa maior? A de dois mil litros já passa de duas toneladas.", "visual": {"tipo": "balanca_caixa", "kg": 2000, "grande": true}, "som": ["tique", "boom"]},
-    {"fala": "Na dúvida, chama um engenheiro antes de subir a caixa.", "visual": {"tipo": "boneco", "expressao": "feliz", "acao": "aponta"}, "som": ["pop"]},
-    {"fala": "Agora me conta: a sua caixa tá em cima do quê?", "visual": {"tipo": "laje_carga", "posicao": "meio", "percentual": 630, "gancho": true, "final": true}, "som": ["pop"]}
-  ]
+  "resultados": {
+   "massa_agua_kg": 1000,
+   "area_base_m2": 1.057,
+   "pessoas_equivalentes": 13
+  },
+  "fontes": [
+   "Fortlev, caixa 1000 L modelo 02010007: base de 1,16 m de diâmetro; 16,7 kg vazia (fichas de varejistas)",
+   "Fortlev, Manual técnico caixa d'água (2020): base rígida, horizontal, plana, nivelada, maior que o fundo e com resistência para o reservatório cheio",
+   "Densidade da água: 1 kg por litro",
+   "Análise estrutural: a carga segue laje, viga ou parede estrutural, pilar e fundação, e cada peça precisa ser verificada"
+  ],
+  "nota": "O vídeo mostra o peso e o caminho, de forma qualitativa. Não diz que um lugar é seguro nem que a laje cai. Capacidade depende de espessura, armadura, vãos, apoios, combinação de cargas e fundação, verificados por engenheiro habilitado. Parede pode ser só de vedação."
+ },
+ "cenas": [
+  {
+   "fala": "Sabe quanto pesa uma caixa-d'água de mil litros em cima da laje?",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "gancho": true,
+    "tela": "QUANTO PESA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: vazia, ela engana. Pesa uns dezessete quilos.",
+   "visual": {
+    "tipo": "balanca_caixa",
+    "kg": 17,
+    "vazia": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que cada litro de água pesa um quilo.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 1,
+    "rotulo": "CADA LITRO DE ÁGUA",
+    "icone": "nuvem_nao",
+    "sufixo": " kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mil litros, mil quilos. Uma tonelada.",
+   "visual": {
+    "tipo": "balanca_caixa",
+    "kg": 1000
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É como umas treze pessoas em pé, todas apertadas no mesmo canto.",
+   "visual": {
+    "tipo": "balanca_caixa",
+    "kg": 1000,
+    "pessoas": 13
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E esse canto é um círculo com um metro e dezesseis de largura.",
+   "visual": {
+    "tipo": "medida_base",
+    "diametro_m": 1.16
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Dá uma tonelada em pouco mais de um metro quadrado.",
+   "visual": {
+    "tipo": "medida_base",
+    "diametro_m": 1.16,
+    "area": true
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E tem outra diferença. Gente anda, senta, vai embora.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "nenhuma",
+    "gente": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A caixa fica. Cheia, dia e noite, por anos.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Esse peso precisa descer até o chão.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "raiox": true,
+    "caminho": 1,
+    "tela": "PRA ONDE VAI?"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ele passa pela laje, vai pra viga ou pra parede que foi feita pra isso, e chega na fundação.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "raiox": true,
+    "caminho": 2,
+    "tela": "ATÉ A FUNDAÇÃO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Cada peça desse caminho tem que aguentar a parte dela.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "raiox": true,
+    "caminho": 2
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Se uma não foi feita pra isso, pode trincar, embarrigar, ou até cair. E nem sempre avisa.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "flecha": 1.0,
+    "rachar": true,
+    "tela": "E SE NÃO FOI?"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "Ah, então é só colocar em cima da parede? Calma.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "parede",
+    "move": true,
+    "cara": "surpreso"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Tem parede que só divide o cômodo. Ela não foi feita pra carregar peso.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "parede",
+    "cara": "surpreso",
+    "tela": "NEM TODA PAREDE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Por isso não existe lugar mágico que serve pra toda casa.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "NÃO TEM LUGAR MÁGICO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Quem responde é o que ninguém vê: o ferro, a espessura, o vão, a viga.",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "raiox": true,
+    "caminho": 2,
+    "tela": "QUEM RESPONDE"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E o fabricante ainda pede uma base firme, reta, nivelada e maior que o fundo da caixa.",
+   "visual": {
+    "tipo": "medida_base",
+    "diametro_m": 1.16,
+    "base": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então, aguenta? Só olhando, não dá pra saber.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "DEPENDE DO PROJETO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Antes de instalar ou trocar a caixa, chama um engenheiro pra conferir.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me conta: alguém calculou o lugar da sua?",
+   "visual": {
+    "tipo": "laje_carga",
+    "posicao": "meio",
+    "gancho": true,
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "cenas": [
+    0,
+    3
+   ],
+   "fontes": [
+    2
+   ],
+   "conta": "agua_L * densidade_agua_kg_L",
+   "igual": "massa_agua_kg"
+  },
+  {
+   "cenas": [
+    1,
+    5
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "cenas": [
+    2
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "cenas": [
+    4
+   ],
+   "conta": "massa_agua_kg / massa_pessoa_kg",
+   "igual": "pessoas_equivalentes",
+   "tolerancia": 0.03,
+   "hipotese": "75 kg por pessoa"
+  },
+  {
+   "cenas": [
+    6
+   ],
+   "conta": "pi * diametro_base_m ** 2 / 4",
+   "igual": "area_base_m2"
+  },
+  {
+   "cenas": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ]
 }

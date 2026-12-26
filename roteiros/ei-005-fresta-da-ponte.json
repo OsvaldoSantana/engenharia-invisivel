@@ -44,7 +44,7 @@
    ]
   },
   {
-   "fala": "Spoiler: sem esse rasgo, a ponte se machuca sozinha.",
+   "fala": "Spoiler: sem esse rasgo, essa ponte ia se machucar sozinha.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -201,7 +201,7 @@
    ]
   },
   {
-   "fala": "Os dentes deslizam, e a roda do carro não cai no buraco.",
+   "fala": "Os dentes deslizam, e a roda passa por cima sem afundar.",
    "visual": {
     "tipo": "junta",
     "modo": "dentes"
@@ -251,6 +251,50 @@
    "som": [
     "pop",
     "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "cenas": [
+    5,
+    6
+   ],
+   "fontes": [
+    0
+   ],
+   "conta": "coef_dilatacao_por_C * trecho_m * variacao_C * 100",
+   "igual": "alongamento_cm"
+  },
+  {
+   "cenas": [
+    8,
+    9
+   ],
+   "fontes": [
+    2
+   ],
+   "conta": "modulo_concreto_GPa * 1000 * coef_dilatacao_por_C * variacao_C",
+   "igual": "tensao_impedida_MPa"
+  },
+  {
+   "cenas": [
+    9,
+    10
+   ],
+   "conta": "tensao_impedida_MPa * 10.197",
+   "igual": "tensao_impedida_kgf_cm2",
+   "hipotese": "unha de cerca de 1 cm²; expansão toda impedida"
+  },
+  {
+   "cenas": [
+    14,
+    15,
+    16,
+    18
+   ],
+   "fontes": [
+    1
    ]
   }
  ]

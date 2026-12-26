@@ -195,11 +195,11 @@
    ]
   },
   {
-   "fala": "Pra quebrar, a diferença é menor. Em pé, ela aguenta o triplo do peso.",
+   "fala": "Pra quebrar, a diferença é menor. Na conta, em pé ela aguenta o triplo.",
    "visual": {
     "tipo": "tabua",
     "modo": "corte",
-    "vezes": "3× O PESO"
+    "vezes": "3×"
    },
    "som": [
     "ding"
@@ -267,6 +267,75 @@
    },
    "som": [
     "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "cenas": [
+    2
+   ],
+   "hipotese": "tábua de 5 × 15 cm"
+  },
+  {
+   "cenas": [
+    3
+   ],
+   "hipotese": "vão de 3 m, pessoa de 80 kg"
+  },
+  {
+   "cenas": [
+    4
+   ],
+   "fontes": [
+    0,
+    1
+   ],
+   "conta": "pessoa_kg * 9.80665 * vao_m ** 3 / 48 / (modulo_madeira_GPa * 1000000000) / (secao_cm_1 / 100 * (secao_cm_0 / 100) ** 3 / 12) * 100",
+   "igual": "flecha_deitada_cm"
+  },
+  {
+   "cenas": [
+    5
+   ],
+   "fontes": [
+    0,
+    1
+   ],
+   "conta": "pessoa_kg * 9.80665 * vao_m ** 3 / 48 / (modulo_madeira_GPa * 1000000000) / (secao_cm_0 / 100 * (secao_cm_1 / 100) ** 3 / 12) * 1000",
+   "igual": "flecha_em_pe_mm"
+  },
+  {
+   "cenas": [
+    6,
+    13
+   ],
+   "fontes": [
+    2
+   ],
+   "conta": "(secao_cm_1 / secao_cm_0) ** 2",
+   "igual": "razao_rigidez"
+  },
+  {
+   "cenas": [
+    14
+   ],
+   "fontes": [
+    2
+   ],
+   "conta": "secao_cm_1 / secao_cm_0",
+   "igual": "razao_resistencia_flexao"
+  },
+  {
+   "cenas": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "fontes": [
+    0
    ]
   }
  ]
