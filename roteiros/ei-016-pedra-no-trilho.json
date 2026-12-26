@@ -1,0 +1,513 @@
+{
+ "id": "ei-016-pedra-no-trilho",
+ "formula": "F3",
+ "titulo": "Por que tem tanta pedra no trilho do trem? 🚂",
+ "descricao": "O peso da roda desce por trilho, dormente e brita, e se espalha a cada etapa. Conta com roda de vagão de carga bem carregado (16 toneladas), parado, em dormente de madeira; o número no chão vem de um exemplo de manual, com trem mais leve. Existem vias sem brita, com laje de concreto.",
+ "tags": [
+  "trem",
+  "trilho",
+  "ferrovia",
+  "brita",
+  "lastro",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "roda": {
+    "valor": 16.33,
+    "unidade": "t",
+    "fonte": 0
+   },
+   "contato": {
+    "valor": 2.58,
+    "unidade": "cm2",
+    "fonte": 0
+   },
+   "parte": {
+    "valor": 0.5,
+    "unidade": "fração",
+    "fonte": 0
+   },
+   "base": {
+    "valor": 2968,
+    "unidade": "cm2",
+    "fonte": 0
+   },
+   "carro": {
+    "valor": 1,
+    "unidade": "t",
+    "hipotese": "carro pequeno de uma tonelada"
+   },
+   "p_dormente": {
+    "valor": 2.591,
+    "unidade": "kgf/cm2",
+    "fonte": 1
+   },
+   "p_chao": {
+    "valor": 1.2,
+    "unidade": "kgf/cm2",
+    "fonte": 1
+   }
+  },
+  "resultados": {
+   "carros": {
+    "valor": 16.33,
+    "unidade": "carros",
+    "formula": "roda / carro"
+   },
+   "p_trilho": {
+    "valor": 6.33,
+    "unidade": "t/cm2",
+    "formula": "roda / contato"
+   },
+   "p_base": {
+    "valor": 2.751,
+    "unidade": "kg/cm2",
+    "formula": "roda * parte / base"
+   },
+   "moedas": {
+    "valor": 1150.4,
+    "unidade": "x",
+    "formula": "base / contato"
+   },
+   "alivio": {
+    "valor": 2301,
+    "unidade": "x",
+    "formula": "p_trilho / p_base"
+   },
+   "sobra": {
+    "valor": 0.463,
+    "unidade": "fração",
+    "formula": "p_chao / p_dormente"
+   }
+  },
+  "nota": "Unidades da fonte convertidas: 36.000 lb = 16,33 t; 0,4 pol² = 2,58 cm²; 460 pol² = 2.968 cm². Pressões médias, trem parado, sem impacto. 't/cm²' e 'kg/cm²' são carga apoiada por área (tf e kgf). O exemplo do manual (UFPR) usa outro trem, de 20 t por eixo e coeficiente de impacto 1,4, por isso só a proporção entre as duas pressões é usada; os 45 cm somam lastro e sublastro. Na cena dos cinco dormentes só a fração do meio (50%) vem da fonte; as setas laterais são ilustrativas. Vias em laje de concreto e trechos com brita colada existem; o vídeo fala da via comum, de lastro solto.",
+  "fontes": [
+   "Gary T. Fry, 'Timeout for Tech: Wheel/Rail Contact and Wheel Load Attenuation', Railway Age: roda de vagão carregado leva 36.000 lb (16,3 t); o contato roda-trilho tem cerca de 0,4 pol² (2,58 cm²), 'do tamanho de uma moeda'; o dormente logo abaixo da roda recebe cerca de 50% e a carga se divide entre os cinco dormentes mais próximos; meia base do dormente de madeira tem cerca de 460 pol² (2.968 cm²); a pressão no trilho é cerca de 2.000 vezes a da base do dormente. https://www.railwayage.com/freight/timeout-for-tech-wheel-rail-contact-and-wheel-load-attenuation/",
+   "UFPR, Manual Didático de Ferrovias 2023, item 3.3.2.2: funções do lastro (distribuir a carga na plataforma, impedir deslocamento longitudinal e transversal dos dormentes, facilitar a drenagem) e exemplo com eixo de 20 t: 2,591 kgf/cm² na base do dormente e cerca de 1,2 kgf/cm² no leito, 45 cm abaixo (25 cm de lastro mais 20 cm de sublastro). https://tecnologia.ufpr.br/dtt/wp-content/uploads/sites/12/2023/08/1-MANUAL-DIDATICO-DE-FERROVIAS-2023-p.01-65-PRIMEIRA-PARTE.pdf",
+   "DNIT, ISF-212, seção 3: o lastro distribui os esforços sobre a plataforma, impede os deslocamentos dos dormentes na vertical e na horizontal e facilita a drenagem. https://www.gov.br/dnit/pt-br/ferrovias/instrucoes-e-procedimentos/instrucoes-de-servicos-ferroviarios/isf-212-projeto-de-superestrutura-da-via-permanente-lastro-e-sublastro.pdf",
+   "Artigo no PMC (Discrete element modeling of the effect of real-shape ballast angularity on sleeper lateral resistance): grãos ásperos e com quinas se travam; peças lisas e arredondadas escorregam umas pelas outras, com menos resistência lateral. https://pmc.ncbi.nlm.nih.gov/articles/PMC12808771/",
+   "Artigo de 2023 no repositório White Rose: lastro é material granular feito de partículas soltas; as quinas travam a partícula; os vazios drenam; a sujeira enche os vazios e aumenta o recalque; a socaria corrige a geometria. https://eprints.whiterose.ac.uk/id/eprint/201804/7/1-s2.0-S2214391223001150-main.pdf",
+   "FRA, Mud-Fouled Ballast Investigation: lastro com lama perde muita resistência e se deforma rápido, a água fica presa; as respostas comuns são limpar ou renovar o lastro. https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/131/RR_Mud-Fouled_Ballast_Investigation_final.pdf",
+   "D. Uzarski, Track Design Introduction (Universidade de Kentucky): tensão no solo da plataforma limitada a cerca de 20 a 25 psi (1,4 a 1,8 kgf/cm²), recomendação da AREMA. https://jrose.engr.uky.edu/sites/jrose/files/Track%20Design%20Introduction%20%28Uzarski%29.pdf",
+   "FRA, Lateral Stability of Ballast (1977): o trem empurra a via de lado nas curvas, e o atrito do dormente com o lastro, embaixo e nos lados, resiste. https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/14619/Lateral%20Stability%20of%20Ballast%20Ballast%20and%20Foundation%20Materials%20Research%20Programs%20Sept%201977.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0,
+    1,
+    12,
+    17,
+    20,
+    21
+   ],
+   "fontes": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "roda",
+    "carro",
+    "carros"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    5,
+    10
+   ],
+   "diz": [
+    "p_trilho"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5,
+    10
+   ],
+   "compara": "p_trilho",
+   "maior_que": 6
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6
+   ],
+   "fontes": [
+    6
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "parte"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9
+   ],
+   "compara": "moedas",
+   "maior_que": 1000,
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    10
+   ],
+   "compara": "p_base",
+   "menor_que": 3,
+   "diz": [
+    "p_base"
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    11
+   ],
+   "compara": "alivio",
+   "maior_que": 2000,
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    13
+   ],
+   "compara": "p_chao / p_dormente",
+   "menor_que": 0.5,
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    14,
+    15,
+    16
+   ],
+   "fontes": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    5
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que tem tanta pedra no trilho do trem?",
+   "visual": {
+    "tipo": "brita",
+    "modo": "roda",
+    "tela": "TANTA PEDRA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: é pedra solta, e ela ajuda a segurar o trem.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "trem",
+    "rotulo": "PEDRA SOLTA?"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A roda encosta no trilho só num pedacinho.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "contato"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mais ou menos do tamanho de uma moedinha.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "moeda"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com o vagão cheio, ali pisam dezesseis toneladas. É como empilhar dezesseis carros pequenos numa moeda.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "carros",
+    "n": 16,
+    "valor": "16 t",
+    "rotulo": "EM CADA RODA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Dá mais de seis toneladas por centímetro quadrado.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "conta",
+    "lado_a": "6 t",
+    "tela": "APERTO"
+   },
+   "som": [
+    "raiox",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Direto na terra, essa roda ia afundar.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "atola",
+    "tela": "AFUNDA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. O trilho divide o peso entre vários dormentes, as travessas embaixo dele.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "divide",
+    "tela": "O TRILHO DIVIDE"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O do meio, bem embaixo da roda, fica com metade.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "divide",
+    "foco": "METADE"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Só que ele é largo. Embaixo de cada trilho, a base é mais de mil vezes maior que a moedinha.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "mil",
+    "tela": "+ DE 1.000×"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Aí, em cada centímetro quadrado, seis toneladas viram menos de três quilos.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "conta",
+    "lado_a": "6 t",
+    "lado_b": "< 3 kg"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Mais de duas mil vezes menos. Já melhorou, né?",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "2.000 × MENOS",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E aí entra a pedra. O nome dessa camada é lastro.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "camada"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Ela espalha ainda mais. No exemplo de um manual, chega no chão menos da metade da pressão.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "cone",
+    "valor": "MENOS DA METADE"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Agora a parte estranha: na via comum, ninguém cola as pedras.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "solta",
+    "tela": "SEM COLA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O segredo é a quina: uma pedra trava na outra.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "trava",
+    "tela": "A QUINA TRAVA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Bolinha lisa ia escorregar, e o trilho ia junto.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "bolinha",
+    "tela": "ESCORREGA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Na curva, o trem empurra o trilho pro lado, e a pedra empurra de volta.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "lado"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E entre elas sobra espaço. A chuva desce e vai embora.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "chuva",
+    "tela": "A CHUVA ESCOA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Se entope de barro, a via perde firmeza. Aí é hora de limpar ou trocar a pedra.",
+   "visual": {
+    "tipo": "brita",
+    "modo": "barro",
+    "tela": "ENTUPIU"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Então a pedra espalha o peso, trava o trilho e escoa a chuva.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ESPALHA, TRAVA E ESCOA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você já tinha reparado nessas pedras?",
+   "visual": {
+    "tipo": "brita",
+    "modo": "roda",
+    "final": true,
+    "tela": "JÁ REPAROU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

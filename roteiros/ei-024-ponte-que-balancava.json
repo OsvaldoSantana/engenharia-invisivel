@@ -1,0 +1,536 @@
+{
+ "id": "ei-024-ponte-que-balancava",
+ "formula": "F4",
+ "titulo": "Por que tem peso com mola dentro desta ponte? 🌉",
+ "descricao": "O vão central da Ponte Rio-Niterói balançava com vento de 55 a 60 km/h. A saída foi pendurar peso em molas lá dentro, no ritmo da ponte. A conta usa a frequência de 0,32 vaivém por segundo; as fontes divergem sobre o peso total, e usamos o maior valor.",
+ "tags": [
+  "ponte rio-niterói",
+  "vento",
+  "ressonância",
+  "engenharia",
+  "ponte",
+  "física",
+  "rio de janeiro"
+ ],
+ "calculos": {
+  "entradas": {
+   "vao": {
+    "valor": 300,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "amplitude": {
+    "valor": 0.5,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "vento_a": {
+    "valor": 55,
+    "unidade": "km/h",
+    "fonte": 0
+   },
+   "vento_b": {
+    "valor": 60,
+    "unidade": "km/h",
+    "fonte": 0
+   },
+   "fechava": {
+    "valor": 50,
+    "unidade": "km/h",
+    "fonte": 0
+   },
+   "fecha_hoje": {
+    "valor": 80,
+    "unidade": "km/h",
+    "fonte": 1
+   },
+   "frequencia": {
+    "valor": 0.32,
+    "unidade": "Hz",
+    "fonte": 0
+   },
+   "tempo": {
+    "valor": 100,
+    "unidade": "s",
+    "hipotese": "janela escolhida para a conta ficar redonda"
+   },
+   "ano": {
+    "valor": 2004,
+    "unidade": "data",
+    "fonte": 1
+   },
+   "caixas": {
+    "valor": 32,
+    "unidade": "caixas",
+    "fonte": 0
+   },
+   "pesos": {
+    "valor": 120,
+    "unidade": "t",
+    "fonte": 0
+   },
+   "peso_marinha": {
+    "valor": 2,
+    "unidade": "t",
+    "fonte": 1
+   },
+   "pedaco": {
+    "valor": 3420,
+    "unidade": "t",
+    "fonte": 2
+   },
+   "pessoa": {
+    "valor": 80,
+    "unidade": "kg",
+    "hipotese": "pessoa de exemplo"
+   }
+  },
+  "resultados": {
+   "idas": {
+    "valor": 32,
+    "unidade": "x",
+    "formula": "frequencia * tempo"
+   },
+   "periodo": {
+    "valor": 3.125,
+    "unidade": "s",
+    "formula": "tempo / idas"
+   },
+   "razao": {
+    "valor": 3.51,
+    "unidade": "%",
+    "formula": "pesos / pedaco"
+   },
+   "peso_pessoa": {
+    "valor": 2.81,
+    "unidade": "kg",
+    "formula": "pessoa * razao"
+   },
+   "pesos_menor": {
+    "valor": 64,
+    "unidade": "t",
+    "formula": "caixas * peso_marinha"
+   }
+  },
+  "nota": "Período = 1/frequência: 1/0,32 Hz = 3,1 s. Massa dos atenuadores: a fonte 0 dá 120 mil kg no total; a fonte 1 dá 32 de 2 t (64 t). O vídeo diz 'no máximo 120'. 3.420 t é o peso da viga central de 176 m içada em 1974 (sem asfalto nem o resto do vão), então 3,5% é estimativa por cima da razão em relação ao vão todo; não é a massa modal. O peso atrasa cerca de um quarto de ciclo (90°) em relação à ponte, como em todo atenuador sintonizado na ressonância: quando ela passa pelo meio subindo, ele está no ponto mais baixo e a mola a puxa para baixo. No desenho o movimento é ampliado.",
+  "fontes": [
+   "Artigo sobre simulação do vento na seção da Ponte Rio-Niterói, Mecánica Computacional (AMCA): vão central de 300 m, frequência natural de 0,32 Hz em flexão vertical, oscilações por desprendimento de vórtices com ventos de 55 a 60 km/h, cerca de 50 cm de amplitude sem veículos em 16/10/1997, fechamento a partir de 50 km/h, e ADS com 32 conjuntos de molas e contrapesos de aço dentro dos caixões metálicos, 120 mil quilos no total. https://amcaonline.org.ar/ojs/index.php/mc/article/download/3236/3159",
+   "Revista do Clube Naval, artigo sobre a Ponte Rio-Niterói: ADS instalados em 2004, desenvolvidos pela Coppe/UFRJ, 32 equipamentos de duas toneladas presos por molas; quando o vento empurra a estrutura para cima, o equipamento puxa para baixo; antes o tráfego parava com 50/55 km/h, hoje a interdição pode ocorrer na faixa de 80 km/h. https://www.portaldeperiodicos.marinha.mil.br/index.php/clubenaval/article/download/5608/5384",
+   "Informes de la Construcción (CSIC), artigo sobre a construção da ponte: a viga central de 176 m do vão maior foi içada com 3.420 t. https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/2545/2857/3298",
+   "Battista e Pfeil, Control of wind oscillations of Rio-Niterói bridge, Brazil (ICE, 2010), resumo: ventos transversais de baixa velocidade causaram grandes oscilações por vórtices; atenuadores dinâmicos sincronizados no vão central tiveram bom desempenho na ponte real. https://doi.org/10.1680/stbu.2010.163.2.87"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0,
+    1,
+    11,
+    19
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "vao"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "amplitude"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "vento_a",
+    "vento_b"
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    5,
+    6,
+    10
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    8,
+    9
+   ],
+   "diz": [
+    "tempo",
+    "idas",
+    "periodo"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "ano",
+    "caixas"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13,
+    14,
+    15
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "pesos",
+    "pedaco"
+   ],
+   "fontes": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    16
+   ],
+   "compara": "pesos_menor / pesos",
+   "menor_que": 1
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "pessoa",
+    "peso_pessoa"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    18
+   ],
+   "diz": [
+    "fechava",
+    "fecha_hoje"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que tem peso em mola dentro desta ponte?",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "caixa",
+    "n": 2,
+    "tela": "PESO COM MOLA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ela balançava com o vento, e pendurar peso acalmou.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "secao",
+    "_amp": 95
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "É a Rio-Niterói. O vão do meio, de trezentos metros, subia e descia.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "vao",
+    "amp": 80,
+    "medida": "300 m"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Numa medição, sem carro em cima, foi perto de meio metro.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "regua",
+    "valor": "0,5 m"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E nem era vendaval: vento de cinquenta e cinco a sessenta por hora.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "painel",
+    "valor": "55 a 60",
+    "tela": "NEM ERA VENDAVAL"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Por que justo esse vento? Bora de raio-x.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "secao",
+    "_so_vento": true,
+    "_amp": 60,
+    "tela": "POR QUE ESSE?"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O vento passa e solta redemoinhos. Cada um dá um empurrãozinho.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "secao",
+    "_amp": 45,
+    "_forca": true,
+    "nota": "EMPURRÃOZINHO"
+   },
+   "som": [
+    "raiox",
+    "pop"
+   ]
+  },
+  {
+   "fala": "É como balanço de parquinho: empurrou na hora certa, vai cada vez mais alto.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "parque"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A ponte também tem ritmo. Ela vai e volta trinta e duas vezes em cem segundos.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "conta",
+    "a": "32 vezes",
+    "b": "100 s"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Divide cem por trinta e dois: um vaivém a cada três segundos.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "conta",
+    "a": "100 s",
+    "b": "32 vezes",
+    "c": "≈ 3 s"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Nesse vento, os redemoinhos saem no mesmo ritmo. Aí o balanço cresce.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "secao",
+    "_cresce": true,
+    "_forca": true,
+    "tela": "MESMO RITMO"
+   },
+   "som": [
+    "raiox",
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A solução não foi brigar com o vento. Foi pendurar peso.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "PESO CONTRA BALANÇO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Em dois mil e quatro, entraram trinta e duas caixas de aço com mola.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "caixa",
+    "n": 4,
+    "tela": "32 CAIXAS",
+    "nota": "projeto da COPPE/UFRJ"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O segredo é o atraso: o peso segue o ritmo da ponte, mas chega depois.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "ritmo",
+    "tela": "ATRASADO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A ponte sobe, o peso ainda tá embaixo, e freia a subida.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "ads",
+    "lado": "sobe",
+    "tela": "FREIA A SUBIDA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ela desce, o peso tá em cima, e freia a descida.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "ads",
+    "lado": "desce",
+    "tela": "FREIA A DESCIDA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E nem é tanto peso assim: no máximo cento e vinte toneladas.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "peso",
+    "a": "3.400 t",
+    "b": "120 t"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Comparando com a ponte, é como três quilos numa pessoa de oitenta.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "pessoa",
+    "a": "80 kg",
+    "b": "3 kg"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Antes, a ponte fechava com vento de cinquenta por hora. Hoje, só perto de oitenta.",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "vao",
+    "_carros": 230,
+    "antes": "ANTES: 50 km/h",
+    "hoje": "HOJE: 80 km/h"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Ninguém parou o vento. Só tiraram o ritmo dele.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "FORA DO RITMO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você já sentiu uma ponte balançar?",
+   "visual": {
+    "tipo": "ponte_vento",
+    "modo": "caixa",
+    "n": 2,
+    "tela": "JÁ SENTIU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

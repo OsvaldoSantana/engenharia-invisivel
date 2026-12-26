@@ -1,0 +1,455 @@
+{
+ "id": "ei-017-cano-em-s",
+ "formula": "F3",
+ "titulo": "Por que o cano da pia faz essa curva? 🚰",
+ "descricao": "A água parada na curva é uma tampa: deixa a água passar e barra o cheiro do esgoto. A conta usa cinco centímetros de água, o mínimo da norma brasileira, com um grama por centímetro cúbico. Ralo que ninguém usa seca e perde a tampa.",
+ "tags": [
+  "sifão",
+  "encanamento",
+  "esgoto",
+  "ralo",
+  "banheiro",
+  "casa",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "fecho": {
+    "valor": 5,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "lado": {
+    "valor": 1,
+    "unidade": "cm",
+    "hipotese": "quadradinho de um centímetro de lado, escolhido para a conta"
+   },
+   "densidade": {
+    "valor": 1,
+    "unidade": "g/mL",
+    "hipotese": "água limpa em temperatura ambiente"
+   },
+   "gravidade": {
+    "valor": 9.80665,
+    "unidade": "m/s2",
+    "hipotese": "gravidade padrão"
+   },
+   "moeda": {
+    "valor": 4.8,
+    "unidade": "g",
+    "fonte": 3
+   },
+   "ano": {
+    "valor": 1775,
+    "unidade": "data",
+    "fonte": 4
+   },
+   "litro": {
+    "valor": 1,
+    "unidade": "L",
+    "hipotese": "arredondamento do quarto de galão (0,95 L) recomendado pela Universidade de Pittsburgh"
+   }
+  },
+  "resultados": {
+   "massa": {
+    "valor": 5,
+    "unidade": "g",
+    "formula": "densidade * lado * lado * fecho"
+   },
+   "pressao": {
+    "valor": 0.49,
+    "unidade": "kPa",
+    "formula": "densidade * gravidade * fecho"
+   },
+   "razao": {
+    "valor": 1.04,
+    "unidade": "x",
+    "formula": "massa / moeda"
+   }
+  },
+  "nota": "Coluna de 1 cm × 1 cm × 5 cm = 5 cm³ = 5 g, ou 5 gf/cm² = 0,49 kPa. É a pressão de uma coluna do tamanho do fecho mínimo; a sucção que rompe o fecho depende também do formato do sifão. O desenho da curva usa tubo de 4 cm e fecho de 5 cm na mesma escala; casa, prédio e esgoto da rua estão sem escala. Patente de 1775: vaso com descarga; o sifão de pia veio depois.",
+  "fontes": [
+   "ABNT NBR 8160, itens 3.14, 3.22, 3.42, 4.2.2.1, 4.2.2.7 e 5.1.1.1: desconector é o dispositivo com fecho hídrico que veda a passagem de gases no sentido oposto ao do esgoto; fecho hídrico com altura mínima de 0,05 m; evaporação e variação de pressão atacam o fecho; o tubo ventilador deixa o ar entrar e protege o fecho. https://www.masterhousesolucoes.com.br/download/NBR_8160.pdf",
+   "Material didático no eduCAPES, Instalações prediais de esgoto sanitário: fecho hídrico mínimo de 5 cm; sifão em pia e bacia sanitária são desconectores. https://educapes.capes.gov.br/bitstream/capes/921421/2/Instala%C3%A7%C3%B5es%20prediais%20de%20esgoto%20sanit%C3%A1rio.pdf",
+   "Wavin, ficha técnica de sifão: fecho hídrico de 5 cm; no sifão extensível, fazer uma curvatura em U para criar os 5 cm. https://mediahub.wavin.com/m/3258ae7aff615ab9/original/FT-Sifao.pdf",
+   "Banco Central, segunda família de moedas: a moeda de 10 centavos pesa 4,80 g e tem 20 mm de diâmetro. https://www.bcb.gov.br/dinheirobrasileiro/segunda-familia-moedas.html",
+   "The National Archives (Reino Unido), Toilet design: o relojoeiro escocês Alexander Cumming recebeu em 1775 a primeira patente britânica de vaso com descarga; a novidade era a curva em S, que guardava água e barrava o cheiro. https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/business-finance-and-innovation/toilet-design/",
+   "Artigo na revista Paranoá (UnB): longos períodos sem uso e a evaporação reduzem o fecho hídrico dos desconectores. https://periodicos.unb.br/index.php/paranoa/article/download/54360/41169/195035",
+   "Artigo na revista Ambiente Construído (UFRGS): autossifonagem, sifonagem induzida e sobrepressão reduzem o fecho hídrico; as caixas sifonadas são mais suscetíveis à sifonagem induzida, com vazões altas no tubo de queda. https://seer.ufrgs.br/index.php/ambienteconstruido/article/download/3675/2041/12432",
+   "University of Pittsburgh, Dry Sink Traps: sifão seco deixa o gás do esgoto entrar; despejar cerca de um quarto de galão (0,95 L) de água no ralo de tempos em tempos. https://safety.pitt.edu/sites/default/files/docs/03-010DrySinkTraps.pdf",
+   "Michigan State University, Dry drain: sem uso, a água do sifão evapora; correr água em todos os ralos, até os do piso, a cada poucos meses. https://ehs.msu.edu/news/2020-02-13-dry-drain.html"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    18,
+    19
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "fecho"
+   ],
+   "fontes": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "lado",
+    "fecho",
+    "massa"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "massa",
+    "moeda"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "compara": "massa / moeda",
+   "maior_que": 0.95,
+   "menor_que": 1.1
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "ano"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10,
+    11,
+    12
+   ],
+   "fontes": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    6
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    14
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    15,
+    16
+   ],
+   "diz": [
+    "litro"
+   ],
+   "fontes": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o cano da pia faz essa curva?",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "pia",
+    "tela": "E ESSA CURVA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Sem ela, a sua cozinha ia ficar com cheiro de esgoto.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "reto",
+    "tela": "SEM CURVA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Esse cano vai dar no esgoto. E por ele também volta cheiro.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "rua",
+    "tela": "O CHEIRO VOLTA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. A torneira fecha, e sobra água parada na curva.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "curva",
+    "agua": "para",
+    "rotulo": "FICA AQUI"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Essa água é uma tampa. A água nova passa, mas o cheiro bate nela e volta.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "curva",
+    "agua": "passa",
+    "tela": "TAMPA DE ÁGUA"
+   },
+   "som": [
+    "raiox",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E que tampa é essa? A norma brasileira pede pelo menos cinco centímetros de água.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "curva",
+    "agua": "regua",
+    "valor": "5 cm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Um pedacinho dela, com um centímetro de lado e cinco de altura, pesa cinco gramas.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "coluna",
+    "valor": "5 g",
+    "alto": "5 cm",
+    "lado": "1 cm"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É quase o peso de uma moedinha. Parece nada, né?",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "moeda",
+    "lado_a": "5 g",
+    "lado_b": "4,8 g"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No vaso é a mesma coisa. Aquela água no fundo não é sobra, é a tampa.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "vaso",
+    "rotulo": "TAMPA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Um relojoeiro patenteou um vaso com essa curva em mil setecentos e setenta e cinco.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "relogio",
+    "valor": "1775"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Só que essa tampa tem um ponto fraco: ela é só água.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "É SÓ ÁGUA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Sabe aquele banheiro que ninguém usa e vive fedendo?",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "banheiro"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Lá a água evapora aos poucos. Quando baixa demais, abre caminho, e o cheiro entra.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "curva",
+    "agua": "seca",
+    "tela": "A TAMPA SECOU"
+   },
+   "som": [
+    "raiox",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Em prédio, a água que desce com força no cano também pode chupar a tampa.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "predio",
+    "tela": "SUCÇÃO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Por isso tem aquele cano aberto no telhado: entra ar por ele, e a água tende a ficar.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "telhado"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E pro ralo esquecido, costuma resolver jogar mais ou menos um litro de água.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "ralo",
+    "valor": "1 LITRO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A tampa volta. Se ainda feder, aí é com o encanador.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "curva",
+    "agua": "enche",
+    "tela": "TAMPA NOVA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E olho no cano sanfonado: se esticar a curva, some a tampa também.",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "sanfonado",
+    "tela": "CADÊ A CURVA?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Então a curva tá ali pra guardar água. E a água barra o cheiro.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "A CURVA GUARDA A TAMPA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você já olhou embaixo da sua pia?",
+   "visual": {
+    "tipo": "sifao",
+    "modo": "pia",
+    "tela": "JÁ OLHOU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

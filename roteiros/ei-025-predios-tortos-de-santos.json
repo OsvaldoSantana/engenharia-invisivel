@@ -1,0 +1,552 @@
+{
+ "id": "ei-025-predios-tortos-de-santos",
+ "formula": "F1",
+ "titulo": "Por que os prédios de Santos são tortos? 🏢",
+ "descricao": "Areia firme em cima, argila mole embaixo: a argila espreme devagar e um lado do prédio desce mais. A conta usa a inclinação de um prédio que foi desentortado, uns 4 cm por metro de altura. O vídeo explica a causa e não avalia nenhum prédio.",
+ "tags": [
+  "santos",
+  "prédios tortos",
+  "argila",
+  "fundação",
+  "engenharia",
+  "solo",
+  "recalque"
+ ],
+ "calculos": {
+  "entradas": {
+   "orla": {
+    "valor": 65,
+    "unidade": "prédios",
+    "fonte": 0
+   },
+   "areia_a": {
+    "valor": 7,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "areia_b": {
+    "valor": 12,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "argila_a": {
+    "valor": 10,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "argila_b": {
+    "valor": 20,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "andares": {
+    "valor": 14,
+    "unidade": "andares",
+    "fonte": 2
+   },
+   "lado_a": {
+    "valor": 85,
+    "unidade": "cm",
+    "fonte": 2
+   },
+   "lado_b": {
+    "valor": 60,
+    "unidade": "cm",
+    "fonte": 2
+   },
+   "inclinacao": {
+    "valor": 4,
+    "unidade": "%",
+    "fonte": 3
+   },
+   "um_metro": {
+    "valor": 1,
+    "unidade": "m",
+    "hipotese": "cada metro de altura do prédio"
+   },
+   "altura": {
+    "valor": 55,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "porta": {
+    "valor": 2.1,
+    "unidade": "m",
+    "hipotese": "altura comum de porta"
+   },
+   "estaca": {
+    "valor": 55,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "prazo": {
+    "valor": 35,
+    "unidade": "dia",
+    "fonte": 1
+   }
+  },
+  "resultados": {
+   "por_metro": {
+    "valor": 4,
+    "unidade": "cm",
+    "formula": "inclinacao * um_metro"
+   },
+   "topo": {
+    "valor": 2.2,
+    "unidade": "m",
+    "formula": "inclinacao * altura"
+   }
+  },
+  "nota": "Desaprumo = inclinação × altura = 4% × 55 m = 2,2 m. Conferência: a fonte 1 mede 2,2 graus no mesmo prédio, tan(2,2°) = 3,8%, que dá 2,1 m. É desaprumo na direção mais inclinada, em relação à vertical. Prazo: levantamento de 2 de janeiro a 6 de fevereiro de 2001 = 35 dias; a obra inteira durou mais (vigas começaram em outubro de 1999). 65 é a contagem da prefeitura para a orla (2012, repetida em 2026); levantamento de 2023 divulgado pela imprensa fala em 319 na cidade toda.",
+  "fontes": [
+   "Prefeitura de Santos, Prefeitura divulga levantamento sobre prédios inclinados (2012): 651 edificações da orla mapeadas, 65 com inclinação; número repetido em notícia de 25/03/2026. https://www.santos.sp.gov.br/?q=content%2Fprefeitura-divulga-levantamento-sobre-predios-inclinados",
+   "Revista Geotecnia (artigo sobre o reaprumo de um edifício de Santos): areia compacta de 7 a 12 m, argila orgânica mole de 10 a 20 m, solo residual a cerca de 50 m; prédios altos com fundação direta rasa; problema é de conjunto de edifícios cujas cargas se sobrepõem; vizinhos começaram a se inclinar uns em relação aos outros; prédio de 55 m com 2,2 graus; estacões de no mínimo 55 m; 14 macacos hidráulicos; erguido até 80 cm, de 2/1 a 6/2/2001. https://impactum-journals.uc.pt/geotecnia/article/download/10784/7982",
+   "Milton Vargas, Revista USP: prédios sobre a areia superficial comprimem a argila mole de baixo, que expulsa água lentamente (adensamento); edifício de 14 andares com recalque de 85 cm de um lado e 60 cm do outro; prédio vizinho mais alto fazia inclinar o menor. https://revistas.usp.br/revusp/article/download/28434/30292/33158",
+   "Pesquisa FAPESP, Prédio de Santos é colocado no prumo (nov. 2000): inclinação de 4%, recalque da camada de argila marinha, estacas de 56 m, macacos transferem o peso para as estacas. https://revistapesquisa.fapesp.br/predio-de-santos-e-colocado-no-prumo/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0,
+    1,
+    10,
+    16,
+    20
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "orla"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "areia_a",
+    "areia_b"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "argila_a",
+    "argila_b"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6,
+    7,
+    8
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "andares",
+    "lado_a",
+    "lado_b"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "por_metro",
+    "um_metro"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    14,
+    15
+   ],
+   "diz": [
+    "altura",
+    "topo"
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    15
+   ],
+   "compara": "topo",
+   "maior_que": "porta"
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "altura",
+    "estaca"
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    19
+   ],
+   "diz": [
+    "prazo"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que os prédios de Santos são tortos?",
+   "visual": {
+    "tipo": "santos",
+    "modo": "rua",
+    "tela": "POR QUE TORTOS?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o prédio nasceu reto. Quem cedeu foi o chão.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "corte",
+    "_desce": 40,
+    "_ang": 0.1,
+    "tela": "O CHÃO CEDEU"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Só na orla, a prefeitura contou sessenta e cinco prédios inclinados.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "lista",
+    "valor": "65",
+    "rotulo": "PRÉDIOS SÓ NA ORLA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E o chão engana. Em cima é areia firme, de sete a doze metros.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "corte",
+    "px": 700,
+    "_pula": true,
+    "_sem_aviso": true,
+    "l1": "AREIA FIRME: 7 a 12 m"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Muito prédio alto foi apoiado ali mesmo, com fundação rasa.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "corte",
+    "px": 420,
+    "_sem_aviso": true,
+    "aponta": "FUNDAÇÃO RASA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Embaixo tem argila mole, cheia de água: de dez a vinte metros dela.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "corte",
+    "_rx": true,
+    "_sem_aviso": true,
+    "l1": "AREIA",
+    "l2": "ARGILA: 10 a 20 m"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Pensa numa esponja molhada: apertou, a água sai, e ela afina.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "esponja"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas essa água sai bem devagar, e o prédio vai descendo por anos.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "corte",
+    "_rx": true,
+    "_agua": true,
+    "_desce": 60,
+    "tela": "BEM DEVAGAR"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O problema é quando um lado desce mais.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "lados",
+    "tela": "UM LADO MAIS"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Num prédio de catorze andares: oitenta e cinco centímetros de um lado, sessenta do outro.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "lados",
+    "_e": 128,
+    "_d": 90,
+    "esq": "85 cm",
+    "dir": "60 cm"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E por quê? Muitas vezes, é o vizinho.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "rua",
+    "tela": "CULPA DO VIZINHO?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O peso de cada prédio se espalha pelo chão. No meio, os pesos se somam.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "soma",
+    "tela": "PESO + PESO",
+    "meio": "SOMA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ali a argila aperta mais, e um vai inclinando pro outro.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "soma",
+    "_torce": true,
+    "meio": "APERTA MAIS"
+   },
+   "som": [
+    "raiox",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Um deles inclinou uns quatro centímetros a cada metro de altura.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "metro",
+    "a": "4 cm",
+    "b": "1 m"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Em cinquenta e cinco metros, dá dois metros e vinte pro lado, lá no topo.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "conta",
+    "a": "55 m",
+    "b": "de altura",
+    "desvio": "2,2 m"
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Passa da altura de uma porta.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "porta",
+    "valor": "2,2 m"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E tem conserto? Esse aí teve.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "TEM CONSERTO?",
+    "cor": "verde"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Primeiro, estacas novas até o chão firme: cinquenta e cinco metros pra baixo. Outro prédio, só que enterrado.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "estacas",
+    "cima": "55 m",
+    "baixo": "55 m",
+    "firme": "CHÃO FIRME"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Depois, macacos hidráulicos levantaram o lado que tinha descido.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "prumo",
+    "_sobe": true,
+    "tela": "MACACOS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Em trinta e cinco dias, ele voltou pro prumo.",
+   "visual": {
+    "tipo": "santos",
+    "modo": "prumo",
+    "_sem_aviso": true,
+    "tela": "NO PRUMO"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "O torto que você vê em cima começa embaixo da areia.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "O TORTO COMEÇA EMBAIXO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você já viu um desses de perto?",
+   "visual": {
+    "tipo": "santos",
+    "modo": "rua",
+    "tela": "JÁ VIU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

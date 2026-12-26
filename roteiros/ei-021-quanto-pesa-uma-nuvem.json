@@ -1,0 +1,572 @@
+{
+ "id": "ei-021-quanto-pesa-uma-nuvem",
+ "formula": "F6",
+ "titulo": "Quanto pesa uma nuvem? ☁️",
+ "descricao": "Uma nuvem fofa de um quilômetro de lado, com meio grama de água por metro cúbico, carrega cerca de quinhentas toneladas de água. A conta é só da água, com valor típico de cúmulo; nuvem de verdade varia muito.",
+ "tags": [
+  "nuvem",
+  "chuva",
+  "céu",
+  "elefante",
+  "ciência",
+  "curiosidade",
+  "física"
+ ],
+ "calculos": {
+  "entradas": {
+   "lado": {
+    "valor": 1,
+    "unidade": "km",
+    "hipotese": "nuvem de exemplo em forma de cubo, o mesmo exemplo das fontes 0 e 1"
+   },
+   "agua_m3": {
+    "valor": 0.5,
+    "unidade": "g/m3",
+    "fonte": 0
+   },
+   "m3": {
+    "valor": 1,
+    "unidade": "m3",
+    "hipotese": "um metro cúbico de nuvem"
+   },
+   "elefante": {
+    "valor": 5,
+    "unidade": "t",
+    "hipotese": "elefante de exemplo; macho adulto de savana tem em média 6 t e fêmea 2,8 t (fonte 4)"
+   },
+   "gota_cg": {
+    "valor": 0.05,
+    "unidade": "mL",
+    "hipotese": "gota de conta-gotas: cerca de 20 gotas por mililitro"
+   },
+   "dens_agua": {
+    "valor": 1,
+    "unidade": "g/mL",
+    "hipotese": "densidade da água"
+   },
+   "queda": {
+    "valor": 4.8,
+    "unidade": "cm/s",
+    "fonte": 3
+   },
+   "subida": {
+    "valor": 1,
+    "unidade": "m/s",
+    "fonte": 1
+   },
+   "ar_m3": {
+    "valor": 1,
+    "unidade": "kg/m3",
+    "fonte": 2
+   },
+   "gotinhas": {
+    "valor": 1000000,
+    "unidade": "gotas",
+    "fonte": 3
+   }
+  },
+  "resultados": {
+   "volume": {
+    "valor": 1000000000,
+    "unidade": "m3",
+    "formula": "lado ** 3"
+   },
+   "agua_pedaco": {
+    "valor": 0.5,
+    "unidade": "g",
+    "formula": "agua_m3 * m3"
+   },
+   "gotas10": {
+    "valor": 10,
+    "unidade": "gotas",
+    "formula": "agua_pedaco / dens_agua / gota_cg"
+   },
+   "agua": {
+    "valor": 500,
+    "unidade": "t",
+    "formula": "agua_m3 * volume"
+   },
+   "elefantes": {
+    "valor": 100,
+    "unidade": "elefantes",
+    "formula": "agua / elefante"
+   },
+   "tempo": {
+    "valor": 5.79,
+    "unidade": "h",
+    "formula": "lado / queda"
+   },
+   "ar": {
+    "valor": 1000000,
+    "unidade": "t",
+    "formula": "ar_m3 * volume"
+   },
+   "razao": {
+    "valor": 2000,
+    "unidade": "x",
+    "formula": "ar / agua"
+   },
+   "bilhao_vezes": {
+    "valor": 1000000000,
+    "unidade": "x",
+    "formula": "volume / m3"
+   }
+  },
+  "nota": "Conta só da água líquida: 0,5 g/m³ × 10⁹ m³ = 5×10⁸ g = 500 t. 0,5 g/m³ é valor típico de cúmulo; o teor vai de 0,1 a 0,9 g/m³ e pode passar disso. Queda: gotinha de 20 µm de raio, 4,8 cm/s pela lei de Stokes; a de 10 µm cai a 1,2 cm/s. As seis horas são só a conta de 1 km ÷ 4,8 cm/s com ar parado; na prática a gotinha evapora antes. Ar: cerca de 1 kg/m³ na altitude da nuvem (menos que os 1,2 kg/m³ do nível do mar), o mesmo 1 bilhão de kg por km³ da Scientific American. Pesar a nuvem na balança é brincadeira visual: a balança não leria isso, porque o ar em volta sustenta o ar da nuvem. Desenhos sem escala; os elefantes são cem, contados.",
+  "fontes": [
+   "USGS, How Much Does a Cloud Weigh?: cúmulo com cerca de 0,5 g de água por m³; 1 km³ dá 500.000 kg. https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+   "M. A. LeMone (NCAR/UCAR), The Stories Clouds Tell, no blog do GLOBE: cúmulo de 1 km de lado, 0,5 g/m³ medidos por avião, 500.000 kg; as gotinhas caem muito devagar e em muitas nuvens o ar sobe, com frequência a vários metros por segundo, porque é mais quente e menos denso que o ar em volta. https://www.globe.gov/explore-science/scientists-blog/archived-posts/sciblog/index.html_p=121.html",
+   "Scientific American, Why do clouds float when they have tons of water in them?: o ar em 1 km³ tem cerca de 1 bilhão de kg; correntes de ar ascendentes compensam a queda das gotinhas. https://www.scientificamerican.com/article/why-do-clouds-float-when/",
+   "R. Stull (UBC), Practical Meteorology, cap. 7: gotícula de 20 µm de raio cai a cerca de 0,048 m/s; uma gota de chuva típica tem a água de cerca de um milhão de gotículas. https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch07-precipitation-v102.pdf",
+   "San Diego Zoo, African Elephant Fact Sheet: elefante de savana adulto, média de 6.000 kg (macho) e 2.800 kg (fêmea). https://ielc.libguides.com/sdzg/factsheets/african_elephant/characteristics"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    8
+   ],
+   "diz": [
+    "elefantes",
+    "elefante",
+    "agua"
+   ],
+   "fontes": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "lado"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "agua_pedaco",
+    "m3"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "gotas10"
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "volume"
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "agua_pedaco",
+    "volume",
+    "agua"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A6b",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "bilhao_vezes"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    2,
+    10
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "queda"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "tempo",
+    "lado"
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "subida",
+    "queda"
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    14
+   ],
+   "compara": "subida / queda",
+   "maior_que": 10
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    15
+   ],
+   "compara": "ar / agua",
+   "maior_que": 1,
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "ar",
+    "razao",
+    "agua"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    17
+   ],
+   "compara": "agua / ar",
+   "menor_que": 0.001,
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A16",
+   "cenas": [
+    18,
+    19
+   ],
+   "diz": [
+    "gotinhas"
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Quanto pesa uma nuvem?",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "balanca",
+    "visor": "? ? ?",
+    "tela": "QUANTO PESA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: uma fofinha dessas pode carregar o peso de cem elefantes.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "elefantes",
+    "_entra": true,
+    "tela": "100 ELEFANTES"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E a nuvem tá lá, boiando em cima da sua cabeça.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "cima",
+    "_bicho": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vamos supor uma nuvem quadradona: um quilômetro de largura, de fundura e de altura.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "cubo",
+    "lado": "1 km"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x num pedacinho dela. Em cada metro cúbico, só meio grama de água.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "colher",
+    "caixa": "1 m³ DE NUVEM",
+    "agua": "0,5 g"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "São umas dez gotas, dessas de conta-gotas. Quase nada.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "pingo",
+    "tela": "10 GOTAS"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Só que na nuvem inteira cabe um bilhão de metros cúbicos.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "cubo",
+    "_grade": true,
+    "tela": "1 BILHÃO DE m³"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Meio grama, um bilhão de vezes: quinhentas toneladas de água.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "balanca",
+    "visor": "500 t",
+    "_cara": "susto",
+    "tela": "SÓ DE ÁGUA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Com elefante de cinco toneladas, dá cem elefantes no céu.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "empate",
+    "lado_a": "A NUVEM",
+    "lado_b": "100 ELEFANTES",
+    "rotulo": "5 t CADA UM",
+    "tela": "EMPATOU"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Então, por que ela não cai na sua cabeça?",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "cima",
+    "cor": "#AEB6CC",
+    "_cara": "susto",
+    "tela": "E NÃO CAI?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Porque essa água não é um bloco só. Ela tá picada em gotinhas minúsculas.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "gota",
+    "_lupa": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E gotinha cai devagar. Uma das maiorzinhas desce uns cinco centímetros por segundo.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "cai",
+    "valor": "5 cm/s"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com o ar parado, ia levar quase seis horas pra descer um quilômetro.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "relogio",
+    "altura_txt": "1 km",
+    "tela": "QUASE 6 HORAS"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "E o ar ali nem tá parado. Ar quente sobe, e leva as gotinhas junto.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "sobe"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Muitas vezes, sobe a mais de um metro por segundo. A gotinha perde feio.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "disputa",
+    "cai": "5 cm/s",
+    "sobe": "MAIS DE 1 m/s",
+    "tela": "QUEM GANHA?"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E sabe o que pesa mais que a água da nuvem? O próprio ar.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "ar"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "No mesmo espaço tem cerca de um milhão de toneladas de ar. Duas mil vezes o peso da água.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "ar",
+    "agua": "500 t",
+    "ar": "1 MILHÃO t"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Ou seja: a nuvem é quase toda ar, com uma pitada de água.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "QUASE TUDO É AR",
+    "cor": "ciano"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Mas, quando as gotinhas se juntam, viram gota grande. Aí ela vence o ar e despenca.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "junta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Juntou mais ou menos um milhão? Virou chuva.",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "chuva",
+    "tela": "CHUVA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Agora me conta: quanto você achava que uma nuvem pesava?",
+   "visual": {
+    "tipo": "nuvem_peso",
+    "modo": "balanca",
+    "visor": "? ? ?",
+    "tela": "CHUTOU QUANTO?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

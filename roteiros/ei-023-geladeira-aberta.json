@@ -1,0 +1,471 @@
+{
+ "id": "ei-023-geladeira-aberta",
+ "formula": "F3",
+ "titulo": "Geladeira aberta refresca a cozinha? 🧊",
+ "descricao": "A geladeira tira calor de dentro e joga na cozinha, junto com a energia que puxa da tomada. A conta usa valores de exemplo: duzentos watts de calor retirado e cento e cinquenta watts de motor, com ele ligado e a cozinha fechada.",
+ "tags": [
+  "geladeira",
+  "cozinha",
+  "calor",
+  "ar-condicionado",
+  "energia",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "puxa": {
+    "valor": 200,
+    "unidade": "W",
+    "hipotese": "valor de exemplo, próximo de um compressor de 1/5 HP do catálogo da fonte 3 (cerca de 207 W de refrigeração)"
+   },
+   "tomada": {
+    "valor": 150,
+    "unidade": "W",
+    "hipotese": "valor de exemplo, próximo do mesmo compressor (cerca de 154 W de consumo)"
+   },
+   "lampada": {
+    "valor": 60,
+    "unidade": "W",
+    "hipotese": "lâmpada incandescente antiga de 60 W"
+   }
+  },
+  "resultados": {
+   "atras": {
+    "valor": 350,
+    "unidade": "W",
+    "formula": "puxa + tomada"
+   },
+   "sobra": {
+    "valor": 150,
+    "unidade": "W",
+    "formula": "atras - puxa"
+   },
+   "lampadas": {
+    "valor": 2.5,
+    "unidade": "x",
+    "formula": "sobra / lampada"
+   }
+  },
+  "nota": "Conservação de energia: calor que sai = calor retirado + energia elétrica. Vale com o motor ligado, em regime, e com a cozinha fechada (sem troca com a rua). No começo, o frio guardado na comida e nas paredes da geladeira ainda sai e refresca um pouco; isso acaba e o saldo é de aquecimento. Num compressor real, 200 W de frio e 150 W de consumo dão rendimento (COP) de 1,33. O vídeo não promete quantos graus a cozinha sobe, porque isso depende de paredes, móveis e ventilação. Ventilador e luz interna entram no consumo e também viram calor. O ciclo liga e desliga vale para compressor comum; o modelo inverter varia a rotação.",
+  "fontes": [
+   "OpenStax, University Physics 2, 4.3: conservação de energia no refrigerador, calor rejeitado = calor retirado + trabalho; a geladeira solta o calor no ar em volta e o ar-condicionado solta do lado de fora. https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps",
+   "Penn State, EGEE 102, 6.4 Refrigerators: a geladeira move calor do interior para a cozinha; o calor perto dela é o tirado da comida mais a energia usada pelo compressor; serpentinas atrás ou embaixo. https://courses.ems.psu.edu/egee102/book/export/html/2402",
+   "Universidade de Sydney, Bar Fridge: deixar a porta da geladeira aberta deixa a sala mais quente; o ar logo na frente pode ficar um pouco mais frio. https://www.physics.usyd.edu.au/super/physics_tut/activities/Thermal_Physics/Bar_Fridge.pdf",
+   "Embraco, catálogo 2020: compressor doméstico EMI70HER (1/5 HP, 220 V) com 705 BTU/h de capacidade na condição ASHRAE LBP32, cerca de 207 W, e consumo de cerca de 154 W (calculado pela eficiência do catálogo). https://www.embraco.com/wp-content/uploads/2020/03/1-2020-catalogo-portugues-am.pdf",
+   "Electrolux: o termostato inicia ou interrompe o compressor conforme a temperatura interna. https://loja.electrolux.com.br/homepedia/ambientes/cozinha/como-regular-o-termostato",
+   "Brastemp: com a porta aberta a geladeira recebe ar quente e precisa consumir mais energia para estabilizar a temperatura. https://www.brastemp.com.br/atendimento/perguntas-frequentes/abrir-muito-a-porta-da-geladeira-consome-mais-energia",
+   "Penn State, EGEE 102, 10.4 How Air Conditioners Work: ar-condicionado e geladeira usam o mesmo princípio; a serpentina quente fica na unidade externa e passa o calor para o ar de fora. https://courses.ems.psu.edu/egee102/book/export/html/2426",
+   "Universidade de Illinois, Physics Van: com a geladeira funcionando, ela solta na sala mais calor do que tira de dentro; abrir a porta não muda isso. https://van.physics.illinois.edu/ask/listing/1790"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2
+   ],
+   "fontes": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3,
+    4,
+    5
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "puxa"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "puxa",
+    "tomada"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8,
+    9
+   ],
+   "diz": [
+    "puxa",
+    "tomada",
+    "atras"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "puxa",
+    "atras",
+    "sobra",
+    "tomada"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "lampada"
+   ],
+   "compara": "lampadas",
+   "maior_que": 2
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "fontes": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13,
+    14
+   ],
+   "fontes": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "fontes": [
+    0,
+    6
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Geladeira aberta refresca a cozinha?",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "frente",
+    "tela": "REFRESCA?",
+    "acao": "comemora"
+   },
+   "som": [
+    "boom",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Spoiler: ela esquenta. E dá pra provar com uma continha.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "sol",
+    "tela": "ESQUENTA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Tá, na frente dela vem um arzinho gelado. É gostoso mesmo.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "perfil",
+    "tela": "AH, QUE DELÍCIA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Só que geladeira não fabrica frio. Ela pega o calor de dentro e leva pra fora.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "carrega",
+    "tela": "CARREGA CALOR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Um fluido circula nos canos e puxa o calor lá de dentro.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "lado",
+    "gas": true,
+    "puxa": "",
+    "tela": "PUXA O CALOR",
+    "_zoom": [
+     590,
+     762,
+     1.25
+    ]
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Esse calor sai atrás, ou pelas laterais. Direto na sua cozinha.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "lado",
+    "gas": true,
+    "puxa": "",
+    "atras": "",
+    "tela": "E JOGA ATRÁS",
+    "_zoom": [
+     690,
+     762,
+     1.25
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Vamos supor que ela puxe duzentos watts de calor.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "lado",
+    "puxa": "200 W",
+    "rotulo": "VALORES DE EXEMPLO",
+    "_zoom": [
+     560,
+     766,
+     1.15
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Pra fazer esse serviço, o motor gasta cento e cinquenta watts da tomada.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "lado",
+    "tomada": "150 W",
+    "rotulo": "VALORES DE EXEMPLO",
+    "_zoom": [
+     500,
+     766,
+     1.15
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E essa energia também vira calor. Somando, saem trezentos e cinquenta watts.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "blocos",
+    "partes": [
+     200,
+     150,
+     350
+    ],
+    "tela": "VIRA CALOR"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora abre a porta. A cozinha perde duzentos na frente, mas atrás ganha trezentos e cinquenta.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "lado",
+    "aberta": true,
+    "gas": true,
+    "puxa": "200 W",
+    "tomada": "150 W",
+    "atras": "350 W",
+    "tela": "PORTA ABERTA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Sobram cento e cinquenta. É justamente o que veio da tomada.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "saldo",
+    "linhas": [
+     [
+      "+ 350 W",
+      "GANHA ATRÁS",
+      "laranja"
+     ],
+     [
+      "− 200 W",
+      "PERDE NA FRENTE",
+      "ciano"
+     ]
+    ],
+    "valor": "+ 150 W",
+    "rotulo": "DE CALOR A MAIS"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "É mais calor que duas lâmpadas antigas de sessenta watts acesas.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "lampadas",
+    "cada": "60 W",
+    "rotulo": "E AINDA PASSA DISSO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E fechada, ela não esquenta a cozinha também? Esquenta. Só que o motor liga e desliga.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "ciclo",
+    "so": true,
+    "tela": "ELA DESCANSA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Com a porta aberta, entra calor sem parar, e o motor quase não descansa.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "ciclo"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Resultado: comida esquentando, conta de luz subindo e cozinha mais quente.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "estrago",
+    "tela": "RESULTADO"
+   },
+   "som": [
+    "pop",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Então como o ar-condicionado refresca? Ele é o mesmo tipo de máquina.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "aparelho",
+    "tela": "E ESTE AQUI?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O truque é o lugar. A parte quente fica do lado de fora.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "ar",
+    "tela": "CALOR PRA RUA"
+   },
+   "som": [
+    "raiox",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Com ele inteiro dentro do quarto, o calor ficaria todo ali. Igual à geladeira.",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "ar",
+    "dentro": true,
+    "tela": "AÍ NÃO ADIANTA"
+   },
+   "som": [
+    "raiox",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "No fundo, refrescar é mandar o calor pra outro lugar.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "CALOR SÓ MUDA DE LUGAR",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: quem aí abre a geladeira só pra pensar na vida?",
+   "visual": {
+    "tipo": "geladeira",
+    "modo": "frente",
+    "tela": "SÓ PENSANDO...",
+    "cara": "desdem"
+   },
+   "som": [
+    "pop",
+    "whoosh"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

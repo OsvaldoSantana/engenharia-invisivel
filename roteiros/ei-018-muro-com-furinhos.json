@@ -1,0 +1,569 @@
+{
+ "id": "ei-018-muro-com-furinhos",
+ "formula": "F3",
+ "titulo": "Por que esse muro é cheio de furo? 🧱",
+ "descricao": "Os canos no muro de arrimo, as barbacãs, deixam sair a água que se junta atrás dele. Conta de exemplo, por metro de muro de 3 m: terra escorrida com 18 kN/m³ e coeficiente de empuxo 1/3, comparada com água acumulada até o topo. Muro de verdade depende de projeto e do solo do lugar.",
+ "tags": [
+  "muro de arrimo",
+  "barbacã",
+  "drenagem",
+  "encosta",
+  "chuva",
+  "engenharia",
+  "contenção"
+ ],
+ "calculos": {
+  "entradas": {
+   "altura": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "muro de exemplo, com terreno plano em cima e água até o topo no caso cheio"
+   },
+   "ka": {
+    "valor": 0.3333,
+    "unidade": "1",
+    "fonte": 4
+   },
+   "peso_terra": {
+    "valor": 18000,
+    "unidade": "N/m3",
+    "fonte": 4
+   },
+   "peso_saturada": {
+    "valor": 20000,
+    "unidade": "N/m3",
+    "hipotese": "peso específico de exemplo da mesma terra cheia de água"
+   },
+   "peso_agua": {
+    "valor": 9810,
+    "unidade": "N/m3",
+    "fonte": 3
+   },
+   "carro": {
+    "valor": 1.1,
+    "unidade": "tf",
+    "hipotese": "peso de exemplo de um carro compacto vazio"
+   },
+   "dobro": {
+    "valor": 2,
+    "unidade": "x",
+    "hipotese": "altura da água dobrada, dentro da mesma conta"
+   }
+  },
+  "resultados": {
+   "terra_seca": {
+    "valor": 2.753,
+    "unidade": "tf/m",
+    "formula": "ka * peso_terra * altura ** 2 / 2"
+   },
+   "agua": {
+    "valor": 4.5,
+    "unidade": "tf/m",
+    "formula": "peso_agua * altura ** 2 / 2"
+   },
+   "agua_kgf": {
+    "valor": 4500,
+    "unidade": "kgf/m",
+    "formula": "peso_agua * altura ** 2 / 2"
+   },
+   "terra_cheia": {
+    "valor": 1.558,
+    "unidade": "tf/m",
+    "formula": "ka * (peso_saturada - peso_agua) * altura ** 2 / 2"
+   },
+   "total_cheio": {
+    "valor": 6.06,
+    "unidade": "tf/m",
+    "formula": "agua + terra_cheia"
+   },
+   "razao": {
+    "valor": 2.2,
+    "unidade": "x",
+    "formula": "total_cheio / terra_seca"
+   },
+   "carros_por_metro": {
+    "valor": 4.09,
+    "unidade": "carros/m",
+    "formula": "agua / carro"
+   },
+   "quatro": {
+    "valor": 4,
+    "unidade": "x",
+    "formula": "dobro ** 2"
+   },
+   "um": {
+    "valor": 1,
+    "unidade": "x",
+    "formula": "dobro / dobro"
+   }
+  },
+  "nota": "Empuxo ativo de Rankine, muro vertical liso de 3 m, terreno horizontal, solo sem coesão, sem carga em cima, sem sismo. Escorrida: ½·Ka·γ·h² = ½·⅓·18·3² = 27 kN/m ≈ 2,75 tf/m. Cheia: água ½·9,81·3² = 44,1 kN/m ≈ 4,5 tf/m, mais a terra submersa ½·⅓·(20−9,81)·3² = 15,3 kN/m ≈ 1,56 tf/m; total ≈ 6,06 tf/m, 2,2 vezes o caso escorrido. A terra dentro d'água empurra menos porque boia, por isso não se soma 2,75 com 4,5. Água parada, sem percolação e sem água do lado de fora. A quadruplicação vale só para o empurrão da água (∝ h²). A barbacã baixa o nível perto do muro; não zera a água. O muro real pode ter dreno, filtro e outros solos: é assunto de projeto.",
+  "fontes": [
+   "IPT, Manual de Geotecnia: Taludes de Rodovias (1991), itens 4.1.1 e 5.2.3: barbacãs são tubos sub-horizontais curtos instalados em muros; coletam a água, rebaixam o nível do lençol junto ao muro e reduzem as pressões; mostra ruptura de muro por falta de drenagem, com acréscimo de empuxo pela água acumulada. https://soniaa-arq.prof.ufsc.br/arq1206/20113/barbara/06.pdf",
+   "Revista de Engenharia Civil IMED/Atitus, Investigação patológica e análise de estabilidade de um muro de arrimo em concreto armado, p. 59: 'O acúmulo de água, por deficiência de drenagem, pode duplicar o empuxo atuante'; barbacã é o orifício para escoamento de águas em muros. https://seer.atitus.edu.br/index.php/revistaec/article/download/4391/3164",
+   "J. D. Rogers, Missouri S&T, GE441 aula 5-5: barbacãs na base servem para escoar a umidade que se junta atrás do muro; muros costumam ser projetados supondo aterro drenado; solo fino entope o dreno sem filtro. https://web.mst.edu/rogersda/umrcourses/ge441/online_lectures/subsurface_drainage/GE441-Lecture5-5.pdf",
+   "E. Maurer, Santa Clara University, Hydraulics and Water Resources, Hydrostatics: força horizontal em parede vertical F = ½·γ·h²·w, aplicada a h/3 da base; γ = ρ·g. https://www.engr.scu.edu/~emaurer/hydr-watres-book/hydrostatics---forces-exerted-by-water-bodies.html",
+   "UNESP, Projeto de Muro de Flexão de Concreto Armado para um Talude Vertical, item 5.1: solo de exemplo com 18 kN/m³ e atrito de 30°, Ka = tan²(45° − 30°/2) = 0,333. https://repositorio.unesp.br/server/api/core/bitstreams/75514e50-5e6d-4796-8f55-f5113280606a/content",
+   "Prefeitura de Belo Horizonte/Urbel, De olho na chuva (2026): muros e paredes estufados e trincas perto do barranco são sinais de perigo; chamar a Defesa Civil. https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/comunicacao/2026/urbel_olhachuva.pdf",
+   "UFU, Análise de falhas relacionadas ao processo de concepção e execução de muros de arrimo (2022), item 5.3.1: é preciso limpar periodicamente os drenos para impedir pressões adicionais. https://repositorio.ufu.br/bitstream/123456789/35960/1/An%c3%a1liseFalhasRelacionadas.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "fontes": [
+    1
+   ],
+   "compara": "total_cheio / terra_seca",
+   "maior_que": 1.99
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "altura"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "terra_seca"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5,
+    6
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "agua",
+    "agua_kgf"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "agua",
+    "carros_por_metro"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "dobro",
+    "quatro",
+    "um"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "terra_seca",
+    "total_cheio",
+    "razao"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    11
+   ],
+   "compara": "total_cheio / terra_seca",
+   "maior_que": 2
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    12,
+    13,
+    14,
+    15,
+    18
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    5,
+    6
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que esse muro é cheio de furo?",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "frente",
+    "tela": "FURO NO MURO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: sem esses furos, o empurrão no muro pode até dobrar.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "_agua": [
+     0.55,
+     1
+    ],
+    "_setas": "agua",
+    "gente": true,
+    "tela": "SEM OS FUROS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Olha ele cortado, de lado. Atrás tem um barranco, e barranco empurra.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "_setas": "terra",
+    "nome": "BARRANCO",
+    "_ny": 620,
+    "_zoom": [
+     1.22,
+     560,
+     800
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Vamos supor um muro de três metros, com a terra bem escorrida.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "medida": "3 m",
+    "nome": "TERRA ESCORRIDA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Cada metro de muro leva um empurrão de umas três toneladas de força.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "_setas": "terra",
+    "valor": "≈ 3 tf",
+    "rotulo": "POR METRO DE MURO",
+    "cor": "laranja",
+    "_zoom": [
+     1.12,
+     470,
+     700
+    ]
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Aí chove. A água entra na terra e vai descendo.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "_chuva": true,
+    "_agua": [
+     0,
+     0.18
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Se não acha saída, ela vai juntando ali atrás. O barranco vira uma caixa-d'água.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "_agua": [
+     0.18,
+     0.97
+    ],
+    "_zoom": [
+     1.2,
+     520,
+     760
+    ],
+    "nome": "ÁGUA PRESA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Água parada também empurra pro lado, e empurra mais forte no fundo.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "raiox": true,
+    "_agua": [
+     1,
+     1
+    ],
+    "_setas": "agua",
+    "tela": "MAIS FORTE NO FUNDO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com água até em cima, só ela dá quatro mil e quinhentos quilos de força por metro de muro.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "raiox": true,
+    "_agua": [
+     1,
+     1
+    ],
+    "_setas": "agua",
+    "valor": "4,5 tf",
+    "rotulo": "SÓ A ÁGUA, POR METRO",
+    "cor": "ciano",
+    "_zoom": [
+     1.12,
+     470,
+     700
+    ]
+   },
+   "som": [
+    "raiox",
+    "boom"
+   ]
+  },
+  {
+   "fala": "É como o peso de uns quatro carros compactos empurrando cada metro.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "carros",
+    "valor": "4,5 tf",
+    "tela": "≈ 4 CARROS"
+   },
+   "som": [
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "E se a água subir pro dobro da altura? O empurrão dela fica quatro vezes maior.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "dobra",
+    "raiox": true,
+    "valores": [
+     "1×",
+     "4×"
+    ],
+    "tela": "SÓ A ÁGUA"
+   },
+   "som": [
+    "suspense",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Com a terra encharcada junto, dá umas seis toneladas de força por metro. Mais que o dobro de antes.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "placar",
+    "valores": [
+     "≈ 3 tf",
+     "≈ 6 tf"
+    ],
+    "tela": "EMPURRÃO POR METRO"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora olha o furo trabalhando. A água acha o cano e vai embora.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "cano"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Esse cano tem nome: barbacã. Parece palavrão, mas é proteção.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "cano",
+    "raiox": true,
+    "nome": "BARBACÃ"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Com a saída livre, junta menos água, e o empurrão dela cai.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "corte",
+    "_agua": [
+     0.95,
+     0.16
+    ],
+    "_cano": true,
+    "_setas": "agua",
+    "tela": "SAI ÁGUA, CAI A FORÇA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Então, cano pingando depois da chuva pode ser só serviço bem feito.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "frente",
+    "_zoom": [
+     1.7,
+     500,
+     790
+    ]
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O que preocupa é o contrário: cano entupido de terra, mato ou cimento.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "entupido",
+    "tela": "ENTUPIU?"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Entupiu, estufou ou rachou? Chama um engenheiro ou a Defesa Civil.",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "alerta",
+    "tela": "PEÇA VISTORIA",
+    "aviso": "NÃO FURE NEM TAMPE SOZINHO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O furo que parece defeito é a porta de saída da água.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "FURO É SAÍDA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: tem muro furado assim na sua rua?",
+   "visual": {
+    "tipo": "barbaca",
+    "modo": "frente",
+    "final": true,
+    "tela": "TEM NA SUA RUA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}
