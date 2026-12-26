@@ -91,6 +91,14 @@ class TestFatos(unittest.TestCase):
         for x, u, y, w in ((1000, 'kg', 1, 't'), (7.5, 'MPa', 76.479, 'kgf/cm2'), (1, 'm3', 1000, 'L'), (5, 'tf/m2', 49.03325, 'kPa'), (1, 'm3/dia', 365, 'm3/ano'), (150, 'kgf.cm', 1.5, 'kgf.m')):
             a, b = F._si((x, u)), F._si((y, w)); self.assertEqual(a[1], b[1]); self.assertAlmostEqual(a[0] / b[0], 1, places=4)
 
+    def test_torque_na_tela_tem_unidade(self):
+        for k, ruim in (('igual', '100 kgf·cm'), ('igual', '150 N·m'), ('igual', '150 kgf'), ('si', '147 N·m'), ('si', '14,7 kgf·cm')):
+            with self.subTest(ruim):
+                r = self.ler('010'); r['cenas'][10]['visual'][k] = ruim; self.reprova(r, 'não bate')
+        for n, i, ruim in (('009', 8, 'cem'), ('009', 15, 'cem'), ('010', 7, 'cinco')):
+            with self.subTest(ruim):
+                r = self.ler(n); r['cenas'][i]['fala'] = r['cenas'][i]['fala'].replace({8: 'cinquenta', 15: 'duzentas', 7: 'dez'}[i], ruim); self.reprova(r, 'não bate')
+
     def test_comparacao_entre_tipos_diferentes_reprova(self):
         r = self.ler('002'); r['afirmacoes'].append({'id': 'X', 'cenas': [3], 'compara': 'massa', 'maior_que': 'agua'}); self.reprova(r, 'tipos diferentes')
         r = self.ler('002'); r['afirmacoes'].append({'id': 'X', 'cenas': [3], 'compara': 'massa * 2', 'maior_que': 1}); self.reprova(r, 'tipos diferentes')
