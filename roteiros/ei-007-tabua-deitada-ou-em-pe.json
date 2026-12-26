@@ -1,8 +1,8 @@
 {
  "id": "ei-007-tabua-deitada-ou-em-pe",
  "formula": "F2",
- "titulo": "Tábua deitada ou em pé: qual aguenta mais? 🪵",
- "descricao": "A mesma tábua, a mesma pessoa em cima. Só virar de lado deixa nove vezes mais dura. O raio-x mostra o porquê.",
+ "titulo": "Tábua deitada ou em pé: qual dobra menos? 🪵",
+ "descricao": "A mesma tábua, virada de lado, dobra muito menos. Conta de papel: apoiada nas pontas, travada dos lados, madeira sem defeito, sem contar o peso da própria tábua. Não serve para dimensionar obra nem para subir em tábua.",
  "tags": [
   "tábua deitada ou em pé",
   "viga",
@@ -14,34 +14,74 @@
  ],
  "calculos": {
   "entradas": {
-   "secao_cm": [
-    5,
-    15
-   ],
-   "vao_m": 3,
-   "pessoa_kg": 80,
-   "modulo_madeira_GPa": 10
+   "largura": {
+    "valor": 15,
+    "unidade": "cm",
+    "hipotese": "tábua de exemplo"
+   },
+   "espessura": {
+    "valor": 5,
+    "unidade": "cm",
+    "hipotese": "tábua de exemplo"
+   },
+   "vao": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "vão de exemplo"
+   },
+   "peso": {
+    "valor": 80,
+    "unidade": "kg",
+    "hipotese": "peso de exemplo no meio do vão"
+   },
+   "modulo": {
+    "valor": 10,
+    "unidade": "GPa",
+    "fonte": 1
+   },
+   "g": {
+    "valor": 9.80665,
+    "unidade": "m/s2",
+    "hipotese": "gravidade padrão"
+   }
   },
   "resultados": {
-   "razao_rigidez": 9,
-   "razao_resistencia_flexao": 3,
-   "flecha_deitada_cm": 2.82,
-   "flecha_em_pe_mm": 3.14
+   "flecha_deitada": {
+    "valor": 2.8243,
+    "unidade": "cm",
+    "formula": "peso * g * vao ** 3 / 48 / modulo / (largura * espessura ** 3 / 12)"
+   },
+   "flecha_em_pe": {
+    "valor": 3.1381,
+    "unidade": "mm",
+    "formula": "peso * g * vao ** 3 / 48 / modulo / (espessura * largura ** 3 / 12)"
+   },
+   "rigidez": {
+    "valor": 9,
+    "unidade": "x",
+    "formula": "(largura / espessura) ** 2"
+   },
+   "resistencia": {
+    "valor": 3,
+    "unidade": "x",
+    "formula": "largura / espessura"
+   }
   },
-  "nota": "Viga biapoiada com carga no meio, madeira elástica e sem defeito, peso próprio desprezado: δ = P·L³/(48·E·I). Rigidez ∝ b·h³/12, resistência à flexão ∝ b·h²/6. Em pé vale só com a tábua travada contra tombamento e flambagem lateral. A flecha do desenho está ampliada. Os números são de exemplo, não servem para dimensionar.",
+  "nota": "Viga biapoiada com carga no meio, madeira elástica e sem defeito, travada contra tombamento e flambagem lateral, peso próprio desprezado: δ = P·L³/(48·E·I). Rigidez ∝ b·h³/12, resistência à flexão ∝ b·h²/6. Compara só a flexão: cisalhamento, apoio, nó e umidade ficam de fora. Na viga em I, a alma resiste ao cisalhamento e mantém as mesas afastadas. A flecha do desenho está ampliada.",
   "fontes": [
    "Resistência dos materiais: flexão de viga biapoiada (Euler-Bernoulli)",
    "NBR 7190: ordem de grandeza do módulo de elasticidade de madeira estrutural",
-   "Geometria: inércia e módulo resistente do retângulo"
+   "Geometria: inércia e módulo resistente do retângulo",
+   "Resistência dos materiais: cisalhamento na alma da viga em I"
   ]
  },
  "cenas": [
   {
-   "fala": "Tábua deitada ou em pé: qual aguenta mais?",
+   "fala": "Tábua deitada ou em pé: qual dobra menos?",
    "visual": {
     "tipo": "tabua",
     "modo": "frente",
-    "tela": "DEITADA OU EM PÉ?"
+    "tela": "QUAL DOBRA MENOS?"
    },
    "som": [
     "boom"
@@ -71,7 +111,7 @@
    ]
   },
   {
-   "fala": "Apoia nas duas pontas, com três metros de vão, e sobe uma pessoa de oitenta quilos.",
+   "fala": "Imagina ela apoiada só nas pontas, com três metros de vão e um peso de oitenta quilos no meio.",
    "visual": {
     "tipo": "tabua",
     "modo": "frente"
@@ -81,28 +121,30 @@
    ]
   },
   {
-   "fala": "Deitada, ela afunda quase três centímetros.",
+   "fala": "No papel, deitada, ela desce quase três centímetros.",
    "visual": {
     "tipo": "tabua",
     "modo": "carga",
     "valores": [
      "2,8 cm",
      ""
-    ]
+    ],
+    "tela": "MODELO IDEAL"
    },
    "som": [
     "whoosh"
    ]
   },
   {
-   "fala": "Em pé, afunda três milímetros. Quase nem mexe.",
+   "fala": "Em pé, desce três milímetros. Quase nem mexe.",
    "visual": {
     "tipo": "tabua",
     "modo": "carga",
     "valores": [
      "2,8 cm",
      "3 mm"
-    ]
+    ],
+    "tela": "MODELO IDEAL"
    },
    "som": [
     "ding"
@@ -113,7 +155,7 @@
    "visual": {
     "tipo": "contador",
     "valor": 9,
-    "rotulo": "VEZES MAIS DURA",
+    "rotulo": "MAIS DURA",
     "sufixo": "×"
    },
    "som": [
@@ -154,7 +196,7 @@
    ]
   },
   {
-   "fala": "Bem no meio, não acontece quase nada. Aquela madeira tá de folga.",
+   "fala": "Bem no meio da altura, quase não tem aperto nem esticão.",
    "visual": {
     "tipo": "tabua",
     "modo": "corte"
@@ -164,7 +206,7 @@
    ]
   },
   {
-   "fala": "Então o que segura o peso é a madeira longe do meio.",
+   "fala": "Então quem mais trabalha contra a dobra é a madeira longe do meio.",
    "visual": {
     "tipo": "tabua",
     "modo": "corte"
@@ -195,18 +237,18 @@
    ]
   },
   {
-   "fala": "Pra quebrar, a diferença é menor. Em pé, ela aguenta o triplo do peso.",
+   "fala": "Pra quebrar na dobra, a diferença é menor. No modelo ideal, em pé ela resiste ao triplo.",
    "visual": {
     "tipo": "tabua",
     "modo": "corte",
-    "vezes": "3× O PESO"
+    "vezes": "3×"
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "Só tem um porém. Em pé, ela tomba fácil.",
+   "fala": "Só tem um porém. Em pé e solta, ela tomba fácil.",
    "visual": {
     "tipo": "tabua",
     "modo": "tomba",
@@ -217,7 +259,7 @@
    ]
   },
   {
-   "fala": "Por isso, no telhado, as peças ficam em pé e travadas dos lados.",
+   "fala": "E essa conta só vale com ela travada dos lados, sem nó e sem rachadura.",
    "visual": {
     "tipo": "tabua",
     "modo": "medidas"
@@ -227,7 +269,7 @@
    ]
   },
   {
-   "fala": "E olha a malandragem: se o meio não trabalha, dá pra tirar quase todo o meio.",
+   "fala": "É a ideia da viga em forma de i: mais material em cima e embaixo.",
    "visual": {
     "tipo": "tabua",
     "modo": "viga_i"
@@ -237,37 +279,126 @@
    ]
   },
   {
-   "fala": "Nasceu a viga em forma de i, essa de aço que você vê em galpão.",
+   "fala": "E o miolo fino não é enfeite. Sem ele, a viga não funciona.",
    "visual": {
     "tipo": "tabua",
     "modo": "viga_i",
-    "tela": "TIRA O MEIO"
+    "tela": "O MIOLO TRABALHA"
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "Resumindo: pra segurar peso, a tábua deitada perde feio.",
+   "fala": "Resumindo: na hora de não dobrar, a tábua deitada perde feio.",
    "visual": {
     "tipo": "veredito",
-    "texto": "EM PÉ, E TRAVADA",
-    "cor": "verde"
+    "texto": "ALTURA CONTA MUITO",
+    "cor": "amarelo"
    },
    "som": [
     "boom"
    ]
   },
   {
-   "fala": "E aí, já viu alguém botar a tábua do lado errado?",
+   "fala": "E aí, já reparou que viga costuma ser mais alta que larga?",
    "visual": {
     "tipo": "tabua",
     "modo": "frente",
-    "tela": "DO LADO ERRADO?"
+    "tela": "JÁ REPAROU?"
    },
    "som": [
     "pop"
    ]
   }
- ]
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "largura",
+    "espessura"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "vao",
+    "peso"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4,
+    5
+   ],
+   "diz": [
+    "flecha_deitada",
+    "flecha_em_pe"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6,
+    13
+   ],
+   "diz": [
+    "rigidez"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "resistencia"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    17,
+    18
+   ],
+   "fontes": [
+    3
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "No modelo ideal, em pé ela resiste ao triplo.": "módulo resistente do retângulo para a mesma tensão; não é carga de ruptura. Hipóteses na cena 16"
+ }
 }

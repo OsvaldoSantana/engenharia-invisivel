@@ -2,7 +2,7 @@
  "id": "ei-004-pilar-redondo-ou-quadrado",
  "formula": "F2",
  "titulo": "Pilar redondo ou quadrado: qual aguenta mais? 🟠🟦",
- "descricao": "Mesmo concreto, cinco rounds: peso, pilar comprido, o que acontece por dentro, correnteza e fôrma. A resposta muda se é prédio ou ponte.",
+ "descricao": "Mesma área de concreto, cinco rounds: peso, pilar comprido, o que acontece por dentro, correnteza e fôrma. As contas são de modelo ideal; no pilar de verdade, quem escolhe é o projeto.",
  "tags": [
   "pilar redondo ou quadrado",
   "pilar",
@@ -14,20 +14,65 @@
  ],
  "calculos": {
   "entradas": {
-   "lado_quadrado_m": 0.3,
-   "area_m2": 0.09
+   "lado": {
+    "valor": 30,
+    "unidade": "cm",
+    "hipotese": "seção de exemplo"
+   },
+   "cd_quadrado": {
+    "valor": 2.0,
+    "unidade": "x",
+    "fonte": 3
+   },
+   "cd_redondo": {
+    "valor": 1.2,
+    "unidade": "x",
+    "fonte": 3
+   },
+   "paineis": {
+    "valor": 4,
+    "unidade": "tábuas",
+    "hipotese": "fôrma quadrada de painéis retos"
+   }
   },
   "resultados": {
-   "diametro_mesma_area_cm": 33.9,
-   "inercia_quadrado_m4": 0.000675,
-   "inercia_redondo_m4": 0.0006446,
-   "razao_inercia": 1.047
+   "area": {
+    "valor": 900,
+    "unidade": "cm2",
+    "formula": "lado ** 2"
+   },
+   "diametro": {
+    "valor": 33.851,
+    "unidade": "cm",
+    "formula": "(4 * area / pi) ** 0.5"
+   },
+   "inercia_q": {
+    "valor": 67500,
+    "unidade": "cm4",
+    "formula": "lado ** 4 / 12"
+   },
+   "inercia_r": {
+    "valor": 64457.75,
+    "unidade": "cm4",
+    "formula": "pi * diametro ** 4 / 64"
+   },
+   "vantagem": {
+    "valor": 4.7198,
+    "unidade": "%",
+    "formula": "inercia_q / inercia_r - 1"
+   },
+   "forca_agua": {
+    "valor": 0.677,
+    "unidade": "x",
+    "formula": "cd_redondo * diametro / (cd_quadrado * lado)"
+   }
   },
-  "nota": "Hipóteses: mesma área, mesmo concreto e mesma armadura total. Curto: capacidade do concreto proporcional à área, sem excentricidade. Esbelto: carga crítica de Euler (peça elástica, reta, carga centrada, mesmo comprimento e mesmos apoios), proporcional à inércia mínima, a⁴/12 contra π·d⁴/64: 4,7% a mais no quadrado. Não é a capacidade de projeto: a norma soma excentricidade, fissuração, fluência e armadura. Por dentro: estribo circular ou espiral pouco espaçado contra estribo quadrado simples; sem isso o ganho de ductilidade some. Correnteza: comparação qualitativa; as setas não estão em escala.",
+  "nota": "Mesma área, mesmo concreto e mesma armadura total. Curto: compressão centrada, só ordem de comparação, não capacidade de projeto. Esbelto: carga crítica de Euler, peça reta e elástica, carga centrada, mesmos E, K e L; 4,7% a mais no quadrado (com 34 cm exatos seriam 2,9%). Pilar real soma fissuração, fluência, imperfeição, excentricidade e armadura. Por dentro: ilustração qualitativa; depende de tipo, taxa e espaçamento do estribo. Água: coeficientes sugeridos para pilar isolado, vezes a largura de frente; muda com ângulo, velocidade e detritos.",
   "fontes": [
-   "Flambagem de Euler e geometria das seções (resistência dos materiais)",
-   "EESC/USP, Sudano (2005): confinamento uniforme na seção circular; nas outras formas, eficiência reduzida",
-   "Mecânica dos fluidos básica: coeficiente de arrasto menor no cilindro que no prisma de face plana"
+   "Euler, carga crítica de flambagem, e geometria das seções (resistência dos materiais)",
+   "Mander, Priestley e Park (1988), modelo do concreto confinado por espiral, estribo circular ou retangular: o núcleo confinado perde área por efeito de arco",
+   "SciTePress 79159 (2019): estribo retangular é menos eficiente que espiral ou circular, porque o arco também se forma entre as barras",
+   "TxDOT, Hydraulic Design Manual, tabela 9-3: arrasto sugerido de 1,20 para pilar circular e 2,00 para frente quadrada"
   ]
  },
  "cenas": [
@@ -43,7 +88,7 @@
    ]
   },
   {
-   "fala": "Spoiler: o prédio e a ponte dão respostas diferentes.",
+   "fala": "Spoiler: cada um ganha em uma coisa.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -58,17 +103,25 @@
    "visual": {
     "tipo": "duelo",
     "modo": "corte",
-    "tela": "MESMO CONCRETO"
+    "tela": "MESMO CONCRETO",
+    "medidas": [
+     "30 cm",
+     "≈ 34 cm"
+    ]
    },
    "som": [
     "whoosh"
    ]
   },
   {
-   "fala": "O quadrado com trinta centímetros de lado. O redondo com trinta e quatro de diâmetro.",
+   "fala": "O quadrado com trinta centímetros de lado. O redondo com quase trinta e quatro de diâmetro.",
    "visual": {
     "tipo": "duelo",
-    "modo": "corte"
+    "modo": "corte",
+    "medidas": [
+     "30 cm",
+     "≈ 34 cm"
+    ]
    },
    "som": [
     "pop",
@@ -91,7 +144,7 @@
    ]
   },
   {
-   "fala": "Num pilar curto, com o mesmo aço, o que manda é a área de concreto. E ela é igual.",
+   "fala": "Num pilar curto, com o mesmo aço e o peso bem no meio, o que manda é a área. E ela é igual.",
    "visual": {
     "tipo": "duelo",
     "modo": "carga",
@@ -105,7 +158,7 @@
    ]
   },
   {
-   "fala": "Deu empate.",
+   "fala": "Nesse modelo simples, deu empate.",
    "visual": {
     "tipo": "duelo",
     "modo": "carga",
@@ -120,7 +173,7 @@
    ]
   },
   {
-   "fala": "Segundo round: pilar comprido e fino. Ele não esmaga, ele entorta.",
+   "fala": "Segundo round: pilar comprido e bem fino. Antes de esmagar, ele tende a entortar.",
    "visual": {
     "tipo": "duelo",
     "modo": "flamba",
@@ -128,29 +181,32 @@
      20,
      20
     ],
-    "tela": "ROUND 2: ENTORTAR"
+    "tela": "ROUND 2: FLAMBAGEM",
+    "apoios": true
    },
    "som": [
     "whoosh"
    ]
   },
   {
-   "fala": "O quadrado tem concreto nos cantos, longe do meio. Na conta ideal, aguenta uns cinco por cento a mais.",
+   "fala": "O quadrado tem concreto nos cantos. No modelo ideal, com o mesmo material e a mesma altura, aguenta uns cinco por cento a mais.",
    "visual": {
     "tipo": "duelo",
     "modo": "flamba",
-    "vantagem": "+5%"
+    "vantagem": "+5%",
+    "tela": "MODELO IDEAL",
+    "apoios": true
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "Só que cinco por cento é quase nada.",
+   "fala": "Só que isso é no papel. No pilar de verdade, trinca, ferro e peso torto mudam a conta.",
    "visual": {
     "tipo": "contador",
     "valor": 5,
-    "rotulo": "A MAIS PRO QUADRADO",
+    "rotulo": "SÓ NO MODELO IDEAL",
     "icone": "nuvem_nao",
     "sufixo": "%"
    },
@@ -200,7 +256,7 @@
    ]
   },
   {
-   "fala": "Ponto pro redondo. Com esse aro bem juntinho, ele deforma mais antes de quebrar.",
+   "fala": "Ponto pro redondo. Com esse aro bem juntinho e bem amarrado, ele costuma deformar mais antes de quebrar.",
    "visual": {
     "tipo": "duelo",
     "modo": "campeao",
@@ -227,13 +283,13 @@
    ]
   },
   {
-   "fala": "A água bate de cara no quadrado. No redondo, ela desvia, e empurra bem menos.",
+   "fala": "A água bate de cara no quadrado. No redondo ela desvia, e costuma empurrar menos.",
    "visual": {
     "tipo": "duelo",
     "modo": "agua",
     "forcas": [
      1.0,
-     0.65
+     0.68
     ]
    },
    "som": [
@@ -242,19 +298,19 @@
    ]
   },
   {
-   "fala": "Por isso tanto pilar de ponte é arredondado.",
+   "fala": "É um dos motivos pra tanto pilar de ponte ser arredondado.",
    "visual": {
     "tipo": "duelo",
     "modo": "campeao",
     "peca": "redondo",
-    "rotulo": "PONTE"
+    "rotulo": "A ÁGUA DESVIA"
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "Mas na sua casa o quadrado ganha em outra coisa: a fôrma.",
+   "fala": "Mas na hora de construir, o quadrado ganha em outra coisa: a fôrma.",
    "visual": {
     "tipo": "duelo",
     "modo": "forma",
@@ -278,7 +334,7 @@
    ]
   },
   {
-   "fala": "Placar final: no peso, empate. Na ponte, redondo. Na casa, quadrado.",
+   "fala": "Placar final: cada formato ganha em alguma coisa. Quem escolhe é o projeto.",
    "visual": {
     "tipo": "duelo",
     "modo": "placar",
@@ -298,6 +354,10 @@
      [
       "CORRENTEZA",
       "redondo"
+     ],
+     [
+      "FÔRMA",
+      "quadrado"
      ]
     ],
     "tela": "PLACAR"
@@ -318,5 +378,80 @@
     "pop"
    ]
   }
- ]
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2,
+    3
+   ],
+   "diz": [
+    "lado",
+    "diametro"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5,
+    6
+   ],
+   "diz": [
+    "area"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    8,
+    9
+   ],
+   "diz": [
+    "vantagem"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    15,
+    16,
+    17
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    19
+   ],
+   "diz": [
+    "paineis"
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "Quem segura essa barriga é o aço em volta, que nem o aro de um barril.": "segurar, no sentido de conter; mecanismo com fonte",
+  "No quadrado, ele só segura firme nos cantos.": "idem",
+  "No modelo ideal, com o mesmo material e a mesma altura, aguenta uns cinco por cento a mais.": "comparação de Euler, com as hipóteses na frase; não é capacidade de projeto"
+ }
 }

@@ -1,60 +1,486 @@
 {
-  "id": "ei-001-pum-mundial",
-  "formula": "F6",
-  "titulo": "E se todo mundo do planeta peidasse ao mesmo tempo? 💨🌍",
-  "descricao": "A conta de verdade de um pum mundial: volume, o que tem dentro, se pega fogo e quem ganha essa disputa. (Spoiler: não somos nós.)",
-  "tags": ["e se", "curiosidades", "ciência", "pum", "metano", "vaca"],
-  "calculos": {
-    "entradas": {
-      "pessoas": 8.0e9,
-      "flatus_ml_por_dia_mediana": 705,
-      "flatus_episodios_por_dia": 14,
-      "metano_enterico_global_tg_ano": 100,
-      "fracao_gado_no_enterico": 0.75,
-      "densidade_metano_kg_m3_20c": 0.668,
-      "massa_atmosfera_kg": 5.15e18,
-      "densidade_ar_kg_m3": 1.2,
-      "piscina_olimpica_m3": 2500
-    },
-    "resultados": {
-      "ml_por_pum": 50,
-      "litros_total": 4.0e8,
-      "m3_total": 4.0e5,
-      "lado_cubo_m": 74,
-      "piscinas_olimpicas": 160,
-      "metano_gado_m3_dia": 3.0e8,
-      "razao_gado_sobre_pum": 700,
-      "volume_atmosfera_m3": 4.3e18
-    },
-    "fontes": [
-      "Tomlin J, Lowis C, Read NW. Investigation of normal flatus production in healthy volunteers. Gut 1991;32:665-669 (mediana 705 mL/24 h; 3 de 10 voluntários produziram metano)",
-      "Lacy BE et al. Management of gas and bloating, PMC5350578 (média de 14 episódios por dia)",
-      "FAO, Livestock and enteric methane: gado responde por cerca de 75% do metano entérico",
-      "Wolf J et al. 2017, PMC5620025: 119 Tg/ano de metano da pecuária (entérico + esterco); entérico adotado ~100 Tg/ano, faixa 85-110 → razão 650-830"
-    ]
+ "id": "ei-001-pum-mundial",
+ "formula": "F6",
+ "titulo": "E se todo mundo do planeta peidasse ao mesmo tempo? 💨🌍",
+ "descricao": "Um pum mundial na ponta do lápis: volume, o que tem dentro e quem ganha essa disputa. (Spoiler: não somos nós.) Tudo é estimativa: 50 mL por pum junta dois estudos, um deles com 10 pessoas, e o metano do gado usa dados de 2011. Compara todo o gás humano com só o metano do gado.",
+ "tags": [
+  "e se",
+  "curiosidades",
+  "ciência",
+  "pum",
+  "metano",
+  "vaca"
+ ],
+ "calculos": {
+  "entradas": {
+   "pessoas": {
+    "valor": 8000000000.0,
+    "unidade": "pessoas",
+    "hipotese": "população arredondada"
+   },
+   "flatus_dia": {
+    "valor": 705,
+    "unidade": "mL/dia",
+    "fonte": 0
+   },
+   "episodios_dia": {
+    "valor": 14,
+    "unidade": "vezes/dia",
+    "fonte": 1
+   },
+   "metano_enterico": {
+    "valor": 100,
+    "unidade": "Tg/ano",
+    "fonte": 3
+   },
+   "fracao_gado": {
+    "valor": 0.75,
+    "unidade": "fração",
+    "fonte": 2
+   },
+   "dens_metano": {
+    "valor": 0.668,
+    "unidade": "kg/m3",
+    "hipotese": "gás a 20 °C e 1 atm"
+   },
+   "massa_ar": {
+    "valor": 5.15e+18,
+    "unidade": "kg",
+    "hipotese": "massa da atmosfera, valor usual"
+   },
+   "dens_ar": {
+    "valor": 1.2,
+    "unidade": "kg/m3",
+    "hipotese": "ar ao nível do mar"
+   },
+   "andar": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "altura de um andar"
+   },
+   "andares_predio": {
+    "valor": 20,
+    "unidade": "andares",
+    "hipotese": "prédio de comparação"
+   },
+   "ano_dados": {
+    "valor": 2011,
+    "unidade": "data",
+    "fonte": 3
+   }
   },
-  "cenas": [
-    {"fala": "E se todo mundo do planeta peidasse ao mesmo tempo?", "visual": {"tipo": "gancho_terra", "tela": "E SE TODO MUNDO PEIDASSE JUNTO?"}, "som": ["pum_grande"]},
-    {"fala": "Spoiler: a resposta é bem mais estranha do que você imagina.", "visual": {"tipo": "boneco", "expressao": "nojo", "acao": "tapa_nariz"}, "som": ["pop"]},
-    {"fala": "Primeiro, a conta. Tem uns oito bilhões de pessoas na Terra.", "visual": {"tipo": "contador", "valor": 8000000000, "rotulo": "PESSOAS", "icone": "multidao"}, "som": ["tique", "ding"]},
-    {"fala": "E cada pum, em média, tem uns cinquenta mililitros.", "visual": {"tipo": "copinho", "ml": 50}, "som": ["pop"]},
-    {"fala": "É menos que um copinho de café. Parece nada, né?", "visual": {"tipo": "boneco", "expressao": "desdem", "acao": "segura_copo"}, "som": []},
-    {"fala": "Agora multiplica isso pela humanidade inteira.", "visual": {"tipo": "multidao", "puns": true}, "som": ["pum_coro"]},
-    {"fala": "Dá uns quatrocentos milhões de litros de gás.", "visual": {"tipo": "contador", "valor": 400000000, "rotulo": "LITROS DE PUM", "icone": "nuvem"}, "som": ["tique", "ding"]},
-    {"fala": "Um cubo de pum com setenta e quatro metros de lado.", "visual": {"tipo": "cubo_predio", "lado_m": 74, "andares": 0}, "som": ["whoosh"]},
-    {"fala": "Mais alto que um prédio de vinte andares.", "visual": {"tipo": "cubo_predio", "lado_m": 74, "andares": 20}, "som": ["pop"]},
-    {"fala": "E o que tem dentro dele? Bora de raio-x.", "visual": {"tipo": "raiox_barriga"}, "som": ["raiox"]},
-    {"fala": "Hidrogênio, gás carbônico, nitrogênio. E, em algumas pessoas, metano.", "visual": {"tipo": "raiox_bolhas", "gases": ["H₂", "CO₂", "N₂", "CH₄"]}, "som": ["pop", "pop", "pop", "pop"]},
-    {"fala": "Ou seja: dá pra pegar fogo, sim.", "visual": {"tipo": "chama"}, "som": ["fogo"]},
-    {"fala": "Só que espalhado pelo planeta inteiro, não acontece absolutamente nada.", "visual": {"tipo": "terra_atmosfera", "zoom": "sai"}, "som": ["whoosh"]},
-    {"fala": "A atmosfera tem uns quatro bilhões de bilhões de metros cúbicos de ar.", "visual": {"tipo": "terra_atmosfera", "zoom": "raiox", "tela": "4.300.000.000.000.000.000 m³"}, "som": ["raiox"]},
-    {"fala": "O nosso cubo vira um pinguinho que ninguém consegue achar.", "visual": {"tipo": "cubo_some"}, "som": ["pop"]},
-    {"fala": "Cada um ia sentir só o próprio cheiro. E, com azar, o do vizinho.", "visual": {"tipo": "dois_bonecos"}, "som": ["pum"]},
-    {"fala": "Agora vem a parte estranha.", "visual": {"tipo": "virada", "tela": "A PARTE ESTRANHA"}, "som": ["suspense"]},
-    {"fala": "Os bois e vacas do mundo soltam, todo santo dia, uns trezentos milhões de metros cúbicos de metano.", "visual": {"tipo": "vaca_contador", "valor": 300000000, "rotulo": "m³ DE METANO POR DIA"}, "som": ["muu", "tique", "ding"]},
-    {"fala": "É umas setecentas vezes o nosso pum mundial. Todo dia.", "visual": {"tipo": "barras", "a": 1, "b": 700, "rotulo_a": "HUMANOS", "rotulo_b": "VACAS, 1 DIA"}, "som": ["boom"]},
-    {"fala": "E quase tudo sai pela frente. A vaca arrota.", "visual": {"tipo": "vaca_arroto"}, "som": ["arroto"]},
-    {"fala": "Resumindo: o pum da humanidade inteira perde feio pro arroto das vacas.", "visual": {"tipo": "placar"}, "som": ["derrota"]},
-    {"fala": "E enquanto você via esse vídeo, elas já fizeram tudo de novo.", "visual": {"tipo": "gancho_terra", "tela": "", "final": true}, "som": ["muu"]}
-  ]
+  "resultados": {
+   "pum": {
+    "valor": 50.36,
+    "unidade": "mL/pessoa",
+    "formula": "flatus_dia / episodios_dia"
+   },
+   "litros": {
+    "valor": 402860000.0,
+    "unidade": "L",
+    "formula": "pessoas * pum"
+   },
+   "volume": {
+    "valor": 402860.0,
+    "unidade": "m3",
+    "formula": "litros"
+   },
+   "lado": {
+    "valor": 73.86,
+    "unidade": "m",
+    "formula": "volume ** (1 / 3)"
+   },
+   "andares_cubo": {
+    "valor": 24.62,
+    "unidade": "andares",
+    "formula": "lado / andar"
+   },
+   "ar": {
+    "valor": 4.2917e+18,
+    "unidade": "m3",
+    "formula": "massa_ar / dens_ar"
+   },
+   "metano": {
+    "valor": 307600000.0,
+    "unidade": "m3/dia",
+    "formula": "metano_enterico * fracao_gado / dens_metano"
+   },
+   "razao": {
+    "valor": 763.5,
+    "unidade": "x/dia",
+    "formula": "metano / volume"
+   }
+  },
+  "fontes": [
+   "Tomlin J, Lowis C, Read NW. Gut 1991;32:665-669 (PubMed 1648028): 10 voluntários em dieta com feijão, mediana de 705 mL em 24 h, faixa de 476 a 1.491 mL",
+   "Hasler WL. 2006, PMC5350578: cerca de 14 episódios por dia em homens saudáveis",
+   "FAO, Enteric methane: o gado bovino responde por cerca de 75% do metano entérico",
+   "Wolf J et al. 2017 (PubMed 28959823): 119,1 ± 18,2 Tg de metano da pecuária em 2011, entérico mais esterco; entérico adotado 100 Tg/ano"
+  ],
+  "nota": "Tudo é ordem de grandeza. 50 mL = 705/14 junta dois estudos diferentes; não é média do planeta. 4,3e18 m³ é o volume que a massa da atmosfera ocuparia com a densidade do ar ao nível do mar. O gado entra só com metano; os humanos, com todos os gases. Entérico de 85 a 115 Tg/ano muda a razão de 650 a 880. A chama é ilustração: a mistura só queima em condições adequadas."
+ },
+ "cenas": [
+  {
+   "fala": "E se todo mundo do planeta peidasse ao mesmo tempo?",
+   "visual": {
+    "tipo": "gancho_terra",
+    "tela": "E SE TODO MUNDO PEIDASSE JUNTO?"
+   },
+   "som": [
+    "pum_grande"
+   ]
+  },
+  {
+   "fala": "Spoiler: a resposta é bem mais estranha do que você imagina.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "nojo",
+    "acao": "tapa_nariz"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Primeiro, a conta. Tem uns oito bilhões de pessoas na Terra.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 8000000000,
+    "rotulo": "PESSOAS",
+    "icone": "multidao"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Juntando dois estudos, dá uns cinquenta mililitros por pum. Vamos usar esse.",
+   "visual": {
+    "tipo": "copinho",
+    "ml": 50
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "É menos que um copinho de café. Parece nada, né?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": "segura_copo"
+   },
+   "som": []
+  },
+  {
+   "fala": "Agora multiplica isso pela humanidade inteira.",
+   "visual": {
+    "tipo": "multidao",
+    "puns": true
+   },
+   "som": [
+    "pum_coro"
+   ]
+  },
+  {
+   "fala": "Dá uns quatrocentos milhões de litros de gás.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 400000000,
+    "rotulo": "LITROS DE PUM",
+    "icone": "nuvem"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Um cubo de pum com setenta e quatro metros de lado.",
+   "visual": {
+    "tipo": "cubo_predio",
+    "lado_m": 74,
+    "andares": 0
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Contando três metros por andar, passa de um prédio de vinte andares.",
+   "visual": {
+    "tipo": "cubo_predio",
+    "lado_m": 74,
+    "andares": 20
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E o que tem dentro dele? Bora de raio-x.",
+   "visual": {
+    "tipo": "raiox_barriga"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Hidrogênio, gás carbônico, nitrogênio. E, em algumas pessoas, metano.",
+   "visual": {
+    "tipo": "raiox_bolhas",
+    "gases": [
+     "H₂",
+     "CO₂",
+     "N₂",
+     "CH₄"
+    ]
+   },
+   "som": [
+    "pop",
+    "pop",
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Hidrogênio e metano queimam. Na mistura certa, esse gás pega fogo. Mas isso fica só no desenho.",
+   "visual": {
+    "tipo": "chama"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "Só que, espalhado pelo planeta inteiro, ele some no meio do ar.",
+   "visual": {
+    "tipo": "terra_atmosfera",
+    "zoom": "sai"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Com a densidade aqui de baixo, o ar do planeta daria uns quatro bilhões de bilhões de metros cúbicos.",
+   "visual": {
+    "tipo": "terra_atmosfera",
+    "zoom": "raiox",
+    "tela": "≈ 4,3 BILHÕES DE BILHÕES m³"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O nosso cubo vira um pinguinho que ninguém consegue achar.",
+   "visual": {
+    "tipo": "cubo_some"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Cada um ia sentir mais o próprio cheiro. E, com azar, o do vizinho.",
+   "visual": {
+    "tipo": "dois_bonecos"
+   },
+   "som": [
+    "pum"
+   ]
+  },
+  {
+   "fala": "Agora vem a parte estranha.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "A PARTE ESTRANHA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Com dados de dois mil e onze, bois e vacas soltam uns trezentos milhões de metros cúbicos de metano por dia.",
+   "visual": {
+    "tipo": "vaca_contador",
+    "valor": 300000000,
+    "rotulo": "m³ DE METANO POR DIA"
+   },
+   "som": [
+    "muu",
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Na nossa conta, é mais de setecentas e cinquenta vezes o pum mundial. Todo dia.",
+   "visual": {
+    "tipo": "barras",
+    "a": 1,
+    "b": 750,
+    "rotulo_a": "HUMANOS",
+    "rotulo_b": "BOIS E VACAS",
+    "sub_a": "todo o gás",
+    "sub_b": "só o metano, por dia"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E quase tudo sai pela frente. A vaca arrota.",
+   "visual": {
+    "tipo": "vaca_arroto"
+   },
+   "som": [
+    "arroto"
+   ]
+  },
+  {
+   "fala": "Resumindo: o pum da humanidade inteira perde feio pro arroto das vacas.",
+   "visual": {
+    "tipo": "placar"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "E enquanto você via esse vídeo, elas já soltaram mais da metade do pum mundial.",
+   "visual": {
+    "tipo": "gancho_terra",
+    "tela": "",
+    "final": true
+   },
+   "som": [
+    "muu"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "pessoas"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3,
+    4
+   ],
+   "diz": [
+    "pum"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "litros"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "lado"
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "lado",
+    "andar",
+    "andares_predio"
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "compara": "andares_cubo",
+   "maior_que": "andares_predio"
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "ar"
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "metano",
+    "ano_dados"
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    18
+   ],
+   "compara": "razao",
+   "maior_que": 750
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    10,
+    11
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    21
+   ],
+   "compara": "metano * duracao_s / volume",
+   "maior_que": 0.5,
+   "menor_que": 1
+  }
+ ],
+ "frases_sensiveis": {}
 }

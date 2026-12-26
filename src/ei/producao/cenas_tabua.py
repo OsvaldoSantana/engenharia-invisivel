@@ -35,7 +35,7 @@ def tabua(ctx, t, dur, v):
     if m in ('frente', 'carga'):
         for y, nome, c, h, fl in LINHAS:
             q = fl * 3.2 * k * (1 + .05 * math.sin(t * 7)); _viga(ctx, y, h, q, '#C98B4E'); _apoios(ctx, y + h)
-            boneco(ctx, CX, y + q - 2, 230, 'surpreso' if fl > 9 else 'feliz', None, t, cor_corpo=c)
+            ctx.rectangle(CX - 85, y + q - 130, 170, 128); preencher(ctx, '#5A6078', lw=9); texto(ctx, 'PESO', CX, y + q - 66, 54, 'branco', contorno=10)      # carga abstrata: ninguém sobe
             texto(ctx, nome, 175, y - 60, 58, c, ancora='esquerda', contorno=12)
             if m == 'carga' and t > .5:
                 texto(ctx, v['valores'][0 if fl > 9 else 1], 905, y - 60, 76 * pop(t - .5, .3), c, ancora='direita', contorno=14)
@@ -62,7 +62,7 @@ def tabua(ctx, t, dur, v):
             ctx.move_to(x - 210, 760); ctx.line_to(x + 210, 760); ctx.set_dash([16, 12]); preencher(ctx, None, lw=5, stroke=cor('branco')); ctx.set_dash([])
             seta(ctx, x + bw / 2 + 30, 760, x + bw / 2 + 30, 760 - bh / 2, 'amarelo', lw=12)
             texto(ctx, nome, x, 1040, 66, c, contorno=12)
-        texto(ctx, 'meio: quase não trabalha', CX, 1130, 52, 'branco', contorno=10)
+        texto(ctx, 'na dobra, o meio quase não estica', CX, 1130, 52, 'branco', contorno=10)
         if v.get('vezes') and t > .3:
             texto(ctx, v['vezes'], CX, 480, 170 * pop(t - .3, .35), 'amarelo', contorno=24)
     elif m == 'tomba':
@@ -70,7 +70,7 @@ def tabua(ctx, t, dur, v):
         ctx.save(); ctx.translate(CX + 50, 1100); ctx.rotate(ang); ctx.rectangle(-100, -400, 100, 400); preencher(ctx, '#C98B4E', lw=10); ctx.restore()
         boneco(ctx, 220, 1100, 380, 'surpreso', 'aponta', t)
     elif m == 'viga_i':
-        q = ease_in_out(clamp(t / 1.0)); esp = 150 * (1 - q) + 34 * q
+        esp = 34      # aparece pronta: nada é retirado de uma viga
         ctx.rectangle(CX - esp, 560, 2 * esp, 480); preencher(ctx, 'cinza', lw=10)
         for y in (540, 1000):
             ctx.rectangle(CX - 200, y, 400, 74); preencher(ctx, 'cinza', lw=10)
