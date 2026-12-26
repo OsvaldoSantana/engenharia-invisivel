@@ -15,7 +15,7 @@ from ei.redes import instagram as I
 
 REDE = {'usuario': 'canal', 'id': None}
 BOM = {'me': {'user_id': '178', 'username': 'canal', 'account_type': 'Media_Creator'},
-       '178/content_publishing_limit': {'config': {'quota_total': 50}, 'quota_usage': 0}}
+       '178/content_publishing_limit': {'config': {'quota_total': 50, 'quota_duration': 86400}, 'quota_usage': 0}}
 
 
 def api(**muda):
@@ -25,8 +25,8 @@ def api(**muda):
 
 class TestConta(unittest.TestCase):
     def test_conta_certa_com_e_sem_id_registrado(self):
-        self.assertEqual(I.conferir_conta('t', REDE, api()), '178')
-        self.assertEqual(I.conferir_conta('t', {**REDE, 'id': '178'}, api()), '178')
+        self.assertEqual(I.conferir_conta('t', REDE, api()), ('178', 50))
+        self.assertEqual(I.conferir_conta('t', {**REDE, 'id': '178'}, api()), ('178', 50))
 
     def test_cada_desvio_reprova(self):
         for rede, muda in ((REDE, {'username': 'outra'}), (REDE, {'account_type': 'PERSONAL'}), (REDE, {'account_type': None}),
@@ -40,12 +40,14 @@ class TestConta(unittest.TestCase):
 
     def test_sem_cota_reprova(self):
         ruins = [{}, {'config': None, 'quota_usage': 0}, {'config': [50], 'quota_usage': 0}, {'config': {'quota_total': 50}}]
-        ruins += [{'config': {'quota_total': t}, 'quota_usage': u} for t, u in (('not numeric', -1), ('50', 0), (50, -1), (50, '0'), (True, 0), (50, False), (50, 51), (0, 0), (-1, -1), (50.0, 0), (50, 0.0), (float('nan'), 0))]
+        ruins += [{'config': {'quota_total': t, 'quota_duration': 86400}, 'quota_usage': u} for t, u in (('not numeric', -1), ('50', 0), (50, -1), (50, '0'), (True, 0), (50, False), (50, 51), (0, 0), (-1, -1), (50.0, 0), (50, 0.0), (float('nan'), 0), (10 ** 9, 0))]
+        ruins += [{'config': {'quota_total': 50, 'quota_duration': j}, 'quota_usage': 0} for j in (None, 0, -1, 3600, '86400', True, 86400.0)]
         for c in ruins:
             with self.subTest(c=c), self.assertRaises(I.Reprovado):
                 I.conferir_conta('t', REDE, lambda k, f, t: {**BOM, '178/content_publishing_limit': c}[k])
         for t, u in ((50, 0), (50, 50), (100, 3)):
-            I.conferir_conta('t', REDE, lambda k, f, t_: {**BOM, '178/content_publishing_limit': {'config': {'quota_total': t}, 'quota_usage': u}}[k])
+            r = I.conferir_conta('t', REDE, lambda k, f, t_: {**BOM, '178/content_publishing_limit': {'config': {'quota_total': t, 'quota_duration': 86400}, 'quota_usage': u}}[k])
+            self.assertEqual(r, ('178', t - u))      # cota cheia é leitura válida, com zero disponível
 
     def test_erro_da_api_nao_vaza_token_nem_mensagem(self):
         erro = urllib.error.HTTPError('https://x/?access_token=SEGREDO', 400, 'x', {},
@@ -56,6 +58,17 @@ class TestConta(unittest.TestCase):
             I.main(['conferir'])
         self.assertEqual(e.exception.code, 2)
         self.assertIn('190', saida.getvalue()); self.assertNotIn('SEGREDO', saida.getvalue())
+
+
+class TestCreditos(unittest.TestCase):
+    def test_foto_exige_autor_versao_licenca_origem_e_alteracao(self):
+        cfg = I.configuracao(); i = 'ei-003-ciclovia-tim-maia'; r = json.loads((I.RAIZ / 'roteiros' / f'{i}.json').read_text(encoding='utf-8'))
+        for rede in ('instagram', 'tiktok'):
+            t = I.legenda(cfg, i, rede); self.assertEqual(I.creditos_faltando(r, t), [])
+            for parte in [x for f in {c['visual']['arquivo'] for c in r['cenas'] if c['visual']['tipo'] == 'foto'} for x in I.CREDITOS[f]] + ['recortadas', 'marcação']:
+                with self.subTest(rede=rede, parte=parte):
+                    self.assertTrue(I.creditos_faltando(r, t.replace(parte, '')))
+        r['cenas'][0]['visual'] = {'tipo': 'foto', 'arquivo': 'File:Nova.jpg'}; self.assertIn('crédito de foto sem registro', I.creditos_faltando(r, t))
 
 
 class TestLegendas(unittest.TestCase):

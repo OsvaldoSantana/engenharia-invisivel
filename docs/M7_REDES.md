@@ -5,7 +5,7 @@
 ## Instagram
 - API do Instagram com Login do Instagram. Conta profissional; permissões `instagram_business_basic` e `instagram_business_content_publish`. Para conta própria, o acesso padrão basta.
 - App da Meta só deste canal. O token vai direto para o segredo `IG_TOKEN`, dura 60 dias e precisa ser renovado antes.
-- **Conferir o Instagram (dry-run)** exige o @ do canal, conta profissional, cota visível e o ID registrado. Token de outra conta reprova. A leitura não segue redirecionamento, manda o token só no cabeçalho e mostra só o código numérico do erro.
+- **Conferir o Instagram (dry-run)** exige o @ do canal, conta profissional, cota visível e o ID registrado. Token de outra conta reprova. A leitura não segue redirecionamento, manda o token só no cabeçalho e mostra só o código numérico do erro. Cota: janela de 24 h e total lidos da API; cota cheia é leitura válida, mas sem vaga. Vídeo com foto só tem legenda pronta com autor, licença com versão, endereços e aviso de alteração.
 - Teto: a documentação fala em 50 publicações em 24 h numa página e 100 em outra. Tratar 50 como teto.
 
 ## TikTok

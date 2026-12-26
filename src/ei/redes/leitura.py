@@ -2,7 +2,9 @@
 
 Nunca imprime token, URL, mensagem nem valor vindo da API: só o status HTTP e o código numérico do erro.
 """
+import http.client
 import json
+import math
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,17 +30,29 @@ def inteiro(x):
     return type(x) is int
 
 
+def numero(x, maximo=1e9):
+    """int ou float finito e de tamanho razoável. bool, texto, NaN e inteiro gigante não servem."""
+    return type(x) in (int, float) and -maximo <= x <= maximo
+
+
 def ler_json(texto):
-    """JSON estrito: sem NaN nem Infinity e sem chave repetida."""
+    """JSON estrito: UTF-8, sem NaN, sem infinito (nem '1e999'), sem chave repetida e sem meio caractere."""
     def nao(x):
         raise ValueError('número não finito')
+
+    def real(x):
+        v = float(x); return v if math.isfinite(v) else nao(x)
 
     def objeto(pares):
         d = dict(pares)
         if len(d) != len(pares):
             raise ValueError('chave repetida')
         return d
-    return json.loads(texto, parse_constant=nao, object_pairs_hook=objeto)
+    if isinstance(texto, (bytes, bytearray)):
+        texto = bytes(texto).decode('utf-8')
+    d = json.loads(texto, parse_constant=nao, parse_float=real, object_pairs_hook=objeto)
+    json.dumps(d, ensure_ascii=False).encode('utf-8')      # '\\ud800' solto falha aqui
+    return d
 
 
 def _codigo(e):
@@ -59,14 +73,14 @@ def get(base, caminho, campos, tk):
     req.add_unredirected_header('Authorization', f'Bearer {tk.strip()}')
     try:
         with _abrir(req, timeout=30) as r:
-            corpo = r.read(MAXIMO + 1)
+            corpo = r.read(MAXIMO + 1) if r.status == 200 else None
     except urllib.error.HTTPError as e:
         raise Reprovado('a API tentou redirecionar; nada foi enviado ao outro endereço' if 300 <= e.code < 400
                         else f'a API recusou a leitura: HTTP {e.code}, código {_codigo(e)}') from None
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, http.client.HTTPException) as e:      # o texto destes erros pode trazer o que o servidor mandou
         raise Reprovado(f'sem resposta da API ({type(e).__name__})') from None
     try:
-        d = ler_json(corpo) if len(corpo) <= MAXIMO else None
+        d = ler_json(corpo) if corpo is not None and len(corpo) <= MAXIMO else None
     except (ValueError, RecursionError):
         d = None
     if isinstance(d, dict) and isinstance(d.get('data'), list):      # algumas leituras vêm embrulhadas em uma lista de um item

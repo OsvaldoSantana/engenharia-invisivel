@@ -1,4 +1,5 @@
 """Leitura das APIs da Meta contra um servidor local de mentira."""
+import http.client
 import http.server
 import io
 import json
@@ -31,9 +32,11 @@ class TestLeitura(unittest.TestCase):
             self.assertIn('código não informado', self.falha(side_effect=erro(500, corpo))[0])
 
     def test_formato_da_resposta(self):
-        def resp(b):
-            r = mock.MagicMock(); r.__enter__.return_value = io.BytesIO(b); return r
-        for b in (b'[]', b'null', b'"SEGREDO"', b'{"data":[]}', b'{"data":[{},{}]}', b'{"data":["SEGREDO"]}', b'{"a":NaN}', b'{"a":Infinity}', b'{"id":"1","id":"2"}', b'{', b'[' * 100000, b' ' * (L.MAXIMO + 1)):
+        def resp(b, status=200):
+            x = io.BytesIO(b); x.status = status; r = mock.MagicMock(); r.__enter__.return_value = x; return r
+        for st in (201, 204, 206):
+            self.falha(return_value=resp(b'{"id":"1"}', st))
+        for b in (b'[]', b'null', b'"SEGREDO"', b'{"data":[]}', b'{"data":[{},{}]}', b'{"data":["SEGREDO"]}', b'{"a":NaN}', b'{"a":Infinity}', b'{"a":1e999}', b'{"a":-1e999}', '{"a":1}'.encode('utf-16'), b'{"a":"\xff"}', b'{"a":"\\ud800"}', b'\xef\xbb\xbf{"a":1}', b'{"a":' + b'9' * 5000 + b'}', b'{"id":"1","id":"2"}', b'{', b'[' * 100000, b' ' * (L.MAXIMO + 1)):
             with self.subTest(b=b[:20]):
                 self.falha(return_value=resp(b))
         with mock.patch.object(L, '_abrir', return_value=resp(b'{"data":[{"id":"1"}]}')) as a:
@@ -41,6 +44,17 @@ class TestLeitura(unittest.TestCase):
         req = a.call_args[0][0]
         self.assertEqual(req.get_method(), 'GET'); self.assertIsNone(req.data); self.assertNotIn('SEGREDO', req.full_url)
         self.assertEqual(req.unredirected_hdrs['Authorization'], 'Bearer SEGREDO')
+
+    def test_erro_de_protocolo_nao_mostra_o_que_o_servidor_mandou(self):
+        for e in (http.client.BadStatusLine('SEGREDO'), http.client.IncompleteRead(b'SEGREDO'), http.client.LineTooLong('SEGREDO'), http.client.InvalidURL('SEGREDO'), http.client.RemoteDisconnected('SEGREDO'),
+                  urllib.error.URLError('SEGREDO'), TimeoutError('SEGREDO'), UnicodeError('SEGREDO')):
+            with self.subTest(e=type(e).__name__):
+                self.assertIn('sem resposta', self.falha(side_effect=e)[0])
+
+    def test_numero(self):
+        for x in (True, '1', None, float('nan'), float('inf'), 10 ** 400, -10 ** 400, [1]):
+            self.assertFalse(L.numero(x))
+        self.assertTrue(L.numero(0) and L.numero(81.5))
 
     def test_so_enderecos_da_meta_e_token_limpo(self):
         for b in ('http://graph.facebook.com/v26.0', 'https://graph.facebook.com.mal.com/v1', 'https://graph.facebook.com@mal.com/v1', 'https://graph.facebook.com:8443/v1'):
