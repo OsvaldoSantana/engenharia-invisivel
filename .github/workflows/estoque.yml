@@ -52,7 +52,7 @@ jobs:
             saida/**/*.mp4
             saida/**/relatorio.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 90
       - name: Registrar
         run: |
           python -m ei.producao.estoque registrar --saida saida

@@ -1,7 +1,9 @@
 """YouTube (Data API v3 e Analytics) com o refresh token do canal. Adaptado da Tronqueira, onde já publica.
 
-Credenciais só em GitHub Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+Credencial só em GitHub Secrets, num segredo único (YT_OAUTH, JSON com as três partes): entra inteira ou não entra.
+Os três segredos separados (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN) só valem se YT_OAUTH não existir.
 """
+import hashlib
 import json
 import os
 import unicodedata
@@ -26,13 +28,25 @@ class EnvioRecusado(RuntimeError):
     """O YouTube recusou antes de receber qualquer byte: é certo que não há vídeo no canal."""
 
 
-def configurado(env=None):
+def _credencial(env=None):
+    """(cliente, segredo, renovação) ou None. YT_OAUTH presente e inválido não cai para os três antigos."""
     env = os.environ if env is None else env
-    return all(env.get(k) for k in CHAVES)
+    if (env.get('YT_OAUTH') or '').strip():
+        try:
+            d = json.loads(env['YT_OAUTH'].strip().lstrip('\ufeff')); partes = [d.get(k) for k in CHAVES]
+        except (ValueError, AttributeError):
+            return None
+    else:
+        partes = [env.get(k) for k in CHAVES]
+    return [p.strip() for p in partes] if all(isinstance(p, str) and p.strip() for p in partes) else None
+
+
+def configurado(env=None):
+    return _credencial(env) is not None
 
 
 def token():
-    cid, segredo, renovacao = (os.environ[k].strip() for k in CHAVES)
+    cid, segredo, renovacao = _credencial()
     corpo = urllib.parse.urlencode({'client_id': cid, 'client_secret': segredo, 'refresh_token': renovacao,
                                     'grant_type': 'refresh_token'}).encode()
     with urllib.request.urlopen(urllib.request.Request(TOKEN_URL, data=corpo), timeout=30) as r:
@@ -58,7 +72,7 @@ def conferir_canal(tk, nome, canal_id=None, get=get):
     c = itens[0]
     certo = c['id'] == canal_id if canal_id else _norm(c['snippet']['title']) == _norm(nome)
     if not certo:
-        raise CanalErrado(f"o token é do canal {c['snippet']['title']!r} ({c['id']}), não de {canal_id or nome}; nada foi enviado")
+        raise CanalErrado('o token é de outro canal, não o do registro; nada foi enviado')
     return c
 
 
@@ -88,26 +102,27 @@ def videos_do_canal(tk, canal, conhecidos=(), get=get):
     return videos
 
 
-def enviar_video(tk, arquivo, corpo, http=None):
-    """Envio retomável em pedaços de 8 MB. Devolve o ID do vídeo."""
+def enviar_video(tk, arquivo, corpo, http=None, sha256=None):
+    """Envio retomável em pedaços de 8 MB. Devolve o ID do vídeo. Com sha256, os bytes enviados são os conferidos."""
     import requests
     http = http or requests
-    arquivo = Path(arquivo); total = arquivo.stat().st_size
+    conteudo = Path(arquivo).read_bytes(); total = len(conteudo)
+    if sha256 and hashlib.sha256(conteudo).hexdigest() != sha256:
+        raise EnvioRecusado('o MP4 mudou depois da conferência; nada foi enviado')
     aut = {'Authorization': f'Bearer {tk}'}
     r = http.post(f'{UPLOAD}/videos', params={'uploadType': 'resumable', 'part': 'snippet,status'},
                   headers={**aut, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4',
                            'X-Upload-Content-Length': str(total)}, data=json.dumps(corpo), timeout=60)
     if r.status_code >= 400:
-        raise EnvioRecusado(f'YouTube recusou ({r.status_code}): {r.text[:300]}')
+        raise EnvioRecusado(f'YouTube recusou o envio (HTTP {r.status_code})')
     sessao = r.headers['Location']; inicio = 0
-    with arquivo.open('rb') as f:
-        while True:
-            f.seek(inicio); dados = f.read(PEDACO)
-            r = http.put(sessao, data=dados, timeout=300,
-                         headers={**aut, 'Content-Range': f'bytes {inicio}-{inicio + len(dados) - 1}/{total}'})
-            if r.status_code in (200, 201):
-                return r.json()['id']
-            if r.status_code != 308:
-                raise RuntimeError(f'envio interrompido ({r.status_code}): resultado incerto')
-            faixa = r.headers.get('Range')
-            inicio = int(faixa.split('-')[1]) + 1 if faixa else 0
+    while True:
+        dados = conteudo[inicio:inicio + PEDACO]
+        r = http.put(sessao, data=dados, timeout=300,
+                     headers={**aut, 'Content-Range': f'bytes {inicio}-{inicio + len(dados) - 1}/{total}'})
+        if r.status_code in (200, 201):
+            return r.json()['id']
+        if r.status_code != 308:
+            raise RuntimeError(f'envio interrompido ({r.status_code}): resultado incerto')
+        faixa = r.headers.get('Range')
+        inicio = int(faixa.split('-')[1]) + 1 if faixa else 0
