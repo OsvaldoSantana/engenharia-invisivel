@@ -2,7 +2,7 @@
  "id": "ei-004-pilar-redondo-ou-quadrado",
  "formula": "F2",
  "titulo": "Pilar redondo ou quadrado: qual aguenta mais? 🟠🟦",
- "descricao": "Mesma área de concreto, cinco rounds: peso, pilar comprido, o que acontece por dentro, correnteza e fôrma. As contas são de modelo ideal; no pilar de verdade, quem escolhe é o projeto.",
+ "descricao": "Mesma área de concreto, quatro rounds: peso, pilar comprido, o que acontece por dentro e correnteza. As contas são de modelo ideal; no pilar de verdade, quem escolhe é o projeto.",
  "tags": [
   "pilar redondo ou quadrado",
   "pilar",
@@ -28,11 +28,6 @@
     "valor": 1.2,
     "unidade": "x",
     "fonte": 3
-   },
-   "paineis": {
-    "valor": 4,
-    "unidade": "tábuas",
-    "hipotese": "fôrma quadrada de painéis retos"
    }
   },
   "resultados": {
@@ -67,7 +62,7 @@
     "formula": "cd_redondo * diametro / (cd_quadrado * lado)"
    }
   },
-  "nota": "Mesma área, mesmo concreto e mesma armadura total. Curto: compressão centrada, só ordem de comparação, não capacidade de projeto. Esbelto: carga crítica de Euler, peça reta e elástica, carga centrada, mesmos E, K e L; 4,7% a mais no quadrado (com 34 cm exatos seriam 2,9%). Pilar real soma fissuração, fluência, imperfeição, excentricidade e armadura. Por dentro: ilustração qualitativa; depende de tipo, taxa e espaçamento do estribo. Água: coeficientes sugeridos para pilar isolado, vezes a largura de frente; muda com ângulo, velocidade e detritos. O raio-x mostra um arranjo só: um estribo simples em cada seção. Estribos suplementares, grampos, barras longitudinais, taxa e espaçamento mudam a eficiência e a ductilidade; não há vencedor universal. Fôrma: comparação para madeira serrada simples; fôrma industrializada pode mudar.",
+  "nota": "Mesma área, mesmo concreto e mesma armadura total. Curto: compressão centrada, só ordem de comparação, não capacidade de projeto. Esbelto: carga crítica de Euler, peça reta e elástica, carga centrada, mesmos E, K e L; 4,7% a mais no quadrado (com 34 cm exatos seriam 2,9%). Pilar real soma fissuração, fluência, imperfeição, excentricidade e armadura. Por dentro: ilustração qualitativa; depende de tipo, taxa e espaçamento do estribo. Água: coeficientes sugeridos para pilar isolado, vezes a largura de frente; muda com ângulo, velocidade e detritos. O raio-x mostra um arranjo só: um estribo simples em cada seção. Estribos suplementares, grampos, barras longitudinais, taxa e espaçamento mudam a eficiência e a ductilidade; não há vencedor universal.",
   "fontes": [
    "Euler, carga crítica de flambagem, e geometria das seções (resistência dos materiais)",
    "Mander, Priestley e Park (1988), modelo do concreto confinado: a eficiência depende do arranjo dos estribos. https://doi.org/10.1061/(ASCE)0733-9445(1988)114:8(1804)",
@@ -88,7 +83,7 @@
    ]
   },
   {
-   "fala": "Spoiler: cada um ganha em uma coisa.",
+   "fala": "Spoiler: cada um ganha em alguma coisa.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -99,7 +94,7 @@
    ]
   },
   {
-   "fala": "Pra ser justo, os dois vão gastar a mesma quantidade de concreto.",
+   "fala": "Pra ser justo, os dois têm a mesma quantidade de concreto.",
    "visual": {
     "tipo": "duelo",
     "modo": "corte",
@@ -114,7 +109,7 @@
    ]
   },
   {
-   "fala": "O quadrado com trinta centímetros de lado. O redondo com quase trinta e quatro de diâmetro.",
+   "fala": "O quadrado com trinta centímetros de lado. O redondo com quase trinta e quatro.",
    "visual": {
     "tipo": "duelo",
     "modo": "corte",
@@ -202,7 +197,7 @@
    ]
   },
   {
-   "fala": "Só que isso é no papel. No pilar de verdade, trinca, ferro e peso torto mudam a conta.",
+   "fala": "Isso no papel. No de verdade, trinca, ferro e peso torto mudam a conta.",
    "visual": {
     "tipo": "contador",
     "valor": 5,
@@ -215,7 +210,7 @@
    ]
   },
   {
-   "fala": "Terceiro round, o que ninguém vê. Apertado de cima, o concreto quer estufar pros lados.",
+   "fala": "Terceiro round. Apertado de cima, o concreto quer estufar pros lados.",
    "visual": {
     "tipo": "duelo",
     "modo": "aperto",
@@ -236,7 +231,7 @@
    ]
   },
   {
-   "fala": "Neste desenho, com um aro simples em cada um, o redondo aperta igual em toda a volta.",
+   "fala": "Neste desenho, com um aro simples, o redondo aperta igual em toda a volta.",
    "visual": {
     "tipo": "duelo",
     "modo": "aperto"
@@ -256,7 +251,7 @@
    ]
   },
   {
-   "fala": "Neste exemplo, ponto pro redondo. Com mais aros e ganchos no quadrado, a diferença pode diminuir.",
+   "fala": "Neste exemplo, ponto pro redondo. Com mais aros no quadrado, a diferença pode diminuir.",
    "visual": {
     "tipo": "duelo",
     "modo": "campeao",
@@ -268,7 +263,7 @@
    ]
   },
   {
-   "fala": "Quarto round: coloca os dois no meio de um rio.",
+   "fala": "Quarto round: os dois no meio de um rio.",
    "visual": {
     "tipo": "duelo",
     "modo": "agua",
@@ -288,8 +283,8 @@
     "tipo": "duelo",
     "modo": "agua",
     "forcas": [
-     1.0,
-     0.68
+     0.75,
+     0.51
     ]
    },
    "som": [
@@ -307,30 +302,6 @@
    },
    "som": [
     "ding"
-   ]
-  },
-  {
-   "fala": "Mas na hora de construir, o quadrado costuma ganhar em outra coisa: a fôrma.",
-   "visual": {
-    "tipo": "duelo",
-    "modo": "forma",
-    "peca": "quadrado",
-    "tela": "ROUND 5: FAZER"
-   },
-   "som": [
-    "pop"
-   ]
-  },
-  {
-   "fala": "Numa fôrma simples de madeira, são quatro tábuas retas. A do redondo tem que ser curva.",
-   "visual": {
-    "tipo": "duelo",
-    "modo": "forma",
-    "peca": "redondo"
-   },
-   "som": [
-    "tique",
-    "tique"
    ]
   },
   {
@@ -354,10 +325,6 @@
      [
       "CORRENTEZA",
       "redondo"
-     ],
-     [
-      "FÔRMA",
-      "quadrado"
      ]
     ],
     "tela": "PLACAR DESTE EXEMPLO"
@@ -437,15 +404,6 @@
    ],
    "fontes": [
     3
-   ]
-  },
-  {
-   "id": "A6",
-   "cenas": [
-    19
-   ],
-   "diz": [
-    "paineis"
    ]
   }
  ],

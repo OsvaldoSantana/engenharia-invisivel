@@ -50,7 +50,7 @@ def represa(ctx, t, dur, v):
         for i in range(1, 6):      # o mesmo empurrão, desenhado do lado de fora para caber
             y = 480 + 640 * (i - .4) / 5; seta(ctx, 830, y, 830 + 220 * (i - .4) / 5 * k + 12, y, 'vermelho', lw=14)
         texto(ctx, 'LAGO CURTINHO', 300, 640, 58, 'ciano', contorno=12, largura_max=500); seta(ctx, 420, 700, 640, 780, 'ciano', lw=12)
-        texto(ctx, '10 m', 940, 420, 60, 'amarelo', contorno=12)
+        texto(ctx, 'EMPURRÃO', 945, 420, 40, 'vermelho', contorno=12); texto(ctx, 'DA ÁGUA', 945, 465, 40, 'vermelho', contorno=12)
         boneco(ctx, 230, 1120, 330, 'surpreso', 'aponta', t)
     elif m == 'forma':
         ctx.rectangle(0, 1120, W, H); preencher(ctx, '#7A5230', lw=8); _agua(ctx, -20, 480, 480, 1120, t)

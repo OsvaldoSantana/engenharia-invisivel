@@ -5,6 +5,7 @@ from . import W, H
 from .desenho import boneco, clamp, cor, ease_in_out, ease_out_back, fundo, pop, preencher, raiox_fundo, ret_arredondado, seta, texto
 
 CX = W / 2
+Y_RODAPE = 1200
 AGUA, LEITO, CAVA, BASE = 640, 1010, 1110, 1290     # níveis em px
 E0, E1 = 260, 820                                   # paredes de aço
 
@@ -44,6 +45,10 @@ def rio(ctx, t, dur, v):
             ctx.rectangle(x - 22, CAVA - 90, 44, 270); preencher(ctx, cor('ciano', .3) if rx else '#8D93A8', lw=7, stroke=linha)
         alt = 70 * (k if n == 3 else 1)
         ctx.rectangle(E0 + 10, CAVA - alt, E1 - E0 - 20, alt); preencher(ctx, cor('verde', .4) if rx else '#A5A9B8', lw=7, stroke=linha)
+    if v.get('_estacas'):
+        for i, x in enumerate((400, CX, 680)):
+            y = CAVA - 90 - 520 * (1 - ease_in_out(clamp((t - .15 * i) / max(.6, dur * .6)))); ctx.rectangle(x - 22, y, 44, 270); preencher(ctx, '#8D93A8', lw=7, stroke=linha)
+        texto(ctx, 'ESTACAS', CX, 420, 84, 'amarelo', contorno=16)
     if n == 3:
         ctx.rectangle(CX - 24, 420, 48, CAVA - 440 - 20); preencher(ctx, 'amarelo', lw=8)
         ctx.move_to(CX - 90, 380); ctx.line_to(CX + 90, 380); ctx.line_to(CX + 24, 450); ctx.line_to(CX - 24, 450); ctx.close_path(); preencher(ctx, 'amarelo', lw=8)
@@ -71,12 +76,12 @@ def rio(ctx, t, dur, v):
             x = (i * 300 + t * 170) % (W + 200) - 100; seta(ctx, x, 780 + 60 * (i % 2), x + 110, 780 + 60 * (i % 2), 'branco', lw=9)
         texto(ctx, '?', CX, 480, 200 * pop(t, .4), 'amarelo', contorno=26)
     if paredes:
-        sobe = {1: -620 * (1 - ease_out_back(clamp(t / .9), .6)), 8: -760 * clamp(k * 1.7 - .7)}.get(n, 0)
+        sobe = {1: -620 * (1 - ease_out_back(clamp(t / .9), .6)), 8: -760 * clamp((k - .55) / .45)}.get(n, 0)
         for x in (E0, E1):
             ctx.rectangle(x - 20, 540 + sobe, 40, BASE - 540); preencher(ctx, cor('raiox_linha', .3) if rx else '#59607A', lw=9, stroke=linha)
-        if 4 <= n <= 7:
+        if 4 <= n <= 8:      # as escoras só saem com a água igual dos dois lados
             for y in (690, 850):
-                if n < 7 or y < 0:
+                if n < 8 or k < .5:
                     ctx.rectangle(E0 + 20, y, E1 - E0 - 40, 24); preencher(ctx, cor('raiox_linha', .3) if rx else 'amarelo', lw=7, stroke=linha)
     if n == 4:
         ctx.move_to(700, dentro + 30); ctx.line_to(700, 500); ctx.line_to(960, 500); ctx.line_to(960, 610); preencher(ctx, None, lw=44); ctx.move_to(700, dentro + 30)
@@ -90,4 +95,6 @@ def rio(ctx, t, dur, v):
             texto(ctx, v.get('valor', '5 TONELADAS'), CX, 420, 120 * q, 'amarelo', contorno=20); texto(ctx, v.get('rotulo', 'POR METRO QUADRADO, NO FUNDO'), CX, 510, 54, 'branco', contorno=12)
     if n in (6, 7):
         boneco(ctx, 330, CAVA - 70, 190, 'feliz', 'aponta', t, cor_corpo='laranja', epi=True)
-    _tela(ctx, v, t, y=270, tam=96)
+    if v.get('rodape'):      # acima da legenda, com folga para acento
+        texto(ctx, v['rodape'], CX, Y_RODAPE, 44, 'branco', contorno=10)
+    _tela(ctx, {**v, 'rodape': None}, t, y=270, tam=96)

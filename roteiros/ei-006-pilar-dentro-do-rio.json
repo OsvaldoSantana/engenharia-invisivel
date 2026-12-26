@@ -113,7 +113,8 @@
    "fala": "Eles cavam o fundo e cravam estacas até chegar em terreno firme.",
    "visual": {
     "tipo": "rio",
-    "modo": "cavar"
+    "modo": "cavar",
+    "_estacas": true
    },
    "som": [
     "boom"
@@ -224,7 +225,7 @@
    ]
   },
   {
-   "fala": "Depois é pilar normal: fôrma, concreto, e vai subindo. Tudo com projeto e equipe especializada.",
+   "fala": "Depois é pilar normal: fôrma, concreto, e vai subindo. Tudo com projeto e equipe.",
    "visual": {
     "tipo": "rio",
     "modo": "subir",
@@ -237,7 +238,7 @@
    ]
   },
   {
-   "fala": "Passou da água? Com tudo conferido pela equipe, deixam o rio entrar e tiram as placas.",
+   "fala": "Passou da água? Com tudo conferido pela equipe, deixam o rio entrar e tiram escoras e placas.",
    "visual": {
     "tipo": "rio",
     "modo": "soltar",
@@ -259,11 +260,11 @@
    ]
   },
   {
-   "fala": "Agora me conta: qual dessas peças não deixa o rio entrar?",
+   "fala": "Agora me conta: você teria coragem de trabalhar lá dentro?",
    "visual": {
     "tipo": "rio",
-    "modo": "rio",
-    "tela": "QUAL PEÇA?"
+    "modo": "armar",
+    "tela": "VOCÊ ENTRARIA?"
    },
    "som": [
     "pop"

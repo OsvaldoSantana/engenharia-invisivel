@@ -85,7 +85,7 @@ def tampa(ctx, t, dur, v):
             texto(ctx, 'BURACO: SEMPRE 56 cm', CX, 420, 66, 'ciano', contorno=14)
     elif m == 'rolar':
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#3A3D4F', lw=8); x = 420 + 460 * clamp(t / max(dur, 1)); r = 220
-        _tampa(ctx, x, 1130 - r, r, giro=(x - 420) / r); boneco(ctx, x - 330, 1130, 420, 'feliz', 'aponta', t)
+        _tampa(ctx, x, 1130 - r, r, giro=(x - 420) / r); boneco(ctx, x - 330, 1130, 420, 'feliz', 'aponta', t, cor_corpo='laranja', epi=True)
     elif m == 'encaixe':
         for x, forma, g in ((290, 'redonda', t * 1.6), (790, 'quadrada', .5 + .12 * math.sin(t * 5))):
             _buraco(ctx, x, 780, 185, forma); _tampa(ctx, x, 780 if forma == 'redonda' else 760, 198, forma, giro=g)
@@ -100,7 +100,7 @@ def tampa(ctx, t, dur, v):
         ys = [790 + h * math.sin(a0 + i * 2 * math.pi / 3) for i in range(3)]; topo, base = _extremos(p, L)
         for y in (topo, base):
             ctx.move_to(180, y); ctx.line_to(900, y); preencher(ctx, None, lw=8, stroke=cor('ciano'))
-        _medida(ctx, 960, topo, 960, base, '', 'amarelo', 0, 0); texto(ctx, 'SEMPRE A MESMA ALTURA', CX, 1180, 62, 'amarelo', contorno=12)
+        _medida(ctx, 960, topo, 960, base, '', 'amarelo', 0, 0); texto(ctx, 'SEMPRE A MESMA LARGURA', CX, 1180, 62, 'amarelo', contorno=12)
     if v.get('nota'):
         texto(ctx, v['nota'], CX, 470, 42, 'branco', contorno=9)
     _tela(ctx, v, t, y=290)
