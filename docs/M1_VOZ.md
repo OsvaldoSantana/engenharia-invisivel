@@ -75,3 +75,12 @@ O Osvaldo perguntou se os sites do governo não tinham o arquivo, e têm. O **Ar
 - **Decisão:** a voz não entra na produção e o treino com essa base para. As falas são públicas, mas não há consentimento dos falantes para gerar voz sintética. O `kaggle-kernel.yml` recusa `kaggle/treino-voz`.
 - **Produção:** segue a Piper faber, com hash conferido.
 - **Voz nova:** só com base consentida, licenciada ou sintética original, e aprovada por `src/ei/homologacao_voz.py`: 50 frases inéditas ou mais, 20 termos técnicos, erro de transcrição comparado com a faber, pior semelhança abaixo de 0,90, teste cego e hash.
+
+### Voz própria (26/12/2026)
+
+O titular determinou retomar o treino de uma voz do canal. A base com deputados continua suspensa; esta usa outra base e outro método.
+
+- **Base:** Common Voice 22, CC0-1.0, gravado por voluntários que doaram a voz ao domínio público. É licença ampla, inclusive comercial, mas não um termo específico para voz sintética; por isso a voz final não pode parecer com nenhum doador. Medido: homens com sotaque nordestino declarado somam menos de 1 h, a maior parte ainda não validada pela comunidade (o caderno confere pela transcrição).
+- **Método** (`kaggle/voz-propria`): Piper com vários falantes a partir da faber. Os nordestinos formam um grupo só; os outros brasileiros entram separados, até 20 min cada. A voz do canal é a média dos vetores, com 60% no grupo nordestino.
+- **Avaliação:** 60 falas do canal fora do treino, erro de transcrição contra a faber e pior semelhança com qualquer doador. Depois, teste cego e `src/ei/homologacao_voz.py`. A produção segue com a faber.
+- **Privacidade:** áudio e checkpoint ficam no Kaggle privado; aqui só sai o relatório agregado.
