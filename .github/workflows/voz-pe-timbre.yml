@@ -1,6 +1,6 @@
 name: Voz PE com timbre único
 # Ramo de trabalho, para NÃO mesclar enquanto a voz não for ouvida e aprovada. Pedido do titular em 26/12/2026 ("Retomar o treino"),
-# para o Engenharia Invisível. A etapa vem de kaggle/voz-pe-timbre/etapa.txt: cota | enviar | esperar | trazer.
+# para o Engenharia Invisível. A etapa vem de kaggle/voz-pe-timbre/etapa.txt: estado | enviar | esperar | trazer.
 # O registro é público: só saem saldo, estado e números. O áudio volta num arquivo cifrado, que só a tarefa abre.
 on:
   push:
@@ -8,8 +8,6 @@ on:
     paths: ['kaggle/voz-pe-timbre/etapa.txt']
 permissions:
   contents: read
-concurrency:
-  group: voz-pe-timbre
 env:
   ID: osvaldosantana/ei-voz-pe-timbre
 jobs:
@@ -36,6 +34,11 @@ jobs:
         run: |
           set -e
           kaggle quota --csv 2>&1 | grep -E '^(resource|GPU)' | tee q.csv
+          if [ "$ETAPA" = estado ]; then      # só estado, horas e as linhas de andamento que o caderno imprime
+            kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' || echo "sem leitura"
+            timeout 120 kaggle kernels logs "$ID" > l.txt 2>&1 || true
+            grep -oE "dados: \{[^}]*\}|treino [ab] na placa [01]|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
+          fi
           if [ "$ETAPA" = enviar ]; then
             python -c "import csv;r=[x for x in csv.DictReader(open('q.csv')) if x['resource']=='GPU'][0];assert float(r['remaining'].rstrip('h'))>=11.5,'saldo não cobre a sessão'"
             S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING' | head -1 || true)
