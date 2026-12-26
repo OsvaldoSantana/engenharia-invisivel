@@ -97,3 +97,18 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 **O que o código confere** (`src/ei/homologacao_voz.py`): registro por pessoa com hash do material e da evidência; o material usado é o registrado (`conferir_entrada`, antes e depois de baixar); 60 frases diferentes; 20 termos dentro delas; semelhança medida para cada pessoa do registro; falantes de teste separados; hash do modelo real.
 
 **O que o código não prova:** que a pessoa existe, é adulta e autorizou. Passar no portão não homologa. Antes de qualquer treino novo faltam: autorização de cada adulto conferida por pessoa e guardada fora do repositório, caderno redesenhado (avaliação por pessoa, modelo final sem vetores individuais, retomada provada) e revisão independente dos dois.
+
+### Falha do treino 51898364924 e caminho da voz (26/12/2026)
+
+**Causa reproduzida sem baixar áudio, modelo ou log:** o caderno passava `--model.num_speakers` e `--data.num_speakers`. O programa de treino do Piper liga os dois e recusa o segundo ("Linked data.num_speakers must be given via model.num_speakers"). O treino terminaria antes da primeira época, sem checkpoint, e o caderno sairia com erro. Isso basta para explicar a falha, mas o log do Kaggle não foi lido: outra falha antes dessa etapa não está descartada. O caderno não será corrigido nem repetido, porque a base segue sem autorização pessoal.
+
+**Padrão: continuar com a Faber.** O que dá para melhorar sem treino:
+- O som "g" sai fraco: dois programas ouvem "vida" em "viga"; com a regulagem de hoje também "pingando", "liga" e "gangorra" às vezes falham.
+- Com a regulagem do model card (`noise_scale` 0,5 e `noise_w` 0,333), "pingando" e "gangorra" saíram certos em 3 frases de teste; "viga" não. Próximo passo: comparar nos roteiros inteiros e ouvir, antes de trocar.
+
+**Voz nova, só por um destes caminhos:**
+1. Adulto que autoriza por escrito voz sintética, uso comercial, prazo e revogação. O titular gravar a própria voz é o caso mais simples e sem custo.
+2. Locutor contratado com a mesma autorização. Tem custo e depende de orçamento.
+3. Voz sintética original com licença que permita treino e uso comercial.
+
+Antes de qualquer treino: autorização conferida por pessoa e guardada fora do repositório; ensaio do comando com áudio sintético, em CPU, por uma época; avaliação por falante; retomada provada; revisão independente.

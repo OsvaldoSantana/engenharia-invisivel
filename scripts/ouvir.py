@@ -47,7 +47,12 @@ def main():
         mp4 = next(pasta.glob('*.mp4')); rel = json.loads((pasta / 'relatorio.json').read_text(encoding='utf-8'))
         pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(mp4), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
         trechos, _ = m.transcribe(np.frombuffer(pcm, np.float32), language='pt', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
-        ouvido = [(w.word, float(w.start)) for t in trechos for w in t.words]
+        ouvido = []
+        for w in (w for t in trechos for w in t.words):
+            if ouvido and re.match(r'\.\d', w.word):      # '7' + '.800' é um número só
+                ouvido[-1] = (ouvido[-1][0] + w.word, ouvido[-1][1])
+            else:
+                ouvido.append((w.word, float(w.start)))
         r = {'id': rel['id'], 'mp4_sha256': hashlib.sha256(mp4.read_bytes()).hexdigest(), 'modelo': MODELO, 'situacao': 'não é homologação',
              **comparar([(p['palavra'], p['inicio']) for p in rel['palavras']], ouvido)}
         (pasta / 'escuta.json').write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8')
