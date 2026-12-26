@@ -1,12 +1,15 @@
 name: Publicar Short
-# M4: uma vez por dia, renderiza o próximo da fila (config/canal.json), passa pelo QA e agenda no YouTube.
+# M4: uma vez por dia, agenda no YouTube o próximo MP4 homologado pelo QA independente. Nada é renderizado aqui:
+# o arquivo vem do estoque e é conferido por hash. A segunda hora é só nova chance; com o dia ocupado, não faz nada.
 # Sem os segredos YT_*, falha com o estado BLOQUEADO: verde aqui quer dizer que o canal foi conferido.
 on:
   schedule:
     - cron: '17 13 * * *'
+    - cron: '47 16 * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: dados-do-canal
   cancel-in-progress: false
@@ -24,7 +27,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -q requests -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
+      - run: pip install -q requests -r requirements.txt -r requirements-producao.txt
       - name: Escolher o próximo
         id: plano
         env:
@@ -32,32 +35,21 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m ei.producao.publicacao planejar
-      - name: Pacotes do sistema
-        if: steps.plano.outputs.id != ''
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
-      - name: Cache da voz
-        if: steps.plano.outputs.id != ''
-        uses: actions/cache@v4
-        with:
-          path: models/piper
-          key: piper-faber-${{ hashFiles('src/ei/audiovisual.py') }}
-      - name: Render e QA
+      - name: Trazer o MP4 homologado
         if: steps.plano.outputs.id != ''
         env:
-          ID: ${{ steps.plano.outputs.id }}
-        run: |
-          set -e
-          python scripts/baixar_voz.py
-          python scripts/fotos_commons.py roteiro "roteiros/$ID.json" --saida "fotos/$ID"
-          python -W ignore -m ei.producao.montagem "roteiros/$ID.json" --saida saida --fotos "fotos/$ID"
+          GH_TOKEN: ${{ github.token }}
+          EXECUCAO: ${{ steps.plano.outputs.execucao }}
+          ARTEFATO: ${{ steps.plano.outputs.artefato }}
+        run: gh run download "$EXECUCAO" -n "$ARTEFATO" -D saida
       - name: Reservar (entra na main antes do envio)
         if: steps.plano.outputs.id != ''
         env:
           ID: ${{ steps.plano.outputs.id }}
         run: |
           set -e
-          python -m ei.producao.publicacao reservar "$ID"
-          bash scripts/gravar_dados.sh "Reserva o envio de $ID"
+          python -m ei.producao.publicacao reservar "$ID" --saida saida
+          bash scripts/gravar_dados.sh --exato "Reserva o envio de $ID"
       - name: Enviar
         if: steps.plano.outputs.id != ''
         env:
