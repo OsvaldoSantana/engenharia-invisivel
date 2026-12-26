@@ -3,6 +3,7 @@
 Uso: python -m ei.producao.montagem roteiros/ei-001-pum-mundial.json --saida saida/ei-001 [--rascunho]
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -63,6 +64,17 @@ def palavras_no_tempo(cenas):
     return [{'cena': c['i'], 'palavra': p, 'inicio': round(c['inicio'] + a, 3), 'fim': round(c['inicio'] + b, 3)} for c in cenas for p, a, b in c['palavras']]
 
 
+def conferir_tempos(palavras, roteiro, total):
+    """A legenda tem todas as palavras da narração, na ordem, sem tempo vazio, invertido ou fora do vídeo."""
+    erros = [] if [p['palavra'] for p in palavras] == [w for c in roteiro['cenas'] for w in c['fala'].split()] else ['palavras diferentes da narração']
+    ant = 0
+    for p in palavras:
+        if not ant - .01 <= p['inicio'] < p['fim'] <= total + .05:
+            erros.append(f"{p['palavra']} aos {p['inicio']} s: tempo vazio, invertido ou fora do vídeo")
+        ant = p['inicio']
+    return erros
+
+
 def vtt(cenas):
     def hms(s):
         ms = round(s * 1000); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}'
@@ -72,7 +84,6 @@ def vtt(cenas):
 
 def procedencia(creditos=()):
     """De onde vem cada coisa que aparece ou soa no vídeo, com hash. Não substitui a revisão de direitos."""
-    import hashlib
     from ..audiovisual import PIPER_CONFIG_SHA256, PIPER_MODEL_SHA256, ROOT
     f = subprocess.run(['fc-match', '-f', '%{file}', 'Inter:bold'], capture_output=True, text=True).stdout if shutil.which('fc-match') else ''
     fonte = Path(f) if f and 'inter' in Path(f).name.lower() else None
@@ -168,6 +179,8 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     relatorio['palavras'] = palavras_no_tempo(cenas)
     relatorio['procedencia'] = procedencia(creditos)
     legendas = saida / f"{roteiro['id']}.vtt"; legendas.write_text(vtt(cenas), encoding='utf-8')
+    relatorio['vtt_sha256'] = hashlib.sha256(legendas.read_bytes()).hexdigest(); problemas = conferir_tempos(relatorio['palavras'], roteiro, total)
+    relatorio['qa']['legenda_completa_e_em_ordem'] = not problemas; relatorio['problemas_de_legenda'] = problemas; relatorio['aprovado'] = all(relatorio['qa'].values())
     if creditos:
         (saida / 'creditos.txt').write_text('\n'.join(creditos) + '\n', encoding='utf-8')
     relatorio['segundos_de_render'] = round(time.time() - t0, 1)

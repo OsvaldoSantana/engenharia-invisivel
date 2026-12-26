@@ -15,15 +15,19 @@ import sys
 import unicodedata
 from pathlib import Path
 
-MODELO = 'deepdml/faster-whisper-large-v3-turbo-ct2'
+MODELO, REVISAO = 'deepdml/faster-whisper-large-v3-turbo-ct2', '4df90f75321148c3a29a9e2351b7ddf8f5b115a8'
+MEDIDAS = {'kg': 'quilos', 't': 'toneladas', 'm': 'metros', 'cm': 'centímetros', 'mm': 'milímetros', 'km': 'quilômetros', 'l': 'litros', 'ml': 'mililitros', 'm²': 'metros quadrados', 'm³': 'metros cúbicos'}
 NUMERO = re.compile(r'zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezess\w+|dezoito|dezenove|\w+nta|vinte|cem|cento|\w+cent[oa]s|mil|\w+lhao|\w+lhoes|'
                     r'metros?|centimetros?|milimetros?|mililitros?|litros?|quilos?|toneladas?|graus?|vezes|quadrados?|cubicos?|triplo|dobro|metade')
 
 
 def normal(s):
     from num2words import num2words
-    s = s.lower().replace('%', ' por cento ').replace('m²', ' metros quadrados ').replace('m³', ' metros cúbicos ').replace('-', ' ')
-    s = re.sub(r'(\d)\.(\d{3})', r'\1\2', s); s = re.sub(r'\d+', lambda m: f' {num2words(int(m.group()), lang="pt_BR")} ', s)
+    def fala(m):      # '1.000.000' é um milhão; '1,5 kg' é um vírgula cinco quilos
+        x = m.group(1).replace('.', '').replace(',', '.'); n = num2words(float(x) if '.' in x else int(x), lang='pt_BR')
+        return f" {n} {MEDIDAS[m.group(2)] if m.group(2) else ''} "
+    s = s.lower().replace('-', ' '); s = re.sub(r'(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:\s*(kg|km|cm|mm|ml|m²|m³|t|m|l)(?![a-zà-ú²³]))?', fala, s)
+    s = s.replace('%', ' por cento ').replace('m²', ' metros quadrados ').replace('m³', ' metros cúbicos ')
     s = ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
     return re.sub(r'[^a-z0-9 ]', ' ', s).split()
 
@@ -42,13 +46,13 @@ def comparar(esperado, ouvido):
 def main():
     import numpy as np
     from faster_whisper import WhisperModel
-    m = WhisperModel(MODELO, device='cpu', compute_type='int8')
+    m = WhisperModel(MODELO, revision=REVISAO, device='cpu', compute_type='int8')
     for pasta in map(Path, sys.argv[1:]):
         mp4 = next(pasta.glob('*.mp4')); rel = json.loads((pasta / 'relatorio.json').read_text(encoding='utf-8'))
         pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(mp4), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
         trechos, _ = m.transcribe(np.frombuffer(pcm, np.float32), language='pt', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
         ouvido = [(w.word, float(w.start)) for t in trechos for w in t.words]
-        r = {'id': rel['id'], 'mp4_sha256': hashlib.sha256(mp4.read_bytes()).hexdigest(), 'modelo': MODELO, 'situacao': 'não é homologação',
+        r = {'id': rel['id'], 'mp4_sha256': hashlib.sha256(mp4.read_bytes()).hexdigest(), 'modelo': f'{MODELO}@{REVISAO}', 'situacao': 'não é homologação',
              **comparar([(p['palavra'], p['inicio']) for p in rel['palavras']], ouvido)}
         (pasta / 'escuta.json').write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8')
         print(f"{r['id']}: {r['iguais']}/{r['palavras']} iguais, desvio mediano {r['desvio_mediano_s']} s, {r['fora_de_meio_segundo']} fora de 0,5 s")
