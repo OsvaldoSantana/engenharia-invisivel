@@ -5,6 +5,7 @@ from . import W, H
 from .desenho import boneco, clamp, cor, ease_in_out, ease_out_back, fundo, pop, preencher, raiox_fundo, ret_arredondado, seta, texto
 
 CX = W / 2
+Y_RODAPE = 1222
 AGUA, LEITO, CAVA, BASE = 640, 1010, 1110, 1290     # níveis em px
 E0, E1 = 260, 820                                   # paredes de aço
 
@@ -90,4 +91,6 @@ def rio(ctx, t, dur, v):
             texto(ctx, v.get('valor', '5 TONELADAS'), CX, 420, 120 * q, 'amarelo', contorno=20); texto(ctx, v.get('rotulo', 'POR METRO QUADRADO, NO FUNDO'), CX, 510, 54, 'branco', contorno=12)
     if n in (6, 7):
         boneco(ctx, 330, CAVA - 70, 190, 'feliz', 'aponta', t, cor_corpo='laranja', epi=True)
-    _tela(ctx, v, t, y=270, tam=96)
+    if v.get('rodape'):      # acima da legenda, com folga para acento
+        texto(ctx, v['rodape'], CX, Y_RODAPE, 44, 'branco', contorno=10)
+    _tela(ctx, {**v, 'rodape': None}, t, y=270, tam=96)
