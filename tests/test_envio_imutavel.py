@@ -40,7 +40,7 @@ class TestCorrida(unittest.TestCase):
         shutil.copy(RAIZ / 'roteiros' / f'{ID}.json', o / 'roteiros')
         self.saida = d / 'saida'; (self.saida / ID).mkdir(parents=True); self.mp4 = self.saida / ID / f'{ID}.mp4'; self.mp4.write_bytes(b'video homologado')
         P.gravar(self.saida / ID / 'relatorio.json', {'id': ID, 'aprovado': True, 'rascunho': False, 'duracao_s': 79, 'segundos_de_render': 1, 'linha_do_tempo': []})
-        cfg = json.loads(P.CONFIG.read_text(encoding='utf-8')); cfg['fila'] = [ID]; cfg['publicacao']['ligada'] = True
+        cfg = json.loads(P.CONFIG.read_text(encoding='utf-8')); cfg['fila'] = [ID]; cfg['publicacao']['ligada'] = True; cfg['publicacao'].pop('bloqueio', None)
         h = {'sha256': P.sha(self.mp4), 'relatorio_sha256': P.sha(self.saida / ID / 'relatorio.json'), 'roteiro_sha256': P.sha(o / 'roteiros' / f'{ID}.json')}
         agora = datetime.now(timezone.utc); parecer = o / f'dados/pareceres/{ID}.md'; parecer.write_text(f"MP4 {h['sha256']}: aprovado")
         self.hom = {**h, 'revisor': 'dot', 'em': P.iso(agora), 'parecer': f'dados/pareceres/{ID}.md', 'parecer_sha256': P.sha(parecer), 'itens': ITENS}
@@ -164,6 +164,59 @@ class TestCorrida(unittest.TestCase):
                 real(*a); self.na_main(arq, muda)
             with mock.patch.object(P, 'reivindicar', reivindica):
                 self.recusa()
+
+    def registro_muda(self, muda):
+        R.transacao('conciliação concorrente', lambda m: (lambda reg: (muda(reg['videos'][ID]), {REG: R.texto(reg)})[1])(m.json(REG)))
+
+    def test_registro_conciliado_entre_a_reivindicacao_e_o_envio_nao_e_atropelado(self):
+        """Contraprova do QA R03: outra rotina acha o vídeo no canal depois da reivindicação."""
+        real = P.reivindicar
+        for nome, muda in {'recibo': lambda e: e.update(estado='enviado', video_id='EXISTENTE'), 'só o ID': lambda e: e.update(video_id='EXISTENTE'),
+                           'outra tentativa': lambda e: e.update(tentativa='outra'), 'horário': lambda e: e.update(publicar_em='2099-01-01T22:00:00Z')}.items():
+            with self.subTest(nome):
+                self.setUp(); self.reservar()
+
+                def reivindica(*a):
+                    real(*a); self.registro_muda(muda)
+                with mock.patch.object(P, 'reivindicar', reivindica), self.assertRaises(P.Recusado):
+                    self.rodar('enviar', ID)
+                self.envio.assert_not_called(); antes = self.reg()[ID]; muda(copia := dict(antes)); self.assertEqual(copia, antes)      # ficou como a outra rotina deixou
+
+    def test_recibo_nao_sobrescreve_id_que_ja_existe(self):
+        self.reservar()
+
+        def envia(*a, **k):
+            self.registro_muda(lambda e: e.update(estado='enviado', video_id='EXISTENTE')); return 'NOVO'
+        self.envio.side_effect = envia
+        with self.assertRaises(P.ReciboDivergente):
+            self.rodar('enviar', ID)
+        reg = json.loads(git(self.d / 'o.git', 'show', f'main:{REG}').stdout); self.assertEqual(reg['videos'][ID]['video_id'], 'EXISTENTE')
+        self.assertEqual([(d['id'], d['video_id']) for d in reg['divergencias']], [(ID, 'NOVO')])      # o segundo ID não se perde
+        self.na_main(REG, lambda x: x['videos'].clear())
+        with self.assertRaises(P.Recusado) as e:      # com divergência aberta, nada mais sai
+            self.rodar('reservar', ID)
+        self.assertIn('divergência', str(e.exception))
+
+    def test_conciliacao_com_o_mesmo_id_fecha_o_recibo(self):
+        self.reservar()
+
+        def envia(*a, **k):
+            self.registro_muda(lambda e: e.update(estado='enviado', video_id='vid')); return 'vid'
+        self.envio.side_effect = envia; self.rodar('enviar', ID)
+        self.assertEqual(self.reg()[ID]['video_id'], 'vid'); self.assertIn('vid', git(self.d / 'o.git', 'show', f'main:dados/fichas/{ID}.json').stdout)
+
+    def test_recusa_do_youtube_nao_apaga_recibo_de_outra_rotina(self):
+        self.reservar()
+
+        def envia(*a, **k):
+            self.registro_muda(lambda e: e.update(estado='enviado', video_id='EXISTENTE')); raise Y.EnvioRecusado('400')
+        self.envio.side_effect = envia
+        with self.assertRaises(Y.EnvioRecusado):
+            self.rodar('enviar', ID)
+        self.assertEqual(self.reg()[ID]['video_id'], 'EXISTENTE')
+
+    def test_bloqueio_explicito_vale_mais_que_ligada(self):
+        self.na_main('config/canal.json', lambda x: x['publicacao'].update(bloqueio='QA pendente')); self.assertIn('desligada', self.recusa('reservar'))
 
     def test_recusa_certa_do_youtube_solta_a_vaga(self):
         self.reservar(); self.envio.side_effect = Y.EnvioRecusado('400')

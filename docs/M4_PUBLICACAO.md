@@ -18,7 +18,13 @@ Toda gravação é uma transação na main (`registro.py`): lê num commit fixo,
 | depois da reivindicação | tentativa sem recibo | `INCERTO`: não reenvia até achar o vídeo no canal |
 | o YouTube recusou no início | nada | nada saiu; a vaga é solta |
 
-**Ponto de não retorno: o primeiro pedido ao YouTube**, logo depois da última conferência. Git e YouTube não têm transação em comum, então revogar na main depois disso não cancela. O vídeo sobe privado e agendado: até a hora marcada, o cancelamento é no Studio. Para parar tudo antes: `"ligada": false` em `config/canal.json`.
+**Ponto de não retorno: a última fotografia da main**, tirada logo antes do primeiro pedido ao YouTube. Git e YouTube não têm transação em comum, então o que mudar depois dela não cancela, mesmo que o envio ainda não tenha começado. 
+
+Se outra rotina gravar um vídeo na mesma entrada, o envio não sai. Se isso acontecer durante o envio, os dois IDs ficam guardados (`divergencias`), nenhum recibo é apagado e a publicação para até alguém conferir no canal e limpar a lista por PR.
+
+O vídeo sobe privado e agendado: até a hora marcada, o cancelamento é no Studio. Para parar tudo antes: `"ligada": false` em `config/canal.json`.
+
+**Publicação desligada desde 26/12/2026.** `"bloqueio"` com qualquer texto vale mais que `"ligada"`. Para ligar, por PR: QA independente desta versão do envio, um vídeo homologado, a credencial conferida pelo teste de leitura, e então tirar o bloqueio e pôr `"ligada": true`.
 
 ## Homologar (`dados/homologacoes.json`)
 O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em `config/canal.json`, nunca o produtor) escreve o parecer em `dados/pareceres/`, citando o hash do MP4, e os dois entram por PR:

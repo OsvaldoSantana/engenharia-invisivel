@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 class TestEstado(unittest.TestCase):
     def planejar(self, com_oauth, **pub):
         with tempfile.TemporaryDirectory() as d:
-            d = Path(d); cfg = json.loads(P.CONFIG.read_text(encoding='utf-8')); cfg['publicacao'].update(pub)
+            d = Path(d); cfg = json.loads(P.CONFIG.read_text(encoding='utf-8')); cfg['publicacao'].pop('bloqueio', None); cfg['publicacao'].update({'ligada': True, **pub})
             P.gravar(d / 'c.json', cfg); P.gravar(d / 'r.json', {'canal_id': 'C', 'videos': {}}); buf = io.StringIO()
             with mock.patch.multiple(P, CONFIG=d / 'c.json', REGISTRO=d / 'r.json'), mock.patch.object(
                     P.registro, 'transacao', lambda msg, muda: muda(mock.Mock(json=lambda p: P.ler(d / 'r.json')))), mock.patch.multiple(
@@ -39,6 +39,10 @@ class TestEstado(unittest.TestCase):
     def test_sem_oauth_e_bloqueado_e_fica_vermelho(self):
         codigo, log = self.planejar(False)
         self.assertNotIn(codigo, (0, None)); self.assertIn('estado=BLOQUEADO', log)
+
+    def test_publicacao_nasce_bloqueada_no_repositorio(self):
+        pub = P.ler(P.CONFIG)['publicacao']; self.assertFalse(P.ligada(pub)); self.assertFalse(P.ligada({**pub, 'ligada': True}))
+        self.assertIn('estado=DESLIGADO', self.planejar(True, ligada=False)[1])
 
     def test_sem_homologacao_nao_e_escolhido(self):
         with mock.patch.object(P, 'HOMOLOGACOES', Path('/nao/existe')):

@@ -12,8 +12,8 @@ Registro: dados/publicacoes.json, gravado só por transação na main (registro.
 
 Sem a reivindicação na main, nenhum byte sai. Depois dela, qualquer queda deixa o vídeo INCERTO: ele não é reenviado
 até ser achado no canal pela etiqueta. Reserva sem reivindicação é segura de soltar: nada saiu.
-A main é relida depois da reivindicação. O ponto de não retorno é o primeiro pedido ao YouTube: daí em diante, revogar
-na main não cancela; o vídeo sobe privado e agendado, e o cancelamento é no YouTube.
+A main é relida depois da reivindicação. O ponto de não retorno é essa última fotografia: o que mudar depois dela não
+cancela o envio; o vídeo sobe privado e agendado, e o cancelamento é no YouTube.
 """
 import argparse
 import hashlib
@@ -163,7 +163,8 @@ def candidatos(cfg, reg, homologacoes, manifesto, ler_parecer=do_disco):
 
 
 def ligada(pub):
-    return pub.get('ligada') is True and isinstance(pub.get('aprovacao'), str) and bool(pub['aprovacao'].strip())
+    """'bloqueio' com qualquer texto vale mais que 'ligada': ligar exige tirar o bloqueio também."""
+    return pub.get('ligada') is True and not pub.get('bloqueio') and isinstance(pub.get('aprovacao'), str) and bool(pub['aprovacao'].strip())
 
 
 def _h(x):
@@ -176,6 +177,7 @@ def liberado(m, i):
     h = m.json('dados/homologacoes.json').get(i); man = m.json('dados/estoque.json').get(i); rot = m.bytes(f'roteiros/{i}.json') or b''
     erros = homologacao.motivos(h, man, pub.get('revisores_independentes') or [], m.bytes)
     regras = {'publicação desligada na main': ligada(pub), 'fora da fila na main': i in (cfg.get('fila') or []),
+              'há divergência aberta entre registro e canal': not reg.get('divergencias'),
               'registro sem canal': bool(reg.get('canal_id')), 'roteiro diferente do homologado': bool(h) and sha(rot) == h.get('roteiro_sha256')}
     erros += [k for k, ok in regras.items() if not ok]
     if erros:
@@ -246,10 +248,20 @@ def _soltar(i, dono):
         print(f'::warning::{i}: não consegui soltar a reserva ({type(x).__name__}); ela fica travada na main.')
 
 
-def ultima_conferencia(i, reserva):
-    """Relê a main já com a reivindicação feita. É o último cancelamento possível deste lado."""
-    if any(reserva.get(k) != v for k, v in liberado(registro.Main(), i)[2].items()):
+def intacta(e, reserva, ficha):
+    """A entrada é exatamente a nossa tentativa: em envio, sem vídeo e sem nada mexido por outra rotina."""
+    return {k: v for k, v in (e or {}).items() if k != 'tentado_em'} == {**reserva, 'tentativa': ficha}
+
+
+def ultima_conferencia(i, reserva, ficha):
+    """Última fotografia da main, já com a reivindicação feita. O que mudar depois dela não é visto antes do envio."""
+    _, reg, hashes = liberado(registro.Main(), i)
+    if not intacta(reg['videos'].get(i), reserva, ficha):
+        raise Recusado(f'{i}: outra rotina mexeu no registro depois da reivindicação')
+    if any(reserva.get(k) != v for k, v in hashes.items()):
         raise Recusado(f'{i}: aprovação, horário, homologação ou roteiro mudou depois da reserva')
+    if homologacao.quando(reserva['publicar_em']) < datetime.now(timezone.utc) + MARGEM_ENVIO:
+        raise Recusado(f'{i}: o horário reservado já passou ou está em cima')
 
 
 def enviar(i, saida):
@@ -266,26 +278,30 @@ def enviar(i, saida):
         _soltar(i, lambda e: e == reserva)      # se outro processo já reivindicou, a entrada mudou e não é tocada
         raise
     try:
-        ultima_conferencia(i, reserva)
+        ultima_conferencia(i, reserva, ficha)
     except Exception:
-        _soltar(i, lambda e: e.get('tentativa') == ficha)      # nada saiu: a tentativa é nossa e pode ser desfeita
+        _soltar(i, lambda e: intacta(e, reserva, ficha))      # nada saiu; só desfaz a tentativa se ela seguir intacta
         raise
-    # PONTO DE NÃO RETORNO. Daqui em diante, revogar na main não cancela mais: só no YouTube. Qualquer queda deixa a tentativa na main: INCERTO, sem reenvio
+    # PONTO DE NÃO RETORNO: a fotografia acima. Mudança na main depois dela não cancela mais: só no YouTube. Qualquer queda deixa a tentativa na main: INCERTO, sem reenvio
     try:
         vid = youtube.enviar_video(tk, mp4, corpo, sha256=reserva['sha256'])
     except youtube.EnvioRecusado:
-        _soltar(i, lambda e: e.get('tentativa') == ficha)      # o YouTube recusou antes do primeiro byte
+        _soltar(i, lambda e: intacta(e, reserva, ficha))      # o YouTube recusou antes do primeiro byte
         raise
     dados = {'id': i, 'video_id': vid, 'formula': roteiro['formula'], 'titulo': roteiro['titulo'], 'trilha': roteiro.get('trilha', 'animada'),
              'duracao_s': rel['duracao_s'], 'segundos_de_render': rel['segundos_de_render'], 'linha_do_tempo': rel['linha_do_tempo']}
 
     def recibo(m):
-        reg = m.json(REG); e = reg['videos'].get(i) or {}
-        if e.get('tentativa') != ficha:
-            raise ReciboDivergente(f'{i}: enviado, mas o registro mudou; conferir no canal antes de qualquer novo envio')
-        e.update(estado='enviado', video_id=vid)
+        reg = m.json(REG); e = reg['videos'].get(i); fim['ok'] = True
+        if intacta(e, reserva, ficha):
+            e.update(estado='enviado', video_id=vid)
+        elif (e or {}).get('video_id') != vid:      # outra rotina gravou outro vídeo: guarda os dois e não apaga nenhum
+            fim['ok'] = False; reg.setdefault('divergencias', []).append({'id': i, 'video_id': vid, 'tentativa': ficha})
+            return {REG: registro.texto(reg)}
         return {REG: registro.texto(reg), f'dados/fichas/{i}.json': registro.texto(dados)}
-    registro.transacao(f'Recibo de {i}', recibo)
+    fim = {}; registro.transacao(f'Recibo de {i}', recibo)
+    if not fim['ok']:
+        raise ReciboDivergente(f'{i}: enviado, mas o registro já tinha outro vídeo; os dois foram guardados e a publicação para até a conferência')
     print(f'::notice::{i} enviado e agendado.')
 
 
