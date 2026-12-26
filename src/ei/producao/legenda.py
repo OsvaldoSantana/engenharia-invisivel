@@ -36,7 +36,7 @@ def desenhar(ctx, grupos, t, largura):
     esp = TAM * .42
     larg = [largura_texto(ctx, p, TAM) for p in pals]
     total = sum(larg) + esp * (len(pals) - 1)
-    escala = min(1.0, (largura - 80) / total) if total else 1
+    escala = min(1.0, (largura - 200) / total) if total else 1
     x = largura / 2 - total * escala / 2
     for p, w, (_, t0, t1) in zip(pals, larg, ativo):
         falando = t0 <= t < t1 + 0.04

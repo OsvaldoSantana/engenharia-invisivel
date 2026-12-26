@@ -67,10 +67,10 @@
     "formula": "cd_redondo * diametro / (cd_quadrado * lado)"
    }
   },
-  "nota": "Mesma área, mesmo concreto e mesma armadura total. Curto: compressão centrada, só ordem de comparação, não capacidade de projeto. Esbelto: carga crítica de Euler, peça reta e elástica, carga centrada, mesmos E, K e L; 4,7% a mais no quadrado (com 34 cm exatos seriam 2,9%). Pilar real soma fissuração, fluência, imperfeição, excentricidade e armadura. Por dentro: ilustração qualitativa; depende de tipo, taxa e espaçamento do estribo. Água: coeficientes sugeridos para pilar isolado, vezes a largura de frente; muda com ângulo, velocidade e detritos.",
+  "nota": "Mesma área, mesmo concreto e mesma armadura total. Curto: compressão centrada, só ordem de comparação, não capacidade de projeto. Esbelto: carga crítica de Euler, peça reta e elástica, carga centrada, mesmos E, K e L; 4,7% a mais no quadrado (com 34 cm exatos seriam 2,9%). Pilar real soma fissuração, fluência, imperfeição, excentricidade e armadura. Por dentro: ilustração qualitativa; depende de tipo, taxa e espaçamento do estribo. Água: coeficientes sugeridos para pilar isolado, vezes a largura de frente; muda com ângulo, velocidade e detritos. O raio-x mostra um arranjo só: um estribo simples em cada seção. Estribos suplementares, grampos, barras longitudinais, taxa e espaçamento mudam a eficiência e a ductilidade; não há vencedor universal. Fôrma: comparação para madeira serrada simples; fôrma industrializada pode mudar.",
   "fontes": [
    "Euler, carga crítica de flambagem, e geometria das seções (resistência dos materiais)",
-   "Mander, Priestley e Park (1988), modelo do concreto confinado por espiral, estribo circular ou retangular: o núcleo confinado perde área por efeito de arco",
+   "Mander, Priestley e Park (1988), modelo do concreto confinado: a eficiência depende do arranjo dos estribos. https://doi.org/10.1061/(ASCE)0733-9445(1988)114:8(1804)",
    "SciTePress 79159 (2019): estribo retangular é menos eficiente que espiral ou circular, porque o arco também se forma entre as barras",
    "TxDOT, Hydraulic Design Manual, tabela 9-3: arrasto sugerido de 1,20 para pilar circular e 2,00 para frente quadrada"
   ]
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "fala": "No redondo, o aro aperta igual em toda a volta.",
+   "fala": "Neste desenho, com um aro simples em cada um, o redondo aperta igual em toda a volta.",
    "visual": {
     "tipo": "duelo",
     "modo": "aperto"
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "fala": "No quadrado, ele só segura firme nos cantos. No meio do lado, estufa.",
+   "fala": "No quadrado, ele segura firme nos cantos. No meio do lado, estufa.",
    "visual": {
     "tipo": "duelo",
     "modo": "aperto"
@@ -256,12 +256,12 @@
    ]
   },
   {
-   "fala": "Ponto pro redondo. Com esse aro bem juntinho e bem amarrado, ele costuma deformar mais antes de quebrar.",
+   "fala": "Neste exemplo, ponto pro redondo. Com mais aros e ganchos no quadrado, a diferença pode diminuir.",
    "visual": {
     "tipo": "duelo",
     "modo": "campeao",
     "peca": "redondo",
-    "rotulo": "DEFORMA ANTES DE QUEBRAR"
+    "rotulo": "SÓ NESTE EXEMPLO"
    },
    "som": [
     "ding"
@@ -310,7 +310,7 @@
    ]
   },
   {
-   "fala": "Mas na hora de construir, o quadrado ganha em outra coisa: a fôrma.",
+   "fala": "Mas na hora de construir, o quadrado costuma ganhar em outra coisa: a fôrma.",
    "visual": {
     "tipo": "duelo",
     "modo": "forma",
@@ -322,7 +322,7 @@
    ]
   },
   {
-   "fala": "São quatro tábuas retas e pronto. A do redondo tem que ser curva.",
+   "fala": "Numa fôrma simples de madeira, são quatro tábuas retas. A do redondo tem que ser curva.",
    "visual": {
     "tipo": "duelo",
     "modo": "forma",
@@ -334,7 +334,7 @@
    ]
   },
   {
-   "fala": "Placar final: cada formato ganha em alguma coisa. Quem escolhe é o projeto.",
+   "fala": "Placar deste exemplo: cada formato ganha em alguma coisa. Quem escolhe é o projeto.",
    "visual": {
     "tipo": "duelo",
     "modo": "placar",
@@ -360,7 +360,7 @@
       "quadrado"
      ]
     ],
-    "tela": "PLACAR"
+    "tela": "PLACAR DESTE EXEMPLO"
    },
    "som": [
     "ding",
@@ -451,7 +451,7 @@
  ],
  "frases_sensiveis": {
   "Quem segura essa barriga é o aço em volta, que nem o aro de um barril.": "segurar, no sentido de conter; mecanismo com fonte",
-  "No quadrado, ele só segura firme nos cantos.": "idem",
-  "No modelo ideal, com o mesmo material e a mesma altura, aguenta uns cinco por cento a mais.": "comparação de Euler, com as hipóteses na frase; não é capacidade de projeto"
+  "No modelo ideal, com o mesmo material e a mesma altura, aguenta uns cinco por cento a mais.": "comparação de Euler, com as hipóteses na frase; não é capacidade de projeto",
+  "No quadrado, ele segura firme nos cantos.": "idem"
  }
 }

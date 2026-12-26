@@ -7,6 +7,8 @@ import random
 
 import cairocffi as cairo
 
+from . import W
+
 CONTORNO = (0.08, 0.07, 0.16)
 PALETA = {
     'amarelo': '#FFD23F', 'verde': '#7BE35A', 'verde_escuro': '#3FA34D', 'rosa': '#FF5D8F',
@@ -16,6 +18,7 @@ PALETA = {
     'raiox1': '#041A2E', 'raiox2': '#06324F', 'raiox_linha': '#5FF6FF',
 }
 FONTE = 'Inter'
+MASCARA = 920      # largura máxima do texto central: 5% livre de cada lado, contando o zoom da câmera e o contorno
 
 
 def cor(nome_ou_hex, alfa=None):
@@ -86,6 +89,8 @@ def texto(ctx, s, x, y, tam, c='branco', ancora='centro', contorno=14, peso=cair
     ctx.select_font_face(FONTE, cairo.FONT_SLANT_NORMAL, peso)
     tam = max(1.0, tam); ctx.set_font_size(tam)
     w = ctx.text_extents(s)[4]
+    if ancora == 'centro' and abs(x - W / 2) < 1:      # linha central não passa da máscara de 5% de cada lado, já com o zoom da câmera
+        largura_max = min(largura_max or MASCARA, MASCARA)
     if largura_max and w > largura_max:
         tam = tam * largura_max / w; ctx.set_font_size(tam); w = ctx.text_extents(s)[4]
     xx = x - w / 2 if ancora == 'centro' else (x - w if ancora == 'direita' else x)
@@ -149,7 +154,7 @@ def boca(ctx, x, y, s, expressao, t):
         ctx.arc(x, y - .03 * s, .1 * s, math.pi * .15, math.pi * .85); preencher(ctx, None, lw=s * .03)
 
 
-def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano', vira=1):
+def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano', vira=1, epi=False):
     """Personagem recorrente. (x, y) = pés; s = altura total em px."""
     bob = math.sin(t * 5) * s * .012
     ctx.save(); ctx.translate(x, y + bob); ctx.scale(vira, 1); x0, y0 = 0, 0
@@ -183,6 +188,11 @@ def boneco(ctx, x, y, s, expressao='feliz', acao=None, t=0.0, cor_corpo='ciano',
     ctx.arc(x0, hy, .2 * s, 0, 2 * math.pi); preencher(ctx, 'pele', lw=lw)
     olhos(ctx, x0, hy - .02 * s, s, expressao, t)
     boca(ctx, x0, hy + .09 * s, s, expressao, t)
+    if epi:      # capacete e faixas refletivas do colete
+        for dy in (-.5, -.38):
+            ctx.rectangle(x0 - .165 * s, y0 + dy * s, .33 * s, .035 * s); preencher(ctx, 'amarelo', lw=0)
+        ctx.new_path(); ctx.arc(x0, hy - .09 * s, .2 * s, math.pi, 2 * math.pi); ctx.close_path(); preencher(ctx, 'amarelo', lw=lw)
+        ret_arredondado(ctx, x0 - .24 * s, hy - .11 * s, .48 * s, .045 * s, .02 * s); preencher(ctx, 'amarelo', lw=lw * .8)
     if acao == 'tapa_nariz':
         ctx.arc(x0 + .05 * s, hy + .03 * s, .045 * s, 0, 2 * math.pi); preencher(ctx, 'pele', lw=lw * .8)
     if acao == 'segura_copo':

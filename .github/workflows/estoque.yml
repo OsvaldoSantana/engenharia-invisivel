@@ -51,6 +51,7 @@ jobs:
           path: |
             saida/**/*.mp4
             saida/**/relatorio.json
+            saida/**/*.vtt
           if-no-files-found: ignore
           retention-days: 90
       - name: Registrar

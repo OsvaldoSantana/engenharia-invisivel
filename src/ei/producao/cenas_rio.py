@@ -89,5 +89,5 @@ def rio(ctx, t, dur, v):
         if q > 0 and not v.get('tela'):
             texto(ctx, v.get('valor', '5 TONELADAS'), CX, 420, 120 * q, 'amarelo', contorno=20); texto(ctx, v.get('rotulo', 'POR METRO QUADRADO, NO FUNDO'), CX, 510, 54, 'branco', contorno=12)
     if n in (6, 7):
-        boneco(ctx, 330, CAVA - 70, 190, 'feliz', 'aponta', t, cor_corpo='laranja')
+        boneco(ctx, 330, CAVA - 70, 190, 'feliz', 'aponta', t, cor_corpo='laranja', epi=True)
     _tela(ctx, v, t, y=270, tam=96)
