@@ -43,7 +43,7 @@ DENOMINADOR = {'m2': r'metro quadrado|m²', 'cm2': r'centimetro quadrado|cm²', 
 
 
 # palavras que podem vir depois de um número sem serem unidade
-LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao'.split())
+LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao tambem'.split())
 MEDIDA = {'lado', 'largura', 'diametro', 'altura', 'fundura', 'comprimento', 'vao'}
 
 
@@ -157,7 +157,7 @@ def calcular(expr, nomes):
 _M, _F = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}
 BASE = {'kg': _M, 't': _M, 'g': _M, 'Tg': _M, 'kgf': _F, 'tf': _F, 'N': _F, 'm': {'L': 1}, 'cm': {'L': 1}, 'mm': {'L': 1}, 'L': {'L': 3}, 'mL': {'L': 3}, 's': {'T': 1},
         'dia': {'T': 1}, 'ano': {'T': 1}, 'C': {'K': 1}, 'Pa': {'M': 1, 'L': -1, 'T': -2}, 'kPa': {'M': 1, 'L': -1, 'T': -2}, 'MPa': {'M': 1, 'L': -1, 'T': -2}, 'GPa': {'M': 1, 'L': -1, 'T': -2}}
-CONTAGEM = {'1', 'x', '%', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'data'}
+CONTAGEM = {'1', 'x', '%', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'data'}
 
 
 def _junta(a, b, k=1):
@@ -168,7 +168,7 @@ def _junta(a, b, k=1):
 def dimensao(unidade):
     """'kgf/cm2' -> massa, comprimento e tempo. Escala não entra: litro e metro cúbico têm a mesma dimensão."""
     out = {}
-    for n, p in enumerate(unidade.split('/')):
+    for n, p in [(0, x) for x in unidade.split('/')[0].split('.')] + [(1, x) for x in unidade.split('/')[1:]]:      # 'kgf.cm' é produto
         m = re.fullmatch(r'([^\d]+?)(\d*)', p) if p != '1' else None
         if p in CONTAGEM:
             continue
