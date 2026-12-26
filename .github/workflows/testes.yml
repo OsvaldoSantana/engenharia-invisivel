@@ -22,5 +22,5 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
-      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt num2words
+      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt num2words requests
       - run: python scripts/check.py
