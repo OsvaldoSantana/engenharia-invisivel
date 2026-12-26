@@ -107,9 +107,17 @@ class TestHomologacao(unittest.TestCase):
 
     def test_nenhum_workflow_leva_ou_traz_voz(self):
         """Lista fechada: quem fala com o Kaggle só consulta; ninguém envia caderno, base ou checkpoint, nem publica saída."""
-        kaggle = {p.name for p in WF.glob('*.y*ml') if re.search('kaggle', p.read_text(encoding='utf-8'), re.I)}
+        # exceção só do ramo de auditoria (não mesclar): lê áudio no executor e mostra números; pedido do titular em 26/12
+        auditoria = WF / 'medir-voz-pe.yml'
+        if auditoria.exists():
+            t = auditoria.read_text(encoding='utf-8')
+            for ruim in ('secrets.', 'upload-artifact', 'kaggle kernels', 'kaggle datasets', 'kagglehub', 'git push', 'workflow_dispatch', 'contents: write'):
+                self.assertNotIn(ruim, t)
+        kaggle = {p.name for p in WF.glob('*.y*ml') if p != auditoria and re.search('kaggle', p.read_text(encoding='utf-8'), re.I)}
         self.assertLessEqual(kaggle, {'voz-propria.yml', 'kaggle-conexao.yml'})
         for p in WF.glob('*.y*ml'):
+            if p == auditoria:
+                continue
             s = p.read_text(encoding='utf-8')
             for ruim in ('kernels push', 'datasets create', 'datasets version', 'datasets download', 'models ', 'kagglehub.dataset', 'kagglehub.model',
                          'scripts/voz/', 'last.ckpt', 'amostras', 'run_id', 'run-id', '.wav', '.onnx'):

@@ -1,0 +1,68 @@
+name: Medir a voz PE já treinada (só números)
+# Ramo de auditoria, para NÃO mesclar. Pedido do titular em 26/12/2026 ("Pode"). Abre, só aqui, a leitura de três artefatos
+# antigos do Kaggle/coleta dentro do executor. Sem segredo, sem envio, sem publicar áudio, vetor ou nome. Não treina.
+on:
+  pull_request:
+    paths: ['.github/workflows/medir-voz-pe.yml', 'scripts/pd/medir_voz_pe.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: medir-voz-pe
+  cancel-in-progress: true
+jobs:
+  medir:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ferramentas
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers sherpa-onnx piper-tts==1.9.1 numpy
+      - name: Baixar para o disco temporário do executor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e; T=$RUNNER_TEMP; mkdir -p $T/falas $T/vozes $T/m
+          B=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          pega() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > $T/a.zip; unzip -q -o $T/a.zip -d "$2"; rm $T/a.zip; }
+          pega 16635784603 $T/falas
+          for x in 16723267838:sessao1 17505767889:sessao2; do
+            pega ${x%%:*} $T/z; mkdir -p $T/vozes/${x##*:}; find $T/z -name 'frase*.wav' -exec cp {} $T/vozes/${x##*:}/ \;; rm -rf $T/z; done
+          for m in wespeaker_en_voxceleb_resnet293_LM.onnx nemo_en_titanet_large.onnx; do curl -sSLf --retry 3 -o $T/m/$m $B/speaker-recongition-models/$m; done
+          for v in faber-medium cadu-medium jeff-medium edresson-low; do
+            curl -sSLf --retry 3 $B/tts-models/vits-piper-pt_BR-$v.tar.bz2 | tar xjf - -C $T/m; done
+      - name: Medir
+        run: |
+          set -e; T=$RUNNER_TEMP
+          python -W ignore - "$T" <<'P'
+          import glob, json, os, sys, urllib.request, wave
+          sys.path.insert(0, 'scripts/pd')
+          from medir_voz_pe import FRASES
+          from piper_tts import PiperVoice
+          T = sys.argv[1]
+          for d in glob.glob(f'{T}/m/vits-piper-pt_BR-*'):
+              v = PiperVoice.load(glob.glob(d + '/*.onnx')[0]); n = d.split('pt_BR-')[1].split('-')[0]; os.makedirs(f'{T}/vozes/{n}', exist_ok=True)
+              for k, f in enumerate(FRASES):
+                  with wave.open(f'{T}/vozes/{n}/frase{k}.wav', 'wb') as w:
+                      v.synthesize_wav(f, w)
+          def api(u):
+              return json.load(urllib.request.urlopen('https://dadosabertos.camara.leg.br/api/v2' + u, timeout=40))['dados']
+          try:      # o treino usou só vozes masculinas
+              h = [d['nome'] for d in api('/deputados?siglaUf=PE&itens=100') if api(f"/deputados/{d['id']}").get('sexo') == 'M']
+              json.dump(h, open(f'{T}/m/homens.json', 'w'))
+          except Exception as e:
+              print('sem filtro por sexo:', type(e).__name__)
+          P
+          python -W ignore scripts/pd/medir_voz_pe.py $T/falas $T/vozes $T/m
+      - name: Apagar do executor
+        if: always()
+        run: rm -rf "$RUNNER_TEMP"/falas "$RUNNER_TEMP"/vozes
