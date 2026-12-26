@@ -39,17 +39,17 @@
    "alonga": {
     "valor": 3,
     "unidade": "cm",
-    "formula": "coef * trecho * graus * 100"
+    "formula": "coef * trecho * graus"
    },
    "tensao_mpa": {
     "valor": 7.5,
     "unidade": "MPa",
-    "formula": "modulo * 1000 * coef * graus"
+    "formula": "modulo * coef * graus"
    },
    "tensao": {
     "valor": 76.479,
     "unidade": "kgf/cm2",
-    "formula": "tensao_mpa * 10.19716"
+    "formula": "tensao_mpa"
    }
   },
   "nota": "ΔL = α·L·ΔT, trecho contínuo e livre. A tensão σ = E·α·ΔT vale para expansão totalmente impedida, elástica, sem fluência nem fissura: é o teto ideal, não a tensão de uma ponte real. O valor muda com o concreto e o clima. Há pontes sem junta (integrais), em que o movimento é absorvido pela própria estrutura; por isso o vídeo fala da fresta que o espectador vê, não de toda ponte. As frestas do desenho não estão em escala.",

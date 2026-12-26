@@ -49,12 +49,12 @@
    "flecha_deitada": {
     "valor": 2.8243,
     "unidade": "cm",
-    "formula": "peso * g * vao ** 3 / 48 / (modulo * 1000000000) / (largura / 100 * (espessura / 100) ** 3 / 12) * 100"
+    "formula": "peso * g * vao ** 3 / 48 / modulo / (largura * espessura ** 3 / 12)"
    },
    "flecha_em_pe": {
     "valor": 3.1381,
     "unidade": "mm",
-    "formula": "peso * g * vao ** 3 / 48 / (modulo * 1000000000) / (espessura / 100 * (largura / 100) ** 3 / 12) * 1000"
+    "formula": "peso * g * vao ** 3 / 48 / modulo / (espessura * largura ** 3 / 12)"
    },
    "rigidez": {
     "valor": 9,

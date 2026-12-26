@@ -77,6 +77,24 @@ class TestFatos(unittest.TestCase):
                 r = self.ler(n); r['calculos']['resultados'][k].update(novo); e = ' '.join(F.conferir(r, 80))
                 self.assertRegex(e, 'não dá|grandezas diferentes|unidade desconhecida')
 
+    def test_contraprovas_r03(self):
+        for u in ('meia libra', 'uma libra', 'duas libras', 'uma arroba', 'dois newtons', 'meio quilômetro', 'uma hora'):
+            with self.subTest(u):
+                r = self.ler('002'); r['cenas'][3]['fala'] = f'Mil litros pesam {u}.'; self.reprova(r, 'não bate')
+        self.assertEqual(F.numeros_falados('Um cubo, uma pessoa, dois bonecos, meia volta e um minutinho.'), [])
+
+    def test_escala_e_conferida(self):
+        for n, k, novo in (('002', 'toneladas', {'valor': 1000}), ('002', 'toneladas', {'formula': 'massa / 1000'}), ('005', 'alonga', {'valor': .03}), ('005', 'tensao', {'valor': 7.5}),
+                           ('006', 'pressao', {'unidade': 'kgf/m2'}), ('004', 'vantagem', {'valor': .0472}), ('001', 'litros', {'unidade': 'mL'}), ('001', 'metano', {'unidade': 'm3/ano'})):
+            with self.subTest(n=n, k=k, novo=novo):
+                r = self.ler(n); r['calculos']['resultados'][k].update(novo); self.reprova(r, 'a conta dá')
+        for x, u, y, w in ((1000, 'kg', 1, 't'), (7.5, 'MPa', 76.479, 'kgf/cm2'), (1, 'm3', 1000, 'L'), (5, 'tf/m2', 49.03325, 'kPa'), (1, 'm3/dia', 365, 'm3/ano'), (150, 'kgf.cm', 1.5, 'kgf.m')):
+            a, b = F._si((x, u)), F._si((y, w)); self.assertEqual(a[1], b[1]); self.assertAlmostEqual(a[0] / b[0], 1, places=4)
+
+    def test_comparacao_entre_tipos_diferentes_reprova(self):
+        r = self.ler('002'); r['afirmacoes'].append({'id': 'X', 'cenas': [3], 'compara': 'massa', 'maior_que': 'agua'}); self.reprova(r, 'tipos diferentes')
+        r = self.ler('002'); r['afirmacoes'].append({'id': 'X', 'cenas': [3], 'compara': 'massa * 2', 'maior_que': 1}); self.reprova(r, 'tipos diferentes')
+
     def test_caixa_cheia_soma_agua_e_reservatorio(self):
         r = self.ler('002'); self.assertAlmostEqual(r['calculos']['resultados']['cheia']['valor'], 1016.7); self.assertIn('Só a água', r['cenas'][3]['fala'])
 

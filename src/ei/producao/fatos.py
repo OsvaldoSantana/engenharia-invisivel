@@ -2,7 +2,7 @@
 
 O que ele garante, por código:
 - cada resultado tem fórmula, refeita aqui a partir das entradas, sem ciclo e com tolerância fixa (o roteiro não escolhe);
-- a fórmula fecha em dimensão (massa com massa, força por área com força por área);
+- a conta é feita no SI e convertida aqui: dimensão e escala fecham (1.000 kg é 1 t, não 1.000 t);
 - cada número falado ou mostrado bate, em valor e unidade, com uma grandeza declarada para aquela cena;
 - cada entrada tem fonte ou é declarada hipótese;
 - frase que parece garantia de segurança só passa se estiver em "frases_sensiveis" com o texto exato, e vai para o revisor.
@@ -42,6 +42,16 @@ UNIDADES = [('kgf', r'quilos? de forca|kgf'), ('tf', r'toneladas? de forca|tf'),
 DENOMINADOR = {'m2': r'metro quadrado|m²', 'cm2': r'centimetro quadrado|cm²', 'm': r'cada metro|por metro|por m\b', 'L': r'litro', 'dia': r'\bdia\b', 'pessoa': r'pessoa|pum'}
 
 
+# medidas que o canal não usa: contam como número mesmo com 'uma', 'duas' e 'meia', e nunca batem
+OUTRAS = re.compile(r'(libra|onca|arroba|saca|grama|miligrama|quintal|newton|quilonewton|pascal|quilopascal|megapascal|bar|atmosfera|joule|quilojoule|caloria|quilocaloria|watt|quilowatt|megawatt|'
+                    r'cavalo|volt|quilovolt|ampere|hertz|polegada|pe|jarda|milha|quilometro|hectare|alqueire|galao|hora|minuto|segundo|semana|mes|ano|seculo|kelvin|fahrenheit|no)(s|es|oes)?')
+
+
+def _conta(u):
+    """Unidade de verdade, conhecida ou não. 'um cubo' e 'uma pessoa' não são medida."""
+    return bool(u) and (u[0] != '?' or u[1:] in ('pes', 'meses', 'galoes') or bool(OUTRAS.fullmatch(u[1:])))
+
+
 # palavras que podem vir depois de um número sem serem unidade
 LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao'.split())
 MEDIDA = {'lado', 'largura', 'diametro', 'altura', 'fundura', 'comprimento', 'vao'}
@@ -63,7 +73,7 @@ def numeros_falados(fala):
         w = ts[i][0]
         if w in ('meia', 'meio'):      # meia tonelada; 'no meio da tábua' não é número
             u = _unidade(s[ts[i][2]:])
-            if u and u[0] != '?':
+            if _conta(u):
                 out.append((.5, u))
             i += 1; continue
         if w in _FRACAO:
@@ -98,7 +108,7 @@ def numeros_falados(fala):
             v += cent / 100
             while j < len(ts) and ts[j][1] < fim + m.end():
                 j += 1
-        if v not in (1, 2) or (u and u[0] != '?') or j - i > 1:
+        if v not in (1, 2) or _conta(u) or j - i > 1:
             out.append((v, u))
         i = j
     return out
@@ -139,25 +149,12 @@ def _nomes(expr):
     return {n.id for n in ast.walk(ast.parse(expr, mode='eval')) if isinstance(n, ast.Name)}
 
 
-def calcular(expr, nomes):
-    def v(n):
-        if isinstance(n, ast.Constant) and type(n.value) in (int, float):
-            return n.value
-        if isinstance(n, ast.Name):
-            return nomes[n.id]
-        if isinstance(n, ast.BinOp) and type(n.op) in OPS:
-            return OPS[type(n.op)](v(n.left), v(n.right))
-        raise ValueError(f'conta não permitida: {expr}')
-    x = v(ast.parse(expr, mode='eval').body)
-    if isinstance(x, complex) or not math.isfinite(x):
-        raise ValueError('resultado impossível')
-    return x
-
-
-_M, _F = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}
-BASE = {'kg': _M, 't': _M, 'g': _M, 'Tg': _M, 'kgf': _F, 'tf': _F, 'N': _F, 'm': {'L': 1}, 'cm': {'L': 1}, 'mm': {'L': 1}, 'L': {'L': 3}, 'mL': {'L': 3}, 's': {'T': 1},
-        'dia': {'T': 1}, 'ano': {'T': 1}, 'C': {'K': 1}, 'Pa': {'M': 1, 'L': -1, 'T': -2}, 'kPa': {'M': 1, 'L': -1, 'T': -2}, 'MPa': {'M': 1, 'L': -1, 'T': -2}, 'GPa': {'M': 1, 'L': -1, 'T': -2}}
-CONTAGEM = {'1', 'x', '%', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'data'}
+_M, _F, _P = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}, {'M': 1, 'L': -1, 'T': -2}
+# unidade -> (dimensão, quanto vale no SI)
+BASE = {'kg': (_M, 1), 't': (_M, 1e3), 'g': (_M, 1e-3), 'Tg': (_M, 1e9), 'kgf': (_F, 9.80665), 'tf': (_F, 9806.65), 'N': (_F, 1), 'm': ({'L': 1}, 1), 'cm': ({'L': 1}, .01),
+        'mm': ({'L': 1}, .001), 'L': ({'L': 3}, .001), 'mL': ({'L': 3}, 1e-6), 's': ({'T': 1}, 1), 'dia': ({'T': 1}, 86400), 'ano': ({'T': 1}, 365 * 86400), 'C': ({'K': 1}, 1),
+        'Pa': (_P, 1), 'kPa': (_P, 1e3), 'MPa': (_P, 1e6), 'GPa': (_P, 1e9)}
+CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'data'}
 
 
 def _junta(a, b, k=1):
@@ -165,40 +162,55 @@ def _junta(a, b, k=1):
     return {d: v for d, v in out.items() if abs(v) > 1e-9}
 
 
-def dimensao(unidade):
-    """'kgf/cm2' -> massa, comprimento e tempo. Escala não entra: litro e metro cúbico têm a mesma dimensão."""
-    out = {}
-    for n, p in enumerate(unidade.split('/')):
-        m = re.fullmatch(r'([^\d]+?)(\d*)', p) if p != '1' else None
+def escala(unidade):
+    """'kgf/cm2' -> (dimensão, valor no SI). 'kgf.cm' é produto."""
+    dim, fator = {}, 1.0; partes = unidade.split('/')
+    for lado, p in [(1, x) for x in partes[0].split('.')] + [(-1, x) for x in partes[1:]]:
         if p in CONTAGEM:
             continue
+        if p == '%':
+            fator *= .01 ** lado; continue
+        m = re.fullmatch(r'([^\d]+?)(\d*)', p)
         if not m or m.group(1) not in BASE:
             raise ValueError(f'unidade desconhecida: {unidade}')
-        out = _junta(out, BASE[m.group(1)], (1 if n == 0 else -1) * int(m.group(2) or 1))
-    return out
+        d, f = BASE[m.group(1)]; n = lado * int(m.group(2) or 1); dim = _junta(dim, d, n); fator *= f ** n
+    return dim, fator
 
 
-def dimensao_da_conta(expr, dims):
+def calcular(expr, nomes):
+    """Conta em SI. `nomes` traz (valor no SI, dimensão). Devolve o mesmo par. O roteiro não escreve fator de conversão."""
     def v(n):
-        if isinstance(n, ast.Constant):
-            return {}
+        if isinstance(n, ast.Constant) and type(n.value) in (int, float):
+            return float(n.value), {}
         if isinstance(n, ast.Name):
-            return dims[n.id]
-        a = v(n.left)
+            return nomes[n.id]
+        if not isinstance(n, ast.BinOp) or type(n.op) not in OPS:
+            raise ValueError(f'conta não permitida: {expr}')
+        (x, a), (y, b) = v(n.left), v(n.right)
         if isinstance(n.op, ast.Pow):
-            e = calcular(ast.unparse(n.right), {})
-            return {d: round(x * e, 9) for d, x in a.items() if x * e}
-        b = v(n.right)
-        if isinstance(n.op, (ast.Add, ast.Sub)):
+            if b:
+                raise ValueError('expoente com unidade')
+            d = {k: e * y for k, e in a.items() if abs(e * y) > 1e-9}
+        elif isinstance(n.op, (ast.Add, ast.Sub)):
             if a != b:
                 raise ValueError('soma de grandezas diferentes')
-            return a
-        return _junta(a, b, 1 if isinstance(n.op, ast.Mult) else -1)
-    return v(ast.parse(expr, mode='eval').body)
+            d = a
+        else:
+            d = _junta(a, b, 1 if isinstance(n.op, ast.Mult) else -1)
+        return OPS[type(n.op)](x, y), d
+    x, d = v(ast.parse(expr, mode='eval').body)
+    if isinstance(x, complex) or not math.isfinite(x):
+        raise ValueError('resultado impossível')
+    return x, d
 
 
 def _num(x):
     return type(x) in (int, float) and math.isfinite(x)
+
+
+def _si(g):
+    dim, fator = escala(g[1])
+    return g[0] * fator, dim
 
 
 def grandezas(c):
@@ -212,11 +224,11 @@ def grandezas(c):
         if type(e.get('fonte')) is int and not 0 <= e['fonte'] < len(fontes):
             erros.append(f'entrada {k}: fonte inexistente')
         try:
-            dimensao(e['unidade'])
+            escala(e['unidade'])
         except ValueError as x:
             erros.append(f'entrada {k}: {x}'); continue
         out[k] = (float(e['valor']), e['unidade'])
-    valores = {**{k: v for k, (v, _) in out.items()}, 'pi': math.pi}; faltam = {}
+    si = {k: _si(v) for k, v in out.items()} | {'pi': (math.pi, {})}; faltam = {}
     for k, r in res.items():
         if k in ent or not isinstance(r, dict) or not _num(r.get('valor')) or not isinstance(r.get('unidade'), str) or set(r) - {'valor', 'unidade', 'formula'}:
             erros.append(f'resultado {k}: fora do formato'); continue
@@ -228,23 +240,21 @@ def grandezas(c):
             erros.append(f'resultado {k}: a fórmula não usa nenhuma entrada'); continue
         faltam[k] = usa
     while faltam:
-        prontos = [k for k, usa in faltam.items() if usa <= set(valores)]
+        prontos = [k for k, usa in faltam.items() if usa <= set(si)]
         if not prontos:
             erros += [f'resultado {k}: depende de si mesmo ou de nome inexistente' for k in faltam]; break
         for k in prontos:
             del faltam[k]; r = res[k]
             try:
-                x = calcular(r['formula'], valores)
+                x, d = calcular(r['formula'], si); dim, fator = escala(r['unidade'])
+                if {k_: round(e, 6) for k_, e in d.items()} != dim:
+                    raise ValueError(f'a fórmula não dá {r["unidade"]}')
             except (ValueError, KeyError, ZeroDivisionError, OverflowError) as e:
-                erros.append(f'resultado {k}: conta inválida ({type(e).__name__})'); continue
-            try:
-                if dimensao_da_conta(r['formula'], {**{n: dimensao(u) for n, (_, u) in out.items()}, 'pi': {}}) != dimensao(r['unidade']):
-                    erros.append(f'resultado {k}: a fórmula não dá {r["unidade"]}')
-            except ValueError as e:
-                erros.append(f'resultado {k}: {e}')
+                erros.append(f'resultado {k}: {e or type(e).__name__}'); continue
+            x /= fator
             if not math.isclose(x, r['valor'], rel_tol=TOL_CONTA):
-                erros.append(f'resultado {k}: a conta dá {x:.5g}, o roteiro diz {r["valor"]:.5g}')
-            valores[k] = x; out[k] = (x, r['unidade'])
+                erros.append(f'resultado {k}: a conta dá {x:.5g} {r["unidade"]}, o roteiro diz {r["valor"]:.5g}')
+            out[k] = (x, r['unidade']); si[k] = _si(out[k])
     return out, erros
 
 
@@ -284,7 +294,7 @@ def frases_sensiveis(r):
 def conferir(r, duracao_s=None):
     """Problemas encontrados (vazio = passou). Sem duração, a comparação que depende dela fica para a montagem."""
     G, erros = grandezas(r['calculos']); fontes = r['calculos'].get('fontes') or []; n = len(r['cenas']); por_cena = {i: [] for i in range(n)}; ids = set(); ditas = set()
-    valores = {**{k: v for k, (v, _) in G.items()}, 'pi': math.pi, **({'duracao_s': duracao_s} if duracao_s else {})}
+    si = {k: _si(g) for k, g in G.items()} | {'pi': (math.pi, {})} | ({'duracao_s': (float(duracao_s), {'T': 1})} if duracao_s else {})
     for a in r.get('afirmacoes') or []:
         i = a.get('id')
         if set(a) - CHAVES or not isinstance(i, str) or i in ids:
@@ -303,15 +313,18 @@ def conferir(r, duracao_s=None):
             for c in cenas:
                 por_cena[c].append(G[g])
         if a.get('compara'):
-            lim = {k: valores.get(a[k]) if isinstance(a[k], str) else a[k] for k in ('maior_que', 'menor_que') if k in a}
+            u = G[a['compara']][1] if a['compara'] in G else ''; fator = escala(u)[1] if u else 1      # limite escrito como número está na unidade da grandeza
+            lim = {k: (si[a[k]][0] / fator if a[k] in si else None) if isinstance(a[k], str) else a[k] for k in ('maior_que', 'menor_que') if k in a}
             for c in cenas:
-                por_cena[c] += [(float(x), '=' + (G[a['compara']][1] if a['compara'] in G else '')) for x in lim.values() if _num(x)]
+                por_cena[c] += [(float(x), '=' + u) for x in lim.values() if _num(x)]
             try:
                 if not (_nomes(a['compara']) - {'pi'}):
                     raise ValueError('sem grandeza')
                 if 'duracao_s' in _nomes(a['compara']) and not duracao_s:
                     continue
-                x = calcular(a['compara'], valores)
+                x, d = calcular(a['compara'], si); x /= fator
+                if (d and not u) or any(si[a[k]][1] != d for k in lim if isinstance(a[k], str) and a[k] in si):
+                    raise ValueError('compara grandezas de tipos diferentes')
                 if not lim or not all(_num(y) for y in lim.values()) or x <= lim.get('maior_que', -math.inf) or x >= lim.get('menor_que', math.inf):
                     erros.append(f'afirmação {i}: a conta dá {x:.4g}, fora do que o vídeo diz')
             except (KeyError, ValueError, ZeroDivisionError, SyntaxError, OverflowError) as e:

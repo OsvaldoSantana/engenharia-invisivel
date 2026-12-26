@@ -78,12 +78,12 @@
    "litros": {
     "valor": 402860000.0,
     "unidade": "L",
-    "formula": "pessoas * pum / 1000"
+    "formula": "pessoas * pum"
    },
    "volume": {
     "valor": 402860.0,
     "unidade": "m3",
-    "formula": "litros / 1000"
+    "formula": "litros"
    },
    "lado": {
     "valor": 73.86,
@@ -103,7 +103,7 @@
    "metano": {
     "valor": 307600000.0,
     "unidade": "m3/dia",
-    "formula": "metano_enterico * 1000000000 * fracao_gado / dens_metano / 365"
+    "formula": "metano_enterico * fracao_gado / dens_metano"
    },
    "razao": {
     "valor": 763.5,
@@ -477,7 +477,7 @@
    "cenas": [
     21
    ],
-   "compara": "metano * duracao_s / 86400 / volume",
+   "compara": "metano * duracao_s / volume",
    "maior_que": 0.5,
    "menor_que": 1
   }
