@@ -1,0 +1,414 @@
+{
+ "id": "ei-014-elefante-ou-salto-fino",
+ "formula": "F3",
+ "titulo": "Elefante ou salto fino: quem aperta mais o chão? 🐘👠",
+ "descricao": "Não é o peso que marca o piso, é o peso dividido pela área. Conta de exemplo com os dois parados: elefante de cinco toneladas nas quatro patas e meio corpo num salto de um centímetro quadrado.",
+ "tags": [
+  "pressão",
+  "elefante",
+  "salto alto",
+  "física",
+  "engenharia",
+  "fundação"
+ ],
+ "calculos": {
+  "entradas": {
+   "elefante": {
+    "valor": 5000,
+    "unidade": "kg",
+    "fonte": 0
+   },
+   "g": {
+    "valor": 1,
+    "unidade": "kgf/kg",
+    "hipotese": "um quilo pesa um quilo de força na Terra"
+   },
+   "patas": {
+    "valor": 4,
+    "unidade": "patas",
+    "hipotese": "em pé, peso igual nas quatro patas"
+   },
+   "pata_cm": {
+    "valor": 40,
+    "unidade": "cm",
+    "hipotese": "diâmetro de uma pata grande"
+   },
+   "pessoa": {
+    "valor": 60,
+    "unidade": "kg",
+    "hipotese": "massa de uma pessoa"
+   },
+   "metade": {
+    "valor": 0.5,
+    "unidade": "fração",
+    "hipotese": "metade do peso num salto só"
+   },
+   "salto": {
+    "valor": 1,
+    "unidade": "cm2",
+    "hipotese": "ponta de salto fino de 1 cm por 1 cm"
+   }
+  },
+  "resultados": {
+   "elefante_t": {
+    "valor": 5,
+    "unidade": "t",
+    "formula": "elefante"
+   },
+   "area_pata": {
+    "valor": 1256.6,
+    "unidade": "cm2",
+    "formula": "pi * pata_cm ** 2 / 4"
+   },
+   "p_elefante": {
+    "valor": 0.995,
+    "unidade": "kgf/cm2",
+    "formula": "elefante * g / patas / area_pata"
+   },
+   "no_salto": {
+    "valor": 30,
+    "unidade": "kgf",
+    "formula": "pessoa * g * metade"
+   },
+   "p_salto": {
+    "valor": 30,
+    "unidade": "kgf/cm2",
+    "formula": "no_salto / salto"
+   },
+   "razao": {
+    "valor": 30.16,
+    "unidade": "x",
+    "formula": "p_salto / p_elefante"
+   }
+  },
+  "nota": "Pressão média, os dois parados. O elefante africano chega a cerca de 8.000 kg; aqui, um de 5.000. Andando, o peso se concentra em menos patas e em parte da sola, e a pressão sobe; no salto também. Diâmetro da pata, área do salto e divisão do peso são hipóteses. O solo real depende de umidade, camada e carga: sapata se dimensiona com sondagem e projeto.",
+  "fontes": [
+   "Panagiotopoulou et al. 2016, Royal Society Open Science 3:160203: elefante africano, até cerca de 8.000 kg. https://doi.org/10.1098/rsos.160203",
+   "Definição de pressão: força dividida pela área",
+   "Fundação rasa: a sapata aumenta a área para reduzir a pressão no solo (mecânica dos solos)"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "elefante_t"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "pessoa"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6,
+    7
+   ],
+   "diz": [
+    "pata_cm",
+    "salto",
+    "elefante_t",
+    "patas"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "p_elefante",
+    "patas"
+   ],
+   "hipotese": "média com o animal parado"
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "no_salto",
+    "metade",
+    "salto",
+    "p_elefante",
+    "p_salto"
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "razao",
+    "p_elefante",
+    "p_salto"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    12,
+    13
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Quem aperta mais o chão: um elefante ou um salto fino?",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "duelo",
+    "tela": "QUEM APERTA MAIS?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: não é o que pesa mais.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Parece até piada comparar os dois.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": null
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "De um lado, um elefante de cinco toneladas.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "duelo",
+    "lado_a": "5 TONELADAS"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Do outro, uma pessoa de sessenta quilos, de salto.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "duelo",
+    "lado_b": "60 kg"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Só que o chão não sente o peso. Ele sente o peso espalhado.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "ESPALHADO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A pata do elefante é um pratão, com uns quarenta centímetros de largura.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "marcas",
+    "lado_a": "40 cm",
+    "lado_b": ""
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A ponta do salto tem um centímetro quadrado. Quase um pontinho.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "marcas",
+    "lado_a": "40 cm",
+    "lado_b": "1 cm²"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Parado nas quatro patas, ele aperta com cerca de um quilo de força em cada centímetro quadrado.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "afunda",
+    "lado_a": "≈ 1 kgf",
+    "lado_b": "",
+    "rotulo": "EM CADA cm²"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Já no salto, se metade do corpo pisa ali, são trinta quilos de força num ponto só.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "afunda",
+    "lado_a": "≈ 1 kgf",
+    "lado_b": "30 kgf",
+    "rotulo": "EM CADA cm²"
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "O salto aperta umas trinta vezes mais que o elefante.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 30,
+    "sufixo": "×",
+    "rotulo": "MAIS PRESSÃO NO SALTO",
+    "icone": "nuvem_nao"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. O largo espalha. O fino fura.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "afunda",
+    "raiox": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "É por isso que salto marca piso de madeira e afunda na grama.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "afunda",
+    "tela": "AFUNDA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E que trator usa esteira: pra dividir o peso numa área maior.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Agora olha embaixo de uma casa. É a mesma conta.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "E A CASA?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O pilar é fino. Se ele pisasse direto na terra, ia ser o salto.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "espalha",
+    "tela": "O PILAR"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Aí vem a sapata: uma base larga de concreto, pra virar pata de elefante.",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "espalha"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "O tamanho dela depende do peso e do solo. Quem calcula é o projeto.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na hora de apertar o chão, quem ganha é o salto.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ÁREA É TUDO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você tinha apostado no elefante?",
+   "visual": {
+    "tipo": "pisada",
+    "modo": "duelo",
+    "tela": "APOSTOU NELE?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

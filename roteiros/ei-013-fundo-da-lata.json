@@ -1,0 +1,343 @@
+{
+ "id": "ei-013-fundo-da-lata",
+ "formula": "F3",
+ "titulo": "Por que o fundo da lata é afundado? 🥫",
+ "descricao": "O fundo da lata de bebida é um arco de metal, virado contra a pressão do gás. Os números são de exemplo, com a pressão alta que o fabricante considera. Não esquente, não fure e não congele lata fechada.",
+ "tags": [
+  "lata",
+  "alumínio",
+  "pressão",
+  "design",
+  "engenharia",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "pressao": {
+    "valor": 620,
+    "unidade": "kPa",
+    "fonte": 0
+   },
+   "diametro": {
+    "valor": 6.6,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "parede": {
+    "valor": 0.1,
+    "unidade": "mm",
+    "fonte": 1
+   }
+  },
+  "resultados": {
+   "pressao_kgf": {
+    "valor": 6.32,
+    "unidade": "kgf/cm2",
+    "formula": "pressao"
+   },
+   "fundo": {
+    "valor": 216.3,
+    "unidade": "kgf",
+    "formula": "pressao * pi * diametro ** 2 / 4"
+   }
+  },
+  "nota": "Pressão de 90 psi (620 kPa): valor alto citado em patente de fundo de lata, para bebida quente ou agitada; gelada é bem menor. Força = pressão × área do círculo de 6,6 cm, sobre o fundo inteiro. Parede: cerca de 0,004 polegada, 0,1 mm. O arco funciona principalmente por compressão e se apoia no anel; acima do limite ele vira de uma vez. Comparação com ponte em arco é de ideia, não de cálculo.",
+  "fontes": [
+   "US 6131761 A, Can Bottom Having Improved Strength: pressão até 90 psi, diâmetro de 2,6 pol, fundo côncavo para resistir à inversão",
+   "US 4953738 A, One Piece Can Body with Domed Bottom: parede de cerca de 0,004 pol; o fundo abaulado permite metal mais fino",
+   "Hosford e Duncan, The Aluminum Beverage Can, Scientific American, set. 1994"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3,
+    17
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    5
+   ],
+   "diz": [
+    "parede"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "pressao_kgf"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "compara": "fundo",
+   "maior_que": 200
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    15,
+    16
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o fundo da lata é afundado?",
+   "visual": {
+    "tipo": "lata",
+    "modo": "frente",
+    "tela": "POR QUE AFUNDADO?",
+    "vira": true
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: não é pra enganar você na quantidade.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vira uma lata vazia e olha. É uma cuia, virada pra dentro.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "embaixo"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E o motivo está preso dentro dela: o gás.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "frente",
+    "tela": "O GÁS"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O metal da lateral é fininho. Um décimo de milímetro.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "parede",
+    "valor": "0,1 mm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "É da espessura de uma folha de papel.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. O gás empurra pra todo lado ao mesmo tempo.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "pressao"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Num dia quente, passa de seis quilos de força em cada centímetro quadrado.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "pressao",
+    "valor": "+6 kgf",
+    "rotulo": "POR cm², NUM CASO QUENTE"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só no fundo, isso soma mais de duzentos quilos de força.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 200,
+    "sufixo": " kgf",
+    "rotulo": "EMPURRANDO O FUNDO",
+    "icone": "nuvem_nao"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora imagina se esse fundo fosse reto.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "plano",
+    "tela": "FUNDO RETO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Chapa reta e fina estufa. A lata ia ganhar uma barriga e ficar bamba.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "plano"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Dava pra resolver com metal mais grosso. Só que aí ela pesa mais e custa mais.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": null
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A saída foi a curva. É a mesma ideia da ponte em arco.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "arco",
+    "tela": "A CURVA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "O gás aperta o arco, e o arco joga a força pro anel da borda.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "arco"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Em vez de dobrar, o metal trabalha espremido. E nisso ele é bom.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "pressao"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Assim dá pra usar uma chapa bem mais fina, em bilhões de latas.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "BILHÕES DE LATAS"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E o anel ainda faz ela parar em pé e encaixar na de baixo.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "embaixo"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas tem limite. Com pressão demais, esse arco vira do avesso.",
+   "visual": {
+    "tipo": "lata",
+    "modo": "plano",
+    "tela": "TEM LIMITE"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Então não é truque de vendedor. É uma pontezinha de alumínio.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "É UM ARCO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você achava que era pra caber menos?",
+   "visual": {
+    "tipo": "lata",
+    "modo": "frente",
+    "tela": "CABE MENOS?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

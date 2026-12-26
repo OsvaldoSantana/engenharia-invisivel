@@ -1,0 +1,362 @@
+{
+ "id": "ei-015-predio-alto-balanca",
+ "formula": "F3",
+ "titulo": "Prédio alto balança DE PROPÓSITO? 🏙️",
+ "descricao": "Todo prédio alto se mexe um pouco com o vento, e o projeto conta com isso. O desenho é exagerado. A referência de quarenta centímetros é de um guia americano; no Brasil, as normas têm limites próprios, e o de concreto é mais apertado. Trinca nova ou porta que parou de fechar pedem inspeção.",
+ "tags": [
+  "arranha-céu",
+  "vento",
+  "prédio",
+  "Taipei 101",
+  "engenharia",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "altura": {
+    "valor": 200,
+    "unidade": "m",
+    "hipotese": "prédio de exemplo"
+   },
+   "limite": {
+    "valor": 500,
+    "unidade": "1",
+    "fonte": 0
+   },
+   "andar": {
+    "valor": 3.2,
+    "unidade": "m",
+    "hipotese": "altura de um andar, com a laje"
+   },
+   "bola": {
+    "valor": 660,
+    "unidade": "t",
+    "fonte": 1
+   },
+   "bola_altura": {
+    "valor": 500,
+    "unidade": "m",
+    "hipotese": "o Taipei 101 tem 508 m"
+   }
+  },
+  "resultados": {
+   "topo": {
+    "valor": 40,
+    "unidade": "cm",
+    "formula": "altura / limite"
+   },
+   "andares": {
+    "valor": 62.5,
+    "unidade": "andares",
+    "formula": "altura / andar"
+   }
+  },
+  "nota": "1/500 fica no meio da faixa citada no comentário da ASCE 7 (1/600 a 1/400 da altura) para o conforto e os acabamentos com vento de serviço; não é limite de queda nem valor de norma brasileira. A NBR 6118 é mais restritiva para concreto. Rigidez, massa, forma e amortecimento definem o balanço real. Taipei 101: massa de 660 toneladas entre o 87º e o 92º andar.",
+  "fontes": [
+   "ASCE 7, comentário do Apêndice C: deslocamento da ordem de 1/600 a 1/400 da altura; STRUCTURE magazine, dez. 2019. https://www.structuremag.org/?p=15358",
+   "Guinness World Records: amortecedor de massa do Taipei 101, 660 toneladas, prédio de 508 m. https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper",
+   "ASCE 7, comentário do Apêndice C: moradores percebem o movimento e podem se incomodar, sem que isso indique perigo"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    3,
+    4
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5,
+    6
+   ],
+   "diz": [
+    "altura",
+    "topo"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "andares"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    8,
+    9
+   ],
+   "hipotese": "comportamento qualitativo: rigidez, massa e vento"
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    13,
+    14,
+    15
+   ],
+   "diz": [
+    "bola",
+    "bola_altura"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Prédio alto balança de propósito?",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "vento",
+    "tela": "BALANÇA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: se ele não mexesse nada, aí sim seria estranho.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Lá embaixo ninguém nota. Lá em cima, com vento forte, dá pra sentir.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "cama",
+    "tela": "NO ÚLTIMO ANDAR"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O vento empurra a parede inteira, de cima a baixo.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "vento"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E o prédio é uma vara presa no chão. Ele entorta um pouquinho e volta.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "vento",
+    "amp": 90
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Quanto? Pega um prédio de duzentos metros.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "medida",
+    "valor": "",
+    "altura": "200 m"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Um guia americano fala em algo perto de quarenta centímetros, lá no topo.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "medida",
+    "valor": "≈ 40 cm",
+    "altura": "200 m"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Parece muito. Mas é um passo pequeno, numa altura de uns sessenta andares.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": null
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então por que não fazer ele duro de vez?",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "duro",
+    "tela": "DURO DE VEZ?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Dá pra endurecer. Só que gasta muito mais concreto e aço, e mesmo assim ele mexe um pouco.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "duro"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O projeto escolhe quanto ele pode mexer, sem trincar parede nem travar porta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E tem outro limite: gente.",
+   "visual": {
+    "tipo": "virada",
+    "tela": "GENTE"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Balanço demais dá enjoo, mesmo com o prédio inteiro e firme.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "cama",
+    "cara": "nojo"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Em Taiwan, a solução foi pendurar uma bola gigante lá no alto.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "pendulo",
+    "valor": "A BOLA",
+    "nome": "NUM PRÉDIO DE TAIWAN",
+    "amp": 55
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. São seiscentas e sessenta toneladas de aço, num prédio de quinhentos metros.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "pendulo",
+    "valor": "660 t",
+    "nome": "NUM PRÉDIO DE TAIWAN",
+    "amp": 55
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O prédio vai pra um lado, a bola atrasa, e puxa ele de volta.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "pendulo",
+    "valor": "ELA ATRASA",
+    "nome": "E FREIA O BALANÇO",
+    "amp": 35
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O movimento morre mais rápido. É o amortecedor do prédio.",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "pendulo",
+    "valor": "AMORTECE",
+    "nome": "QUE NEM NO CARRO",
+    "amp": 18
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora, trinca nova ou porta que parou de fechar é outra história. Aí chama um engenheiro.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então balançar não é fraqueza. É conta feita antes.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "É CONTA FEITA ANTES",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você moraria no último andar?",
+   "visual": {
+    "tipo": "balanco",
+    "modo": "vento",
+    "tela": "VOCÊ MORAVA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

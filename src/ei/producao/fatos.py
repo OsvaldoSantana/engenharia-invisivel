@@ -23,7 +23,7 @@ from .girias import _sem_acento
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow}
 TOL_CONTA, ARREDONDA_MAX = .01, .10
 CHAVES = {'id', 'cenas', 'diz', 'fontes', 'hipotese', 'compara', 'maior_que', 'menor_que'}
-SO_DESENHO = {'flecha', 'curvas', 'forcas', 'caminho', 'tam', 'a'}      # posição e movimento, não informação
+SO_DESENHO = {'flecha', 'curvas', 'forcas', 'caminho', 'tam', 'a', 'pende', 'amp', 'ritmo'}      # posição e movimento, não informação
 CAMPO_UNIDADE = {'percentual': '%', 'kg': 'kg', 'ml': 'mL', 'lado_m': 'm', 'diametro_m': 'm'}
 GARANTIA = [r'\b(sustenta|aguenta|resiste|suporta)\w*\b', r'\bsegur[ao]s?\b', r'\bgarant\w+', r'\bcerteza\b', r'\b(nenhum|sem|nao tem|nao ha) (risco|perigo)\b',
             r'(?<!nem )\b(nunca|jamais|sempre)\b', r'\bnao (cai|desaba|quebra|apresenta)\b', r'\b(quase )?nem sente\b', r'\bmargem de seguranca\b', r'\bde boa\b',
@@ -156,7 +156,7 @@ _M, _F, _P = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}, {'M': 1, 'L': -1, 'T': -2}
 BASE = {'kg': (_M, 1), 't': (_M, 1e3), 'g': (_M, 1e-3), 'Tg': (_M, 1e9), 'kgf': (_F, 9.80665), 'tf': (_F, 9806.65), 'N': (_F, 1), 'm': ({'L': 1}, 1), 'cm': ({'L': 1}, .01),
         'mm': ({'L': 1}, .001), 'L': ({'L': 3}, .001), 'mL': ({'L': 3}, 1e-6), 's': ({'T': 1}, 1), 'dia': ({'T': 1}, 86400), 'ano': ({'T': 1}, 365 * 86400), 'C': ({'K': 1}, 1),
         'Pa': (_P, 1), 'kPa': (_P, 1e3), 'MPa': (_P, 1e6), 'GPa': (_P, 1e9)}
-CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'data'}
+CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'gotas', 'baldes', 'caixas', 'patas', 'data'}
 
 
 def _junta(a, b, k=1):
