@@ -394,11 +394,13 @@ def balanca_caixa(ctx, t, dur, v):
     ret_arredondado(ctx, CX - 190, 1070, 380, 64, 16); preencher(ctx, '#101020', lw=6)
     k = ease_out_cubic(t / max(.6, dur * .6))
     texto(ctx, f"{_num(v['kg'] * k)} kg", CX, 1102, 52, 'verde', contorno=0)
+    if v.get('rotulo'):
+        texto(ctx, v['rotulo'], CX, 1215, 60, 'ciano', contorno=12)
     k2 = ease_out_back(t / .5)
     caixa_agua(ctx, CX, 1040, larg * k2)
     if v.get('pessoas'):
         n = v['pessoas']
-        texto(ctx, f'≈ {n} PESSOAS', CX, 300, 120, 'amarelo', contorno=18)
+        texto(ctx, f'+ DE {n} PESSOAS', CX, 300, 120, 'amarelo', contorno=18)
         for i in range(n):
             if t > .2 + i * .05:
                 fila, col = divmod(i, 7)

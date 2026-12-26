@@ -56,9 +56,19 @@
     "formula": "pi * base ** 2 / 4"
    },
    "pessoas": {
-    "valor": 13.333,
+    "valor": 13.556,
     "unidade": "pessoas",
-    "formula": "massa / pessoa"
+    "formula": "cheia / pessoa"
+   },
+   "cheia": {
+    "valor": 1016.7,
+    "unidade": "kg",
+    "formula": "massa + vazia"
+   },
+   "cheia_t": {
+    "valor": 1.0167,
+    "unidade": "t",
+    "formula": "cheia / 1000"
    }
   },
   "fontes": [
@@ -67,7 +77,7 @@
    "Densidade da água: 1 kg por litro",
    "Análise estrutural: a carga segue laje, viga ou parede estrutural, pilar e fundação, e cada peça precisa ser verificada"
   ],
-  "nota": "O vídeo mostra o peso e o caminho, de forma qualitativa. Não diz que um lugar é seguro nem que a laje cai. Capacidade depende de espessura, armadura, vãos, apoios, combinação de cargas e fundação, verificados por engenheiro habilitado. Parede pode ser só de vedação."
+  "nota": "1.000 kg é só a água; com a caixa vazia deste modelo dá 1.016,7 kg, sem tampa molhada, tubulação nem base. O peso vazio muda com o modelo. O vídeo mostra o peso e o caminho, de forma qualitativa. Não diz que um lugar é seguro nem que a laje cai. Capacidade depende de espessura, armadura, vãos, apoios, combinação de cargas e fundação, verificados por engenheiro habilitado. Parede pode ser só de vedação."
  },
  "cenas": [
   {
@@ -84,11 +94,12 @@
    ]
   },
   {
-   "fala": "Spoiler: vazia, ela engana. Uma dessas pesa uns dezessete quilos.",
+   "fala": "Spoiler: vazia, ela engana. Essa aqui pesa uns dezessete quilos.",
    "visual": {
     "tipo": "balanca_caixa",
     "kg": 17,
-    "vazia": true
+    "vazia": true,
+    "rotulo": "CAIXA VAZIA"
    },
    "som": [
     "pop"
@@ -108,10 +119,11 @@
    ]
   },
   {
-   "fala": "Mil litros, mil quilos. Uma tonelada.",
+   "fala": "Mil litros de água, mil quilos. Só a água já dá uma tonelada.",
    "visual": {
     "tipo": "balanca_caixa",
-    "kg": 1000
+    "kg": 1000,
+    "rotulo": "SÓ A ÁGUA"
    },
    "som": [
     "tique",
@@ -119,11 +131,12 @@
    ]
   },
   {
-   "fala": "É como umas treze pessoas em pé, todas apertadas no mesmo canto.",
+   "fala": "Somando a caixa, passa disso. Pesa mais que treze pessoas apertadas no mesmo canto.",
    "visual": {
     "tipo": "balanca_caixa",
-    "kg": 1000,
-    "pessoas": 13
+    "kg": 1017,
+    "pessoas": 13,
+    "rotulo": "ÁGUA + CAIXA"
    },
    "som": [
     "pop"
@@ -140,7 +153,7 @@
    ]
   },
   {
-   "fala": "Dá uma tonelada em pouco mais de um metro quadrado.",
+   "fala": "Dá mais de uma tonelada em pouco mais de um metro quadrado.",
    "visual": {
     "tipo": "medida_base",
     "diametro_m": 1.16,
@@ -373,9 +386,10 @@
     4
    ],
    "diz": [
-    "massa",
-    "pessoas"
-   ]
+    "cheia"
+   ],
+   "compara": "pessoas",
+   "maior_que": 13
   },
   {
    "id": "A6",
@@ -383,10 +397,11 @@
     6
    ],
    "diz": [
-    "toneladas",
     "area",
     "base"
-   ]
+   ],
+   "compara": "cheia_t",
+   "maior_que": 1
   },
   {
    "id": "A7",

@@ -60,6 +60,26 @@ class TestFatos(unittest.TestCase):
             with self.subTest(trecho=trecho, n=n):
                 r = self.ler(n); muda(r); self.reprova(r, trecho)
 
+    def test_contraprovas_r02(self):
+        for fala, trecho in (('Mil litros pesam meia tonelada.', '0.5 t não bate'), ('Mil litros pesam mil newtons.', '1000 ?newtons não bate'), ('Mil litros pesam mil watts.', '?watts não bate'),
+                             ('Mil litros pesam mil pascals.', '?pascals não bate'), ('Mil litros pesam uma tonelada e meia.', 'não bate')):
+            with self.subTest(fala):
+                r = self.ler('002'); r['cenas'][3]['fala'] = fala; self.reprova(r, trecho)
+        for tela in ('Passo 1: 999 kg', 'ROUND 1: 999 kg', '1. 999 kg', '1.000 N'):
+            with self.subTest(tela):
+                r = self.ler('002'); r['cenas'][3]['visual']['tela'] = tela; self.reprova(r, 'não bate')
+        self.assertEqual(F.numeros_na_tela({'tela': 'ROUND 1: PESO', 'rotulo': '3. CAVAR'}), [])
+        self.assertEqual(F.numeros_falados('duas toneladas e meia'), [(2.5, 't')]); self.assertEqual(F.numeros_falados('no meio da tábua'), [])
+
+    def test_formula_que_nao_fecha_em_dimensao(self):
+        for n, k, novo in (('002', 'massa', {'formula': 'agua'}), ('002', 'massa', {'unidade': 'kgf'}), ('006', 'pressao', {'unidade': 'tf'}), ('002', 'cheia', {'formula': 'massa + agua'}), ('006', 'pressao', {'unidade': 'libras'})):
+            with self.subTest(n=n, novo=novo):
+                r = self.ler(n); r['calculos']['resultados'][k].update(novo); e = ' '.join(F.conferir(r, 80))
+                self.assertRegex(e, 'não dá|grandezas diferentes|unidade desconhecida')
+
+    def test_caixa_cheia_soma_agua_e_reservatorio(self):
+        r = self.ler('002'); self.assertAlmostEqual(r['calculos']['resultados']['cheia']['valor'], 1016.7); self.assertIn('Só a água', r['cenas'][3]['fala'])
+
     def test_fecho_temporal_depende_da_duracao(self):
         r = self.ler('001'); self.assertEqual(F.conferir(r, 79.2), []); self.reprova(r, 'fora do que o vídeo diz', 130)
         r['afirmacoes'][-1].update(maior_que=1, menor_que=9); self.reprova(r, 'fora do que o vídeo diz', 79.2)      # "elas já fizeram tudo de novo"

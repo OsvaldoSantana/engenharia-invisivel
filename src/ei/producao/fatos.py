@@ -2,6 +2,7 @@
 
 O que ele garante, por código:
 - cada resultado tem fórmula, refeita aqui a partir das entradas, sem ciclo e com tolerância fixa (o roteiro não escolhe);
+- a fórmula fecha em dimensão (massa com massa, força por área com força por área);
 - cada número falado ou mostrado bate, em valor e unidade, com uma grandeza declarada para aquela cena;
 - cada entrada tem fonte ou é declarada hipótese;
 - frase que parece garantia de segurança só passa se estiver em "frases_sensiveis" com o texto exato, e vai para o revisor.
@@ -41,11 +42,18 @@ UNIDADES = [('kgf', r'quilos? de forca|kgf'), ('tf', r'toneladas? de forca|tf'),
 DENOMINADOR = {'m2': r'metro quadrado|m²', 'cm2': r'centimetro quadrado|cm²', 'm': r'cada metro|por metro|por m\b', 'L': r'litro', 'dia': r'\bdia\b', 'pessoa': r'pessoa|pum'}
 
 
+# palavras que podem vir depois de um número sem serem unidade
+LIGACAO = set('a as o os e de do da dos das no na nos nas em por pra para com que mais menos cada ja se ou ao'.split())
+MEDIDA = {'lado', 'largura', 'diametro', 'altura', 'fundura', 'comprimento', 'vao'}
+
+
 def _unidade(resto):
+    """Unidade logo depois do número; '?palavra' se for um nome que não é unidade conhecida; None se não houver nada."""
     for u, p in UNIDADES:
         if re.match(rf'\s*(de\s+)?({p})(?![a-z0-9²³])', resto):
             return u
-    return None
+    m = re.match(r'\s*(?:de\s+)?([a-z]+)', resto)
+    return f'?{m.group(1)}' if m and m.group(1) not in LIGACAO | MEDIDA else None
 
 
 def numeros_falados(fala):
@@ -53,6 +61,11 @@ def numeros_falados(fala):
     s = _sem_acento(fala).replace('por cento', 'porcento'); ts = [(m.group(), m.start(), m.end()) for m in re.finditer(r'[a-z]+|[^\sa-z]', s)]; out = []; i = 0
     while i < len(ts):
         w = ts[i][0]
+        if w in ('meia', 'meio'):      # meia tonelada; 'no meio da tábua' não é número
+            u = _unidade(s[ts[i][2]:])
+            if u and u[0] != '?':
+                out.append((.5, u))
+            i += 1; continue
         if w in _FRACAO:
             out.append((_FRACAO[w], None)); i += 1; continue
         if w not in _U and w != 'mil':
@@ -71,14 +84,21 @@ def numeros_falados(fala):
                 j += 1
             else:
                 break
-        v = total + parte; fim = ts[j - 1][2]; u = _unidade(s[fim:])
+        v = total + parte
+        if j + 1 < len(ts) and ts[j][0] == 'e' and ts[j + 1][0] in ('meia', 'meio'):      # duas e meia
+            v += .5; j += 2
+        fim = ts[j - 1][2]; u = _unidade(s[fim:])
+        if u and u[0] != '?' and (q := re.match(r'\s*(?:de\s+)?[a-z]+(?:\s+(?:cubicos?|quadrados?|de forca))?\s+e\s+mei[ao]\b', s[fim:])):      # duas toneladas e meia
+            v += .5
+            while j < len(ts) and ts[j][1] < fim + q.end():
+                j += 1
         m = re.match(r'\s*metros? e ([a-z]+(?: e [a-z]+)?)', s[fim:]) if u == 'm' else None
         cent = sum(_U.get(x, 0) for x in m.group(1).split() if x != 'e') if m and all(x in _U for x in m.group(1).split() if x != 'e') else 0
         if cent:      # "um metro e dezesseis"
             v += cent / 100
             while j < len(ts) and ts[j][1] < fim + m.end():
                 j += 1
-        if v not in (1, 2) or u or j - i > 1:
+        if v not in (1, 2) or (u and u[0] != '?') or j - i > 1:
             out.append((v, u))
         i = j
     return out
@@ -90,8 +110,7 @@ def numeros_na_tela(v):
 
     def texto(s):
         s = _sem_acento(s)
-        if re.match(r'\s*(round|bonus|passo)\s*\d', s) or re.match(r'\s*\d+\.\s', s):
-            return
+        s = re.sub(r'^\s*((round|bonus|passo)\s*\d+\s*(:|$)|\d+\.\s)', ' ', s)      # tira só a numeração da etapa
         for m in re.finditer(r'(?<![a-z₀-₉\d])\d{1,3}(?:\.\d{3})+(?!\d)|(?<![a-z\d])\d+(?:,\d+)?', s):
             x = float(m.group().replace('.', '').replace(',', '.')); resto = s[m.end():]
             for e in re.findall(r'milhao|milhoes|bilhao|bilhoes|trilhoes|\bmil\b', re.match(r'(?:\s+(?:de\s+)?(?:mil|milhao|milhoes|bilhao|bilhoes|trilhoes)\b)*', resto).group()):
@@ -135,6 +154,49 @@ def calcular(expr, nomes):
     return x
 
 
+_M, _F = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}
+BASE = {'kg': _M, 't': _M, 'g': _M, 'Tg': _M, 'kgf': _F, 'tf': _F, 'N': _F, 'm': {'L': 1}, 'cm': {'L': 1}, 'mm': {'L': 1}, 'L': {'L': 3}, 'mL': {'L': 3}, 's': {'T': 1},
+        'dia': {'T': 1}, 'ano': {'T': 1}, 'C': {'K': 1}, 'Pa': {'M': 1, 'L': -1, 'T': -2}, 'kPa': {'M': 1, 'L': -1, 'T': -2}, 'MPa': {'M': 1, 'L': -1, 'T': -2}, 'GPa': {'M': 1, 'L': -1, 'T': -2}}
+CONTAGEM = {'1', 'x', '%', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'data'}
+
+
+def _junta(a, b, k=1):
+    out = {d: a.get(d, 0) + k * b.get(d, 0) for d in set(a) | set(b)}
+    return {d: v for d, v in out.items() if abs(v) > 1e-9}
+
+
+def dimensao(unidade):
+    """'kgf/cm2' -> massa, comprimento e tempo. Escala não entra: litro e metro cúbico têm a mesma dimensão."""
+    out = {}
+    for n, p in enumerate(unidade.split('/')):
+        m = re.fullmatch(r'([^\d]+?)(\d*)', p) if p != '1' else None
+        if p in CONTAGEM:
+            continue
+        if not m or m.group(1) not in BASE:
+            raise ValueError(f'unidade desconhecida: {unidade}')
+        out = _junta(out, BASE[m.group(1)], (1 if n == 0 else -1) * int(m.group(2) or 1))
+    return out
+
+
+def dimensao_da_conta(expr, dims):
+    def v(n):
+        if isinstance(n, ast.Constant):
+            return {}
+        if isinstance(n, ast.Name):
+            return dims[n.id]
+        a = v(n.left)
+        if isinstance(n.op, ast.Pow):
+            e = calcular(ast.unparse(n.right), {})
+            return {d: round(x * e, 9) for d, x in a.items() if x * e}
+        b = v(n.right)
+        if isinstance(n.op, (ast.Add, ast.Sub)):
+            if a != b:
+                raise ValueError('soma de grandezas diferentes')
+            return a
+        return _junta(a, b, 1 if isinstance(n.op, ast.Mult) else -1)
+    return v(ast.parse(expr, mode='eval').body)
+
+
 def _num(x):
     return type(x) in (int, float) and math.isfinite(x)
 
@@ -149,6 +211,10 @@ def grandezas(c):
             erros.append(f'entrada {k}: sem fonte nem hipótese declarada')
         if type(e.get('fonte')) is int and not 0 <= e['fonte'] < len(fontes):
             erros.append(f'entrada {k}: fonte inexistente')
+        try:
+            dimensao(e['unidade'])
+        except ValueError as x:
+            erros.append(f'entrada {k}: {x}'); continue
         out[k] = (float(e['valor']), e['unidade'])
     valores = {**{k: v for k, (v, _) in out.items()}, 'pi': math.pi}; faltam = {}
     for k, r in res.items():
@@ -171,6 +237,11 @@ def grandezas(c):
                 x = calcular(r['formula'], valores)
             except (ValueError, KeyError, ZeroDivisionError, OverflowError) as e:
                 erros.append(f'resultado {k}: conta inválida ({type(e).__name__})'); continue
+            try:
+                if dimensao_da_conta(r['formula'], {**{n: dimensao(u) for n, (_, u) in out.items()}, 'pi': {}}) != dimensao(r['unidade']):
+                    erros.append(f'resultado {k}: a fórmula não dá {r["unidade"]}')
+            except ValueError as e:
+                erros.append(f'resultado {k}: {e}')
             if not math.isclose(x, r['valor'], rel_tol=TOL_CONTA):
                 erros.append(f'resultado {k}: a conta dá {x:.5g}, o roteiro diz {r["valor"]:.5g}')
             valores[k] = x; out[k] = (x, r['unidade'])
@@ -178,17 +249,19 @@ def grandezas(c):
 
 
 def arredonda_para(dito, valor):
-    """O dito é o valor arredondado para 1 ou 2 algarismos (até 10%), ou está a 1% dele."""
+    """O dito é um arredondamento do valor: 1 ou 2 algarismos (erro até 10%) ou 3 a 5. "999" não serve para 1.000."""
     if valor == 0 or dito == 0:
         return dito == valor
     erro = abs(dito - valor) / abs(valor)
-    return erro <= .01 or (erro <= ARREDONDA_MAX and any(math.isclose(dito, float(f'{valor:.{n}e}'), rel_tol=1e-9) for n in (0, 1)))
+    return erro <= ARREDONDA_MAX and any(math.isclose(dito, float(f'{valor:.{n}e}'), rel_tol=1e-9) for n in range(5))
 
 
 def _bate(dito, u, valor, unidade, contexto):
     if not arredonda_para(dito, valor):
         return False
     num, _, den = unidade.partition('/')
+    if u and u[0] == '?':      # nome próprio da grandeza: pessoas, andares, tábuas
+        return len(num) > 3 and _sem_acento(num)[:4] == u[1:5]
     if den and den in DENOMINADOR and not re.search(DENOMINADOR[den], contexto):
         return False
     return u is None or u == num
@@ -232,7 +305,7 @@ def conferir(r, duracao_s=None):
         if a.get('compara'):
             lim = {k: valores.get(a[k]) if isinstance(a[k], str) else a[k] for k in ('maior_que', 'menor_que') if k in a}
             for c in cenas:
-                por_cena[c] += [(float(x), '') for x in lim.values() if _num(x)]
+                por_cena[c] += [(float(x), '=' + (G[a['compara']][1] if a['compara'] in G else '')) for x in lim.values() if _num(x)]
             try:
                 if not (_nomes(a['compara']) - {'pi'}):
                     raise ValueError('sem grandeza')
@@ -247,7 +320,8 @@ def conferir(r, duracao_s=None):
         fala = _sem_acento(c['fala']); tela = _sem_acento(' '.join(str(x) for x in c['visual'].values()))
         for onde, nums, ctx in (('fala', numeros_falados(c['fala']), fala), ('tela', numeros_na_tela(c['visual']), fala + ' ' + tela)):
             for x, u in nums:
-                if not any((un == '' and math.isclose(x, v)) or (un != '' and _bate(x, u, v, un, ctx)) for v, un in por_cena[i]):
+                if not any((math.isclose(x, v) and (_bate(x, u, v, un[1:], ctx) if un[1:] else u is None)) if un[0] == '=' else _bate(x, u, v, un, ctx)
+                           for v, un in por_cena[i]):
                     erros.append(f'cena {i} ({onde}): {x:g} {u or ""} não bate com nenhuma grandeza declarada para a cena')
     aceitas = r.get('frases_sensiveis') or {}
     achadas = {f for _, f in frases_sensiveis(r)}

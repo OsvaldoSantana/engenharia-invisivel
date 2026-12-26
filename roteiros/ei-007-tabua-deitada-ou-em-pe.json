@@ -2,7 +2,7 @@
  "id": "ei-007-tabua-deitada-ou-em-pe",
  "formula": "F2",
  "titulo": "Tábua deitada ou em pé: qual dobra menos? 🪵",
- "descricao": "A mesma tábua, virada de lado, dobra muito menos. Conta de papel: apoiada nas pontas, travada dos lados, madeira sem defeito. Não serve para dimensionar obra nem para subir em tábua.",
+ "descricao": "A mesma tábua, virada de lado, dobra muito menos. Conta de papel: apoiada nas pontas, travada dos lados, madeira sem defeito, sem contar o peso da própria tábua. Não serve para dimensionar obra nem para subir em tábua.",
  "tags": [
   "tábua deitada ou em pé",
   "viga",
@@ -38,18 +38,23 @@
     "valor": 10,
     "unidade": "GPa",
     "fonte": 1
+   },
+   "g": {
+    "valor": 9.80665,
+    "unidade": "m/s2",
+    "hipotese": "gravidade padrão"
    }
   },
   "resultados": {
    "flecha_deitada": {
     "valor": 2.8243,
     "unidade": "cm",
-    "formula": "peso * 9.80665 * vao ** 3 / 48 / (modulo * 1000000000) / (largura / 100 * (espessura / 100) ** 3 / 12) * 100"
+    "formula": "peso * g * vao ** 3 / 48 / (modulo * 1000000000) / (largura / 100 * (espessura / 100) ** 3 / 12) * 100"
    },
    "flecha_em_pe": {
     "valor": 3.1381,
     "unidade": "mm",
-    "formula": "peso * 9.80665 * vao ** 3 / 48 / (modulo * 1000000000) / (espessura / 100 * (largura / 100) ** 3 / 12) * 1000"
+    "formula": "peso * g * vao ** 3 / 48 / (modulo * 1000000000) / (espessura / 100 * (largura / 100) ** 3 / 12) * 1000"
    },
    "rigidez": {
     "valor": 9,
@@ -123,7 +128,8 @@
     "valores": [
      "2,8 cm",
      ""
-    ]
+    ],
+    "tela": "MODELO IDEAL"
    },
    "som": [
     "whoosh"
@@ -137,7 +143,8 @@
     "valores": [
      "2,8 cm",
      "3 mm"
-    ]
+    ],
+    "tela": "MODELO IDEAL"
    },
    "som": [
     "ding"
@@ -230,7 +237,7 @@
    ]
   },
   {
-   "fala": "Pra quebrar na dobra, a diferença é menor. Na conta, em pé ela resiste ao triplo.",
+   "fala": "Pra quebrar na dobra, a diferença é menor. No modelo ideal, em pé ela resiste ao triplo.",
    "visual": {
     "tipo": "tabua",
     "modo": "corte",
@@ -392,6 +399,6 @@
   }
  ],
  "frases_sensiveis": {
-  "Na conta, em pé ela resiste ao triplo.": "módulo resistente do retângulo, com as hipóteses na cena 16"
+  "No modelo ideal, em pé ela resiste ao triplo.": "módulo resistente do retângulo para a mesma tensão; não é carga de ruptura. Hipóteses na cena 16"
  }
 }
