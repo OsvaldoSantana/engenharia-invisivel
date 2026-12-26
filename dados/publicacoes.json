@@ -2,10 +2,17 @@
  "canal_id": "UC6r1dZH9XHMfOVI7RjZqB2g",
  "videos": {
   "ei-003-ciclovia-tim-maia": {
-   "estado": "enviado",
-   "origem": "Studio, enviado pela Dot com autorização do titular; recibo informado, ainda não conferido pela API",
-   "publicar_em": "2026-12-26T22:00:00Z",
-   "video_id": "jguxt5T9418"
+   "estado": "aguarda_substituto",
+   "origem": "Versão corrigida entra pelo Studio só depois do QA independente do MP4 exato. Gravar aqui o novo video_id e o horário."
+  }
+ },
+ "retidos": {
+  "jguxt5T9418": {
+   "episodio": "ei-003-ciclovia-tim-maia",
+   "em": "2026-12-26",
+   "mp4_sha256": "913909cb580d363c5564a049ee2e77c674982e24ce23e747dcdd2014d7e37179",
+   "motivo": "Narração e tela citavam a condenação de 2020 sem dizer que ela foi revertida em 20/06/2023 (TJRJ, 0229670-38.2016.8.19.0001).",
+   "situacao": "Privado e fora da agenda, informado pela Dot; ainda não conferido pela API. Nada foi apagado."
   }
  }
 }

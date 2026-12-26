@@ -23,8 +23,9 @@ A estética que a estratégia pede (desenho saturado, personagem, corte a cada 2
 
 ## EI-003 — primeiro caso real (F1), 12/12/2026
 
-- Roteiro `roteiros/ei-003-ciclovia-tim-maia.json`: queda da Ciclovia Tim Maia (21/04/2016). Mecanismo explicado pela perícia do Crea-RJ e confirmado pelo TJRJ: tabuleiro só apoiado no pilar, jato da onda de baixo para cima fora do projeto.
-- Regras de caso real aplicadas por validação: `sensivel: true` exige `trilha: "sobria"`. Nenhum nome ou imagem de vítima. A causa é atribuída à perícia e à Justiça, e o número ilustrativo é dito "numa conta de exemplo".
+- Roteiro `roteiros/ei-003-ciclovia-tim-maia.json`: queda de um trecho da Ciclovia Tim Maia (21/04/2016). O mecanismo (tabuleiro só apoiado, onda batendo por baixo) é atribuído ao Crea-RJ. O que o projeto previa é ponto em disputa e não é afirmado.
+- Regras de caso real: `sensivel: true` exige `trilha: "sobria"`. Nenhum nome ou imagem de vítima. Opinião técnica tem dono na fala, e número ilustrativo é dito "numa conta de exemplo". **Processo penal não entra em fala, tela nem metadado**, e um teste reprova se voltar.
+- **Correção de 26/12/2026:** a primeira versão do EI-003 citava a condenação de 2020 sem dizer que ela foi revertida em 20/06/2023 (TJRJ, 0229670-38.2016.8.19.0001). O vídeo jguxt5T9418 saiu da agenda antes de ir ao ar e está em `retidos` no registro. Lição: em caso real, a busca por desfecho posterior é obrigatória antes do roteiro.
 - Nova cena `ciclovia` com 13 modos (calma, queda, estrutura, apoio, peso, costao, jato, raiox, forcas, vira, projeto, justica, ancorada) e nova trilha `trilha_sobria` (pad lento, sem percussão).
 - Resultado local: 82,8 s, −15,5 LUFS, pico −1,3 dBTP, QA aprovado.
 

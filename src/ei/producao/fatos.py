@@ -128,7 +128,7 @@ def numeros_na_tela(v):
             out.append((x, _unidade(re.sub(r'^(?:\s+(?:de\s+)?(?:mil|milhao|milhoes|bilhao|bilhoes|trilhoes)\b)+', '', resto))))
 
     def anda(k, x):
-        if k in SO_DESENHO or k.startswith('_') or isinstance(x, bool):
+        if k in SO_DESENHO or (v.get('tipo') == 'foto' and k in ('centro', 'altura')) or k.startswith('_') or isinstance(x, bool):
             return
         if isinstance(x, (int, float)):
             suf = str(v.get('sufixo', '')) if k == 'valor' else ''
@@ -154,7 +154,7 @@ _M, _F, _P = {'M': 1}, {'M': 1, 'L': 1, 'T': -2}, {'M': 1, 'L': -1, 'T': -2}
 BASE = {'kg': (_M, 1), 't': (_M, 1e3), 'g': (_M, 1e-3), 'Tg': (_M, 1e9), 'kgf': (_F, 9.80665), 'tf': (_F, 9806.65), 'N': (_F, 1), 'm': ({'L': 1}, 1), 'cm': ({'L': 1}, .01),
         'mm': ({'L': 1}, .001), 'L': ({'L': 3}, .001), 'mL': ({'L': 3}, 1e-6), 's': ({'T': 1}, 1), 'dia': ({'T': 1}, 86400), 'ano': ({'T': 1}, 365 * 86400), 'C': ({'K': 1}, 1),
         'Pa': (_P, 1), 'kPa': (_P, 1e3), 'MPa': (_P, 1e6), 'GPa': (_P, 1e9)}
-CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'data'}
+CONTAGEM = {'1', 'x', 'fração', 'pessoas', 'pessoa', 'vezes', 'andares', 'tábuas', 'carros', 'meses', 'data'}
 
 
 def _junta(a, b, k=1):
