@@ -28,3 +28,5 @@ jobs:
             T=$(mktemp -d); kaggle kernels output "$ID" -p "$T" --file-pattern '^relatorio\.json$' -q >/dev/null 2>&1 || true
             PYTHONPATH=src python -m ei.homologacao_voz resumo "$T/relatorio.json"
           fi
+          # verde quer dizer que o estado foi lido e o caderno não falhou; não diz nada sobre a voz
+          case "$S" in QUEUED|RUNNING|COMPLETE) ;; *) echo "::error::caderno com falha, cancelado ou estado não lido"; exit 1;; esac

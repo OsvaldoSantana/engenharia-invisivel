@@ -17,8 +17,9 @@ from pathlib import Path
 FRASES_MIN, TERMOS_MIN, SEMELHANCA_MAX, FOLGA_CER = 60, 20, 0.90, 0.02
 TIPOS = ('original', 'sintetica', 'consentida')
 HEX = re.compile(r'[0-9a-f]{64}')
-RESUMO = {'dados': ('frases', 'horas', 'vozes_no_modelo'), 'treino': ('codigo', 'horas', 'epoca', 'passo'),
-          'propria': ('cer', 'semelhanca_max', 'semelhanca_mediana'), 'faber': ('cer', 'semelhanca_max', 'semelhanca_mediana')}
+_VOZ = {'cer': (float, 0, 10), 'semelhanca_max': (float, -1, 1), 'semelhanca_mediana': (float, -1, 1)}      # CER passa de 1 quando sobra texto
+RESUMO = {'dados': {'frases': (int, 0, 10 ** 6), 'horas': (float, 0, 10 ** 4), 'vozes_no_modelo': (int, 0, 10 ** 4)},
+          'treino': {'codigo': (int, -255, 255), 'horas': (float, 0, 100), 'epoca': (int, 0, 10 ** 6), 'passo': (int, 0, 10 ** 9)}, 'propria': _VOZ, 'faber': _VOZ}
 
 
 class SemAutorizacao(RuntimeError):
@@ -56,6 +57,10 @@ def direitos(d):
     ruins = []; ids = [f.get('id') for f in fs if _texto(f.get('id'))]
     if len(ids) != len(fs) or len(set(ids)) != len(ids):
         ruins.append('fonte sem identificador próprio ou repetido')
+    for k, nome in (('origem', 'origem'), ('sha256', 'material'), ('evidencia_sha256', 'evidência')):
+        vs = [f[k] for f in fs if isinstance(f.get(k), str)]
+        if len(set(vs)) != len(vs):
+            ruins.append(f'duas pessoas com a mesma {nome}' if nome != 'material' else 'duas pessoas com o mesmo material')
     for k, f in enumerate(fs):
         real = f.get('tipo') != 'sintetica'
         regras = {'tipo': isinstance(f.get('tipo'), str) and f['tipo'] in TIPOS, 'licença': _texto(f.get('licenca')),
@@ -83,12 +88,14 @@ def avaliar(r, modelo=None):
     """Motivos de reprovação da candidata (vazio = atende aos requisitos formais). `modelo` é o arquivo a ser usado."""
     r = r if isinstance(r, dict) else {}; d = r.get('direitos'); reais = {f.get('id') for f in fontes(d) if f.get('tipo') != 'sintetica' and _texto(f.get('id'))}
     cer, ref = _num(r.get('cer')), _num(r.get('cer_faber'))
-    frases = [' '.join(f.lower().split()) for f in _lista(r.get('frases')) if _texto(f)]
-    termos = {t.lower() for t in _lista(r.get('termos_tecnicos')) if _texto(t) and any(t.lower() in f for f in frases)}
+    bruto_f, bruto_t = _lista(r.get('frases')), _lista(r.get('termos_tecnicos'))      # um item inválido invalida a lista
+    frases = [' '.join(f.lower().split()) for f in bruto_f] if all(_texto(f) for f in bruto_f) else []
+    termos = {t.lower().strip() for t in bruto_t} if all(_texto(t) for t in bruto_t) else set()
+    termos = termos if all(any(re.search(rf'(?<!\w){re.escape(t)}(?!\w)', f) for f in frases) for t in termos) else set()
     por = r.get('semelhanca_por_doador'); por = por if isinstance(por, dict) else None
     medida = por is not None and set(por) == reais and all((_num(v) is not None and -1 <= v < SEMELHANCA_MAX) for v in por.values())
     treino, teste = _lista(r.get('falantes_treino')), _lista(r.get('falantes_teste'))
-    separados = all(_texto(x) for x in treino + teste) and set(treino) | set(teste) == reais and not set(treino) & set(teste) and (bool(teste) or not reais)
+    separados = all(_texto(x) for x in treino + teste) and set(treino) | set(teste) == reais and not set(treino) & set(teste) and (bool(teste) and bool(treino) or not reais)
     real = hashlib.sha256(Path(modelo).read_bytes()).hexdigest() if modelo and Path(modelo).is_file() else None
     regras = {
         'direitos da base incompletos': not direitos(d),
@@ -105,12 +112,18 @@ def avaliar(r, modelo=None):
 
 
 def resumo(r):
-    """Só números das chaves conhecidas. Texto, nome de arquivo, erro e chave nova não passam."""
-    r = r if isinstance(r, dict) else {}; out = {}
+    """Só números possíveis das chaves conhecidas. O que falta ou não faz sentido é contado, nunca escondido."""
+    r = r if isinstance(r, dict) else {}; out, faltam = {}, 0
     for grupo, chaves in RESUMO.items():
-        g = r.get(grupo) if isinstance(r.get(grupo), dict) else {}
-        out[grupo] = {k: g[k] for k in chaves if _num(g.get(k)) is not None}
-    return {**out, 'terminou_com_erro': bool(r.get('erro')) or not r}
+        g = r.get(grupo) if isinstance(r.get(grupo), dict) else {}; out[grupo] = {}
+        for k, (tipo, menor, maior) in chaves.items():
+            v = _num(g.get(k), tipo is int)
+            if v is not None and menor <= v <= maior:
+                out[grupo][k] = v
+            else:
+                faltam += 1
+    situacao = 'sem_dados' if not any(out.values()) else 'erro' if r.get('erro') or out['treino'].get('codigo') != 0 else 'incompleto' if faltam else 'completo'
+    return {**out, 'situacao': situacao, 'campos_ausentes_ou_invalidos': faltam}
 
 
 def _json(p):

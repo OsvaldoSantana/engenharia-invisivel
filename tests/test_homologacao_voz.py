@@ -20,8 +20,12 @@ def h(x):
     return hashlib.sha256(x if isinstance(x, bytes) else x.encode()).hexdigest()
 
 
+def material(i):
+    return MATERIAL + i.encode()
+
+
 def fonte(i, **k):
-    return {'id': i, 'tipo': 'consentida', 'licenca': 'cessão assinada', 'origem': f'privado/{i}', 'sha256': h(MATERIAL), 'evidencia_sha256': h(f'termo {i}'),
+    return {'id': i, 'tipo': 'consentida', 'licenca': 'cessão assinada', 'origem': f'privado/{i}', 'sha256': h(material(i)), 'evidencia_sha256': h(f'termo {i}'),
             'autoriza_voz_sintetica_comercial': True, 'falante_adulto': True, **k}
 
 
@@ -61,7 +65,7 @@ class TestHomologacao(unittest.TestCase):
             self.assertTrue(direitos({'fontes': [{**fonte('p01'), k: None}]}), k)
 
     def test_entrada_tem_que_ser_a_registrada(self):
-        d = BOM['direitos']; bom = self.d / 'b'; bom.write_bytes(MATERIAL); ruim = self.d / 'r'; ruim.write_bytes(b'common voice')
+        d = BOM['direitos']; bom = self.d / 'b'; bom.write_bytes(material('p01')); ruim = self.d / 'r'; ruim.write_bytes(b'common voice')
         self.assertEqual(conferir_entrada(d, 'privado/p01', bom)['id'], 'p01')
         for args in ((d, 'https://huggingface.co/datasets/fsicoli/common_voice_22_0'), (d, 'privado/p01', ruim), (None, 'privado/p01')):
             with self.assertRaises(SemAutorizacao):
@@ -75,13 +79,31 @@ class TestHomologacao(unittest.TestCase):
 
     def test_resumo_publico_so_tem_numero_conhecido(self):
         r = {'dados': {'frases': 10, 'horas': 1.5, 'arquivo': '/kaggle/x.wav', 'vozes_no_modelo': 'B00'}, 'treino': {'epoca': float('nan')}, 'erro': 'Traceback /kaggle/segredo', 'novo': {'x': 1}}
-        s = resumo(r); self.assertEqual(s['dados'], {'frases': 10, 'horas': 1.5}); self.assertEqual(s['treino'], {}); self.assertTrue(s['terminou_com_erro'])
-        self.assertNotIn('kaggle', json.dumps(s)); self.assertTrue(resumo(None)['terminou_com_erro'])
+        s = resumo(r); self.assertEqual(s['dados'], {'frases': 10, 'horas': 1.5}); self.assertEqual(s['treino'], {}); self.assertEqual(s['situacao'], 'erro')
+        self.assertNotIn('kaggle', json.dumps(s)); self.assertEqual(resumo(None)['situacao'], 'sem_dados')
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertIsNone(main(['resumo', str(self.d / 'x')]))
             for a in ([], ['voz'], ['treino', 'x']):
                 with self.assertRaises(SystemExit):
                     main(a)
+
+    def test_resumo_nao_finge_sucesso(self):
+        voz = {'cer': .05, 'semelhanca_max': .8, 'semelhanca_mediana': .7}
+        bom = {'dados': {'frases': 10, 'horas': 1.5, 'vozes_no_modelo': 3}, 'treino': {'codigo': 0, 'horas': 8.0, 'epoca': 9, 'passo': 99}, 'propria': voz, 'faber': voz}
+        self.assertEqual(resumo(bom)['situacao'], 'completo'); self.assertEqual(resumo({'novo': 'sintetico'})['situacao'], 'sem_dados')
+        self.assertEqual(resumo({**bom, 'treino': {**bom['treino'], 'codigo': 1}})['situacao'], 'erro'); self.assertEqual(resumo({**bom, 'treino': {}})['situacao'], 'erro')
+        r = resumo({**bom, 'dados': {**bom['dados'], 'frases': -2}}); self.assertEqual((r['situacao'], r['campos_ausentes_ou_invalidos']), ('incompleto', 1)); self.assertNotIn('frases', r['dados'])
+
+    def test_contraprovas_formais_r02(self):
+        d = BOM['direitos']['fontes']
+        for k in ('origem', 'sha256', 'evidencia_sha256'):
+            self.assertTrue(direitos({'fontes': [d[0], {**d[1], k: d[0][k]}]}), k)
+        for k, v in (('frases', BOM['frases'] + [None]), ('termos_tecnicos', TERMOS + [42]), ('termos_tecnicos', [t[:-1] for t in TERMOS] + TERMOS)):
+            self.assertTrue(avaliar({**BOM, k: v}, self.modelo), k)
+        self.assertTrue(avaliar({**BOM, 'falantes_treino': [], 'falantes_teste': ['p01', 'p02']}, self.modelo))
+
+    def test_logs_publicos_nao_mostram_conta_nem_cadernos(self):
+        s = (WF / 'kaggle-conexao.yml').read_text(encoding='utf-8'); self.assertNotIn('whoami', s); self.assertIn('--page-size 1 >/dev/null 2>&1', s); self.assertIn("refs/heads/main", s)
 
     def test_nenhum_workflow_leva_ou_traz_voz(self):
         """Lista fechada: quem fala com o Kaggle só consulta; ninguém envia caderno, base ou checkpoint, nem publica saída."""
