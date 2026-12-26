@@ -38,7 +38,7 @@ Voz continua em HOLD, sem treino e sem baixar amostra. Produção: Faber.
 
 ## Resultado registrado: repetição visual (26/12/2026)
 `scripts/pd/repeticao_visual.py` comparou o fim de cada cena nos nove MP4 do estoque. De 0% (EI-001) a 29% (EI-005) das cenas têm sósia em outro episódio. Quase tudo é o boneco sozinho sobre fundo roxo, em geral na cena 2, logo depois do gancho; o resto é contador e carimbo. As cenas de explicação não se repetem.
-**Decisão:** não refazer os nove. No lote EI-011 a EI-015, a cena 2 mostra o objeto do episódio junto com o boneco. O limiar de 0,90 é exploratório: aponta para o editor olhar, não reprova.
+**Decisão:** não refazer os nove. No próximo lote, EI-013 e EI-015 já mostram o objeto do episódio na cena 2; EI-012 e EI-014 ainda usam o boneco sozinho. O limiar de 0,90 é exploratório: aponta para o editor olhar, não reprova.
 
 ## Regras de cada experimento
 Hipótese, base de comparação, critério e teste congelados antes de rodar; custo e tempo medidos; resultado registrado mesmo se for ruim. Sem ganho claro, para o experimento e guarda o que serve. O piloto com imagem gerada é separado: os vídeos do canal seguem com simulação em código.
