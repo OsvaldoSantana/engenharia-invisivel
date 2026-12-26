@@ -1,6 +1,7 @@
 """O que o parecer independente do estoque-7 pediu, preso em teste."""
 import importlib.util
 import json
+import math
 import re
 import sys
 import unittest
@@ -42,19 +43,21 @@ class TestParecer(unittest.TestCase):
             def text_path(self, s):
                 self.s = s; return super().text_path(s)
 
-            def _mede(self, x0, y0, x1, y1):
-                if getattr(self, 's', '').strip() and x1 - x0 > 1:
-                    px = [self.user_to_device(a, b)[0] for a in (x0, x1) for b in (y0, y1)]; a, b = min(px), max(px)
+            def _mede(self, traco):
+                """Caixa do caminho em pixels da tela, mais a metade do contorno na escala do momento."""
+                if getattr(self, 's', '').strip():
+                    k = math.hypot(*self.user_to_device_distance(1, 0)) * self.get_line_width() / 2 if traco else 0
+                    self.save(); self.identity_matrix(); a, _, b, _ = self.path_extents(); self.restore(); a -= k; b += k
                     m = .05 if abs((a + b) / 2 - W / 2) < W * .008 else .02; feitos[0] += 1
-                    if a < m * W - 1 or b > W - m * W + 1:
+                    if b - a > 1 and (a < m * W - 1 or b > W - m * W + 1):
                         achados.append((*onde[0], self.s, round(a), round(b)))
                 self.s = ''
 
             def stroke_preserve(self):
-                self._mede(*self.stroke_extents()); return super().stroke_preserve()
+                self._mede(True); return super().stroke_preserve()
 
             def fill(self):
-                self._mede(*self.fill_extents()); return super().fill()
+                self._mede(False); return super().fill()
         sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, 8)
         for i in json.loads((RAIZ / 'config/canal.json').read_text(encoding='utf-8'))['fila']:
             for n, c in enumerate(ler(i[3:6])['cenas']):
