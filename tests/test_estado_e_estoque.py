@@ -26,7 +26,8 @@ class TestEstado(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d); cfg = json.loads(P.CONFIG.read_text(encoding='utf-8')); cfg['publicacao'].update(pub)
             P.gravar(d / 'c.json', cfg); P.gravar(d / 'r.json', {'canal_id': 'C', 'videos': {}}); buf = io.StringIO()
-            with mock.patch.multiple(P, CONFIG=d / 'c.json', REGISTRO=d / 'r.json'), mock.patch.multiple(
+            with mock.patch.multiple(P, CONFIG=d / 'c.json', REGISTRO=d / 'r.json'), mock.patch.object(
+                    P.registro, 'transacao', lambda msg, muda: muda(mock.Mock(json=lambda p: P.ler(d / 'r.json')))), mock.patch.multiple(
                     Y, configurado=lambda *a: com_oauth, token=lambda: 't', conferir_canal=lambda *a, **k: {'id': 'C'},
                     videos_do_canal=lambda *a, **k: []), contextlib.redirect_stdout(buf):
                 try:

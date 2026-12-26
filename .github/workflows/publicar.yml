@@ -31,6 +31,7 @@ jobs:
       - name: Escolher o próximo
         id: plano
         env:
+          YT_OAUTH: ${{ secrets.YT_OAUTH }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -46,18 +47,13 @@ jobs:
         if: steps.plano.outputs.id != ''
         env:
           ID: ${{ steps.plano.outputs.id }}
-        run: |
-          set -e
-          python -m ei.producao.publicacao reservar "$ID" --saida saida
-          bash scripts/gravar_dados.sh --exato "Reserva o envio de $ID"
+        run: python -m ei.producao.publicacao reservar "$ID" --saida saida
       - name: Enviar
         if: steps.plano.outputs.id != ''
         env:
+          YT_OAUTH: ${{ secrets.YT_OAUTH }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           ID: ${{ steps.plano.outputs.id }}
         run: python -m ei.producao.publicacao enviar "$ID" --saida saida
-      - name: Guardar o recibo
-        if: always()
-        run: bash scripts/gravar_dados.sh "Registro de publicação"

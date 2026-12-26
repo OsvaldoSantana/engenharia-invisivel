@@ -6,28 +6,34 @@
     python -m ei.producao.publicacao enviar ID --saida saida     # relê a main e só envia se nada mudou
 
 O vídeo enviado é o MP4 do estoque que o QA independente homologou, conferido por hash: nada é renderizado aqui.
-Registro: dados/publicacoes.json. A reserva entra na main antes do envio e só vale para a execução que a fez. Na hora
-de enviar, a main é relida: publicação desligada, homologação revogada ou roteiro alterado cancelam o envio.
-Se o envio cair no meio, o resultado é incerto: o vídeo não é reenviado até ser achado no canal pela etiqueta.
+Registro: dados/publicacoes.json, gravado só por transação na main (registro.py). Caminho de um envio:
+
+    reserva (vaga e escopo presos por hash) -> reivindicação (um só vencedor, antes do primeiro byte) -> recibo
+
+Sem a reivindicação na main, nenhum byte sai. Depois dela, qualquer queda deixa o vídeo INCERTO: ele não é reenviado
+até ser achado no canal pela etiqueta. Reserva sem reivindicação é segura de soltar: nada saiu.
+Entre a última leitura da main e o YouTube não há atomicidade; o vídeo sobe privado e agendado, e dá para cancelar.
 """
 import argparse
 import hashlib
 import json
 import os
-import subprocess
+import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import homologacao, youtube
+from . import homologacao, registro, youtube
 from .roteiro import carregar
 
 RAIZ = Path(__file__).resolve().parents[3]
 CONFIG = RAIZ / 'config' / 'canal.json'
 REGISTRO = RAIZ / 'dados' / 'publicacoes.json'
 FICHAS = RAIZ / 'dados' / 'fichas'
+REG = 'dados/publicacoes.json'
 MANIFESTO = RAIZ / 'dados' / 'estoque.json'
 HOMOLOGACOES = RAIZ / 'dados' / 'homologacoes.json'
 FOLGA = timedelta(hours=1)
+RESERVA_VELHA = timedelta(hours=2)
 MARGEM_ENVIO = timedelta(minutes=15)      # com a hora vencida, o YouTube publicaria na hora
 
 
@@ -40,23 +46,13 @@ def execucao():
     return f"{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
 
 
-def buscar_main():
-    subprocess.run(['git', 'fetch', '-q', 'origin', '+main:refs/remotes/origin/main'], cwd=RAIZ, check=True, timeout=60)
-
-
-def da_main(caminho):
-    """Conteúdo do arquivo na main do GitHub, não no checkout. Ausente = None."""
-    r = subprocess.run(['git', 'show', f'origin/main:{caminho}'], cwd=RAIZ, capture_output=True, timeout=30)
-    return r.stdout if r.returncode == 0 else None
-
-
 def ler(p, padrao=None):
     return json.loads(Path(p).read_text(encoding='utf-8')) if Path(p).exists() else padrao
 
 
 def gravar(p, d):
     p = Path(p); p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    p.write_text(registro.texto(d), encoding='utf-8')
 
 
 class ReciboDivergente(RuntimeError):
@@ -75,13 +71,15 @@ def _normal(x):
     return youtube._norm(x)
 
 
-def conciliar(reg, videos, titulos=None):
+def conciliar(reg, videos, titulos=None, canal_id=None):
     """Põe no registro o que o canal já tem. Devolve os IDs cujo envio segue incerto.
 
     Recibo manual (sem a etiqueta) só é confirmado se o título do vídeo for o do roteiro. Etiqueta de outro episódio
     no vídeo do recibo é erro: para tudo."""
     titulos = titulos or {}; dono = {e['video_id']: i for i, e in reg['videos'].items() if e.get('video_id')}
     for v in videos:
+        if canal_id and v['snippet'].get('channelId') != canal_id:
+            raise ReciboDivergente('o registro aponta para um vídeo que não é deste canal; nada foi enviado')
         tags = [x for x in v['snippet'].get('tags') or [] if x.startswith('ei-')]
         quem = dono.get(v['id'])
         if len(set(tags)) > 1 or (quem and tags and tags[0] != quem):
@@ -92,7 +90,7 @@ def conciliar(reg, videos, titulos=None):
         e = reg['videos'].setdefault(i, {})
         if e.get('video_id') not in (None, v['id']):
             raise ReciboDivergente(f'{i}: há dois vídeos no canal com esta etiqueta; nada foi enviado')
-        e.update(estado='enviado', video_id=v['id'])
+        e.update(estado='enviado', video_id=v['id'], publico_agora=v['status'].get('privacyStatus') == 'public')
         if v['status'].get('privacyStatus') == 'public':
             e.setdefault('publico_em', v['snippet']['publishedAt'])
         e['publicar_em'] = v['status'].get('publishAt') or e.get('publicar_em') or v['snippet']['publishedAt']
@@ -115,7 +113,7 @@ def proxima_vaga(reg, agora, hora_utc, por_dia=1):
 def situacao(e, agora):
     """Agendado não é publicado: só vira PUBLICADO quando o canal confirma que o vídeo está público."""
     if e.get('publico_em'):
-        return 'PUBLICADO'
+        return 'PUBLICADO' if e.get('publico_agora', True) else 'SAIU_DO_AR'
     if e['estado'] == 'enviando':
         return 'INCERTO'
     if not e.get('publicar_em'):
@@ -152,19 +150,45 @@ def _saida(chave, valor):
     print(f'{chave}={valor}')
 
 
-def candidatos(cfg, reg, homologacoes, manifesto):
+def do_disco(caminho):
+    p = RAIZ / caminho
+    return p.read_bytes() if p.exists() else None
+
+
+def candidatos(cfg, reg, homologacoes, manifesto, ler_parecer=do_disco):
     """O que falta da fila e, disso, o que o QA independente homologou."""
     faltam = [i for i in cfg['fila'] if i not in reg['videos']]; revisores = cfg['publicacao']['revisores_independentes']
-    return faltam, [i for i in faltam if not homologacao.motivos(homologacoes.get(i), manifesto.get(i), revisores)]
+    return faltam, [i for i in faltam if not homologacao.motivos(homologacoes.get(i), manifesto.get(i), revisores, ler_parecer)]
 
 
-def conferir_pacote(i, saida, homologacoes, manifesto, revisores):
+def ligada(pub):
+    return pub.get('ligada') is True and isinstance(pub.get('aprovacao'), str) and bool(pub['aprovacao'].strip())
+
+
+def _h(x):
+    return sha(json.dumps(x, sort_keys=True, ensure_ascii=False).encode())
+
+
+def liberado(m, i):
+    """Confere na main tudo o que autoriza este envio. Devolve (config, registro, hashes do escopo) ou recusa."""
+    cfg = m.json('config/canal.json'); pub = cfg.get('publicacao') or {}; reg = m.json('dados/publicacoes.json')
+    h = m.json('dados/homologacoes.json').get(i); man = m.json('dados/estoque.json').get(i); rot = m.bytes(f'roteiros/{i}.json') or b''
+    erros = homologacao.motivos(h, man, pub.get('revisores_independentes') or [], m.bytes)
+    regras = {'publicação desligada na main': ligada(pub), 'fora da fila na main': i in (cfg.get('fila') or []),
+              'registro sem canal': bool(reg.get('canal_id')), 'roteiro diferente do homologado': bool(h) and sha(rot) == h.get('roteiro_sha256')}
+    erros += [k for k, ok in regras.items() if not ok]
+    if erros:
+        raise Recusado(f'{i}: ' + '; '.join(erros))
+    escopo = {'nome': cfg.get('nome'), 'canal_id': reg['canal_id'], 'homologacao': h, 'estoque': man,
+              **{k: pub.get(k) for k in ('aprovacao', 'hora_utc', 'por_dia', 'revisores_independentes')}}
+    return cfg, reg, {'sha256': h['sha256'], 'roteiro_sha256': h['roteiro_sha256'], 'relatorio_sha256': h['relatorio_sha256'], 'escopo_sha256': _h(escopo)}
+
+
+def conferir_pacote(i, saida, hashes):
     """MP4, relatório e roteiro em disco são exatamente os homologados. Devolve (roteiro, relatório, mp4)."""
     pasta = Path(saida) / i; mp4 = pasta / f'{i}.mp4'; rel = pasta / 'relatorio.json'; rot = RAIZ / 'roteiros' / f'{i}.json'
-    h = homologacoes.get(i); erros = homologacao.motivos(h, manifesto.get(i), revisores)
-    if not erros:
-        erros = [f'{k} em disco diferente do homologado' for k, p in (('sha256', mp4), ('relatorio_sha256', rel), ('roteiro_sha256', rot))
-                 if not p.exists() or sha(p) != h[k]]
+    erros = [f'{k} em disco diferente do homologado' for k, p in (('sha256', mp4), ('relatorio_sha256', rel), ('roteiro_sha256', rot))
+             if not p.exists() or sha(p) != hashes[k]]
     if erros:
         raise Recusado(f'{i}: ' + '; '.join(erros))
     r = ler(rel)
@@ -173,27 +197,83 @@ def conferir_pacote(i, saida, homologacoes, manifesto, revisores):
     return carregar(rot), r, mp4
 
 
-def conferir_na_main(i, reserva, canal_id):
-    """Última leitura antes do envio, direto da main do GitHub. Qualquer mudança desde a reserva cancela."""
-    buscar_main()
+def reservar(i, saida):
+    def muda(m):
+        agora = datetime.now(timezone.utc); cfg, reg, hashes = liberado(m, i); pub = cfg['publicacao']
+        if i in reg['videos']:
+            raise Recusado(f'{i} já está no registro')
+        conferir_pacote(i, saida, hashes)
+        reg['videos'][i] = {'estado': 'enviando', 'reservado_em': iso(agora), 'execucao': execucao(), **hashes,
+                            'publicar_em': iso(proxima_vaga(reg, agora, pub['hora_utc'], pub['por_dia']))}
+        return {REG: registro.texto(reg)}
+    registro.transacao(f'Reserva o envio de {i}', muda)
 
-    def j(p):
-        b = da_main(p)
-        return json.loads(b) if b else {}
-    cfg = j('config/canal.json'); pub = cfg.get('publicacao') or {}; reg = j('dados/publicacoes.json')
-    h = j('dados/homologacoes.json').get(i); rot = da_main(f'roteiros/{i}.json') or b''
-    erros = homologacao.motivos(h, j('dados/estoque.json').get(i), pub.get('revisores_independentes') or [])
-    regras = {
-        'publicação desligada na main': pub.get('ligada') is True and bool(pub.get('aprovacao')),
-        'saiu da fila na main': i in (cfg.get('fila') or []),
-        'canal mudou na main': reg.get('canal_id') == canal_id,
-        'reserva não está na main ou é de outra execução': (reg.get('videos') or {}).get(i) == reserva,
-        'roteiro mudou na main': sha(rot) == reserva.get('roteiro_sha256'),
-        'homologação mudou na main': sha(json.dumps(h, sort_keys=True).encode()) == reserva.get('homologacao_sha256'),
-    }
-    erros += [k for k, ok in regras.items() if not ok]
-    if erros:
-        raise Recusado(f'{i}: ' + '; '.join(erros))
+
+def reivindicar(i, reserva, ficha):
+    """Troca a reserva por uma tentativa única, na main. Se dois processos chegam juntos, só um push entra."""
+    def muda(m):
+        _, reg, hashes = liberado(m, i); atual = reg['videos'].get(i)
+        if atual and atual.get('tentativa') == ficha:
+            return {}
+        if atual != reserva:
+            raise Recusado(f'{i}: a reserva sumiu, mudou ou já foi usada')
+        if any(reserva.get(k) != v for k, v in hashes.items()):
+            raise Recusado(f'{i}: aprovação, horário, homologação ou roteiro mudou depois da reserva')
+        if homologacao.quando(reserva['publicar_em']) < datetime.now(timezone.utc) + MARGEM_ENVIO:
+            raise Recusado(f'{i}: o horário reservado já passou ou está em cima')
+        reg['videos'][i] = {**reserva, 'tentativa': ficha, 'tentado_em': iso(datetime.now(timezone.utc))}
+        return {REG: registro.texto(reg)}
+    registro.transacao(f'Começa o envio de {i}', muda)
+
+
+def soltar(i, dono):
+    """Tira a reserva da main se ela ainda for exatamente `dono` (reserva ou tentativa de quem chama)."""
+    def muda(m):
+        reg = m.json(REG)
+        if not dono(reg['videos'].get(i) or {}):
+            return {}
+        del reg['videos'][i]
+        return {REG: registro.texto(reg)}
+    registro.transacao(f'Libera a reserva de {i}', muda)
+
+
+def enviar(i, saida):
+    m = registro.Main(); reg = m.json(REG); reserva = (reg.get('videos') or {}).get(i) or {}
+    if reserva.get('estado') != 'enviando' or reserva.get('tentativa') or reserva.get('execucao') != execucao():
+        raise SystemExit(f'{i}: sem reserva livre desta execução; nada enviado')
+    ficha = uuid.uuid4().hex
+    try:
+        roteiro, rel, mp4 = conferir_pacote(i, saida, reserva)
+        corpo = corpo_do_video(roteiro, rel.get('creditos_fotos'), homologacao.quando(reserva['publicar_em']))
+        tk = youtube.token(); youtube.conferir_canal(tk, m.json('config/canal.json')['nome'], reg['canal_id'])
+        reivindicar(i, reserva, ficha)
+    except Exception:
+        soltar(i, lambda e: e == reserva)      # se outro processo já reivindicou, a entrada mudou e não é tocada
+        raise
+    # daqui em diante, qualquer queda deixa a tentativa na main: INCERTO, sem reenvio
+    try:
+        vid = youtube.enviar_video(tk, mp4, corpo, sha256=reserva['sha256'])
+    except youtube.EnvioRecusado:
+        soltar(i, lambda e: e.get('tentativa') == ficha)      # o YouTube recusou antes do primeiro byte
+        raise
+    dados = {'id': i, 'video_id': vid, 'formula': roteiro['formula'], 'titulo': roteiro['titulo'], 'trilha': roteiro.get('trilha', 'animada'),
+             'duracao_s': rel['duracao_s'], 'segundos_de_render': rel['segundos_de_render'], 'linha_do_tempo': rel['linha_do_tempo']}
+
+    def recibo(m):
+        reg = m.json(REG); e = reg['videos'].get(i) or {}
+        if e.get('tentativa') != ficha:
+            raise ReciboDivergente(f'{i}: enviado, mas o registro mudou; conferir no canal antes de qualquer novo envio')
+        e.update(estado='enviado', video_id=vid)
+        return {REG: registro.texto(reg), f'dados/fichas/{i}.json': registro.texto(dados)}
+    registro.transacao(f'Recibo de {i}', recibo)
+    print(f'::notice::{i} enviado e agendado.')
+
+
+def soltar_velhas(reg, agora):
+    """Reserva sem tentativa há mais de duas horas: nada saiu, e quem a fez não consegue mais reivindicar depois disto."""
+    for i, e in list(reg['videos'].items()):
+        if e['estado'] == 'enviando' and e.get('execucao') and not e.get('tentativa') and homologacao.quando(e['reservado_em']) < agora - RESERVA_VELHA:
+            del reg['videos'][i]
 
 
 def conferir(cfg, reg, agora, homologacoes, manifesto, get=youtube.get):
@@ -204,7 +284,7 @@ def conferir(cfg, reg, agora, homologacoes, manifesto, get=youtube.get):
     print(f"canal: {canal['id']} conferido")
     videos = youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()], get=get)
     print(f'leitura dos vídeos: ok ({len(videos)})')
-    copia = json.loads(json.dumps(reg)); conciliar(copia, videos, titulos_do_registro(copia))
+    copia = json.loads(json.dumps(reg)); conciliar(copia, videos, titulos_do_registro(copia), reg['canal_id'])
     vistos = {v['id'] for v in videos}
     for i, e in sorted(copia['videos'].items()):
         print(f"{i}: {situacao(e, agora)}, {'achado no canal' if e.get('video_id') in vistos else 'não achado no canal'}")
@@ -212,9 +292,8 @@ def conferir(cfg, reg, agora, homologacoes, manifesto, get=youtube.get):
     get(youtube.ANALYTICS, {'ids': 'channel==MINE', 'startDate': dia, 'endDate': dia, 'metrics': 'views'}, tk)
     print('leitura do Analytics: ok')
     pub = cfg['publicacao']; faltam, fila = candidatos(cfg, copia, homologacoes, manifesto)
-    ligada = pub.get('ligada') is True and bool(pub.get('aprovacao'))
-    alvo = escolher(copia, fila, agora, pub['hora_utc'], pub['por_dia']) if ligada else None
-    print(f'::notice::DRY-RUN, nada gravado nem enviado. Publicação {"ligada" if ligada else "DESLIGADA"}. Na fila: {len(faltam)}; '
+    alvo = escolher(copia, fila, agora, pub['hora_utc'], pub['por_dia']) if ligada(pub) else None
+    print(f'::notice::DRY-RUN, nada gravado nem enviado. Publicação {"ligada" if ligada(pub) else "DESLIGADA"}. Na fila: {len(faltam)}; '
           f'homologados: {len(fila)}. Agora iria: {alvo or "nada"}.')
 
 
@@ -225,21 +304,24 @@ def main(argv=None):
     cfg = ler(CONFIG); reg = ler(REGISTRO, {'canal_id': None, 'videos': {}}); pub = cfg['publicacao']
     agora = datetime.now(timezone.utc); homs = ler(HOMOLOGACOES, {}); man = ler(MANIFESTO, {})
     if a.acao == 'planejar':
-        for i, e in sorted(reg['videos'].items()):
-            print(f'{i}: {situacao(e, agora)} ({e.get("publicar_em")})')
+        print(f'registro: {len(reg["videos"])} vídeo(s)')      # log público: só totais
         if not youtube.configurado():
             _saida('id', ''); _saida('estado', 'BLOQUEADO')
             print('::error title=Publicação bloqueada::Falta a autorização do YouTube (segredos YT_*). Nada foi publicado.')
             raise SystemExit(2)
-        if not (pub['ligada'] and pub.get('aprovacao')):
+        if not ligada(pub):
             print('::warning::Publicação desligada em config/canal.json.')
             _saida('estado', 'DESLIGADO'); return _saida('id', '')
         tk = youtube.token(); canal = youtube.conferir_canal(tk, cfg['nome'], reg['canal_id'])
-        reg['canal_id'] = canal['id']
-        incertos = conciliar(reg, youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()]), titulos_do_registro(reg))
-        for i in incertos:
-            print(f'::warning::{i}: envio anterior incerto e vídeo não achado no canal; não será reenviado sem conferência.')
-        gravar(REGISTRO, reg)
+        videos = youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()]); visto = {}
+
+        def concilia(m):
+            r = m.json(REG); r['canal_id'] = r.get('canal_id') or canal['id']; soltar_velhas(r, agora)
+            visto['incertos'] = conciliar(r, videos, titulos_do_registro(r), r['canal_id']); visto['reg'] = r
+            return {REG: registro.texto(r)}
+        registro.transacao('Confere o registro com o canal', concilia); reg = visto['reg']
+        if visto['incertos']:
+            print(f"::warning::{len(visto['incertos'])} envio(s) incerto(s), não achado(s) no canal; não serão reenviados sem conferência.")
         faltam, fila = candidatos(cfg, reg, homs, man)
         alvo = escolher(reg, fila, agora, pub['hora_utc'], pub['por_dia'])
         estado = ('PLANEJADO' if alvo else 'FILA_VAZIA' if not faltam else 'AGUARDA_HOMOLOGACAO' if not fila else 'EM_DIA')
@@ -254,43 +336,7 @@ def main(argv=None):
             print('::error title=Conferência bloqueada::Faltam os segredos YT_*. Nada foi lido.')
             raise SystemExit(2)
         return conferir(cfg, reg, agora, homs, man)
-    if a.acao == 'reservar':
-        if a.id in reg['videos']:
-            raise SystemExit(f'{a.id} já está no registro')
-        conferir_pacote(a.id, a.saida, homs, man, pub['revisores_independentes']); h = homs[a.id]
-        reg['videos'][a.id] = {'estado': 'enviando', 'reservado_em': iso(agora), 'execucao': execucao(),
-                               'publicar_em': iso(proxima_vaga(reg, agora, pub['hora_utc'], pub['por_dia'])),
-                               'sha256': h['sha256'], 'roteiro_sha256': h['roteiro_sha256'],
-                               'homologacao_sha256': sha(json.dumps(h, sort_keys=True).encode())}
-        return gravar(REGISTRO, reg)
-    e = reg['videos'].get(a.id) or {}
-    if e.get('estado') != 'enviando' or e.get('tentado') or e.get('execucao') != execucao():
-        raise SystemExit(f'{a.id}: sem reserva desta execução; nada enviado')
-    quando = datetime.fromisoformat(e['publicar_em'].replace('Z', '+00:00'))
-    try:
-        roteiro, rel, mp4 = conferir_pacote(a.id, a.saida, homs, man, pub['revisores_independentes'])
-        corpo = corpo_do_video(roteiro, rel.get('creditos_fotos'), quando)
-        tk = youtube.token(); youtube.conferir_canal(tk, cfg['nome'], reg['canal_id'])
-        if quando < datetime.now(timezone.utc) + MARGEM_ENVIO:
-            raise Recusado(f'{a.id}: o horário reservado já passou ou está em cima')
-        conferir_na_main(a.id, e, reg['canal_id'])
-    except Exception:
-        del reg['videos'][a.id]; gravar(REGISTRO, reg)   # nada saiu daqui ainda: libera a reserva
-        raise
-    try:
-        vid = youtube.enviar_video(tk, mp4, corpo, sha256=e['sha256'])
-    except youtube.EnvioRecusado:
-        del reg['videos'][a.id]; gravar(REGISTRO, reg)
-        raise
-    except Exception:
-        e['tentado'] = True; gravar(REGISTRO, reg)
-        raise
-    e.update(estado='enviado', video_id=vid)
-    gravar(REGISTRO, reg)
-    gravar(FICHAS / f'{a.id}.json', {'id': a.id, 'video_id': vid, 'formula': roteiro['formula'], 'titulo': roteiro['titulo'],
-                                     'trilha': roteiro.get('trilha', 'animada'), 'duracao_s': rel['duracao_s'],
-                                     'segundos_de_render': rel['segundos_de_render'], 'linha_do_tempo': rel['linha_do_tempo']})
-    print(f'::notice::{a.id} agendado para {e["publicar_em"]}: https://youtu.be/{vid}')
+    return reservar(a.id, a.saida) if a.acao == 'reservar' else enviar(a.id, a.saida)
 
 
 if __name__ == '__main__':

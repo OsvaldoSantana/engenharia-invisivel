@@ -1,6 +1,7 @@
 """YouTube (Data API v3 e Analytics) com o refresh token do canal. Adaptado da Tronqueira, onde já publica.
 
-Credenciais só em GitHub Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+Credencial só em GitHub Secrets, num segredo único (YT_OAUTH, JSON com as três partes): entra inteira ou não entra.
+Os três segredos separados (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN) só valem se YT_OAUTH não existir.
 """
 import hashlib
 import json
@@ -27,13 +28,25 @@ class EnvioRecusado(RuntimeError):
     """O YouTube recusou antes de receber qualquer byte: é certo que não há vídeo no canal."""
 
 
-def configurado(env=None):
+def _credencial(env=None):
+    """(cliente, segredo, renovação) ou None. YT_OAUTH presente e inválido não cai para os três antigos."""
     env = os.environ if env is None else env
-    return all(env.get(k) for k in CHAVES)
+    if (env.get('YT_OAUTH') or '').strip():
+        try:
+            d = json.loads(env['YT_OAUTH'].strip().lstrip('\ufeff')); partes = [d.get(k) for k in CHAVES]
+        except (ValueError, AttributeError):
+            return None
+    else:
+        partes = [env.get(k) for k in CHAVES]
+    return [p.strip() for p in partes] if all(isinstance(p, str) and p.strip() for p in partes) else None
+
+
+def configurado(env=None):
+    return _credencial(env) is not None
 
 
 def token():
-    cid, segredo, renovacao = (os.environ[k].strip() for k in CHAVES)
+    cid, segredo, renovacao = _credencial()
     corpo = urllib.parse.urlencode({'client_id': cid, 'client_secret': segredo, 'refresh_token': renovacao,
                                     'grant_type': 'refresh_token'}).encode()
     with urllib.request.urlopen(urllib.request.Request(TOKEN_URL, data=corpo), timeout=30) as r:

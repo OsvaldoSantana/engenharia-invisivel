@@ -11,14 +11,14 @@ código não o refaz. O manifesto fica em dados/estoque.json; o MP4 é artefato 
 import argparse
 import hashlib
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 from . import homologacao, publicacao as P
 
 MANIFESTO = P.MANIFESTO
-VALIDADE = timedelta(days=80)
-FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py'}
+VALIDADE = homologacao.VALIDADE
+FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py'}
 
 
 def versao(i):
@@ -33,7 +33,7 @@ def versao(i):
     return h.hexdigest()[:16]
 
 
-def situacao(fila, reg, man, metas=None, agora=None, homs=None, revisores=()):
+def situacao(fila, reg, man, metas=None, agora=None, homs=None, revisores=(), ler_parecer=P.do_disco):
     metas = metas or {'dias_de_roteiro': 14, 'mp4_prontos': 7}; agora = agora or datetime.now(timezone.utc)
     livres = [i for i in fila if i not in reg['videos']]
 
@@ -44,7 +44,7 @@ def situacao(fila, reg, man, metas=None, agora=None, homs=None, revisores=()):
 
     def homologado(i):
         rot = P.RAIZ / 'roteiros' / f'{i}.json'; m = man.get(i) or {}
-        return not homologacao.motivos((homs or {}).get(i), m, revisores) and P.sha(rot) == m.get('roteiro_sha256')
+        return not homologacao.motivos((homs or {}).get(i), m, revisores, ler_parecer, agora) and P.sha(rot) == m.get('roteiro_sha256')
     prontos = [i for i in livres if pronto(i)]
     return {'prontos': prontos, 'homologados': [i for i in prontos if homologado(i)], 'renderizar': [i for i in livres if i not in prontos], 'dias_de_roteiro': len(livres),
             'faltam_roteiros': max(0, metas['dias_de_roteiro'] - len(livres)), 'faltam_mp4': max(0, metas['mp4_prontos'] - len(prontos))}

@@ -19,7 +19,7 @@ FILA = ['ei-001-a', 'ei-002-b']
 
 
 def video(tag, vid='v1', **status):
-    return {'id': vid, 'snippet': {'tags': [tag], 'publishedAt': '2026-12-22T14:00:00Z'}, 'status': status}
+    return {'id': vid, 'snippet': {'tags': [tag], 'channelId': 'C', 'publishedAt': '2026-12-22T14:00:00Z'}, 'status': status}
 
 
 class Resp:
@@ -95,11 +95,9 @@ class TestEnvio(unittest.TestCase):
         self.assertNotIn('987654', texto)
 
     def test_dry_run_desligado_nao_diz_que_enviaria(self):
-        x = {k: '1' * 64 for k in ('sha256', 'roteiro_sha256', 'relatorio_sha256')}
-        h = {'ei-001-pum-mundial': {**x, 'revisor': 'dot', 'em': '2026-12-26T12:00:00Z', 'parecer_sha256': '1' * 64,
-                                    'itens': dict.fromkeys(('fatos', 'audiovisual', 'direitos'), 'aprovado')}}
-        m = {'ei-001-pum-mundial': {**x, 'aprovado': True}}
-        self.assertIn('Agora iria: ei-001-pum-mundial', self.conferir(homs=h, man=m)[0])
+        i = 'ei-001-pum-mundial'; h, m = {i: {}}, {i: {}}
+        with mock.patch.object(P.homologacao, 'motivos', lambda h, *a: [] if h is not None else ['x']):
+            self.assertIn(f'Agora iria: {i}', self.conferir(homs=h, man=m)[0])
         texto = self.conferir(homs=h, man=m, ligada=False)[0]
         self.assertIn('DESLIGADA', texto); self.assertIn('Agora iria: nada', texto)
 

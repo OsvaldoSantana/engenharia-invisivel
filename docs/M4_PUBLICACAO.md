@@ -5,21 +5,30 @@
 ## Publicar (`publicar.yml`, 10h17 de Brasília, com nova chance às 13h47)
 1. Confere o canal autenticado pelo ID guardado e atualiza o registro (`dados/publicacoes.json`). Etiqueta trocada ou vídeo repetido no canal para tudo.
 2. Pega o próximo da `fila` que tenha **homologação independente** e baixa do estoque o MP4 exato. Nada é renderizado aqui.
-3. Confere os hashes do MP4, do relatório e do roteiro e grava a reserva. Se a main andou desde o checkout, a reserva não entra e nada é enviado.
-4. Relê a main no GitHub na hora de enviar. Publicação desligada, homologação revogada, roteiro, fila ou canal alterados, ou horário vencido cancelam o envio.
+3. **Reserva** a vaga na main: confere MP4, relatório e roteiro por hash e prende junto o horário, a aprovação, o canal, a homologação e a origem do MP4.
+4. **Reivindica** o envio na main, antes do primeiro byte. Relê tudo; se algo mudou desde a reserva, cancela. Se dois processos chegam juntos, mesmo da mesma execução, só um push entra e só ele envia.
 5. Envia agendado para as 19h de Brasília e grava o recibo.
 
-A reserva só vale para a execução e a tentativa que a fizeram. Se o envio cair no meio, o vídeo não é reenviado até ser achado no canal. Sobra um intervalo curto entre a última leitura da main e o primeiro byte; o vídeo sobe privado e agendado, então ainda dá para cancelar no Studio. Para parar tudo: `"ligada": false` em `config/canal.json`.
+Toda gravação é uma transação na main (`registro.py`): lê num commit fixo, faz push sem força e relê se perdeu a corrida.
+
+| Onde caiu | O que fica | O que acontece |
+|---|---|---|
+| antes da reivindicação | reserva sem tentativa | nada saiu; a vaga é solta depois de 2 horas |
+| depois da reivindicação | tentativa sem recibo | `INCERTO`: não reenvia até achar o vídeo no canal |
+| o YouTube recusou no início | nada | nada saiu; a vaga é solta |
+
+Entre a última leitura da main e o YouTube não há atomicidade. O vídeo sobe privado e agendado, então ainda dá para cancelar no Studio. Para parar tudo: `"ligada": false` em `config/canal.json`.
 
 ## Homologar (`dados/homologacoes.json`)
-O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em `config/canal.json`, nunca o produtor) emite o parecer sobre um arquivo exato, e ele entra por PR:
+O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em `config/canal.json`, nunca o produtor) escreve o parecer em `dados/pareceres/`, citando o hash do MP4, e os dois entram por PR:
 
 ```json
-{"ei-NNN-slug": {"revisor": "dot", "em": "2026-12-26T15:00:00Z", "parecer_sha256": "…",
+{"ei-NNN-slug": {"revisor": "dot", "em": "2026-12-26T15:00:00Z",
+  "parecer": "dados/pareceres/ei-NNN.md", "parecer_sha256": "…",
   "sha256": "…", "roteiro_sha256": "…", "relatorio_sha256": "…",
   "itens": {"fatos": "aprovado", "audiovisual": "aprovado", "direitos": "aprovado"}}}
 ```
-Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O arquivo registra quem revisou, mas não prova identidade: a garantia é o PR com o parecer.
+Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O código confere que o parecer existe, tem o hash informado e fala daquele MP4, e que o arquivo ainda está na validade (80 dias). **Não prova quem escreveu:** a autoria se confere no PR.
 
 O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga EI-01 a EI-08, que não publica. A publicação tem chave própria em `config/canal.json`.
 
@@ -34,18 +43,18 @@ O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga
 - Um Short sozinho fez 38% das views. Poucos vídeos puxam o canal, então vale testar formatos diferentes cedo e repetir o que estourar.
 
 ## Segredos (só em GitHub Secrets)
-`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Sem eles, Publicar falha com `BLOQUEADO`.
+`YT_OAUTH`: um segredo só, com o cliente e a autorização. Entra inteiro ou não entra, e a gravação não apaga nada. Os três antigos (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`) só valem se ele não existir. Sem credencial, Publicar falha com `BLOQUEADO`.
 Escopos: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
 
 ## Canal (criado em 22/12/2026)
 - youtube.com/@EngenhariaInvisivelRaioX, ID `UC6r1dZH9XHMfOVI7RjZqB2g`, conta de marca do titular.
 - Ícone e capa: `scripts/identidade.py`, em `identidade/`.
-- Autorização: cliente OAuth "App para computador" num projeto do Google só deste canal e `scripts/autorizar_youtube.ps1` no PowerShell. O script exige o caminho do JSON, confere as três permissões e o canal, grava os três segredos e não apaga arquivo nenhum.
+- Autorização: cliente OAuth "App para computador" num projeto do Google só deste canal e `scripts/autorizar_youtube.ps1` no PowerShell. O script exige o caminho do JSON, confere as três permissões e o canal, grava o segredo e não apaga arquivo nem segredo.
 - Conferência sem publicar: workflow **Conferir o canal (dry-run)**, só leitura.
 
 ## Estados e estoque (26/12/2026)
 De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os segredos, e o render dependia dessa mesma etapa. Agora:
-- **Publicar** informa `BLOQUEADO` (vermelho), `DESLIGADO`, `FILA_VAZIA`, `AGUARDA_HOMOLOGACAO`, `EM_DIA` ou `PLANEJADO`. Cada vídeo é `AGENDADO`, `A_CONFERIR`, `PUBLICADO` ou `INCERTO`; só o canal confirma `PUBLICADO`.
+- **Publicar** informa `BLOQUEADO` (vermelho), `DESLIGADO`, `FILA_VAZIA`, `AGUARDA_HOMOLOGACAO`, `EM_DIA` ou `PLANEJADO`. Cada vídeo é `AGENDADO`, `A_CONFERIR`, `PUBLICADO`, `SAIU_DO_AR` ou `INCERTO`; só o canal confirma `PUBLICADO`.
 - **Estoque** (`estoque.yml`) renderiza a fila sem depender do YouTube. Meta: 14 dias de roteiro e 7 MP4 aprovados. O manifesto é `dados/estoque.json`; o MP4 fica 90 dias como artefato. O homologado fica congelado; o resto é refeito quando muda o que ele usa.
 - **Homologação:** desde 26/12 a publicação é automática, só para MP4 com QA independente. Substitui a aprovação do titular por versão.
 - **Métricas** ficam desligadas (`metricas_publicas: false`) até o titular liberar a divulgação.
