@@ -59,9 +59,19 @@ $id = @($r.items)[0].id
 if ($id -cne $Canal) { throw "Voce autorizou outro canal ($id). Nada foi gravado. Rode de novo e escolha Engenharia Invisivel." }
 
 $segredos = [ordered]@{ YT_CLIENT_ID = $cliente.client_id; YT_CLIENT_SECRET = $cliente.client_secret; YT_REFRESH_TOKEN = $t.refresh_token }
-foreach ($n in $segredos.Keys) { $segredos[$n] | gh secret set $n -R $Repo; if ($LASTEXITCODE -ne 0) { throw "O GitHub recusou o segredo $n." } }
-$nomes = @(gh secret list -R $Repo | ForEach-Object { ($_ -split '\s+')[0] })
-$ausentes = @($segredos.Keys | Where-Object { $nomes -notcontains $_ })
-if ($ausentes.Count) { throw "O GitHub nao lista: $($ausentes -join ', ')." }
+# Os tres entram ou nenhum fica: se um falhar, os outros sao apagados e o Publicar volta a BLOQUEADO.
+$falha = $null
+foreach ($n in $segredos.Keys) { $segredos[$n] | gh secret set $n -R $Repo; if ($LASTEXITCODE -ne 0) { $falha = "O GitHub recusou o segredo $n."; break } }
+if (-not $falha) {
+  $nomes = @(gh secret list -R $Repo | ForEach-Object { ($_ -split '\s+')[0] })
+  $ausentes = @($segredos.Keys | Where-Object { $nomes -notcontains $_ })
+  if ($ausentes.Count) { $falha = "O GitHub nao lista: $($ausentes -join ', ')." }
+}
+if ($falha) {
+  $ErrorActionPreference = 'Continue'
+  foreach ($n in $segredos.Keys) { gh secret delete $n -R $Repo *> $null }
+  $ErrorActionPreference = 'Stop'
+  throw "$falha Os segredos YT_* foram removidos para nao ficar um conjunto pela metade. Rode de novo."
+}
 Write-Host "Tudo certo: canal $id conferido e os tres segredos YT_* gravados em $Repo. Avise o Claude." -ForegroundColor Green
 Write-Host "O JSON continua em $Json. Guarde em lugar seguro ou apague voce mesmo."

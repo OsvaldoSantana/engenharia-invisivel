@@ -2,6 +2,7 @@
 
 Credenciais só em GitHub Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 """
+import hashlib
 import json
 import os
 import unicodedata
@@ -58,7 +59,7 @@ def conferir_canal(tk, nome, canal_id=None, get=get):
     c = itens[0]
     certo = c['id'] == canal_id if canal_id else _norm(c['snippet']['title']) == _norm(nome)
     if not certo:
-        raise CanalErrado(f"o token é do canal {c['snippet']['title']!r} ({c['id']}), não de {canal_id or nome}; nada foi enviado")
+        raise CanalErrado('o token é de outro canal, não o do registro; nada foi enviado')
     return c
 
 
@@ -88,26 +89,27 @@ def videos_do_canal(tk, canal, conhecidos=(), get=get):
     return videos
 
 
-def enviar_video(tk, arquivo, corpo, http=None):
-    """Envio retomável em pedaços de 8 MB. Devolve o ID do vídeo."""
+def enviar_video(tk, arquivo, corpo, http=None, sha256=None):
+    """Envio retomável em pedaços de 8 MB. Devolve o ID do vídeo. Com sha256, os bytes enviados são os conferidos."""
     import requests
     http = http or requests
-    arquivo = Path(arquivo); total = arquivo.stat().st_size
+    conteudo = Path(arquivo).read_bytes(); total = len(conteudo)
+    if sha256 and hashlib.sha256(conteudo).hexdigest() != sha256:
+        raise EnvioRecusado('o MP4 mudou depois da conferência; nada foi enviado')
     aut = {'Authorization': f'Bearer {tk}'}
     r = http.post(f'{UPLOAD}/videos', params={'uploadType': 'resumable', 'part': 'snippet,status'},
                   headers={**aut, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4',
                            'X-Upload-Content-Length': str(total)}, data=json.dumps(corpo), timeout=60)
     if r.status_code >= 400:
-        raise EnvioRecusado(f'YouTube recusou ({r.status_code}): {r.text[:300]}')
+        raise EnvioRecusado(f'YouTube recusou o envio (HTTP {r.status_code})')
     sessao = r.headers['Location']; inicio = 0
-    with arquivo.open('rb') as f:
-        while True:
-            f.seek(inicio); dados = f.read(PEDACO)
-            r = http.put(sessao, data=dados, timeout=300,
-                         headers={**aut, 'Content-Range': f'bytes {inicio}-{inicio + len(dados) - 1}/{total}'})
-            if r.status_code in (200, 201):
-                return r.json()['id']
-            if r.status_code != 308:
-                raise RuntimeError(f'envio interrompido ({r.status_code}): resultado incerto')
-            faixa = r.headers.get('Range')
-            inicio = int(faixa.split('-')[1]) + 1 if faixa else 0
+    while True:
+        dados = conteudo[inicio:inicio + PEDACO]
+        r = http.put(sessao, data=dados, timeout=300,
+                     headers={**aut, 'Content-Range': f'bytes {inicio}-{inicio + len(dados) - 1}/{total}'})
+        if r.status_code in (200, 201):
+            return r.json()['id']
+        if r.status_code != 308:
+            raise RuntimeError(f'envio interrompido ({r.status_code}): resultado incerto')
+        faixa = r.headers.get('Range')
+        inicio = int(faixa.split('-')[1]) + 1 if faixa else 0

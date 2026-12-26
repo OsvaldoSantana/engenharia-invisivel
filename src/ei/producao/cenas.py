@@ -840,14 +840,22 @@ def duelo(ctx, t, dur, v):
     _tela(ctx, v, t, y=270, tam=100)
 
 
-from .cenas_junta import junta  # noqa: E402
-from .cenas_rio import rio  # noqa: E402
-from .cenas_tabua import tabua  # noqa: E402
-
 CENAS = {
-    'junta': junta, 'rio': rio, 'tabua': tabua, 'duelo': duelo, 'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
+    'duelo': duelo, 'gancho_terra': gancho_terra, 'boneco': cena_boneco, 'contador': contador, 'copinho': copinho,
     'multidao': multidao, 'cubo_predio': cubo_predio, 'raiox_barriga': raiox_barriga, 'raiox_bolhas': raiox_bolhas,
     'chama': cena_chama, 'terra_atmosfera': terra_atmosfera, 'cubo_some': cubo_some, 'dois_bonecos': dois_bonecos,
     'virada': virada, 'vaca_contador': vaca_contador, 'barras': barras, 'vaca_arroto': vaca_arroto, 'placar': placar,
     'laje_carga': laje_carga, 'ciclovia': ciclovia, 'foto': foto, 'balanca_caixa': balanca_caixa, 'medida_base': medida_base, 'veredito': veredito,
 }
+
+
+def _registrar_modulos():
+    """Cada cenas_X.py traz a cena X. Assim, cena nova não altera este arquivo nem refaz os vídeos prontos."""
+    import importlib
+    from pathlib import Path
+    for p in sorted(Path(__file__).parent.glob('cenas_*.py')):
+        nome = p.stem[6:]
+        CENAS[nome] = getattr(importlib.import_module(f'.{p.stem}', __package__), nome)
+
+
+_registrar_modulos()

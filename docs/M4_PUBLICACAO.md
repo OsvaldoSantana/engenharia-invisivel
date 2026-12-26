@@ -2,13 +2,24 @@
 
 22/12/2026. O titular aprovou publicação direta em público, um vídeo por dia, e pediu que cada vídeo melhore o próximo.
 
-## Publicar (`publicar.yml`, 10h17 de Brasília)
-1. Confere o canal autenticado: pelo nome na primeira vez, depois pelo ID guardado. Canal errado, nada é enviado.
-2. Lê os vídeos do canal e atualiza o registro (`dados/publicacoes.json`) pela etiqueta com o ID do roteiro.
-3. Pega o próximo da `fila` em `config/canal.json`, renderiza e passa pelo QA.
-4. Grava a reserva na main e só então envia, agendado para as 19h de Brasília.
+## Publicar (`publicar.yml`, 10h17 de Brasília, com nova chance às 13h47)
+1. Confere o canal autenticado pelo ID guardado e atualiza o registro (`dados/publicacoes.json`). Etiqueta trocada ou vídeo repetido no canal para tudo.
+2. Pega o próximo da `fila` que tenha **homologação independente** e baixa do estoque o MP4 exato. Nada é renderizado aqui.
+3. Confere os hashes do MP4, do relatório e do roteiro e grava a reserva. Se a main andou desde o checkout, a reserva não entra e nada é enviado.
+4. Relê a main no GitHub na hora de enviar. Publicação desligada, homologação revogada, roteiro, fila ou canal alterados, ou horário vencido cancelam o envio.
+5. Envia agendado para as 19h de Brasília e grava o recibo.
 
-Se o envio cair no meio, o vídeo não é reenviado até ser achado no canal. Para parar tudo: `"ligada": false` em `config/canal.json`.
+A reserva só vale para a execução e a tentativa que a fizeram. Se o envio cair no meio, o vídeo não é reenviado até ser achado no canal. Sobra um intervalo curto entre a última leitura da main e o primeiro byte; o vídeo sobe privado e agendado, então ainda dá para cancelar no Studio. Para parar tudo: `"ligada": false` em `config/canal.json`.
+
+## Homologar (`dados/homologacoes.json`)
+O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em `config/canal.json`, nunca o produtor) emite o parecer sobre um arquivo exato, e ele entra por PR:
+
+```json
+{"ei-NNN-slug": {"revisor": "dot", "em": "2026-12-26T15:00:00Z", "parecer_sha256": "…",
+  "sha256": "…", "roteiro_sha256": "…", "relatorio_sha256": "…",
+  "itens": {"fatos": "aprovado", "audiovisual": "aprovado", "direitos": "aprovado"}}}
+```
+Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O arquivo registra quem revisou, mas não prova identidade: a garantia é o PR com o parecer.
 
 O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga EI-01 a EI-08, que não publica. A publicação tem chave própria em `config/canal.json`.
 
@@ -29,13 +40,13 @@ Escopos: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
 ## Canal (criado em 22/12/2026)
 - youtube.com/@EngenhariaInvisivelRaioX, ID `UC6r1dZH9XHMfOVI7RjZqB2g`, conta de marca do titular.
 - Ícone e capa: `scripts/identidade.py`, em `identidade/`.
-- Autorização: cliente OAuth "App para computador" no projeto `historias-da-tronqueira` e `scripts/autorizar_youtube.ps1` no PowerShell. O script exige o caminho do JSON, confere as três permissões e o canal, grava os três segredos e não apaga arquivo nenhum.
+- Autorização: cliente OAuth "App para computador" num projeto do Google só deste canal e `scripts/autorizar_youtube.ps1` no PowerShell. O script exige o caminho do JSON, confere as três permissões e o canal, grava os três segredos e não apaga arquivo nenhum.
 - Conferência sem publicar: workflow **Conferir o canal (dry-run)**, só leitura.
 
 ## Estados e estoque (26/12/2026)
 De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os segredos, e o render dependia dessa mesma etapa. Agora:
-- **Publicar** informa `BLOQUEADO` (vermelho), `DESLIGADO`, `FILA_VAZIA`, `AGUARDA_APROVACAO`, `EM_DIA` ou `PLANEJADO`. Cada vídeo é `AGENDADO`, `A_CONFERIR`, `PUBLICADO` ou `INCERTO`; só o canal confirma `PUBLICADO`.
-- **Estoque** (`estoque.yml`) renderiza a fila sem depender do YouTube. Meta: 14 dias de roteiro e 7 MP4 aprovados. O manifesto é `dados/estoque.json`; o MP4 fica 30 dias como artefato e é refeito antes de vencer ou quando o código muda.
-- **Aprovação por versão:** com `exige_aprovacao_da_versao`, só sobe o roteiro cujo hash está em `versoes_aprovadas`. `false` volta ao automático completo.
+- **Publicar** informa `BLOQUEADO` (vermelho), `DESLIGADO`, `FILA_VAZIA`, `AGUARDA_HOMOLOGACAO`, `EM_DIA` ou `PLANEJADO`. Cada vídeo é `AGENDADO`, `A_CONFERIR`, `PUBLICADO` ou `INCERTO`; só o canal confirma `PUBLICADO`.
+- **Estoque** (`estoque.yml`) renderiza a fila sem depender do YouTube. Meta: 14 dias de roteiro e 7 MP4 aprovados. O manifesto é `dados/estoque.json`; o MP4 fica 90 dias como artefato. O homologado fica congelado; o resto é refeito quando muda o que ele usa.
+- **Homologação:** desde 26/12 a publicação é automática, só para MP4 com QA independente. Substitui a aprovação do titular por versão.
 - **Métricas** ficam desligadas (`metricas_publicas: false`) até o titular liberar a divulgação.
 - **EI-003** foi agendado pelo Studio, fora deste pipeline: `jguxt5T9418`, 26/12 às 19h de Brasília.
