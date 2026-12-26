@@ -93,15 +93,27 @@ class TestParecer(unittest.TestCase):
             self.assertTrue(montagem.conferir_tempos(ruim, r, 1), ruim)
 
     @unittest.skipUnless(importlib.util.find_spec('num2words'), 'num2words não instalado')
-    def test_escuta_junta_numero_e_unidade_partidos(self):
-        import importlib.util
+    def test_escuta_pelo_caminho_real(self):
         s = importlib.util.spec_from_file_location('ouvir', RAIZ / 'scripts/ouvir.py'); o = importlib.util.module_from_spec(s); s.loader.exec_module(o)
-        c = lambda a, b: o.comparar([(w, 0) for w in a.split()], [(w, 0) for w in b.split()])['trocas']
-        for a, b in (('cinco quilos', '5 kg'), ('sete mil e oitocentos', '7 .800'), ('dez metros por segundo', '10 m/s.'), ('cinco toneladas por metro quadrado', '5 tf/m²'),
-                     ('menos cinco quilos', '-5 kg'), ('menos cinco quilos', '- 5 kg'), ('um vírgula cinco quilos', '1 ,5 kg')):
-            self.assertEqual(c(a, b), [], (a, b))
-        for a, b in (('cinco quilos', '-5 kg'), ('cinco quilos', '5 t'), ('dez metros', '10 m/s'), ('cinco toneladas', '5 tf/m²'), ('cinco quilos', '6 kg')):
-            self.assertTrue(any(t['numero_ou_unidade'] for t in c(a, b)), (a, b))
+        c = lambda a, b: o.comparar([(w, i) for i, w in enumerate(a.split())], [(w, i) for i, w in enumerate(b.split())])['trocas']
+        mesmos = [('cinco quilos', '5 kg'), ('um quilo', '1 kg'), ('duas toneladas', '2 t'), ('um metro', '1 m'), ('uma tonelada', '1 t.'), ('duzentas toneladas', '200 t'), ('dois metros quadrados', '2 m²'), ('um metro quadrado', '1 m²'),
+                  ('sete mil e oitocentos', '7 .800'), ('sete mil e oitocentos', '7.800'), ('dez metros por segundo', '10 m/s.'), ('dez metros por segundo', '10 m / s'), ('menos cinco quilos', '-5 kg'), ('menos cinco quilos', '- 5 kg'),
+                  ('menos cinco quilos', '− 5 kg'), ('cinco quilos', '+5 kg'), ('um vírgula cinco quilos', '1 ,5 kg'), ('um vírgula zero cinco', '1,05'), ('cinco toneladas de força', '5 tf'), ('cinco quilogramas-força', '5 kgf'),
+                  ('dois quilos de força', '2 kgf'), ('cinco toneladas de força por metro quadrado', '5 tf/m²'), ('cinco toneladas por metro quadrado', '5 t/m²'), ('setecentas e cinquenta vezes', '750 vezes')]
+        for a, b in mesmos:
+            self.assertEqual(c(a, b), [], (a, b)); self.assertEqual(c(b, a), [], (b, a))
+        outros = [('5 tf', '5 t'), ('5 kgf', '5 kg'), ('5 tf/m²', '5 t/m²'), ('cinco toneladas', '5 tf'), ('cinco toneladas por metro quadrado', '5 tf/m²'), ('cinco toneladas de força', '5 t'), ('cinco quilos', '-5 kg'), ('+5 kg', '-5 kg'),
+                  ('cinco quilos', '5 t'), ('dez metros', '10 m/s'), ('5 m²', '5 m³'), ('cinco quilos', '6 kg'), ('1,05', '1,5'), ('1.000.000', '1000'), ('1,0000000000000001', '1,0'), ('sete mil e oitocentos', '7 . 800'), ('um vírgula cinco', '1 , 5'),
+                  ('150 kgf·cm', '150 n·m'), ('triplo', 'dobro')]
+        for a, b in outros:
+            for x, y in ((a, b), (b, a)):
+                self.assertTrue(any(t['numero_ou_unidade'] for t in c(x, y)), (x, y))
+
+    def test_escuta_vazia_e_tempo_de_pedaco(self):
+        s = importlib.util.spec_from_file_location('ouvir', RAIZ / 'scripts/ouvir.py'); o = importlib.util.module_from_spec(s); s.loader.exec_module(o)
+        self.assertEqual(o.comparar([], [('cinco', 1)])['aviso'], 'sem palavras no roteiro'); self.assertEqual(o.comparar([('cinco', 1)], [])['aviso'], 'nada foi ouvido'); self.assertEqual(o.comparar([], [])['trocas'], [])
+        r = o.comparar([('cinco', 0), ('quilos', 2)], [('5 kg', 0)])      # 'quilos' veio colado: não tem tempo próprio
+        self.assertEqual((r['trocas'], r['com_tempo'], r['fora_de_meio_segundo']), ([], 1, 0))
 
     def test_escuta_entende_numero_brasileiro(self):
         s = importlib.util.spec_from_file_location('ouvir', RAIZ / 'scripts/ouvir.py'); o = importlib.util.module_from_spec(s); s.loader.exec_module(o); n = lambda x: ' '.join(o.normal(x))
