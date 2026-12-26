@@ -27,6 +27,9 @@ jobs:
           PADRAO: ${{ inputs.padrao }}
         run: |
           set -e
+          if [ "$PASTA" = "kaggle/treino-voz" ]; then
+            echo "::error title=Treino suspenso::A base tem pessoas reais sem consentimento para voz sintética. Ver docs/M1_VOZ.md (26/12/2026)."; exit 1
+          fi
           pip install -q "kaggle>=1.8" six
           ID=$(python -c "import json,os;print(json.load(open(os.environ['PASTA']+'/kernel-metadata.json'))['id'])")
           kaggle kernels push -p "$PASTA" --accelerator NvidiaTeslaT4

@@ -68,3 +68,10 @@ O Osvaldo perguntou se os sites do governo não tinham o arquivo, e têm. O **Ar
 - `scripts/voz/arquivo_sonoro.py listar PE`: pega na API os dias em que deputados de PE discursaram, acha as sessões do Plenário nesses dias e recorta cada fala do roteiro, de 45 s a 15 min. Depois equilibra os falantes, com teto de 12% cada. O resultado está em `dados/voz/trechos_pe.json`: **544 trechos, 20 deputados, 24 h**.
 - `scripts/voz/arquivo_sonoro.py baixar`: baixa pelo mesmo recurso público, com pausa entre pedidos, e retoma de onde parou.
 - O caminho pelo YouTube foi descartado: a lista antiga, o script de PowerShell e a sonda saíram. Não é mais preciso usar o PC do titular.
+
+### Suspensão (26/12/2026)
+
+- **Resultado:** a sessão 2 terminou no Kaggle (época 348, passo 89.846). O processo do GitHub acabou em falha porque só espera 5h30. As 5 amostras ficaram com semelhança de 0,925 a 0,987 com falantes da base, acima do limite de 0,90.
+- **Decisão:** a voz não entra na produção e o treino com essa base para. As falas são públicas, mas não há consentimento dos falantes para gerar voz sintética. O `kaggle-kernel.yml` recusa `kaggle/treino-voz`.
+- **Produção:** segue a Piper faber, com hash conferido.
+- **Voz nova:** só com base consentida, licenciada ou sintética original, e aprovada por `src/ei/homologacao_voz.py`: 50 frases inéditas ou mais, 20 termos técnicos, erro de transcrição comparado com a faber, pior semelhança abaixo de 0,90, teste cego e hash.
