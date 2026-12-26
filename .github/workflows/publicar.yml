@@ -1,6 +1,6 @@
 name: Publicar Short
 # M4: uma vez por dia, renderiza o próximo da fila (config/canal.json), passa pelo QA e agenda no YouTube.
-# Sem os segredos YT_*, termina sem fazer nada.
+# Sem os segredos YT_*, falha com o estado BLOQUEADO: verde aqui quer dizer que o canal foi conferido.
 on:
   schedule:
     - cron: '17 13 * * *'

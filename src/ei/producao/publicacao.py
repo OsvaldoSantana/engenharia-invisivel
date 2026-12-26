@@ -44,6 +44,8 @@ def conciliar(reg, videos):
             if tag.startswith('ei-') and v['status'].get('uploadStatus') not in ('rejected', 'failed', 'deleted'):
                 e = reg['videos'].setdefault(tag, {})
                 e.update(estado='enviado', video_id=v['id'])
+                if v['status'].get('privacyStatus') == 'public':
+                    e.setdefault('publico_em', v['snippet']['publishedAt'])
                 e['publicar_em'] = v['status'].get('publishAt') or e.get('publicar_em') or v['snippet']['publishedAt']
     return sorted(k for k, e in reg['videos'].items() if e['estado'] == 'enviando')
 
@@ -54,6 +56,19 @@ def proxima_vaga(reg, agora, hora_utc, por_dia=1):
     while dia < agora + FOLGA or ocupadas.count(dia.strftime('%Y-%m-%d')) >= por_dia:
         dia += timedelta(days=1)
     return dia
+
+
+def versao_do_roteiro(i):
+    return hashlib.sha256((RAIZ / 'roteiros' / f'{i}.json').read_bytes()).hexdigest()[:16]
+
+
+def situacao(e, agora):
+    """Agendado não é publicado: só vira PUBLICADO quando o canal confirma que o vídeo está público."""
+    if e.get('publico_em'):
+        return 'PUBLICADO'
+    if e['estado'] == 'enviando':
+        return 'INCERTO'
+    return 'AGENDADO' if datetime.fromisoformat(e['publicar_em'].replace('Z', '+00:00')) > agora else 'A_CONFERIR'
 
 
 def escolher(reg, fila, agora, hora_utc, por_dia=1):
@@ -92,18 +107,30 @@ def main(argv=None):
     cfg = ler(CONFIG); reg = ler(REGISTRO, {'canal_id': None, 'videos': {}}); pub = cfg['publicacao']
     agora = datetime.now(timezone.utc)
     if a.acao == 'planejar':
-        if not (pub['ligada'] and pub.get('aprovacao')) or not youtube.configurado():
-            print('::notice::Publicação parada: falta ligar em config/canal.json ou cadastrar os segredos YT_*.')
-            return _saida('id', '')
+        for i, e in sorted(reg['videos'].items()):
+            print(f'{i}: {situacao(e, agora)} ({e.get("publicar_em")})')
+        if not youtube.configurado():
+            _saida('id', ''); _saida('estado', 'BLOQUEADO')
+            print('::error title=Publicação bloqueada::Falta a autorização do YouTube (segredos YT_*). Nada foi publicado.')
+            raise SystemExit(2)
+        if not (pub['ligada'] and pub.get('aprovacao')):
+            print('::warning::Publicação desligada em config/canal.json.')
+            _saida('estado', 'DESLIGADO'); return _saida('id', '')
         tk = youtube.token(); canal = youtube.conferir_canal(tk, cfg['nome'], reg['canal_id'])
         reg['canal_id'] = canal['id']
         incertos = conciliar(reg, youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()]))
         for i in incertos:
             print(f'::warning::{i}: envio anterior incerto e vídeo não achado no canal; não será reenviado sem conferência.')
         gravar(REGISTRO, reg)
-        alvo = escolher(reg, cfg['fila'], agora, pub['hora_utc'], pub['por_dia'])
-        faltam = [i for i in cfg['fila'] if i not in reg['videos']]
-        print(f'::notice::Na fila: {len(faltam)}. Agora: {alvo or "nada a enviar"}.')
+        faltam = [i for i in cfg['fila'] if i not in reg['videos']]; fila = faltam
+        if pub.get('exige_aprovacao_da_versao'):
+            ok = pub.get('versoes_aprovadas') or {}
+            fila = [i for i in faltam if ok.get(i) == versao_do_roteiro(i)]
+        alvo = escolher(reg, fila, agora, pub['hora_utc'], pub['por_dia'])
+        estado = ('PLANEJADO' if alvo else 'FILA_VAZIA' if not faltam else 'AGUARDA_APROVACAO' if not fila else 'EM_DIA')
+        nivel = 'notice' if estado in ('PLANEJADO', 'EM_DIA') else 'warning'
+        print(f'::{nivel}::{estado}. Na fila: {len(faltam)}. Agora: {alvo or "nada a enviar"}.')
+        _saida('estado', estado)
         return _saida('id', alvo or '')
     if a.acao == 'reservar':
         if a.id in reg['videos']:

@@ -1,5 +1,22 @@
 {
   "nome": "Engenharia Invisível",
-  "publicacao": {"ligada": true, "aprovacao": "titular-2026-12-22", "hora_utc": 22, "por_dia": 1},
-  "fila": ["ei-001-pum-mundial", "ei-003-ciclovia-tim-maia", "ei-004-pilar-redondo-ou-quadrado", "ei-002-caixa-dagua-laje"]
+  "publicacao": {
+    "ligada": true,
+    "aprovacao": "titular-2026-12-22",
+    "hora_utc": 22,
+    "por_dia": 1,
+    "exige_aprovacao_da_versao": true,
+    "versoes_aprovadas": {}
+  },
+  "fila": [
+    "ei-001-pum-mundial",
+    "ei-003-ciclovia-tim-maia",
+    "ei-004-pilar-redondo-ou-quadrado",
+    "ei-002-caixa-dagua-laje"
+  ],
+  "metricas_publicas": false,
+  "estoque": {
+    "dias_de_roteiro": 14,
+    "mp4_prontos": 7
+  }
 }

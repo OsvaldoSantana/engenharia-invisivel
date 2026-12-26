@@ -23,10 +23,18 @@ O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga
 - Um Short sozinho fez 38% das views. Poucos vídeos puxam o canal, então vale testar formatos diferentes cedo e repetir o que estourar.
 
 ## Segredos (só em GitHub Secrets)
-`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Sem eles, os dois workflows terminam sem fazer nada.
+`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Sem eles, Publicar falha com `BLOQUEADO`.
 Escopos: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
 
 ## Canal (criado em 22/12/2026)
 - youtube.com/@EngenhariaInvisivelRaioX, ID `UC6r1dZH9XHMfOVI7RjZqB2g`, conta de marca do titular.
 - Ícone e capa: `scripts/identidade.py`, em `identidade/`.
 - Autorização: cliente OAuth "App para computador" no projeto `historias-da-tronqueira` e `scripts/autorizar_youtube.ps1` no PowerShell. O script confere o canal, grava os três segredos e apaga o JSON.
+
+## Estados e estoque (26/12/2026)
+De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os segredos, e o render dependia dessa mesma etapa. Agora:
+- **Publicar** informa `BLOQUEADO` (vermelho), `DESLIGADO`, `FILA_VAZIA`, `AGUARDA_APROVACAO`, `EM_DIA` ou `PLANEJADO`. Cada vídeo é `AGENDADO`, `A_CONFERIR`, `PUBLICADO` ou `INCERTO`; só o canal confirma `PUBLICADO`.
+- **Estoque** (`estoque.yml`) renderiza a fila sem depender do YouTube. Meta: 14 dias de roteiro e 7 MP4 aprovados. O manifesto é `dados/estoque.json`; o MP4 fica 30 dias como artefato e é refeito antes de vencer ou quando o código muda.
+- **Aprovação por versão:** com `exige_aprovacao_da_versao`, só sobe o roteiro cujo hash está em `versoes_aprovadas`. `false` volta ao automático completo.
+- **Métricas** ficam desligadas (`metricas_publicas: false`) até o titular liberar a divulgação.
+- **EI-003** foi agendado pelo Studio, fora deste pipeline: `jguxt5T9418`, 26/12 às 19h de Brasília.

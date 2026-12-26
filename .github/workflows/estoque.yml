@@ -1,0 +1,63 @@
+name: Estoque de Shorts
+# Renderiza todo roteiro da fila cuja versão atual ainda não tem MP4 aprovado. Não depende do YouTube nem publica nada.
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['roteiros/**.json', 'src/ei/producao/**.py', 'config/canal.json', 'config/pronuncia.json', '.github/workflows/estoque.yml']
+permissions:
+  contents: write
+concurrency:
+  group: estoque
+  cancel-in-progress: false
+jobs:
+  estoque:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
+      - uses: actions/cache@v4
+        with:
+          path: models/piper
+          key: piper-faber-${{ hashFiles('src/ei/audiovisual.py') }}
+      - name: Voz (SHA-256 conferido)
+        run: python scripts/baixar_voz.py
+      - name: Render e QA do que falta
+        id: render
+        run: |
+          falhou=0; lista=$(python -m ei.producao.estoque lista); echo "Renderizar: ${lista:-nada}"
+          for id in $lista; do
+            python scripts/fotos_commons.py roteiro "roteiros/$id.json" --saida "fotos/$id" \
+              && python -W ignore -m ei.producao.montagem "roteiros/$id.json" --saida saida --fotos "fotos/$id" \
+              || { echo "::error title=Render reprovado::$id"; falhou=1; }
+          done
+          echo "falhou=$falhou" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estoque-${{ github.run_number }}
+          path: |
+            saida/**/*.mp4
+            saida/**/relatorio.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Registrar
+        run: |
+          python -m ei.producao.estoque registrar --saida saida
+          bash scripts/gravar_dados.sh "Estoque de Shorts"
+      - name: Situação
+        run: |
+          python -m ei.producao.estoque resumo
+          test "${{ steps.render.outputs.falhou }}" = 0

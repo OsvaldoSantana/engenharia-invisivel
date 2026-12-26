@@ -161,12 +161,15 @@ def medir(mp4):
             'trechos_pretos': out.count('black_start'), 'congelamentos': out.count('freeze_start')}
 
 
-def qa(roteiro, cenas, total, mp4):
-    m = medir(mp4)
-    itens = {
+PICO_MAX = -1.5     # termo de abertura, critério 5
+
+
+def avaliar(m, total, cenas):
+    """Critérios do termo de abertura sobre as medições do MP4 pronto."""
+    return {
         'duracao_60_150s': DUR_MIN <= total <= DUR_MAX,
         'lufs_-18_-14': m['lufs_integrado'] is not None and -18 <= m['lufs_integrado'] <= -14,
-        'pico_ate_-1dBTP': m['pico_dbtp'] is not None and m['pico_dbtp'] <= -1.0,
+        'pico_ate_-1.5dBTP': m['pico_dbtp'] is not None and m['pico_dbtp'] <= PICO_MAX,
         'sem_trecho_preto': m['trechos_pretos'] == 0,
         'sem_congelamento': m['congelamentos'] == 0,
         'gancho_ate_1s': cenas[0]['visual']['tipo'] in ('gancho_terra', 'virada') or bool(cenas[0]['visual'].get('tela')),
@@ -174,6 +177,11 @@ def qa(roteiro, cenas, total, mp4):
         'fotos_com_credito': all(c['visual'].get('_png') and c['visual'].get('_credito')
                                  for c in cenas if c['visual'].get('tipo') == 'foto'),
     }
+
+
+def qa(roteiro, cenas, total, mp4):
+    m = medir(mp4)
+    itens = avaliar(m, total, cenas)
     return {'id': roteiro['id'], 'duracao_s': round(total, 2), 'cenas': len(cenas),
             'cenas_com_alinhamento_aproximado': [c['i'] for c in cenas if c['alinhamento_aproximado']],
             'medicoes': m, 'qa': itens, 'aprovado': all(itens.values())}
