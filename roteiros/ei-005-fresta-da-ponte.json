@@ -14,15 +14,43 @@
  ],
  "calculos": {
   "entradas": {
-   "coef_dilatacao_por_C": 1e-05,
-   "trecho_m": 100,
-   "variacao_C": 30,
-   "modulo_concreto_GPa": 25
+   "coef": {
+    "valor": 1e-05,
+    "unidade": "1/C",
+    "fonte": 0
+   },
+   "trecho": {
+    "valor": 100,
+    "unidade": "m",
+    "hipotese": "trecho de exemplo"
+   },
+   "graus": {
+    "valor": 30,
+    "unidade": "C",
+    "hipotese": "variação de exemplo"
+   },
+   "modulo": {
+    "valor": 25,
+    "unidade": "GPa",
+    "hipotese": "concreto de exemplo"
+   }
   },
   "resultados": {
-   "alongamento_cm": 3.0,
-   "tensao_impedida_MPa": 7.5,
-   "tensao_impedida_kgf_cm2": 76.5
+   "alonga": {
+    "valor": 3,
+    "unidade": "cm",
+    "formula": "coef * trecho * graus * 100"
+   },
+   "tensao_mpa": {
+    "valor": 7.5,
+    "unidade": "MPa",
+    "formula": "modulo * 1000 * coef * graus"
+   },
+   "tensao": {
+    "valor": 76.479,
+    "unidade": "kgf/cm2",
+    "formula": "tensao_mpa * 10.19716"
+   }
   },
   "nota": "ΔL = α·L·ΔT, trecho contínuo e livre. A tensão σ = E·α·ΔT vale para expansão totalmente impedida, elástica, sem fluência nem fissura: é o teto ideal, não a tensão de uma ponte real. O valor muda com o concreto e o clima. Há pontes sem junta (integrais), em que o movimento é absorvido pela própria estrutura; por isso o vídeo fala da fresta que o espectador vê, não de toda ponte. As frestas do desenho não estão em escala.",
   "fontes": [
@@ -122,7 +150,7 @@
    ]
   },
   {
-   "fala": "Bora de raio-x. Sem espaço, um pedaço empurra o outro.",
+   "fala": "Bora de raio-x. Sem espaço nenhum, um pedaço empurra o outro.",
    "visual": {
     "tipo": "junta",
     "modo": "forca",
@@ -134,11 +162,12 @@
    ]
   },
   {
-   "fala": "Travada de tudo, a conta passa de setenta quilos em cada centímetro quadrado.",
+   "fala": "Se nada pudesse ceder, a conta passa de setenta quilos de força em cada centímetro quadrado.",
    "visual": {
     "tipo": "junta",
     "modo": "forca",
-    "valor": "+70 kg"
+    "valor": "+70 kgf",
+    "rotulo": "POR cm², SE NADA CEDESSE"
    },
    "som": [
     "raiox",
@@ -146,7 +175,7 @@
    ]
   },
   {
-   "fala": "É um adulto inteiro em pé em cima da sua unha. Em cada pedacinho da ponte.",
+   "fala": "É como um adulto inteiro em pé em cima da sua unha.",
    "visual": {
     "tipo": "boneco",
     "expressao": "surpreso"
@@ -156,7 +185,7 @@
    ]
   },
   {
-   "fala": "Aí alguma coisa cede. Trinca, esmaga a borda, empurra o apoio.",
+   "fala": "Na ponte de verdade, alguma coisa cede antes. Trinca, esmaga a borda, empurra o apoio.",
    "visual": {
     "tipo": "junta",
     "modo": "trava",
@@ -256,37 +285,40 @@
  ],
  "afirmacoes": [
   {
+   "id": "A1",
    "cenas": [
     5,
     6
    ],
+   "diz": [
+    "trecho",
+    "graus",
+    "alonga"
+   ],
    "fontes": [
     0
-   ],
-   "conta": "coef_dilatacao_por_C * trecho_m * variacao_C * 100",
-   "igual": "alongamento_cm"
+   ]
   },
   {
+   "id": "A2",
    "cenas": [
-    8,
     9
    ],
+   "compara": "tensao",
+   "maior_que": 70,
    "fontes": [
     2
-   ],
-   "conta": "modulo_concreto_GPa * 1000 * coef_dilatacao_por_C * variacao_C",
-   "igual": "tensao_impedida_MPa"
+   ]
   },
   {
+   "id": "A3",
    "cenas": [
-    9,
     10
    ],
-   "conta": "tensao_impedida_MPa * 10.197",
-   "igual": "tensao_impedida_kgf_cm2",
-   "hipotese": "unha de cerca de 1 cm²; expansão toda impedida"
+   "hipotese": "adulto de cerca de 75 kg, unha de cerca de 1 cm²"
   },
   {
+   "id": "A4",
    "cenas": [
     14,
     15,
@@ -297,5 +329,6 @@
     1
    ]
   }
- ]
+ ],
+ "frases_sensiveis": {}
 }

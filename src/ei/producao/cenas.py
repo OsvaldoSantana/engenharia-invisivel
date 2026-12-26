@@ -379,6 +379,8 @@ def laje_carga(ctx, t, dur, v):
         boneco(ctx, CX - 180, CHAO, 230, 'surpreso', None, t)
     elif pos != 'nenhuma' and not v.get('gente'):
         boneco(ctx, CX - 160, CHAO, 230, v.get('cara', 'feliz'), None, t)
+    if v.get('esquema'):
+        texto(ctx, 'esquema sem escala', W - 40, CHAO - 26, 40, 'cinza', ancora='direita', contorno=8)
     if v.get('tela'):
         _tela(ctx, v, t, y=250, tam=110)
 
@@ -763,7 +765,7 @@ def duelo(ctx, t, dur, v):
                     seta(ctx, x + ax * 1.38, 780 + ay * 1.38, x + ax * 1.04, 780 + ay * 1.04, 'amarelo', lw=10)
         _placas(ctx, pecas)
     elif m == 'agua':
-        texto(ctx, 'RIO VISTO DE CIMA', CX, 440, 58, 'branco', contorno=12)
+        texto(ctx, 'RIO VISTO DE CIMA', CX, 425, 54, 'branco', contorno=12); texto(ctx, 'setas ilustrativas, sem escala', CX, 474, 38, 'cinza', contorno=8)
         for x, p, f in zip(DUELO_X, pecas, v.get('forcas', [1.0, .5])):
             r = 105
             for j in range(-4, 5):

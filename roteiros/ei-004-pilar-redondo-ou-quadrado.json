@@ -14,17 +14,58 @@
  ],
  "calculos": {
   "entradas": {
-   "lado_quadrado_m": 0.3,
-   "cd_quadrado": 2.0,
-   "cd_redondo": 1.2
+   "lado": {
+    "valor": 30,
+    "unidade": "cm",
+    "hipotese": "seção de exemplo"
+   },
+   "cd_quadrado": {
+    "valor": 2.0,
+    "unidade": "x",
+    "fonte": 3
+   },
+   "cd_redondo": {
+    "valor": 1.2,
+    "unidade": "x",
+    "fonte": 3
+   },
+   "paineis": {
+    "valor": 4,
+    "unidade": "tábuas",
+    "hipotese": "fôrma quadrada de painéis retos"
+   }
   },
   "resultados": {
-   "area_m2": 0.09,
-   "diametro_mesma_area_cm": 33.85,
-   "inercia_quadrado_m4": 0.000675,
-   "inercia_redondo_m4": 0.00064458,
-   "razao_inercia": 1.0472,
-   "razao_forca_agua": 0.677
+   "area": {
+    "valor": 900,
+    "unidade": "cm2",
+    "formula": "lado ** 2"
+   },
+   "diametro": {
+    "valor": 33.851,
+    "unidade": "cm",
+    "formula": "(4 * area / pi) ** 0.5"
+   },
+   "inercia_q": {
+    "valor": 67500,
+    "unidade": "cm4",
+    "formula": "lado ** 4 / 12"
+   },
+   "inercia_r": {
+    "valor": 64457.75,
+    "unidade": "cm4",
+    "formula": "pi * diametro ** 4 / 64"
+   },
+   "vantagem": {
+    "valor": 4.7198,
+    "unidade": "%",
+    "formula": "(inercia_q / inercia_r - 1) * 100"
+   },
+   "forca_agua": {
+    "valor": 0.677,
+    "unidade": "x",
+    "formula": "cd_redondo * diametro / (cd_quadrado * lado)"
+   }
   },
   "nota": "Mesma área, mesmo concreto e mesma armadura total. Curto: compressão centrada, só ordem de comparação, não capacidade de projeto. Esbelto: carga crítica de Euler, peça reta e elástica, carga centrada, mesmos E, K e L; 4,7% a mais no quadrado (com 34 cm exatos seriam 2,9%). Pilar real soma fissuração, fluência, imperfeição, excentricidade e armadura. Por dentro: ilustração qualitativa; depende de tipo, taxa e espaçamento do estribo. Água: coeficientes sugeridos para pilar isolado, vezes a largura de frente; muda com ângulo, velocidade e detritos.",
   "fontes": [
@@ -148,7 +189,7 @@
    ]
   },
   {
-   "fala": "O quadrado tem concreto nos cantos, longe do meio. No modelo ideal, aguenta uns cinco por cento a mais.",
+   "fala": "O quadrado tem concreto nos cantos. No modelo ideal, com o mesmo material e a mesma altura, aguenta uns cinco por cento a mais.",
    "visual": {
     "tipo": "duelo",
     "modo": "flamba",
@@ -215,7 +256,7 @@
    ]
   },
   {
-   "fala": "Ponto pro redondo. Com esse aro bem juntinho, ele costuma deformar mais antes de quebrar.",
+   "fala": "Ponto pro redondo. Com esse aro bem juntinho e bem amarrado, ele costuma deformar mais antes de quebrar.",
    "visual": {
     "tipo": "duelo",
     "modo": "campeao",
@@ -340,57 +381,41 @@
  ],
  "afirmacoes": [
   {
-   "cenas": [
-    3
-   ],
-   "conta": "lado_quadrado_m ** 2",
-   "igual": "area_m2"
-  },
-  {
+   "id": "A1",
    "cenas": [
     2,
     3
    ],
-   "conta": "100 * (4 * area_m2 / pi) ** 0.5",
-   "igual": "diametro_mesma_area_cm",
-   "tolerancia": 0.001
+   "diz": [
+    "lado",
+    "diametro"
+   ]
   },
   {
+   "id": "A2",
    "cenas": [
     5,
     6
    ],
-   "hipotese": "pilar curto, compressão centrada, mesmo aço"
+   "diz": [
+    "area"
+   ]
   },
   {
-   "cenas": [
-    8
-   ],
-   "conta": "lado_quadrado_m ** 4 / 12",
-   "igual": "inercia_quadrado_m4",
-   "tolerancia": 0.001
-  },
-  {
-   "cenas": [
-    8
-   ],
-   "conta": "pi * (diametro_mesma_area_cm / 100) ** 4 / 64",
-   "igual": "inercia_redondo_m4",
-   "tolerancia": 0.001
-  },
-  {
+   "id": "A3",
    "cenas": [
     8,
     9
    ],
+   "diz": [
+    "vantagem"
+   ],
    "fontes": [
     0
-   ],
-   "conta": "inercia_quadrado_m4 / inercia_redondo_m4",
-   "igual": "razao_inercia",
-   "tolerancia": 0.001
+   ]
   },
   {
+   "id": "A4",
    "cenas": [
     10,
     11,
@@ -404,6 +429,7 @@
    ]
   },
   {
+   "id": "A5",
    "cenas": [
     15,
     16,
@@ -411,15 +437,21 @@
    ],
    "fontes": [
     3
-   ],
-   "conta": "cd_redondo * diametro_mesma_area_cm / 100 / (cd_quadrado * lado_quadrado_m)",
-   "igual": "razao_forca_agua"
+   ]
   },
   {
+   "id": "A6",
    "cenas": [
     19
    ],
-   "hipotese": "fôrma quadrada de quatro painéis retos"
+   "diz": [
+    "paineis"
+   ]
   }
- ]
+ ],
+ "frases_sensiveis": {
+  "Quem segura essa barriga é o aço em volta, que nem o aro de um barril.": "segurar, no sentido de conter; mecanismo com fonte",
+  "No quadrado, ele só segura firme nos cantos.": "idem",
+  "No modelo ideal, com o mesmo material e a mesma altura, aguenta uns cinco por cento a mais.": "comparação de Euler, com as hipóteses na frase; não é capacidade de projeto"
+ }
 }

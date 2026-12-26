@@ -152,16 +152,18 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
 
 
 def medir(mp4):
-    ff = shutil.which('ffmpeg')
-    out = subprocess.run([ff, '-hide_banner', '-nostats', '-i', str(mp4), '-vf', 'blackdetect=d=0.5:pix_th=0.05,freezedetect=n=0.001:d=1.5',
-                          '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    """Decodifica o arquivo inteiro. Erro de decodificação não vira medida."""
+    r = subprocess.run([shutil.which('ffmpeg'), '-hide_banner', '-nostats', '-xerror', '-i', str(mp4), '-vf',
+                        f'blackdetect=d=0.5:pix_th=0.05,freezedetect=n=0.001:d={CONGELADO_MAX}', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    out = r.stderr
     lufs = re.findall(r'I:\s+(-?[\d.]+) LUFS', out)
     pico = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', out)
     return {'lufs_integrado': float(lufs[-1]) if lufs else None, 'pico_dbtp': float(pico[-1]) if pico else None,
-            'trechos_pretos': out.count('black_start'), 'congelamentos': out.count('freeze_start')}
+            'trechos_pretos': out.count('black_start'), 'congelamentos': out.count('freeze_start'), 'decodificou': r.returncode == 0}
 
 
-PICO_MAX = -1.5     # termo de abertura, critério 5
+PICO_MAX, CONGELADO_MAX = -1.5, 1.0     # termo de abertura, critério 5
 
 
 def avaliar(m, total, cenas):
@@ -170,6 +172,7 @@ def avaliar(m, total, cenas):
         'duracao_60_150s': DUR_MIN <= total <= DUR_MAX,
         'lufs_-18_-14': m['lufs_integrado'] is not None and -18 <= m['lufs_integrado'] <= -14,
         'pico_ate_-1.5dBTP': m['pico_dbtp'] is not None and m['pico_dbtp'] <= PICO_MAX,
+        'decodifica_inteiro': m.get('decodificou') is True,
         'sem_trecho_preto': m['trechos_pretos'] == 0,
         'sem_congelamento': m['congelamentos'] == 0,
         'gancho_ate_1s': cenas[0]['visual']['tipo'] in ('gancho_terra', 'virada') or bool(cenas[0]['visual'].get('tela')),
@@ -180,28 +183,44 @@ def avaliar(m, total, cenas):
 
 
 def sondar(mp4):
-    """O que o FFprobe lê do arquivo pronto, não o que o código pediu."""
-    o = json.loads(subprocess.run([shutil.which('ffprobe'), '-v', 'error', '-show_streams', '-of', 'json', str(mp4)],
-                                  capture_output=True, text=True, check=True).stdout)['streams']
+    """O que o FFprobe lê do arquivo pronto: conta os quadros decodificados e mede o intervalo entre eles."""
+    fp = shutil.which('ffprobe')
+    o = json.loads(subprocess.run([fp, '-v', 'error', '-count_frames', '-show_streams', '-of', 'json', str(mp4)], capture_output=True, text=True, check=True).stdout)['streams']
     v = next(x for x in o if x['codec_type'] == 'video'); a = next(x for x in o if x['codec_type'] == 'audio')
+    pts = [float(x) for x in re.findall(r'[\d.]+', subprocess.run([fp, '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', str(mp4)],
+                                                                 capture_output=True, text=True, check=True).stdout)]
+    pts.sort(); passo = [b - a_ for a_, b in zip(pts, pts[1:])]
     return {'video': v['codec_name'], 'audio': a['codec_name'], 'largura': v['width'], 'altura': v['height'], 'fps': v['avg_frame_rate'],
-            'fps_nominal': v['r_frame_rate'], 'duracao_video_s': float(v['duration']), 'duracao_audio_s': float(a['duration'])}
+            'fps_nominal': v['r_frame_rate'], 'duracao_video_s': float(v['duration']), 'duracao_audio_s': float(a['duration']), 'faixas': len(o),
+            'quadros': int(v['nb_read_frames']), 'desvio_max_ms': round(max((abs(p - 1 / FPS) for p in passo), default=9) * 1000, 3)}
 
 
 def avaliar_arquivo(s, total, rascunho=False):
     e = 2 if rascunho else 1
-    return {'h264_aac_1080x1920': (s['video'], s['audio'], s['largura'], s['altura']) == ('h264', 'aac', W // e, H // e),
-            'fps_30_constante': s['fps'] == s['fps_nominal'] == f'{FPS}/1',
-            'audio_e_video_juntos': abs(s['duracao_video_s'] - s['duracao_audio_s']) <= .1 and abs(s['duracao_video_s'] - total) <= .1}
+    return {'h264_aac_1080x1920': (s['video'], s['audio'], s['largura'], s['altura'], s['faixas']) == ('h264', 'aac', W // e, H // e, 2),
+            'fps_30_constante': s['fps'] == s['fps_nominal'] == f'{FPS}/1' and s['desvio_max_ms'] < 1,
+            'quadros_completos': abs(s['quadros'] - total * FPS) <= 1.5,
+            'duracao_do_arquivo': DUR_MIN <= s['duracao_video_s'] <= DUR_MAX and abs(s['duracao_video_s'] - total) <= 1.5 / FPS,
+            'audio_e_video_juntos': abs(s['duracao_video_s'] - s['duracao_audio_s']) <= 1.5 / FPS}
+
+
+def versao_do_motor():
+    """Hash do código que desenha, fala e monta: liga o relatório ao programa que fez o vídeo."""
+    import hashlib
+    h = hashlib.sha256()
+    for p in sorted(Path(__file__).parent.glob('*.py')):
+        h.update(p.name.encode() + b'\0' + p.read_bytes())
+    return h.hexdigest()
 
 
 def qa(roteiro, cenas, total, mp4, rascunho=False):
-    from .fatos import conferir
+    from .fatos import conferir, frases_sensiveis
     m = medir(mp4); s = sondar(mp4); problemas = conferir(roteiro, s['duracao_video_s'])
-    itens = {**avaliar(m, total, cenas), **avaliar_arquivo(s, total, rascunho), 'fatos_conferidos': not problemas}
+    itens = {**avaliar(m, total, cenas), **avaliar_arquivo(s, total, rascunho), 'contas_e_numeros': not problemas}
     return {'id': roteiro['id'], 'duracao_s': round(total, 2), 'cenas': len(cenas),
             'cenas_com_alinhamento_aproximado': [c['i'] for c in cenas if c['alinhamento_aproximado']],
-            'medicoes': m, 'arquivo': s, 'problemas_de_fato': problemas, 'qa': itens, 'aprovado': all(itens.values())}
+            'medicoes': m, 'arquivo': s, 'problemas_de_conta': problemas, 'motor_sha256': versao_do_motor(),
+            'para_o_revisor': {'frases_sensiveis': [f'cena {i}: {f}' for i, f in frases_sensiveis(roteiro)], 'situacao': 'pendente: QA independente'}, 'qa': itens, 'aprovado': all(itens.values())}
 
 
 def main():
@@ -211,6 +230,9 @@ def main():
     a = p.parse_args()
     r = carregar(a.roteiro)
     mp4, rel = render(r, Path(a.saida) / r['id'], a.rascunho, fotos_dir=a.fotos)
+    import hashlib
+    rel['roteiro_sha256'] = hashlib.sha256(Path(a.roteiro).read_bytes()).hexdigest()
+    (mp4.parent / 'relatorio.json').write_text(json.dumps(rel, ensure_ascii=False, indent=2), encoding='utf-8')
     print(mp4); print(json.dumps(rel, ensure_ascii=False, indent=2))
     raise SystemExit(0 if rel['aprovado'] else 1)
 

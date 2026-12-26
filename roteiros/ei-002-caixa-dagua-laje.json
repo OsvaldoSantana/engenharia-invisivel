@@ -13,16 +13,53 @@
  ],
  "calculos": {
   "entradas": {
-   "agua_L": 1000,
-   "densidade_agua_kg_L": 1,
-   "caixa_vazia_kg": 16.7,
-   "diametro_base_m": 1.16,
-   "massa_pessoa_kg": 75
+   "agua": {
+    "valor": 1000,
+    "unidade": "L",
+    "hipotese": "caixa cheia"
+   },
+   "densidade": {
+    "valor": 1,
+    "unidade": "kg/L",
+    "fonte": 2
+   },
+   "vazia": {
+    "valor": 16.7,
+    "unidade": "kg",
+    "fonte": 0
+   },
+   "base": {
+    "valor": 1.16,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "pessoa": {
+    "valor": 75,
+    "unidade": "kg",
+    "hipotese": "massa de uma pessoa"
+   }
   },
   "resultados": {
-   "massa_agua_kg": 1000,
-   "area_base_m2": 1.057,
-   "pessoas_equivalentes": 13
+   "massa": {
+    "valor": 1000,
+    "unidade": "kg",
+    "formula": "agua * densidade"
+   },
+   "toneladas": {
+    "valor": 1,
+    "unidade": "t",
+    "formula": "massa / 1000"
+   },
+   "area": {
+    "valor": 1.0568,
+    "unidade": "m2",
+    "formula": "pi * base ** 2 / 4"
+   },
+   "pessoas": {
+    "valor": 13.333,
+    "unidade": "pessoas",
+    "formula": "massa / pessoa"
+   }
   },
   "fontes": [
    "Fortlev, caixa 1000 L modelo 02010007: base de 1,16 m de diâmetro; 16,7 kg vazia (fichas de varejistas)",
@@ -39,14 +76,15 @@
     "tipo": "laje_carga",
     "posicao": "meio",
     "gancho": true,
-    "tela": "QUANTO PESA?"
+    "tela": "QUANTO PESA?",
+    "esquema": true
    },
    "som": [
     "boom"
    ]
   },
   {
-   "fala": "Spoiler: vazia, ela engana. Pesa uns dezessete quilos.",
+   "fala": "Spoiler: vazia, ela engana. Uma dessas pesa uns dezessete quilos.",
    "visual": {
     "tipo": "balanca_caixa",
     "kg": 17,
@@ -140,7 +178,8 @@
     "posicao": "meio",
     "raiox": true,
     "caminho": 1,
-    "tela": "PRA ONDE VAI?"
+    "tela": "PRA ONDE VAI?",
+    "esquema": true
    },
    "som": [
     "raiox"
@@ -153,7 +192,8 @@
     "posicao": "meio",
     "raiox": true,
     "caminho": 2,
-    "tela": "ATÉ A FUNDAÇÃO"
+    "tela": "ATÉ A FUNDAÇÃO",
+    "esquema": true
    },
    "som": [
     "raiox"
@@ -178,7 +218,8 @@
     "posicao": "meio",
     "flecha": 1.0,
     "rachar": true,
-    "tela": "E SE NÃO FOI?"
+    "tela": "E SE NÃO FOI?",
+    "esquema": true
    },
    "som": [
     "fogo"
@@ -190,7 +231,8 @@
     "tipo": "laje_carga",
     "posicao": "parede",
     "move": true,
-    "cara": "surpreso"
+    "cara": "surpreso",
+    "esquema": true
    },
    "som": [
     "whoosh"
@@ -280,50 +322,74 @@
  ],
  "afirmacoes": [
   {
+   "id": "A1",
    "cenas": [
-    0,
-    3
+    0
    ],
-   "fontes": [
-    2
-   ],
-   "conta": "agua_L * densidade_agua_kg_L",
-   "igual": "massa_agua_kg"
+   "diz": [
+    "agua"
+   ]
   },
   {
+   "id": "A2",
    "cenas": [
     1,
     5
+   ],
+   "diz": [
+    "vazia",
+    "base"
    ],
    "fontes": [
     0
    ]
   },
   {
+   "id": "A3",
    "cenas": [
     2
+   ],
+   "diz": [
+    "densidade"
    ],
    "fontes": [
     2
    ]
   },
   {
+   "id": "A4",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "agua",
+    "massa",
+    "toneladas"
+   ]
+  },
+  {
+   "id": "A5",
    "cenas": [
     4
    ],
-   "conta": "massa_agua_kg / massa_pessoa_kg",
-   "igual": "pessoas_equivalentes",
-   "tolerancia": 0.03,
-   "hipotese": "75 kg por pessoa"
+   "diz": [
+    "massa",
+    "pessoas"
+   ]
   },
   {
+   "id": "A6",
    "cenas": [
     6
    ],
-   "conta": "pi * diametro_base_m ** 2 / 4",
-   "igual": "area_base_m2"
+   "diz": [
+    "toneladas",
+    "area",
+    "base"
+   ]
   },
   {
+   "id": "A7",
    "cenas": [
     9,
     10,
@@ -337,12 +403,19 @@
    ]
   },
   {
+   "id": "A8",
    "cenas": [
     17
+   ],
+   "diz": [
+    "base"
    ],
    "fontes": [
     1
    ]
   }
- ]
+ ],
+ "frases_sensiveis": {
+  "Cada peça desse caminho tem que aguentar a parte dela.": "requisito, não garantia"
+ }
 }

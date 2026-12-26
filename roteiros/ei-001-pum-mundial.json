@@ -2,7 +2,7 @@
  "id": "ei-001-pum-mundial",
  "formula": "F6",
  "titulo": "E se todo mundo do planeta peidasse ao mesmo tempo? 💨🌍",
- "descricao": "Um pum mundial na ponta do lápis: volume, o que tem dentro, se pega fogo e quem ganha essa disputa. (Spoiler: não somos nós.) Os números são estimativas: 50 mL por pum vem de um estudo com 10 pessoas, e o metano do gado, de um levantamento global. Compara todo o gás humano com só o metano do gado.",
+ "descricao": "Um pum mundial na ponta do lápis: volume, o que tem dentro e quem ganha essa disputa. (Spoiler: não somos nós.) Tudo é estimativa: 50 mL por pum junta dois estudos, um deles com 10 pessoas, e o metano do gado usa dados de 2011. Compara todo o gás humano com só o metano do gado.",
  "tags": [
   "e se",
   "curiosidades",
@@ -13,24 +13,103 @@
  ],
  "calculos": {
   "entradas": {
-   "pessoas": 8000000000.0,
-   "flatus_ml_por_dia_mediana": 705,
-   "flatus_episodios_por_dia": 14,
-   "metano_enterico_global_tg_ano": 100,
-   "fracao_gado_no_enterico": 0.75,
-   "densidade_metano_kg_m3_20c": 0.668,
-   "massa_atmosfera_kg": 5.15e+18,
-   "densidade_ar_kg_m3": 1.2,
-   "andar_m": 3
+   "pessoas": {
+    "valor": 8000000000.0,
+    "unidade": "pessoas",
+    "hipotese": "população arredondada"
+   },
+   "flatus_dia": {
+    "valor": 705,
+    "unidade": "mL/dia",
+    "fonte": 0
+   },
+   "episodios_dia": {
+    "valor": 14,
+    "unidade": "vezes/dia",
+    "fonte": 1
+   },
+   "metano_enterico": {
+    "valor": 100,
+    "unidade": "Tg/ano",
+    "fonte": 3
+   },
+   "fracao_gado": {
+    "valor": 0.75,
+    "unidade": "fração",
+    "fonte": 2
+   },
+   "dens_metano": {
+    "valor": 0.668,
+    "unidade": "kg/m3",
+    "hipotese": "gás a 20 °C e 1 atm"
+   },
+   "massa_ar": {
+    "valor": 5.15e+18,
+    "unidade": "kg",
+    "hipotese": "massa da atmosfera, valor usual"
+   },
+   "dens_ar": {
+    "valor": 1.2,
+    "unidade": "kg/m3",
+    "hipotese": "ar ao nível do mar"
+   },
+   "andar": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "altura de um andar"
+   },
+   "andares_predio": {
+    "valor": 20,
+    "unidade": "andares",
+    "hipotese": "prédio de comparação"
+   },
+   "ano_dados": {
+    "valor": 2011,
+    "unidade": "ano",
+    "fonte": 3
+   }
   },
   "resultados": {
-   "ml_por_pum": 50,
-   "litros_total": 400000000.0,
-   "m3_total": 400000.0,
-   "lado_cubo_m": 74,
-   "metano_gado_m3_dia": 300000000.0,
-   "razao_gado_sobre_pum": 750,
-   "volume_atmosfera_m3": 4.3e+18
+   "pum": {
+    "valor": 50.36,
+    "unidade": "mL/pessoa",
+    "formula": "flatus_dia / episodios_dia"
+   },
+   "litros": {
+    "valor": 402860000.0,
+    "unidade": "L",
+    "formula": "pessoas * pum / 1000"
+   },
+   "volume": {
+    "valor": 402860.0,
+    "unidade": "m3",
+    "formula": "litros / 1000"
+   },
+   "lado": {
+    "valor": 73.86,
+    "unidade": "m",
+    "formula": "volume ** (1 / 3)"
+   },
+   "andares_cubo": {
+    "valor": 24.62,
+    "unidade": "andares",
+    "formula": "lado / andar"
+   },
+   "ar": {
+    "valor": 4.2917e+18,
+    "unidade": "m3",
+    "formula": "massa_ar / dens_ar"
+   },
+   "metano": {
+    "valor": 307600000.0,
+    "unidade": "m3/dia",
+    "formula": "metano_enterico * 1000000000 * fracao_gado / dens_metano / 365"
+   },
+   "razao": {
+    "valor": 763.5,
+    "unidade": "x",
+    "formula": "metano / volume"
+   }
   },
   "fontes": [
    "Tomlin J, Lowis C, Read NW. Gut 1991;32:665-669 (PubMed 1648028): 10 voluntários em dieta com feijão, mediana de 705 mL em 24 h, faixa de 476 a 1.491 mL",
@@ -38,7 +117,7 @@
    "FAO, Enteric methane: o gado bovino responde por cerca de 75% do metano entérico",
    "Wolf J et al. 2017 (PubMed 28959823): 119,1 ± 18,2 Tg de metano da pecuária em 2011, entérico mais esterco; entérico adotado 100 Tg/ano"
   ],
-  "nota": "Tudo é ordem de grandeza. 50 mL = 705/14, de um estudo pequeno, não média do planeta. 4,3e18 m³ é o volume que a massa da atmosfera ocuparia com a densidade do ar ao nível do mar. O gado entra só com metano; os humanos, com todos os gases. Com entérico de 85 a 115 Tg/ano, a razão vai de 650 a 880."
+  "nota": "Tudo é ordem de grandeza. 50 mL = 705/14 junta dois estudos diferentes; não é média do planeta. 4,3e18 m³ é o volume que a massa da atmosfera ocuparia com a densidade do ar ao nível do mar. O gado entra só com metano; os humanos, com todos os gases. Entérico de 85 a 115 Tg/ano muda a razão de 650 a 880. A chama é ilustração: a mistura só queima em condições adequadas."
  },
  "cenas": [
   {
@@ -76,7 +155,7 @@
    ]
   },
   {
-   "fala": "Num estudo pequeno, a média dá uns cinquenta mililitros por pum. Vamos usar esse.",
+   "fala": "Juntando dois estudos, dá uns cinquenta mililitros por pum. Vamos usar esse.",
    "visual": {
     "tipo": "copinho",
     "ml": 50
@@ -167,7 +246,7 @@
    ]
   },
   {
-   "fala": "Hidrogênio e metano queimam. Então esse gás pode pegar fogo, sim.",
+   "fala": "Hidrogênio e metano queimam. Na mistura certa, esse gás pega fogo. Mas isso fica só no desenho.",
    "visual": {
     "tipo": "chama"
    },
@@ -176,7 +255,7 @@
    ]
   },
   {
-   "fala": "Só que espalhado pelo planeta inteiro, não acontece absolutamente nada.",
+   "fala": "Só que, espalhado pelo planeta inteiro, ele some no meio do ar.",
    "visual": {
     "tipo": "terra_atmosfera",
     "zoom": "sai"
@@ -206,7 +285,7 @@
    ]
   },
   {
-   "fala": "Cada um ia sentir só o próprio cheiro. E, com azar, o do vizinho.",
+   "fala": "Cada um ia sentir mais o próprio cheiro. E, com azar, o do vizinho.",
    "visual": {
     "tipo": "dois_bonecos"
    },
@@ -225,7 +304,7 @@
    ]
   },
   {
-   "fala": "Pelas estimativas, os bois e vacas do mundo soltam uns trezentos milhões de metros cúbicos de metano por dia.",
+   "fala": "Com dados de dois mil e onze, bois e vacas soltam uns trezentos milhões de metros cúbicos de metano por dia.",
    "visual": {
     "tipo": "vaca_contador",
     "valor": 300000000,
@@ -238,7 +317,7 @@
    ]
   },
   {
-   "fala": "Na nossa conta, é umas setecentas e cinquenta vezes o pum mundial. Todo dia.",
+   "fala": "Na nossa conta, é mais de setecentas e cinquenta vezes o pum mundial. Todo dia.",
    "visual": {
     "tipo": "barras",
     "a": 1,
@@ -246,7 +325,7 @@
     "rotulo_a": "HUMANOS",
     "rotulo_b": "BOIS E VACAS",
     "sub_a": "todo o gás",
-    "sub_b": "só o metano, em 1 dia"
+    "sub_b": "só o metano, por dia"
    },
    "som": [
     "boom"
@@ -284,86 +363,124 @@
  ],
  "afirmacoes": [
   {
+   "id": "A1",
    "cenas": [
     2
    ],
-   "hipotese": "8 bilhões de pessoas, arredondado"
+   "diz": [
+    "pessoas"
+   ]
   },
   {
+   "id": "A2",
    "cenas": [
     3,
     4
    ],
+   "diz": [
+    "pum"
+   ],
    "fontes": [
     0,
     1
-   ],
-   "conta": "flatus_ml_por_dia_mediana / flatus_episodios_por_dia",
-   "igual": "ml_por_pum"
+   ]
   },
   {
+   "id": "A3",
    "cenas": [
     6
    ],
-   "conta": "pessoas * ml_por_pum / 1000",
-   "igual": "litros_total"
+   "diz": [
+    "litros"
+   ]
   },
   {
-   "cenas": [
-    6
-   ],
-   "conta": "litros_total / 1000",
-   "igual": "m3_total"
-  },
-  {
+   "id": "A4",
    "cenas": [
     7
    ],
-   "conta": "m3_total ** (1 / 3)",
-   "igual": "lado_cubo_m"
+   "diz": [
+    "lado"
+   ]
   },
   {
+   "id": "A5",
    "cenas": [
     8
    ],
-   "conta": "lado_cubo_m / andar_m",
-   "min": 20,
-   "max": 25,
-   "hipotese": "3 m por andar"
+   "diz": [
+    "lado",
+    "andar",
+    "andares_predio"
+   ]
   },
   {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "compara": "andares_cubo",
+   "maior_que": "andares_predio"
+  },
+  {
+   "id": "A7",
    "cenas": [
     13
    ],
-   "conta": "massa_atmosfera_kg / densidade_ar_kg_m3",
-   "igual": "volume_atmosfera_m3"
+   "diz": [
+    "ar"
+   ]
   },
   {
+   "id": "A8",
    "cenas": [
     17
+   ],
+   "diz": [
+    "metano",
+    "ano_dados"
    ],
    "fontes": [
     2,
     3
-   ],
-   "conta": "metano_enterico_global_tg_ano * 1000000000 * fracao_gado_no_enterico / densidade_metano_kg_m3_20c / 365",
-   "igual": "metano_gado_m3_dia",
-   "tolerancia": 0.03
+   ]
   },
   {
+   "id": "A9",
    "cenas": [
     18
    ],
-   "conta": "metano_gado_m3_dia / m3_total",
-   "igual": "razao_gado_sobre_pum"
+   "compara": "razao",
+   "maior_que": 750
   },
   {
+   "id": "A10",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    10,
+    11
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A12",
    "cenas": [
     21
    ],
-   "conta": "metano_gado_m3_dia * duracao_s / 86400 / m3_total",
-   "min": 0.5,
-   "max": 1
+   "compara": "metano * duracao_s / 86400 / volume",
+   "maior_que": 0.5,
+   "menor_que": 1
   }
- ]
+ ],
+ "frases_sensiveis": {}
 }
