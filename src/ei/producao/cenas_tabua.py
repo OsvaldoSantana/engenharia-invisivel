@@ -44,7 +44,7 @@ def tabua(ctx, t, dur, v):
         for x, (bw, bh), nome, c in ((290, (360, 120), 'DEITADA', 'laranja'), (790, (120, 360), 'EM PÉ', 'ciano')):
             q = ease_out_back(clamp(t / .5)); ctx.rectangle(x - bw * q / 2, 790 - bh * q / 2, bw * q, bh * q); preencher(ctx, '#C98B4E', lw=10)
             texto(ctx, '15 cm' if bw > bh else '5 cm', x, 790 - bh / 2 - 60, 62, 'amarelo', contorno=12)
-            texto(ctx, '5 cm' if bw > bh else '15 cm', x + bw / 2 + (0 if bw > bh else 95), 790 + (bh / 2 + 55 if bw > bh else 0), 62, 'amarelo', contorno=12)
+            texto(ctx, '5 cm' if bw > bh else '15 cm', x + bw / 2 + (0 if bw > bh else 82), 790 + (bh / 2 + 55 if bw > bh else 0), 62, 'amarelo', contorno=12)
             texto(ctx, nome, x, 1080, 66, c, contorno=12)
     elif m == 'raiox':
         fl = 70 * k; _viga(ctx, 760, 170, fl, cor('ciano', .2), cor('raiox_linha')); _apoios(ctx, 930, cor('raiox_linha', .3), cor('raiox_linha'))

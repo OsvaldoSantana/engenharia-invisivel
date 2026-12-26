@@ -33,13 +33,13 @@ def pisada(ctx, t, dur, v):
     raiox_fundo(ctx, W, H, t) if m == 'afunda' and v.get('raiox') else fundo(ctx, W, H, 'noite1', '#1E5AA8' if m != 'marcas' else 'roxo', t=t, bolinhas=m == 'marcas')
     if m == 'duelo':
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#7A5230', lw=8); _elefante(ctx, 330, 1130, 520, t); _salto(ctx, 790, 1130, 210)
-        texto(ctx, v.get('lado_a', 'ELEFANTE'), 330, 560, 66, 'cinza', contorno=12, largura_max=560); texto(ctx, v.get('lado_b', 'SALTO FINO'), 900, 850, 60, 'vermelho', contorno=12, largura_max=270)
+        texto(ctx, v.get('lado_a', 'ELEFANTE'), 330, 560, 66, 'cinza', contorno=12, largura_max=560); texto(ctx, v.get('lado_b', 'SALTO FINO'), 885, 850, 60, 'vermelho', contorno=12, largura_max=262)
     elif m == 'marcas':
         texto(ctx, 'A MARCA NO CHÃO', CX, 440, 58, 'branco', contorno=12)
         ctx.new_path(); ctx.arc(330, 780, 230 * k + 1, 0, 2 * math.pi); preencher(ctx, '#8D93A8', lw=9)
         a = 230 * 2 / v.get('diametro_cm', 40); ctx.rectangle(860 - a / 2, 780 - a / 2, a, a); preencher(ctx, 'vermelho', lw=3)
         ctx.new_path(); ctx.arc(860, 780, 60 + 6 * math.sin(t * 5), 0, 2 * math.pi); preencher(ctx, None, lw=7, stroke=cor('amarelo'))
-        texto(ctx, v.get('lado_a', ''), 330, 1090, 78, 'cinza', contorno=14, largura_max=480); texto(ctx, v.get('lado_b', ''), 850, 1090, 78, 'vermelho', contorno=14, largura_max=380); texto(ctx, 'uma pata', 330, 1170, 48, 'branco', contorno=10); texto(ctx, 'a ponta do salto', 850, 1170, 48, 'branco', contorno=10, largura_max=380)
+        texto(ctx, v.get('lado_a', ''), 330, 1090, 78, 'cinza', contorno=14, largura_max=480); texto(ctx, v.get('lado_b', ''), 850, 1090, 78, 'vermelho', contorno=14, largura_max=380); texto(ctx, 'uma pata', 330, 1170, 48, 'branco', contorno=10); texto(ctx, 'a ponta do salto', 845, 1170, 48, 'branco', contorno=10, largura_max=350)
     elif m == 'afunda':
         rx = v.get('raiox'); ctx.rectangle(0, 900, W, H); preencher(ctx, cor('laranja', .15) if rx else '#7A5230', lw=8, stroke=cor('raiox_linha') if rx else (.08, .07, .16))
         for i in range(-2, 3):

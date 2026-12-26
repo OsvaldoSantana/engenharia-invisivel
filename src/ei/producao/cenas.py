@@ -138,7 +138,7 @@ def cubo_predio(ctx, t, dur, v):
     if k > .9:
         xm = max(70, xc - largura * .5 - 45); y0 = chao - .29 * largura; y1 = y0 - ev
         seta(ctx, xm, y0, xm, y1, 'amarelo', lw=10); seta(ctx, xm, y1, xm, y0, 'amarelo', lw=10)
-        texto(ctx, f"{lado_m} m", max(150, xm + 40), y1 - 70, 90, 'amarelo', contorno=16)
+        texto(ctx, f"{lado_m} m", max(172, xm + 40), y1 - 70, 90, 'amarelo', contorno=16)
     if v.get('andares'):
         kk = ease_out_back(clamp((t - .2) / .6))
         h_pred = v['andares'] * 3.0 * px_m * kk
@@ -382,7 +382,7 @@ def laje_carga(ctx, t, dur, v):
     elif pos != 'nenhuma' and not v.get('gente'):
         boneco(ctx, CX - 160, CHAO, 230, v.get('cara', 'feliz'), None, t)
     if v.get('esquema'):
-        texto(ctx, 'esquema sem escala', W - 40, CHAO - 26, 40, 'cinza', ancora='direita', contorno=8)
+        texto(ctx, 'esquema sem escala', W - 64, CHAO - 26, 40, 'cinza', ancora='direita', contorno=8)
     if v.get('tela'):
         _tela(ctx, v, t, y=250, tam=110)
 

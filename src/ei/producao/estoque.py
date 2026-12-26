@@ -25,7 +25,8 @@ def versao(i):
     from .cenas import CENAS
     h = hashlib.sha256(); tipos = {c['visual']['tipo'] for c in P.ler(P.RAIZ / 'roteiros' / f'{i}.json')['cenas']}
     usados = {CENAS[k].__module__.split('.')[-1] for k in tipos}      # cena nova não refaz vídeo que não a usa
-    arquivos = [P.RAIZ / 'roteiros' / f'{i}.json', P.RAIZ / 'config/pronuncia.json', P.RAIZ / 'src/ei/audiovisual.py',
+    arquivos = [P.RAIZ / 'roteiros' / f'{i}.json', P.RAIZ / 'config/pronuncia.json', P.RAIZ / 'config/procedencia.json', P.RAIZ / 'scripts/baixar_voz.py', *sorted((P.RAIZ / 'docs/licencas').glob('*.md')),
+                P.RAIZ / 'src/ei/audiovisual.py',
                 *sorted(p for p in (P.RAIZ / 'src/ei/producao').glob('*.py') if p.name not in FORA
                          and (not p.stem.startswith('cenas_') or p.stem in usados))]
     for a in arquivos:
@@ -61,7 +62,7 @@ def main(argv=None):
                 mp4 = Path(a.saida) / i / f'{i}.mp4'
                 man[i] = {'versao': versao(i), 'aprovado': r['aprovado'] and not r['rascunho'], 'em': P.iso(datetime.now(timezone.utc)),
                           'reprovas': [k for k, v in r['qa'].items() if not v], 'medicoes': r['medicoes'], 'duracao_s': r['duracao_s'],
-                          'segundos_de_render': r['segundos_de_render'], 'sha256': P.sha(mp4), 'relatorio_sha256': P.sha(rel),
+                          'segundos_de_render': r['segundos_de_render'], 'sha256': P.sha(mp4), 'relatorio_sha256': P.sha(rel), 'vtt_sha256': r.get('vtt_sha256'),
                           'roteiro_sha256': P.sha(P.RAIZ / 'roteiros' / f'{i}.json'), 'execucao': os.environ.get('GITHUB_RUN_ID', ''),
                           'artefato': f"estoque-{os.environ.get('GITHUB_RUN_NUMBER', '')}"}
         return P.gravar(MANIFESTO, man)
