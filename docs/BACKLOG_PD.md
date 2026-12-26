@@ -26,10 +26,17 @@ Em espera: A08 (juiz visual), A09 (voz, só com base autorizada), A10 (roteirist
 
 Misturar vários falantes pode gerar voz original. A nota agregada só não prova isso.
 
-`scripts/pd/calibrar_similaridade.py` calibra o limiar com FAR de 1%, mede FRR e EER, sorteia por falante no intervalo de 95% e compara o máximo com o máximo. Responde "inconclusivo" se houver menos de 20 falantes ou 200 notas, ou se a medida não separar. Com vozes inventadas, uma voz inédita passou de 0,85 e não foi acusada de cópia; uma cópia foi. **Isso testa o método, não a voz treinada.**
+`scripts/pd/calibrar_similaridade.py`, refeito depois do parecer R02 do PR 88:
+- Escolhe o limiar num grupo de pessoas e mede o erro em outro. Alvos, calibração e teste não têm ninguém em comum.
+- Entrada estrita: nota numérica de verdade, matriz completa, fala única, só códigos, modelo e versão congelados. Fora disso não há resultado.
+- FAR e FRR com intervalo de 95%, sorteando pessoas e alvos. EER marcado como interpolado, com os dois limiares vizinhos.
+- Diz o que a amostra não garante: zero erro em 20 pessoas ainda permite acusar 14% por engano. O teto aceito é 5%, o que pede cerca de 60 pessoas no teste.
+- Uma fala muito parecida no meio de outras diferentes vai para revisão. O resultado negativo é só "sem evidência de semelhança sistemática neste painel".
+
+Com vozes inventadas, uma voz inédita passou de 0,85 e não foi acusada; uma cópia foi. Calibrando com 30 pessoas, o erro no teste chegou a 9% em 12 sorteios, em vez de 1%; com 100, a 2%. E a voz de mistura também é apontada como semelhante, sem ser cópia de ninguém: a nota não separa as duas coisas. A `concentracao_no_mesmo_alvo` ajuda a olhar, mas não decide. **Isso testa o método, não a voz treinada. É triagem: não libera nem condena voz.**
 
 Para uma resposta de verdade, nesta ordem:
-1. Controles com dado que autorize este uso (autorização escrita, licença conferida ou voz sintética licenciada): 20 falantes ou mais, 30 falas inéditas cada, separadas das falas do centroide, mesmo canal e mesmas frases.
+1. Controles com dado que autorize este uso (autorização escrita, licença conferida ou voz sintética licenciada): 20 alvos, cerca de 100 pessoas na calibração e 60 ou mais no teste (200 para ter folga), com falas separadas das do centroide, mesmo canal e mesmas frases.
 2. Dois modelos de verificação de falante. Se discordarem, é inconclusivo.
 3. Sotaque à parte: classificador próprio e juízes da região. Timbre parecido e sotaque parecido são perguntas diferentes.
 4. Escuta cega ABX com cópia e voz sem relação como controles; critério congelado antes.
@@ -37,7 +44,7 @@ Para uma resposta de verdade, nesta ordem:
 Voz continua em HOLD, sem treino e sem baixar amostra. Produção: Faber.
 
 ## Resultado registrado: repetição visual (26/12/2026)
-`scripts/pd/repeticao_visual.py` comparou o fim de cada cena nos nove MP4 do estoque. De 0% (EI-001) a 29% (EI-005) das cenas têm sósia em outro episódio. Quase tudo é o boneco sozinho sobre fundo roxo, em geral na cena 2, logo depois do gancho; o resto é contador e carimbo. As cenas de explicação não se repetem.
+`scripts/pd/repeticao_visual.py` comparou começo, meio e fim de cada cena nos nove MP4 do estoque. De 0% (EI-001) a 29% (EI-005) das cenas têm sósia em outro episódio. Quase tudo é o boneco sozinho sobre fundo roxo, em geral na cena 2, logo depois do gancho; o resto é contador e carimbo. As cenas de explicação não se repetem.
 **Decisão:** não refazer os nove. No próximo lote, EI-013 e EI-015 já mostram o objeto do episódio na cena 2; EI-012 e EI-014 ainda usam o boneco sozinho. O limiar de 0,90 é exploratório: aponta para o editor olhar, não reprova.
 
 ## Regras de cada experimento
