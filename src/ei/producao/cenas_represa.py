@@ -33,7 +33,7 @@ def represa(ctx, t, dur, v):
             if x0 > 0:
                 ctx.rectangle(x0 - 30, base - 260, 30, 260); preencher(ctx, MURO, lw=8)
             ctx.rectangle(780, base - 270, 80, 270); preencher(ctx, MURO, lw=8)
-            texto(ctx, nome, 40, base - 300, 58, c, ancora='esquerda', contorno=12)
+            texto(ctx, nome, 60, base - 300, 58, c, ancora='esquerda', contorno=12)
             if v.get('setas'):
                 _empurrao(ctx, 780, base - 230, base, 190, k, n=4)
         boneco(ctx, 970, 760, 210, 'surpreso', None, t); boneco(ctx, 970, 1200, 210, 'surpreso', None, t + 1, cor_corpo='rosa')
@@ -50,7 +50,7 @@ def represa(ctx, t, dur, v):
         for i in range(1, 6):      # o mesmo empurrão, desenhado do lado de fora para caber
             y = 480 + 640 * (i - .4) / 5; seta(ctx, 830, y, 830 + 220 * (i - .4) / 5 * k + 12, y, 'vermelho', lw=14)
         texto(ctx, 'LAGO CURTINHO', 300, 640, 58, 'ciano', contorno=12, largura_max=500); seta(ctx, 420, 700, 640, 780, 'ciano', lw=12)
-        texto(ctx, '10 m', 960, 420, 60, 'amarelo', contorno=12)
+        texto(ctx, '10 m', 940, 420, 60, 'amarelo', contorno=12)
         boneco(ctx, 230, 1120, 330, 'surpreso', 'aponta', t)
     elif m == 'forma':
         ctx.rectangle(0, 1120, W, H); preencher(ctx, '#7A5230', lw=8); _agua(ctx, -20, 480, 480, 1120, t)

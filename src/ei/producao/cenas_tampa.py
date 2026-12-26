@@ -89,7 +89,7 @@ def tampa(ctx, t, dur, v):
     elif m == 'encaixe':
         for x, forma, g in ((290, 'redonda', t * 1.6), (790, 'quadrada', .5 + .12 * math.sin(t * 5))):
             _buraco(ctx, x, 780, 185, forma); _tampa(ctx, x, 780 if forma == 'redonda' else 760, 198, forma, giro=g)
-            texto(ctx, 'QUALQUER GIRO' if forma == 'redonda' else 'TEM QUE ACERTAR', x, 1110, 56, 'verde' if forma == 'redonda' else 'laranja', contorno=12, largura_max=470)
+            texto(ctx, 'QUALQUER GIRO' if forma == 'redonda' else 'TEM QUE ACERTAR', x, 1110, 56, 'verde' if forma == 'redonda' else 'laranja', contorno=12, largura_max=440)
     elif m == 'reuleaux':
         L = 480; a0 = t * .7; h = L / math.sqrt(3); p = [(CX + h * math.cos(a0 + i * 2 * math.pi / 3), 790 + h * math.sin(a0 + i * 2 * math.pi / 3)) for i in range(3)]
         ctx.new_path()
