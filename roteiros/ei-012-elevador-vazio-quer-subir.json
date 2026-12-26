@@ -1,0 +1,441 @@
+{
+ "id": "ei-012-elevador-vazio-quer-subir",
+ "formula": "F3",
+ "titulo": "Por que o elevador vazio quer SUBIR? 🛗",
+ "descricao": "Do outro lado do cabo tem um contrapeso, e ele pesa mais que a cabine vazia. Os números são de um elevador de exemplo, com cabo e contrapeso. Existem outros tipos. Freio e manutenção são outro assunto: não mexa em elevador.",
+ "tags": [
+  "elevador",
+  "contrapeso",
+  "prédio",
+  "engenharia",
+  "física",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "cabine": {
+    "valor": 1000,
+    "unidade": "kg",
+    "hipotese": "cabine de exemplo"
+   },
+   "pessoa": {
+    "valor": 75,
+    "unidade": "kg",
+    "hipotese": "massa de uma pessoa"
+   },
+   "lotacao": {
+    "valor": 8,
+    "unidade": "pessoas",
+    "hipotese": "lotação de exemplo"
+   },
+   "parte": {
+    "valor": 50,
+    "unidade": "%",
+    "fonte": 0
+   },
+   "metade": {
+    "valor": 0.5,
+    "unidade": "fração",
+    "hipotese": "o mesmo 50%, dito por extenso"
+   },
+   "quatro": {
+    "valor": 4,
+    "unidade": "pessoas",
+    "hipotese": "meia lotação"
+   }
+  },
+  "resultados": {
+   "carga": {
+    "valor": 600,
+    "unidade": "kg",
+    "formula": "pessoa * lotacao"
+   },
+   "contrapeso": {
+    "valor": 1300,
+    "unidade": "kg",
+    "formula": "cabine + parte * carga"
+   },
+   "cheio": {
+    "valor": 1600,
+    "unidade": "kg",
+    "formula": "cabine + carga"
+   },
+   "dif_cheio": {
+    "valor": 300,
+    "unidade": "kg",
+    "formula": "cheio - contrapeso"
+   },
+   "dif_vazio": {
+    "valor": 300,
+    "unidade": "kg",
+    "formula": "contrapeso - cabine"
+   },
+   "meio": {
+    "valor": 1300,
+    "unidade": "kg",
+    "formula": "cabine + quatro * pessoa"
+   }
+  },
+  "nota": "Elevador de tração com contrapeso igual à cabine mais 50% da carga nominal (a prática vai de 40% a 50%). Conta parada: sem atrito, sem o peso do cabo e sem a aceleração. \"Quer subir\" quer dizer que, sem o freio e o motor, o lado do contrapeso desceria. Elevador hidráulico e outros tipos não funcionam assim.",
+  "fontes": [
+   "TK Elevator, Counterweights: contrapeso = cabine + 40% a 50% da carga nominal. https://tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html",
+   "US 5984052 A: com 50% de balanceamento, a máquina move no máximo metade da carga útil"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3,
+    4
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "cabine"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "lotacao",
+    "carga"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7,
+    8
+   ],
+   "diz": [
+    "contrapeso",
+    "parte",
+    "metade"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9,
+    10
+   ],
+   "diz": [
+    "cabine",
+    "contrapeso",
+    "dif_vazio"
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "quatro",
+    "meio",
+    "contrapeso"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    12,
+    13
+   ],
+   "diz": [
+    "lotacao",
+    "cheio",
+    "contrapeso",
+    "dif_cheio"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14,
+    15
+   ],
+   "diz": [
+    "cheio",
+    "dif_cheio",
+    "contrapeso",
+    "lotacao"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o elevador vazio quer subir?",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "tela": "VAZIO SOBE?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: tem uma coisa escondida do outro lado do cabo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Todo mundo acha que o motor puxa a cabine inteira.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "desdem",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que, num elevador de cabo, tem um bloco pesado pendurado na outra ponta.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "raiox": true,
+    "tela": "O ESCONDIDO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "É o contrapeso. Um desce, o outro sobe.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Vamos supor uma cabine de mil quilos.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "_pende": 0,
+    "cabine": "1.000 kg",
+    "contra": "?"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Com oito pessoas dentro, são mais seiscentos.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "carga": 8,
+    "_pende": -1,
+    "cabine": "+ 600 kg",
+    "contra": "?"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E quanto pesa o contrapeso? A cabine, mais metade da lotação.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "_pende": 0.6,
+    "cabine": "CABINE",
+    "contra": "+ 50%"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Nesse exemplo, mil e trezentos quilos.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "_pende": 1,
+    "cabine": "",
+    "contra": "1.300 kg"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora olha ele vazio. São mil quilos contra mil e trezentos.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "cabine": "1.000 kg",
+    "contra": "1.300 kg",
+    "parado": true,
+    "tela": "VAZIO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O contrapeso ganha por trezentos quilos. Se ninguém segurasse, a cabine ia pra cima.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "cabine": "1.000 kg",
+    "contra": "1.300 kg",
+    "sobe": "cima"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Com quatro pessoas, empata. Mil e trezentos de cada lado.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "carga": 4,
+    "_pende": 0,
+    "cabine": "1.300 kg",
+    "contra": "1.300 kg",
+    "tela": "EMPATE"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E lotado, com oito, a cabine passa pra mil e seiscentos.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "carga": 8,
+    "cabine": "1.600 kg",
+    "contra": "1.300 kg",
+    "parado": true,
+    "tela": "LOTADO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A diferença continua sendo trezentos. Só que agora pro lado de baixo.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "carga": 8,
+    "cabine": "1.600 kg",
+    "contra": "1.300 kg",
+    "sobe": "baixo"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x nessa ideia. O motor não levanta mil e seiscentos quilos.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "gangorra",
+    "carga": 8,
+    "_pende": -1,
+    "cabine": "1.600 kg",
+    "contra": "1.300 kg"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Parado, ele só precisa vencer a diferença. Trezentos, no pior caso.",
+   "visual": {
+    "tipo": "contador",
+    "valor": 300,
+    "sufixo": " kg",
+    "rotulo": "SÓ A DIFERENÇA",
+    "icone": "nuvem_nao"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Por isso um motor menor dá conta, e gasta menos energia.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E quem não deixa ele sair andando sozinho é o freio.",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "parado": true,
+    "tela": "FREIO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então não é um guincho puxando uma caixa. É uma gangorra na vertical.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "É UMA GANGORRA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você sabia que ele tinha um peso escondido?",
+   "visual": {
+    "tipo": "elevador",
+    "modo": "poco",
+    "tela": "SABIA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}
