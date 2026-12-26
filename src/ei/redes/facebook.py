@@ -3,14 +3,13 @@
 Token da Página só em GitHub Secrets (FB_PAGE_TOKEN), próprio deste canal. Nunca é impresso, nem a mensagem de erro da API.
 """
 import argparse
-import math
 import os
 import re
 import unicodedata
 import urllib.parse
 from pathlib import Path
 
-from .leitura import Reprovado, ler_json
+from .leitura import Reprovado, ler_json, numero
 from .leitura import get as _get
 
 RAIZ = Path(__file__).resolve().parents[3]
@@ -73,21 +72,17 @@ def conferir_pagina(tk, pagina, get=get):
     return eu['id']
 
 
-def _numero(x):
-    return type(x) in (int, float) and math.isfinite(x)
-
-
 def aptos(cfg, manifesto):
     """{id: motivo ou None}. Só o limite de duração do Reel; aprovação e homologação são conferidas em outro lugar."""
     reels = cfg.get('reels') if isinstance(cfg, dict) else None; lim = reels.get('segundos') if isinstance(reels, dict) else None
-    if not isinstance(lim, list) or len(lim) != 2 or not all(map(_numero, lim)) or not 3 <= lim[0] < lim[1] <= 90:
+    if not isinstance(lim, list) or len(lim) != 2 or not all(map(numero, lim)) or not 3 <= lim[0] < lim[1] <= 90:
         raise Reprovado('limite de duração inválido em config/facebook.json; a API aceita de 3 a 90 s')
     if not isinstance(manifesto, dict):
         raise Reprovado('manifesto do estoque inválido')
     out = {}
     for i, m in sorted(manifesto.items()):
         s = m.get('duracao_s') if isinstance(m, dict) else None
-        out[i] = 'duração ausente ou inválida' if not _numero(s) or s <= 0 else None if lim[0] <= s <= lim[1] else f'{s:.2f} s, fora de {lim[0]} a {lim[1]} s'
+        out[i] = 'duração ausente ou inválida' if not numero(s) or s <= 0 else None if lim[0] <= s <= lim[1] else f'{s:.2f} s, fora de {lim[0]} a {lim[1]} s'
     return out
 
 

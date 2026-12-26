@@ -72,12 +72,12 @@ class TestPagina(unittest.TestCase):
         cfg = {'reels': {'segundos': [3, 90]}}
         r = F.aptos(cfg, {i: {'duracao_s': s} for i, s in (('a', 90), ('b', 90.1), ('c', 2.9), ('d', 81.5))})
         self.assertEqual([i for i, m in r.items() if m is None], ['a', 'd'])
-        for ruim in (float('nan'), float('inf'), '81', True, None, 0, -5):
+        for ruim in (float('nan'), float('inf'), '81', True, None, 0, -5, 10 ** 400, -10 ** 400, [81]):
             self.assertIn('inválida', F.aptos(cfg, {'x': {'duracao_s': ruim}})['x'])
         self.assertIn('inválida', F.aptos(cfg, {'x': None})['x'])
 
     def test_limite_nao_pode_ser_afrouxado(self):
-        for lim in ([3, 120], [0, 90], [90, 3], [3], '3-90', None, [3, float('inf')], [True, 90]):
+        for lim in ([3, 120], [0, 90], [90, 3], [3], '3-90', None, [3, float('inf')], [True, 90], [3, 10 ** 400]):
             with self.subTest(lim=lim), self.assertRaises(F.Reprovado):
                 F.aptos({'reels': {'segundos': lim}}, {})
 

@@ -10,7 +10,7 @@
 - **Duração: 3 a 90 s.** `python -m ei.redes.facebook estoque` mostra quem passa. Em 26/12, EI-001 (90,7 s) e EI-004 (104,3 s) ficam de fora.
 - **Medido em três MP4 do estoque (EI-005, EI-006 e EI-009):** áudio mono e um quadro-chave a cada 8,3 s. A especificação pede estéreo e GOP fechado de 2 a 5 s, então o arquivo do YouTube não serve direto. Não precisa redesenhar: uma cópia só para o Facebook, recodificada do MP4 homologado (`-g 60 -keyint_min 60 -sc_threshold 0 -flags +cgop -ac 2`). A cópia tem outro hash e precisa de homologação própria. Não testado na API.
 - **Legenda:** a mesma do Instagram, de `config/redes.json` (PR 82). MP4 original, sem marca d'água de outra rede.
-- **Identidade:** nome de Página se repete. Antes de qualquer leitura, `config/facebook.json` precisa do ID, do endereço e de quem confirmou os dois na própria Página (`confirmado`: por, em, evidencia). A conferência exige os três iguais: ID, endereço e nome.
+- **Identidade:** nome de Página se repete. Antes de qualquer leitura, `config/facebook.json` precisa do ID, do endereço e de quem confirmou os dois na própria Página (`confirmado`: por, em, evidencia). A conferência exige os três iguais: ID, endereço e nome. A Dot leu a Página em público em 26/12, 11h47 (`leitura_publica`): confirma endereço, capa, bio e link, não o ID da API nem quem administra. Por isso `confirmado` segue vazio. O número do endereço e o ID da API são diferentes e um não substitui o outro.
 - **Conferir o Facebook (dry-run)** reprova token pessoal, de outra Página ou de Página fora do ar. Não segue redirecionamento e mostra só o código numérico do erro.
 - **EI-001 e EI-004** precisam de versão editorial própria de até 90 s, com roteiro e homologação próprios. Não truncar.
 
