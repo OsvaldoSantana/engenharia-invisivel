@@ -23,7 +23,7 @@
    "inercia_redondo_m4": 0.0006446,
    "razao_inercia": 1.047
   },
-  "nota": "Mesma área e mesma armadura total. Curto: resistência do concreto proporcional à área. Esbelto: carga crítica de Euler proporcional à inércia mínima (a⁴/12 contra π·d⁴/64). 'Avisa antes' = maior ductilidade do núcleo confinado de forma uniforme, com estribos adequados. O placar mostra quatro rounds; a fôrma fica na fala. Correnteza: só a comparação qualitativa (corpo arredondado tem arrasto menor que o de face plana); as setas não estão em escala.",
+  "nota": "Hipóteses: mesma área, mesmo concreto e mesma armadura total. Curto: capacidade do concreto proporcional à área, sem excentricidade. Esbelto: carga crítica de Euler (peça elástica, reta, carga centrada, mesmo comprimento e mesmos apoios), proporcional à inércia mínima, a⁴/12 contra π·d⁴/64: 4,7% a mais no quadrado. Não é a capacidade de projeto: a norma soma excentricidade, fissuração, fluência e armadura. Por dentro: estribo circular ou espiral pouco espaçado contra estribo quadrado simples; sem isso o ganho de ductilidade some. Correnteza: comparação qualitativa; as setas não estão em escala.",
   "fontes": [
    "Flambagem de Euler e geometria das seções (resistência dos materiais)",
    "EESC/USP, Sudano (2005): confinamento uniforme na seção circular; nas outras formas, eficiência reduzida",
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "fala": "Num pilar curto, o que manda é a área de concreto. E a área é igual.",
+   "fala": "Num pilar curto, com o mesmo aço, o que manda é a área de concreto. E ela é igual.",
    "visual": {
     "tipo": "duelo",
     "modo": "carga",
@@ -135,7 +135,7 @@
    ]
   },
   {
-   "fala": "O quadrado tem concreto lá nos cantos, longe do meio, e resiste uns cinco por cento a mais.",
+   "fala": "O quadrado tem concreto nos cantos, longe do meio. Na conta ideal, aguenta uns cinco por cento a mais.",
    "visual": {
     "tipo": "duelo",
     "modo": "flamba",
@@ -200,12 +200,12 @@
    ]
   },
   {
-   "fala": "Ponto pro redondo. Ele avisa mais antes de quebrar.",
+   "fala": "Ponto pro redondo. Com esse aro bem juntinho, ele deforma mais antes de quebrar.",
    "visual": {
     "tipo": "duelo",
     "modo": "campeao",
     "peca": "redondo",
-    "rotulo": "AVISA ANTES DE QUEBRAR"
+    "rotulo": "DEFORMA ANTES DE QUEBRAR"
    },
    "som": [
     "ding"
