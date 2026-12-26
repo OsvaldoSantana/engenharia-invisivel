@@ -1,5 +1,5 @@
 name: Voz própria (Kaggle)
-# disparar: envia o caderno e confirma que entrou na fila. conferir: estado e, se terminou, só o relatório agregado.
+# disparar: só com kaggle/voz-propria/direitos.json aprovado (negado por padrão); envia o caderno e confirma que entrou na fila. conferir: estado e, se terminou, só o relatório agregado.
 # Nenhum áudio, checkpoint ou log sai do Kaggle: este repositório é público.
 on:
   workflow_dispatch:
@@ -27,7 +27,8 @@ jobs:
           ID: osvaldosantana/ei-voz-propria
         run: |
           set -e
-          pip install -q "kaggle>=1.8" six
+          if [ "$ACAO" = disparar ]; then PYTHONPATH=src python -m ei.homologacao_voz treino kaggle/voz-propria; fi
+          pip install -q "kaggle==1.8.*" six
           estado() { kaggle kernels status "$ID" 2>&1 | tail -1 || true; }
           if [ "$ACAO" = disparar ]; then
             case "$(estado)" in *RUNNING*|*QUEUED*) echo "::error::já está rodando"; exit 1;; esac
