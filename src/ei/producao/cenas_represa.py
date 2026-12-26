@@ -41,7 +41,7 @@ def represa(ctx, t, dur, v):
         ctx.rectangle(0, 1120, W, H); preencher(ctx, '#7A5230' if not v.get('raiox') else cor('ciano', .15), lw=8)
         _agua(ctx, -20, 700, 480, 1120, t, AGUA if not v.get('raiox') else cor('ciano', .3)); ctx.rectangle(700, 430, 110, 690); preencher(ctx, MURO, lw=9)
         _empurrao(ctx, 700, 480, 1120, 430, k)
-        seta(ctx, 865, 800, 865, 490, 'amarelo', lw=10); seta(ctx, 865, 800, 865, 1110, 'amarelo', lw=10); texto(ctx, '10 m', 975, 800, 64, 'amarelo', contorno=12)
+        seta(ctx, 865, 800, 865, 490, 'amarelo', lw=10); seta(ctx, 865, 800, 865, 1110, 'amarelo', lw=10); texto(ctx, '10 m', 955, 800, 58, 'amarelo', contorno=12)
         if v.get('valor') and t > .4:
             texto(ctx, v['valor'], CX - 170, 640, 120 * pop(t - .4, .3), 'vermelho', contorno=20); texto(ctx, v.get('rotulo', ''), CX - 170, 735, 58, 'branco', contorno=10, largura_max=640)
     elif m == 'palmo':
