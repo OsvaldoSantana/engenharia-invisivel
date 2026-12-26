@@ -97,3 +97,13 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 **O que o código confere** (`src/ei/homologacao_voz.py`): registro por pessoa com hash do material e da evidência; o material usado é o registrado (`conferir_entrada`, antes e depois de baixar); 60 frases diferentes; 20 termos dentro delas; semelhança medida para cada pessoa do registro; falantes de teste separados; hash do modelo real.
 
 **O que o código não prova:** que a pessoa existe, é adulta e autorizou. Passar no portão não homologa. Antes de qualquer treino novo faltam: autorização de cada adulto conferida por pessoa e guardada fora do repositório, caderno redesenhado (avaliação por pessoa, modelo final sem vetores individuais, retomada provada) e revisão independente dos dois.
+
+### Treino retomado pelo titular (26/12/2026, à noite)
+
+O titular viu a medição do PR 91 e mandou retomar o treino, para esta voz narrar o Engenharia Invisível. Vale sobre as suspensões acima só para este caderno, neste ramo.
+
+- **Medição (PR 91):** o limite de 0,90 no WavLM reprovaria 89% das falas de quem é de fora e 4 de 5 frases da própria faber. Em duas medidas melhores, a voz de 14/12 fica, no conjunto, tão longe do deputado mais parecido quanto duas pessoas diferentes ficam entre si. Falha real: o timbre muda de frase para frase.
+- **Método** (`kaggle/voz-pe-timbre`): a mesma base de 3 h, agora com o modelo sabendo quem fala. No fim, todos os vetores viram a média; o modelo final não guarda vetor individual. Dois pontos de partida na mesma sessão: faber e sessão 2.
+- **Avaliação:** 50 falas do canal, erro de transcrição contra a faber e a voz antiga, semelhança em três medidas e estabilidade do timbre.
+- **O que a licença não resolve:** a CC BY da Câmara cobre o áudio, não o direito de voz de cada pessoa. A voz só entra em vídeo depois de ouvida e aprovada pelo titular, com o crédito "Arquivo da Câmara dos Deputados".
+- **Falha de `ei-voz-propria`:** o caderno passava `--data.num_speakers`, que o Piper já liga a `--model.num_speakers`, e parava antes de treinar. Gastou 0,29 h.
