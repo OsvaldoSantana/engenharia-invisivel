@@ -49,12 +49,25 @@ class TestEstado(unittest.TestCase):
             codigo, log = self.planejar(True)
         self.assertEqual(codigo, 0); self.assertIn('estado=AGUARDA_HOMOLOGACAO', log); self.assertIn('\nid=\n', '\n' + log)
 
-    def test_recibo_do_studio_ocupa_o_dia_e_nao_repete(self):
-        reg = P.ler(P.REGISTRO); e = reg['videos']['ei-003-ciclovia-tim-maia']
-        self.assertEqual((e['video_id'], e['publicar_em']), ('jguxt5T9418', '2026-12-26T22:00:00Z'))
-        agora = datetime(2026, 12, 26, 4, 0, tzinfo=timezone.utc)
-        self.assertEqual(P.iso(P.proxima_vaga(reg, agora, 22)), '2026-12-27T22:00:00Z')
-        self.assertNotEqual(P.escolher(reg, ['ei-003-ciclovia-tim-maia'], agora, 22), 'ei-003-ciclovia-tim-maia')
+    def test_ei003_retido_espera_a_versao_corrigida(self):
+        """O vídeo antigo fica retido, nada o reenvia, e a versão nova só entra com outro ID."""
+        i = 'ei-003-ciclovia-tim-maia'; reg = P.ler(P.REGISTRO); velho = 'jguxt5T9418'; agora = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
+        self.assertIn(velho, reg['retidos'])
+        self.assertNotIn(velho, [e.get('video_id') for e in reg['videos'].values()])
+        self.assertIsNone(P.escolher(reg, [i], agora, 22))
+        def v(vid, priv='private', **st):
+            return {'id': vid, 'snippet': {'title': 'T', 'tags': [i], 'channelId': 'C', 'publishedAt': 'x'}, 'status': {'privacyStatus': priv, **st}}
+        if not reg['videos'][i].get('video_id'):
+            r = json.loads(json.dumps(reg)); P.conciliar(r, [v(velho)], {}, 'C'); self.assertNotIn('video_id', r['videos'][i]); self.assertEqual(P.situacao(r['videos'][i], agora), 'AGUARDA_SUBSTITUTO')
+            r = json.loads(json.dumps(reg)); P.conciliar(r, [v(velho), v('NOVO', publishAt='2026-12-26T22:00:00Z')], {}, 'C')
+            self.assertEqual((r['videos'][i]['video_id'], r['videos'][i]['estado'], P.situacao(r['videos'][i], agora)), ('NOVO', 'enviado', 'AGENDADO'))
+        for ruim in (v(velho, 'public'), v(velho, publishAt='2026-12-26T22:00:00Z')):
+            with self.assertRaises(P.ReciboDivergente):
+                P.conciliar(json.loads(json.dumps(reg)), [ruim], {}, 'C')
+
+    def test_recibo_do_studio_ocupa_o_dia(self):
+        reg = {'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': 'v', 'publicar_em': '2026-12-26T22:00:00Z'}}}
+        self.assertEqual(P.iso(P.proxima_vaga(reg, datetime(2026, 12, 26, 4, tzinfo=timezone.utc), 22)), '2026-12-27T22:00:00Z')
 
     def test_agendado_nao_e_publicado(self):
         e = {'estado': 'enviado', 'video_id': 'v', 'publicar_em': '2026-12-26T22:00:00Z'}

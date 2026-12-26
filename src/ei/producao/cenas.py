@@ -509,7 +509,7 @@ def ciclovia(ctx, t, dur, v):
     if raiox:
         raiox_fundo(ctx, W, H, t)
     else:
-        fundo(ctx, W, H, '#0E1A2B', '#2A4A73' if modo not in ('queda', 'justica') else '#1A2A40', t=t, bolinhas=False)
+        fundo(ctx, W, H, '#0E1A2B', '#2A4A73' if modo != 'queda' else '#1A2A40', t=t, bolinhas=False)
     agit = 1.6 if modo in ('gancho', 'costao', 'jato', 'vira') else 1.0
     if not raiox:
         _mar(ctx, t, agit); _costao(ctx)
@@ -524,7 +524,7 @@ def ciclovia(ctx, t, dur, v):
         _jato(ctx, t, 1.0)
         dy = -260 * math.sin(math.pi * min(k, .5)) + (900 * (k - .5) ** 2 * 4 if k > .5 else 0)
         _tabuleiro(ctx, b, c_, dy=dy, ang=-1.1 * ease_in_out(k), pivo=(c_, DECK_Y))
-    elif modo in ('queda', 'justica'):
+    elif modo in ('queda', 'laudo'):
         for i, (x, y) in enumerate(((650, AGUA_Y + 40), (790, AGUA_Y + 20))):
             ctx.save(); ctx.translate(x, y); ctx.rotate(.3 - i * .5); ctx.rectangle(-70, -14, 140, 28); preencher(ctx, '#9DA1B0', lw=6); ctx.restore()
     else:
@@ -562,33 +562,24 @@ def ciclovia(ctx, t, dur, v):
         k = ease_out_cubic(t / .7)
         h_up = 70 * cima * k
         seta(ctx, 760, DECK_Y + 60 + h_up, 760, DECK_Y + 60, 'vermelho', lw=26)
-        texto(ctx, f"{str(round(cima * k, 1)).replace('.', ',')} t/m²", 760, DECK_Y + 120 + h_up, 76, 'vermelho', contorno=14)
-        texto(ctx, 'EMPURRA PRA CIMA', CX, 360, 64, 'vermelho', contorno=12)
+        texto(ctx, f"{str(round(cima * k, 1)).replace('.', ',')} tf/m²", 760, DECK_Y + 120 + h_up, 76, 'vermelho', contorno=14)
+        texto(ctx, 'EMPURRA PRA CIMA', CX, 360, 64, 'vermelho', contorno=12); texto(ctx, 'conta de exemplo, sem escala', CX, 290, 44, 'branco', contorno=9)
         if baixo:
             seta(ctx, 620, DECK_Y - 40 - 70 * baixo * 3, 620, DECK_Y - 10, 'verde', lw=20)
-            texto(ctx, f"{str(baixo).replace('.', ',')} t/m²", 470, DECK_Y - 90, 64, 'verde', contorno=12)
+            texto(ctx, f"{str(baixo).replace('.', ',')} tf/m²", 470, DECK_Y - 90, 64, 'verde', contorno=12)
             texto(ctx, 'PESO DA PLACA', CX, 460, 56, 'verde', contorno=12)
-    if modo == 'projeto':
-        for i, (rot, ok, x) in enumerate((('ONDA NO PILAR', True, 290), ('JATO NA PISTA', False, 790))):
-            kk = ease_out_back(clamp((t - i * .5) / .4))
-            ret_arredondado(ctx, x - 230, 250, 460, 300, 36); preencher(ctx, '#101020', lw=10, stroke=cor('verde' if ok else 'vermelho'))
-            texto(ctx, '✓' if ok else '✗', x, 360, 150 * kk, 'verde' if ok else 'vermelho', contorno=14 * kk)
-            texto(ctx, rot, x, 480, 48, 'branco', contorno=10, largura_max=420)
-            texto(ctx, 'considerado' if ok else 'não considerado', x, 520, 34, 'cinza', contorno=0)
-    if modo == 'justica':
-        ret_arredondado(ctx, 120, 260, W - 240, 320, 36); preencher(ctx, '#101020', lw=10, stroke=cor('amarelo'))
-        texto(ctx, 'CAUSA: ONDA DE BAIXO', CX, 350, 66, 'branco', contorno=12, largura_max=W - 300)
-        texto(ctx, 'PRA CIMA, FORA DO PROJETO', CX, 430, 56, 'branco', contorno=12, largura_max=W - 300)
-        texto(ctx, '2020: 15 CONDENADOS', CX, 510, 56, 'amarelo', contorno=12)
+    if modo == 'laudo':      # quem disse o quê; nada de processo ou culpa
+        ret_arredondado(ctx, 120, 280, W - 240, 260, 36); preencher(ctx, '#101020', lw=10, stroke=cor('amarelo'))
+        for n, (l, tam, c) in enumerate(zip(v['linhas'], (60, 54), ('amarelo', 'branco'))):
+            texto(ctx, l, CX, 360 + n * 100, tam, c, contorno=12, largura_max=W - 320)
     if modo == 'ancorada':
         for x in PILARES:
             for dx in (-22, 22):
                 ctx.move_to(x + dx, DECK_Y - 14); ctx.line_to(x + dx, DECK_Y + DECK_E + 50); preencher(ctx, None, lw=10, stroke=cor('amarelo'))
                 ctx.arc(x + dx, DECK_Y - 14, 9, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=4)
-        texto(ctx, 'ANCORADA', CX, DECK_Y - 200, 100, 'amarelo', contorno=16)
+        texto(ctx, 'PRESA NO PILAR', CX, DECK_Y - 220, 92, 'amarelo', contorno=16); texto(ctx, 'ilustração da ideia, não é projeto', CX, DECK_Y - 130, 44, 'branco', contorno=9)
         if v.get('jato'):
             _jato(ctx, t, 1.0)
-            texto(ctx, '✓', CX + 330, DECK_Y - 200, 120, 'verde', contorno=14)
     if v.get('tela'):
         _tela(ctx, v, t, y=280, tam=100)
 

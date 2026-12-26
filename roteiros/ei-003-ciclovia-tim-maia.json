@@ -1,269 +1,425 @@
 {
-  "id": "ei-003-ciclovia-tim-maia",
-  "formula": "F1",
-  "titulo": "Como uma onda arrancou uma ciclovia de concreto? 🌊 (Ciclovia Tim Maia, 2016)",
-  "descricao": "A engenharia por trás da queda da Ciclovia Tim Maia, no Rio, em 2016: por que uma placa de concreto calculada para o peso de cima foi derrubada por uma força que veio de baixo. Em memória das vítimas.",
-  "tags": [
-    "ciclovia tim maia",
-    "engenharia",
-    "rio de janeiro",
-    "onda",
-    "estrutura",
-    "por que caiu"
-  ],
-  "trilha": "sobria",
-  "sensivel": true,
-  "calculos": {
-    "entradas": {
-      "densidade_agua_mar_kg_m3": 1025,
-      "velocidade_jato_exemplo_m_s": 10,
-      "espessura_placa_exemplo_m": 0.2,
-      "peso_especifico_concreto_kn_m3": 25,
-      "g_m_s2": 9.81
-    },
-    "resultados": {
-      "pressao_jato_kpa": 51.3,
-      "pressao_jato_t_m2": 5.2,
-      "peso_placa_kn_m2": 5.0,
-      "peso_placa_t_m2": 0.51,
-      "razao_empuxo_sobre_peso": 10
-    },
-    "fatos": {
-      "data": "21/04/2016, feriado de Tiradentes, por volta das 11h10",
-      "inauguracao": "janeiro de 2016",
-      "trecho": "cerca de 50 m (fontes citam 26 m na primeira inspeção e mais de 50 m depois)",
-      "vitimas": "duas mortes; o roteiro não cita nomes nem mostra imagens",
-      "ondas": "até cerca de 4 m batendo no costão da Av. Niemeyer",
-      "causa": "tabuleiros apenas apoiados nos pilares, sem ancoragem; impacto da onda de baixo para cima, não considerado no projeto (Crea-RJ; TJRJ); a corrosão não foi a causa",
-      "justica": "15 condenados por homicídio culposo em 2020 (32ª Vara Criminal); condenação mantida pelo TJRJ"
-    },
-    "nota": "Os números de jato (10 m/s) e de placa (20 cm) são exemplo físico, ditos como 'numa conta de exemplo', e não medições do caso.",
-    "fontes": [
-      "Agência Brasil, 28/03/2017: laudo do Crea-RJ; tabuleiros apenas apoiados; impacto de baixo para cima virou o tabuleiro",
-      "Bahia Notícias / Crea-RJ: a causa foi o impacto da onda, não a corrosão; não previsto no projeto",
-      "TJRJ, 07/06/2019: a ação ascendente das ondas foi a causa; impacto não considerado no projeto original",
-      "Tribuna PR / Estadão, 22/04/2016: ondas de até 4 m; corrente de baixo para cima levantou a passarela; trecho de 50 m",
-      "Folha PE: data, horário, trecho de mais de 50 m perto do Castelinho; condenação mantida pelo TJ",
-      "Conjur, 10/08/2020: 15 condenados por homicídio culposo",
-      "Pressão de estagnação de um jato: p = ½ ρ v² (mecânica dos fluidos básica)",
-      "Fotos (Wikimedia Commons, licença CC BY): Tomaz Silva/Agência Brasil (inauguração, 17/01/2016); Fernando Frazão/Agência Brasil (trecho desabado, 21/04/2016). Sem vítimas nas fotos."
-    ]
+ "id": "ei-003-ciclovia-tim-maia",
+ "formula": "F1",
+ "titulo": "Como uma onda arrancou uma ciclovia de concreto? 🌊 (Ciclovia Tim Maia, 2016)",
+ "descricao": "A engenharia por trás da queda de um trecho da Ciclovia Tim Maia, no Rio, em abril de 2016: como a água pode empurrar uma placa de concreto de baixo para cima. Os números de força são de um exemplo, não medidas do caso. O vídeo explica o mecanismo; não aponta culpados. Em memória das vítimas.",
+ "tags": [
+  "ciclovia tim maia",
+  "engenharia",
+  "rio de janeiro",
+  "onda",
+  "estrutura",
+  "por que caiu"
+ ],
+ "trilha": "sobria",
+ "sensivel": true,
+ "calculos": {
+  "entradas": {
+   "agua_mar": {
+    "valor": 1025,
+    "unidade": "kg/m3",
+    "hipotese": "densidade usual da água do mar"
+   },
+   "jato": {
+    "valor": 10,
+    "unidade": "m/s",
+    "hipotese": "velocidade de exemplo, não medida do caso"
+   },
+   "placa": {
+    "valor": 20,
+    "unidade": "cm",
+    "hipotese": "espessura de exemplo, não medida do caso"
+   },
+   "concreto": {
+    "valor": 2.5,
+    "unidade": "t/m3",
+    "hipotese": "densidade usual do concreto armado"
+   },
+   "g": {
+    "valor": 1,
+    "unidade": "tf/t",
+    "hipotese": "uma tonelada pesa uma tonelada de força"
+   },
+   "metade": {
+    "valor": 0.5,
+    "unidade": "1",
+    "hipotese": "fator da pressão de um jato: metade de densidade vezes velocidade ao quadrado"
+   },
+   "ano": {
+    "valor": 2016,
+    "unidade": "data",
+    "fonte": 0
+   },
+   "idade": {
+    "valor": 3,
+    "unidade": "meses",
+    "fonte": 0
+   },
+   "ano_laudo": {
+    "valor": 2017,
+    "unidade": "data",
+    "fonte": 0
+   }
   },
-  "cenas": [
-    {
-      "fala": "Como uma onda conseguiu arrancar uma ciclovia de concreto?",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "gancho",
-        "tela": "ARRANCADA POR UMA ONDA?"
-      },
-      "som": [
-        "boom"
-      ]
-    },
-    {
-      "fala": "Rio de Janeiro, abril de dois mil e dezesseis. A Ciclovia Tim Maia tinha só três meses de vida.",
-      "visual": {
-        "tipo": "foto",
-        "arquivo": "File:Ciclistas desfrutam da nova Ciclovia Tim Maia (17 January 2016).jpg",
-        "centro": [
-          0.22,
-          0.42
-        ],
-        "altura": [
-          1.0,
-          0.86
-        ],
-        "tela": "CICLOVIA TIM MAIA"
-      },
-      "som": [
-        "whoosh"
-      ]
-    },
-    {
-      "fala": "Num feriado, um trecho de uns cinquenta metros caiu no mar. Duas pessoas morreram.",
-      "visual": {
-        "tipo": "foto",
-        "arquivo": "File:Desabamento-ciclovia-tim-maia-2016-04-21.jpg",
-        "centro": [
-          0.4,
-          0.5
-        ],
-        "altura": [
-          1.0,
-          0.84
-        ]
-      },
-      "som": [
-        "suspense"
-      ]
-    },
-    {
-      "fala": "E a pergunta que ficou foi: como?",
-      "visual": {
-        "tipo": "foto",
-        "arquivo": "File:Desabamento-ciclovia-tim-maia-2016-04-21.jpg",
-        "centro": [
-          0.4,
-          0.48
-        ],
-        "altura": [
-          0.84,
-          0.72
-        ],
-        "marca": {
-          "x": 0.4,
-          "y": 0.45,
-          "r": 0.09,
-          "texto": "A PISTA ESTAVA AQUI"
-        },
-        "tela": "COMO?"
-      },
-      "som": []
-    },
-    {
-      "fala": "A pista era feita de placas de concreto, os tabuleiros, apoiadas em cima de pilares.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "estrutura"
-      },
-      "som": [
-        "pop"
-      ]
-    },
-    {
-      "fala": "Repara na palavra: apoiadas. Só encaixadas, sem nada prendendo a placa no pilar.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "apoio"
-      },
-      "som": [
-        "pop"
-      ]
-    },
-    {
-      "fala": "Pra peso de cima pra baixo, isso funciona. A gravidade segura a placa no lugar.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "peso"
-      },
-      "som": [
-        "ding"
-      ]
-    },
-    {
-      "fala": "Só que embaixo tem um costão de pedra, e o mar ali bate forte.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "costao"
-      },
-      "som": [
-        "whoosh"
-      ]
-    },
-    {
-      "fala": "Com ondas de até quatro metros, a água sobe espremida entre as pedras e vira um jato.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "jato"
-      },
-      "som": [
-        "whoosh"
-      ]
-    },
-    {
-      "fala": "Bora de raio-x.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "raiox"
-      },
-      "som": [
-        "raiox"
-      ]
-    },
-    {
-      "fala": "Numa conta de exemplo, um jato de água a trinta e seis quilômetros por hora empurra umas cinco toneladas por metro quadrado.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "forcas",
-        "cima": 5.2,
-        "baixo": 0
-      },
-      "som": [
-        "tique",
-        "ding"
-      ]
-    },
-    {
-      "fala": "E uma placa de concreto de vinte centímetros pesa só meia tonelada por metro quadrado.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "forcas",
-        "cima": 5.2,
-        "baixo": 0.5
-      },
-      "som": [
-        "pop"
-      ]
-    },
-    {
-      "fala": "A força de baixo ganhou fácil. E, como nada prendia a placa, ela levantou e virou.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "vira"
-      },
-      "som": [
-        "boom"
-      ]
-    },
-    {
-      "fala": "O projeto considerou onda batendo nos pilares, mas não o jato acertando a pista por baixo.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "projeto"
-      },
-      "som": [
-        "pop",
-        "pop"
-      ]
-    },
-    {
-      "fala": "A perícia apontou isso como a causa, e a Justiça condenou responsáveis por homicídio culposo.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "justica"
-      },
-      "som": []
-    },
-    {
-      "fala": "A lição de engenharia: estrutura no mar tem que ser calculada pra força vindo de todo lado.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "ancorada"
-      },
-      "som": [
-        "ding"
-      ]
-    },
-    {
-      "fala": "Inclusive de baixo pra cima.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "ancorada",
-        "jato": true
-      },
-      "som": [
-        "whoosh"
-      ]
-    },
-    {
-      "fala": "Toda vez que uma onda bater numa pedra, lembra: ela também empurra pra cima.",
-      "visual": {
-        "tipo": "ciclovia",
-        "modo": "gancho",
-        "final": true
-      },
-      "som": []
-    }
+  "resultados": {
+   "empurra": {
+    "valor": 5.226,
+    "unidade": "tf/m2",
+    "formula": "metade * agua_mar * jato ** 2"
+   },
+   "pesa": {
+    "valor": 0.5,
+    "unidade": "t/m2",
+    "formula": "placa * concreto"
+   },
+   "razao": {
+    "valor": 10.45,
+    "unidade": "x",
+    "formula": "metade * agua_mar * jato ** 2 / (placa * concreto * g)"
+   }
+  },
+  "fatos": {
+   "data": "21/04/2016, feriado de Tiradentes",
+   "inauguracao": "17/01/2016",
+   "vitimas": "duas mortes; o roteiro não cita nomes nem mostra imagens",
+   "mecanismo": "Crea-RJ (2017): tabuleiros apenas posicionados sobre os apoios; a onda bateu por baixo e virou o tabuleiro. TJRJ (2023) registra que uma onda levantou o tabuleiro",
+   "mar": "TJRJ, boletim penal 30/2023: especialista descreveu período de onda de 18 a 19 s, direção sudeste e fundo de areia erodido naquele dia; o acórdão trata o evento como imprevisível",
+   "nao_dito_no_video": "O vídeo não fala do processo penal. Para quem revisar: a condenação de 2020 foi revertida em 20/06/2023 (embargos infringentes 0229670-38.2016.8.19.0001, publicado em 08/08/2023). Não sabemos se houve trânsito em julgado; não afirmar",
+   "divergencias": "As fontes divergem sobre o tamanho do trecho (26 a mais de 50 m), a altura das ondas (cerca de 3 a 4 m) e o que o projeto previa; por isso esses pontos ficaram fora da narração"
+  },
+  "nota": "O jato (10 m/s) e a placa (20 cm) são exemplo físico, ditos como 'numa conta de exemplo'. Pressão de estagnação p = ½·ρ·v²; a força real depende do jato, do ângulo, do tempo de contato e da folga embaixo da placa.",
+  "fontes": [
+   "Agência Brasil, 28/03/2017, sobre o laudo do Crea-RJ: tabuleiros sem fixação nos apoios; onda de baixo para cima virou o tabuleiro; ciclovia inaugurada em janeiro de 2016. https://agenciabrasil.ebc.com.br/geral/noticia/2017-03/ciclovia-tim-maia-tem-fissuras-e-corrosoes-em-diversos-pontos",
+   "TJRJ, Boletim Penal 30, 18/08/2023, embargos infringentes 0229670-38.2016.8.19.0001 (julgado em 20/06/2023, publicado em 08/08/2023). https://portaltj.tjrj.jus.br/documents/5736540/134289086/BoletimPenal30.pdf",
+   "Mecânica dos fluidos: pressão de estagnação de um jato, p = ½·ρ·v²",
+   "Fotos (Wikimedia Commons, licença CC BY): Tomaz Silva/Agência Brasil (inauguração, 17/01/2016); Fernando Frazão/Agência Brasil (trecho desabado, 21/04/2016). Sem vítimas nas fotos."
   ]
+ },
+ "cenas": [
+  {
+   "fala": "Como uma onda conseguiu arrancar uma ciclovia de concreto?",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "gancho",
+    "tela": "UMA ONDA FEZ ISSO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Rio de Janeiro, abril de dois mil e dezesseis. A Ciclovia Tim Maia tinha só três meses de vida.",
+   "visual": {
+    "tipo": "foto",
+    "arquivo": "File:Ciclistas desfrutam da nova Ciclovia Tim Maia (17 January 2016).jpg",
+    "centro": [
+     0.22,
+     0.42
+    ],
+    "altura": [
+     1.0,
+     0.86
+    ],
+    "tela": "CICLOVIA TIM MAIA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Num feriado, um trecho da pista caiu no mar. Duas pessoas morreram.",
+   "visual": {
+    "tipo": "foto",
+    "arquivo": "File:Desabamento-ciclovia-tim-maia-2016-04-21.jpg",
+    "centro": [
+     0.4,
+     0.5
+    ],
+    "altura": [
+     1.0,
+     0.84
+    ]
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "E a pergunta que ficou foi: como?",
+   "visual": {
+    "tipo": "foto",
+    "arquivo": "File:Desabamento-ciclovia-tim-maia-2016-04-21.jpg",
+    "centro": [
+     0.4,
+     0.48
+    ],
+    "altura": [
+     0.84,
+     0.72
+    ],
+    "marca": {
+     "x": 0.4,
+     "y": 0.45,
+     "r": 0.09,
+     "texto": "A PISTA ESTAVA AQUI"
+    },
+    "tela": "COMO?"
+   },
+   "som": []
+  },
+  {
+   "fala": "A pista era feita de placas de concreto, os tabuleiros, apoiadas em cima de pilares.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "estrutura"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Repara na palavra: apoiadas. Segundo o Crea do Rio, nada prendia a placa no pilar.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "apoio"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra peso de cima pra baixo, isso funciona. A gravidade segura a placa no lugar.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "peso"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que embaixo tem um costão de pedra, e o mar ali bate forte.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "costao"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Com o mar de ressaca, a água sobe espremida entre as pedras e vira um jato.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "jato"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "raiox"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Numa conta de exemplo, um jato a dez metros por segundo empurra com umas cinco toneladas de força em cada metro quadrado.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "forcas",
+    "cima": 5.2
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E, no mesmo exemplo, uma placa de concreto de vinte centímetros pesa só meia tonelada por metro quadrado.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "forcas",
+    "cima": 5.2,
+    "baixo": 0.5
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Nessa conta, a força de baixo ganha do peso. E, com a placa só apoiada, ela levanta e vira.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "vira"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Foi essa a explicação do Crea do Rio: a onda bateu por baixo e virou o tabuleiro.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "laudo",
+    "linhas": [
+     "CREA-RJ, 2017",
+     "A ONDA BATEU POR BAIXO"
+    ]
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No processo, um especialista falou também de um mar raro naquele dia: o ritmo da onda, a direção e a areia do fundo.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "laudo",
+    "linhas": [
+     "UM MAR RARO",
+     "RITMO, DIREÇÃO E FUNDO"
+    ]
+   },
+   "som": []
+  },
+  {
+   "fala": "A lição de engenharia: perto do mar, vale estudar força vindo de todo lado.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "ancorada"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Inclusive de baixo pra cima.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "ancorada",
+    "jato": true
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Toda vez que uma onda bater numa pedra, lembra: ela também empurra pra cima.",
+   "visual": {
+    "tipo": "ciclovia",
+    "modo": "gancho",
+    "final": true
+   },
+   "som": []
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "diz": [
+    "ano",
+    "idade"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4,
+    5
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7,
+    8
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "jato",
+    "empurra"
+   ],
+   "hipotese": "exemplo físico",
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "empurra",
+    "placa",
+    "pesa"
+   ],
+   "hipotese": "exemplo físico"
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    12
+   ],
+   "compara": "razao",
+   "maior_que": 1
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    0
+   ],
+   "diz": [
+    "ano_laudo"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    14
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "A gravidade segura a placa no lugar.": "explica o peso; não é garantia de segurança"
+ }
 }
