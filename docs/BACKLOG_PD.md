@@ -17,5 +17,28 @@ Em espera: A08 (juiz visual), A09 (voz, só com base autorizada), A10 (roteirist
 48 pares sintéticos, 24 no teste, rótulos de um autor só. No teste: conceitual atual F1 0,632 (precisão 85,7%, recall 50%); híbrido 0,600; TF-IDF em grade exploratória 0,581 (palavras) e 0,588 (caracteres), com muitos falsos positivos.
 **Decisão:** não mudar o portão nem os limiares. A ferramenta aponta candidatos; quem decide é o editor, sem exclusão automática.
 
+## Resultado registrado: semelhança de voz (26/12/2026)
+**Pergunta:** as cinco notas de 0,925 a 0,987 provam que a voz treinada copia alguém, ou que é original? **Nenhuma das duas coisas.** O treino mediu cosseno com `wavlm-base-plus-sv` e não calibrou:
+- Falta a distribuição de pessoas diferentes (impostores) e da mesma pessoa em falas inéditas (genuínos). Sem elas, 0,95 não tem significado.
+- A nota é o **maior** valor entre todos os falantes e todas as frases: sobe só por haver mais falantes.
+- O alvo é um centroide, e a "voz média" também é média. Média tira o ruído e empurra o cosseno para cima.
+- Canal, sexo, língua e frase entram na nota junto com o timbre.
+
+Misturar vários falantes pode gerar voz original. A nota agregada só não prova isso.
+
+`scripts/pd/calibrar_similaridade.py` calibra o limiar com FAR de 1%, mede FRR e EER, sorteia por falante no intervalo de 95% e compara o máximo com o máximo. Responde "inconclusivo" se houver menos de 20 falantes ou 200 notas, ou se a medida não separar. Com vozes inventadas, uma voz inédita passou de 0,85 e não foi acusada de cópia; uma cópia foi. **Isso testa o método, não a voz treinada.**
+
+Para uma resposta de verdade, nesta ordem:
+1. Controles com dado que autorize este uso (autorização escrita, licença conferida ou voz sintética licenciada): 20 falantes ou mais, 30 falas inéditas cada, separadas das falas do centroide, mesmo canal e mesmas frases.
+2. Dois modelos de verificação de falante. Se discordarem, é inconclusivo.
+3. Sotaque à parte: classificador próprio e juízes da região. Timbre parecido e sotaque parecido são perguntas diferentes.
+4. Escuta cega ABX com cópia e voz sem relação como controles; critério congelado antes.
+
+Voz continua em HOLD, sem treino e sem baixar amostra. Produção: Faber.
+
+## Resultado registrado: repetição visual (26/12/2026)
+`scripts/pd/repeticao_visual.py` comparou o fim de cada cena nos nove MP4 do estoque. De 0% (EI-001) a 29% (EI-005) das cenas têm sósia em outro episódio. Quase tudo é o boneco sozinho sobre fundo roxo, em geral na cena 2, logo depois do gancho; o resto é contador e carimbo. As cenas de explicação não se repetem.
+**Decisão:** não refazer os nove. No lote EI-011 a EI-015, a cena 2 mostra o objeto do episódio junto com o boneco. O limiar de 0,90 é exploratório: aponta para o editor olhar, não reprova.
+
 ## Regras de cada experimento
 Hipótese, base de comparação, critério e teste congelados antes de rodar; custo e tempo medidos; resultado registrado mesmo se for ruim. Sem ganho claro, para o experimento e guarda o que serve. O piloto com imagem gerada é separado: os vídeos do canal seguem com simulação em código.
