@@ -30,7 +30,7 @@ class TestConta(unittest.TestCase):
 
     def test_cada_desvio_reprova(self):
         for rede, muda in ((REDE, {'username': 'outra'}), (REDE, {'account_type': 'PERSONAL'}), (REDE, {'account_type': None}),
-                           (REDE, {'user_id': None}), ({**REDE, 'id': '999'}, {})):
+                           (REDE, {'user_id': None}), (REDE, {'user_id': True}), (REDE, {'user_id': '../me'}), (REDE, {'user_id': '１７８'}), (REDE, {'user_id': ['178']}), (REDE, {'account_type': ['BUSINESS']}), ({**REDE, 'id': '999'}, {})):
             with self.subTest(rede=rede, muda=muda), self.assertRaises(I.Reprovado):
                 I.conferir_conta('t', rede, api(**muda))
 
@@ -39,24 +39,23 @@ class TestConta(unittest.TestCase):
             I.conferir_conta(' ', REDE, mock.Mock(side_effect=AssertionError))
 
     def test_sem_cota_reprova(self):
-        r = {**BOM, '178/content_publishing_limit': {}}
-        with self.assertRaises(I.Reprovado):
-            I.conferir_conta('t', REDE, lambda c, f, t: r[c])
+        ruins = [{}, {'config': None, 'quota_usage': 0}, {'config': [50], 'quota_usage': 0}, {'config': {'quota_total': 50}}]
+        ruins += [{'config': {'quota_total': t}, 'quota_usage': u} for t, u in (('not numeric', -1), ('50', 0), (50, -1), (50, '0'), (True, 0), (50, False), (50, 51), (0, 0), (-1, -1), (50.0, 0), (50, 0.0), (float('nan'), 0))]
+        for c in ruins:
+            with self.subTest(c=c), self.assertRaises(I.Reprovado):
+                I.conferir_conta('t', REDE, lambda k, f, t: {**BOM, '178/content_publishing_limit': c}[k])
+        for t, u in ((50, 0), (50, 50), (100, 3)):
+            I.conferir_conta('t', REDE, lambda k, f, t_: {**BOM, '178/content_publishing_limit': {'config': {'quota_total': t}, 'quota_usage': u}}[k])
 
     def test_erro_da_api_nao_vaza_token_nem_mensagem(self):
         erro = urllib.error.HTTPError('https://x/?access_token=SEGREDO', 400, 'x', {},
                                       io.BytesIO(json.dumps({'error': {'code': 190, 'message': 'token SEGREDO'}}).encode()))
         saida = io.StringIO()
-        with mock.patch('urllib.request.urlopen', side_effect=erro), mock.patch.dict('os.environ', {'IG_TOKEN': 'SEGREDO'}), \
+        with mock.patch('ei.redes.leitura._abrir', side_effect=erro), mock.patch.dict('os.environ', {'IG_TOKEN': 'SEGREDO'}), \
                 contextlib.redirect_stdout(saida), self.assertRaises(SystemExit) as e:
             I.main(['conferir'])
         self.assertEqual(e.exception.code, 2)
         self.assertIn('190', saida.getvalue()); self.assertNotIn('SEGREDO', saida.getvalue())
-
-    def test_resposta_dentro_de_data(self):
-        r = mock.MagicMock(); r.__enter__.return_value = io.BytesIO(b'{"data":[{"username":"canal"}]}')
-        with mock.patch('urllib.request.urlopen', return_value=r):
-            self.assertEqual(I.get('me', 'username', 't'), {'username': 'canal'})
 
 
 class TestLegendas(unittest.TestCase):

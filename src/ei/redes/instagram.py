@@ -5,12 +5,12 @@ O perfil, o ID e as legendas ficam em config/redes.json.
 """
 import argparse
 import hashlib
-import json
 import os
-import urllib.error
-import urllib.parse
-import urllib.request
+import re
 from pathlib import Path
+
+from .leitura import Reprovado, inteiro, ler_json
+from .leitura import get as _get
 
 RAIZ = Path(__file__).resolve().parents[3]
 CONFIG = RAIZ / 'config' / 'redes.json'
@@ -19,29 +19,12 @@ PROFISSIONAL = {'BUSINESS', 'MEDIA_CREATOR'}
 LIMITE = {'instagram': (2200, 30)}   # caracteres e hashtags, da referência IG User Media
 
 
-class Reprovado(RuntimeError):
-    """A conta, a permissão ou a legenda não é a esperada."""
-
-
 def configuracao(p=CONFIG):
-    return json.loads(Path(p).read_text(encoding='utf-8'))
+    return ler_json(Path(p).read_text(encoding='utf-8'))
 
 
 def get(caminho, campos, tk):
-    url = f'{API}/{caminho}?' + urllib.parse.urlencode({'fields': campos, 'access_token': tk})
-    try:
-        with urllib.request.urlopen(url, timeout=30) as r:
-            d = json.load(r)
-    except urllib.error.HTTPError as e:
-        try:
-            codigo = (json.load(e).get('error') or {}).get('code')
-        except Exception:
-            codigo = None
-        raise Reprovado(f'a API recusou {caminho.split("/")[-1]}: HTTP {e.code}, código {codigo}') from None
-    except (OSError, ValueError) as e:
-        raise Reprovado(f'sem resposta válida da API ({type(e).__name__})') from None
-    lista = d.get('data')
-    return (lista[0] if lista else {}) if isinstance(lista, list) else d
+    return _get(API, caminho, campos, tk)
 
 
 def conferir_conta(tk, rede, get=get):
@@ -49,18 +32,19 @@ def conferir_conta(tk, rede, get=get):
     if not (tk or '').strip():
         raise Reprovado('falta o segredo IG_TOKEN')
     eu = get('me', 'user_id,username,account_type', tk)
-    uid = str(eu.get('user_id') or '')
+    uid = eu.get('user_id'); uid = str(uid) if inteiro(uid) else uid
     if eu.get('username') != rede['usuario']:
         raise Reprovado('o token é de outra conta, não a do canal')
-    if not uid.isdigit():
+    if not isinstance(uid, str) or not re.fullmatch(r'[1-9][0-9]{0,24}', uid):
         raise Reprovado('a API não devolveu o ID da conta')
     if rede.get('id') and uid != str(rede['id']):
         raise Reprovado('o ID da conta não é o registrado')
-    if str(eu.get('account_type') or '').upper() not in PROFISSIONAL:
+    if not isinstance(eu.get('account_type'), str) or eu['account_type'].upper() not in PROFISSIONAL:
         raise Reprovado('a conta não é profissional')
     cota = get(f'{uid}/content_publishing_limit', 'config,quota_usage', tk)
-    if not (cota.get('config') or {}).get('quota_total') or cota.get('quota_usage') is None:
-        raise Reprovado('a cota não veio; conferir a permissão de publicar')
+    total = cota['config'].get('quota_total') if isinstance(cota.get('config'), dict) else None; uso = cota.get('quota_usage')
+    if not (inteiro(total) and inteiro(uso) and 0 < total and 0 <= uso <= total):
+        raise Reprovado('a cota não veio ou não faz sentido; conferir a permissão de publicar')
     return uid
 
 
