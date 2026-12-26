@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   testar:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -21,6 +22,6 @@ jobs:
           set -e
           if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::segredo KAGGLE_API_TOKEN ausente"; exit 1; fi
           case "$KAGGLE_API_TOKEN" in KGAT_*) echo "formato da chave: ok";; *) echo "::warning::a chave não começa com KGAT_";; esac
-          pip install -q "kaggle>=1.8" "kagglehub>=0.4.1" six
-          python -c "import kagglehub; print('usuario_kaggle=' + str(kagglehub.whoami()))" || true
-          kaggle kernels list --mine --page-size 1 && echo "autenticacao: ok"
+          pip install -q "kaggle>=1.8" six
+          # só sim ou não: usuário e nomes de cadernos são privados e este log é público
+          if kaggle kernels list --mine --page-size 1 >/dev/null 2>&1; then echo "autenticacao: ok"; else echo "::error::autenticação recusada"; exit 1; fi
