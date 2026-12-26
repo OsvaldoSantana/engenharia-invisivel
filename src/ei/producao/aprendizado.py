@@ -102,6 +102,8 @@ def relatorio(videos, agora):
 
 
 def main():
+    if not P.ler(P.CONFIG).get('metricas_publicas'):
+        print('::notice::Métricas privadas: o repositório é público e o titular ainda não liberou a divulgação.'); return
     if not youtube.configurado():
         print('::notice::Aprendizado parado: faltam os segredos YT_*.'); return
     reg = P.ler(P.REGISTRO, {'canal_id': None, 'videos': {}}); agora = datetime.now(timezone.utc)

@@ -7,7 +7,7 @@ Versão 0.2.0 | 12/12/2026. Substitui a EAP EI-00 a EI-17 da v0.1. Dos pacotes a
 | M0 | Gestão: auditoria, termo v0.2, este plano, regras do repositório | PR mesclado, branches antigas apagadas | — |
 | M1 | Voz neural local: Piper pt_BR (faber medium) no lugar do eSpeak, sintetizada por frase com tempos medidos no PCM | 3 pautas re-geradas, gate de áudio do termo aprovado, licença do modelo registrada | M0 |
 | M2 | Animação a 30 Hz reais (sem o hold 3x), legenda queimada no estilo Shorts, 60 a 150 s, gancho no 1º segundo e visão de raio-x | 3 vídeos aprovados no QA de mídia; quadros-chave conferidos pelo Claude | M1 |
-| M3 | Render no GitHub Actions (`.github/workflows/render.yml`): instala Piper, cairo, FFmpeg e Inter, gera o vídeo, roda o QA e guarda o artefato | 1 execução verde no Actions, minutos por Short medidos | M2 |
+| M3 | Render no GitHub Actions (`.github/workflows/estoque.yml`): instala Piper, cairo, FFmpeg e Inter, gera o vídeo, roda o QA e guarda o artefato | 1 execução verde no Actions, minutos por Short medidos | M2 |
 | M4 | Publicação automática no YouTube pela API, com reuso da Tronqueira: agenda, idempotência no store do EI-01 e recibo conciliado | **P1**: primeiro Short publicado sem intervenção | M3 + canal e credenciais criados pelo titular |
 | M5 | Pauta e roteiro automáticos: radar → claims → roteiro por API dentro do teto, mais o QA automático completo do termo | estoque de 14 dias gerado sozinho; custo por Short medido | M4 + teto aprovado |
 | M6 | Métricas: coleta D+1, D+7 e D+28 pela API do YouTube; relatório semanal; regras de ajuste de tema e gancho | **P2**: 14 dias contínuos | M5 |

@@ -8,7 +8,7 @@
 3. **Cenas** (`cenas.py`, `desenho.py`): desenho 2D em cairo, com paleta saturada, contorno grosso, personagem recorrente, raio-x e "soco" de zoom em cada corte.
 4. **Legenda** (`legenda.py`): blocos de até 3 palavras, com a palavra falada em amarelo.
 5. **Som** (`som.py`): 14 efeitos e trilha sintetizados em numpy, com ducking sob a voz e `loudnorm` no FFmpeg.
-6. **QA** (`montagem.py`): duração de 60 a 150 s, LUFS de −18 a −14, pico até −1 dBTP, sem trecho preto nem congelado, gancho no início e final em loop. Resultado em `relatorio.json`.
+6. **QA** (`montagem.py`): duração de 60 a 150 s, LUFS de −18 a −14, pico até −1,5 dBTP (termo de abertura), sem trecho preto nem congelado, gancho no início e final em loop. Resultado em `relatorio.json`.
 
 Uso: `python -m ei.producao.montagem roteiros/ei-001-pum-mundial.json --saida saida` (`--rascunho` renderiza em meia resolução).
 
