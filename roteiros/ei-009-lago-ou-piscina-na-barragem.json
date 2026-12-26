@@ -2,7 +2,7 @@
  "id": "ei-009-lago-ou-piscina-na-barragem",
  "formula": "F3",
  "titulo": "Lago gigante ou piscina: qual empurra mais a barragem? 🌊",
- "descricao": "A água parada empurra pela fundura, não pela quantidade. A conta é de água parada; barragem de verdade soma onda, terremoto e água por baixo, e quem calcula é o projeto.",
+ "descricao": "Com a água parada e a mesma largura de parede, a força depende da fundura, não do tamanho do lago. Conta de exemplo: parede vertical, água só de um lado. Barragem de verdade soma água do outro lado, onda, terremoto e água por baixo, e quem calcula é o projeto.",
  "tags": [
   "barragem",
   "represa",
@@ -66,11 +66,12 @@
     "formula": "empurrao_dobro / empurrao"
    }
   },
-  "nota": "Água parada, parede vertical, por metro de largura da parede: p = γ·h e F = γ·h²/2. Lago e piscina com a mesma fundura e a mesma largura de parede. Pressão da água, sem a do ar, que age dos dois lados. Barragem real soma subpressão, onda, sismo e sedimento.",
+  "nota": "Água parada, parede vertical, água de um lado só, por metro de largura: p = γ·h e F = γ·h²/2 (10 m: 98,07 kPa e 490,3 kN/m; 20 m: 1.961 kN/m). Lago e piscina com a mesma fundura e a mesma largura de parede. Sem a pressão do ar, que age dos dois lados. \"Um palmo\" é o comprimento do lago, em desenho sem escala. Barragem real soma água de jusante, subpressão, onda, sismo e sedimento.",
   "fontes": [
    "OpenStax, University Physics v. 1, cap. 14: a força na barragem depende da fundura média e das dimensões da parede, não da extensão do reservatório; a barragem é mais grossa embaixo porque a pressão cresce",
    "OpenStax, College Physics 2e, seção 11.4: pressão média e força numa barragem",
-   "Hidrostática: p = γ·h"
+   "USGS, TWRI livro 3, cap. B2: pressão hidrostática p = γ·h. https://pubs.usgs.gov/twri/twri3-b2/pdf/twri_3-B2_a.pdf",
+   "USACE, EM 1110-2-2200, cap. 3: cargas numa barragem de gravidade (água dos dois lados, subpressão, sismo, onda). https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-2200.pdf"
   ]
  },
  "afirmacoes": [
@@ -153,6 +154,16 @@
     "empurrao",
     "empurrao_dobro"
    ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    16,
+    17
+   ],
+   "fontes": [
+    3
+   ]
   }
  ],
  "cenas": [
@@ -168,7 +179,7 @@
    ]
   },
   {
-   "fala": "Spoiler: se a fundura for a mesma, dá empate.",
+   "fala": "Spoiler: com a mesma fundura e a mesma largura de parede, dá empate.",
    "visual": {
     "tipo": "represa",
     "modo": "duelo",
@@ -200,7 +211,7 @@
    ]
   },
   {
-   "fala": "E água parada empurra pela fundura, não pela quantidade.",
+   "fala": "Com a água parada, a pressão em cada ponto depende da fundura, não da quantidade.",
    "visual": {
     "tipo": "represa",
     "modo": "perfil",
@@ -235,11 +246,11 @@
    ]
   },
   {
-   "fala": "É o peso de uns dez carros populares em cima de um tapetinho.",
+   "fala": "É como o peso de uns dez carros populares num tapetinho de um metro quadrado.",
    "visual": {
     "tipo": "contador",
     "valor": 10,
-    "rotulo": "CARROS EM 1 METRO QUADRADO",
+    "rotulo": "CARROS EM 1 m², SÓ PRA COMPARAR",
     "icone": "nuvem_nao"
    },
    "som": [
@@ -247,12 +258,12 @@
    ]
   },
   {
-   "fala": "Somando de cima até embaixo, dá cinquenta toneladas de força em cada metro de parede.",
+   "fala": "Somando de cima até embaixo, numa parede em pé, dá cinquenta toneladas de força em cada metro de largura.",
    "visual": {
     "tipo": "represa",
     "modo": "soma",
     "valor": "50 tf",
-    "rotulo": "POR METRO DE PAREDE"
+    "rotulo": "POR METRO DE LARGURA"
    },
    "som": [
     "tique",
@@ -260,18 +271,18 @@
    ]
   },
   {
-   "fala": "E agora a parte doida. Troca o lago por um palmo de água.",
+   "fala": "E agora a parte doida. Encurta o lago até sobrar um palmo, sem mexer na fundura.",
    "visual": {
     "tipo": "represa",
     "modo": "palmo",
-    "tela": "UM PALMO"
+    "tela": "UM PALMO DE COMPRIMENTO"
    },
    "som": [
     "suspense"
    ]
   },
   {
-   "fala": "Com a mesma altura, o empurrão na parede é o mesmo.",
+   "fala": "Mesma fundura, mesma largura de parede. O empurrão da água é o mesmo.",
    "visual": {
     "tipo": "represa",
     "modo": "palmo"
@@ -281,7 +292,7 @@
    ]
   },
   {
-   "fala": "Por isso tanta barragem é fina em cima e gorda embaixo.",
+   "fala": "Por isso muita barragem é fina em cima e gorda embaixo.",
    "visual": {
     "tipo": "represa",
     "modo": "forma"
@@ -302,7 +313,7 @@
    ]
   },
   {
-   "fala": "E se a fundura dobrar? O empurrão não dobra. Fica quatro vezes maior.",
+   "fala": "E se a fundura dobrar? A força total não dobra. Fica quatro vezes maior.",
    "visual": {
     "tipo": "represa",
     "modo": "dobra",
@@ -323,11 +334,11 @@
    ]
   },
   {
-   "fala": "De cinquenta, pula pra duzentas toneladas de força em cada metro.",
+   "fala": "De cinquenta, pula pra duzentas toneladas de força em cada metro de largura.",
    "visual": {
     "tipo": "contador",
     "valor": 200,
-    "rotulo": "POR METRO DE PAREDE",
+    "rotulo": "POR METRO DE LARGURA",
     "icone": "nuvem_nao",
     "sufixo": " tf"
    },
@@ -337,7 +348,7 @@
    ]
   },
   {
-   "fala": "Só que isso é com a água parada.",
+   "fala": "Só que isso é com a água parada, e só de um lado da parede.",
    "visual": {
     "tipo": "virada",
     "tela": "MAS TEM MAIS"
@@ -347,7 +358,7 @@
    ]
   },
   {
-   "fala": "Na barragem de verdade, entram na conta onda, terremoto e água passando por baixo.",
+   "fala": "Na barragem de verdade, entram na conta a água do outro lado, onda, terremoto e água passando por baixo.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",
@@ -358,7 +369,7 @@
    ]
   },
   {
-   "fala": "Então não é o tamanho do lago que manda. É a fundura.",
+   "fala": "Então, pra mesma parede, não é o tamanho do lago que manda. É a fundura.",
    "visual": {
     "tipo": "veredito",
     "texto": "QUEM MANDA É A FUNDURA",

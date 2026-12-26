@@ -36,7 +36,7 @@ _U.update({f'{r}{g}': v for r, v in (('duzent', 200), ('trezent', 300), ('quatro
                                     ('oitocent', 800), ('novecent', 900)) for g in ('os', 'as')})
 _ESC = {'mil': 1e3, 'milhao': 1e6, 'milhoes': 1e6, 'bilhao': 1e9, 'bilhoes': 1e9, 'trilhao': 1e12, 'trilhoes': 1e12}
 _FRACAO = {'metade': .5, 'dobro': 2, 'triplo': 3, 'quadruplo': 4}
-UNIDADES = [('kgf', r'quilos? de forca|kgf'), ('tf', r'toneladas? de forca|tf'), ('kg', r'quilos?|kg'), ('t', r'toneladas?|t'), ('mL', r'mililitros?|ml'), ('L', r'litros?|l'),
+UNIDADES = [('kgf.cm', r'kgf[·.]cm'), ('N.m', r'n[·.]m'), ('kgf', r'quilos? de forca|kgf'), ('tf', r'toneladas? de forca|tf'), ('kg', r'quilos?|kg'), ('t', r'toneladas?|t'), ('mL', r'mililitros?|ml'), ('L', r'litros?|l'),
             ('m3', r'metros? cubicos?|m³'), ('m2', r'metros? quadrados?|m²'), ('cm2', r'centimetros? quadrados?|cm²'), ('cm', r'centimetros?|cm'), ('mm', r'milimetros?|mm'),
             ('m', r'metros?|m'), ('C', r'graus?|°c'), ('%', r'por ?cento|%'), ('x', r'vezes|×|x')]
 DENOMINADOR = {'m2': r'metro quadrado|m²', 'cm2': r'centimetro quadrado|cm²', 'm': r'cada metro|por metro|por m\b', 'L': r'litro', 'dia': r'\bdia\b', 'pessoa': r'pessoa|pum'}

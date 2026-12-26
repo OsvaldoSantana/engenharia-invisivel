@@ -2,7 +2,7 @@
  "id": "ei-010-macaneta-longe-da-dobradica",
  "formula": "F3",
  "titulo": "Por que a maçaneta fica longe da dobradiça? 🚪",
- "descricao": "Uma conta de multiplicar explica a porta, a chave comprida e a gangorra. Os números são de exemplo.",
+ "descricao": "Uma conta de multiplicar explica a porta, a chave comprida e a gangorra. Vale para a mão empurrando em ângulo reto com a porta. Os números são de exemplo.",
  "tags": [
   "porta",
   "maçaneta",
@@ -49,11 +49,16 @@
     "valor": 5,
     "unidade": "x",
     "formula": "longe / perto"
+   },
+   "torque_si": {
+    "valor": 14.71,
+    "unidade": "N.m",
+    "formula": "forca * longe"
    }
   },
-  "nota": "Força perpendicular à porta, mesmo giro resistente nos dois casos. Dois quilos é um valor de exemplo; 'quilo' aqui é quilograma-força. Trabalho igual, sem contar a mola nem a folga: a força cai e o caminho cresce na mesma razão.",
+  "nota": "Força em ângulo reto com a porta (M = F·r·sen θ, θ = 90°), mesmo giro resistente nos dois casos: 2 kgf × 75 cm = 10 kgf × 15 cm = 150 kgf·cm = 14,71 N·m. Dois quilos é um valor de exemplo; 'quilo' aqui é quilograma-força. Trabalho igual para o mesmo ângulo, sem contar mola, atrito, folga nem deformação. A gangorra só equilibra quando os dois torques são iguais.",
   "fontes": [
-   "Estática: momento = força × distância perpendicular ao eixo",
+   "NASA Glenn, Torque (Moment): força × distância perpendicular ao eixo; força que passa pelo eixo não gera torque. https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/",
    "Conservação do trabalho: força × caminho igual nos dois pontos"
   ]
  },
@@ -115,7 +120,8 @@
     "longe",
     "forca_perto",
     "perto",
-    "torque"
+    "torque",
+    "torque_si"
    ],
    "fontes": [
     0
@@ -258,7 +264,7 @@
    ]
   },
   {
-   "fala": "Bora de raio-x nessa conta. É força vezes distância.",
+   "fala": "Bora de raio-x nessa conta. Com a mão empurrando em ângulo reto, é força vezes distância até a dobradiça.",
    "visual": {
     "tipo": "porta",
     "modo": "conta"
@@ -272,7 +278,8 @@
    "visual": {
     "tipo": "porta",
     "modo": "conta",
-    "resultado": true
+    "igual": "150 kgf·cm",
+    "si": "14,7 N·m"
    },
    "som": [
     "tique",
@@ -303,20 +310,20 @@
    ]
   },
   {
-   "fala": "Faz a força que quiser. A porta continua parada.",
+   "fala": "Numa porta ideal, força que passa pelo eixo não faz girar.",
    "visual": {
     "tipo": "porta",
     "modo": "empurra",
     "d": 0,
     "tam": 220,
-    "tela": "ZERO"
+    "tela": "GIRO ZERO"
    },
    "som": [
     "derrota"
    ]
   },
   {
-   "fala": "Só que nada vem de graça. Na maçaneta, a mão faz menos força, mas anda mais.",
+   "fala": "Só que nada vem de graça. Sem contar o atrito, na maçaneta a mão faz menos força, mas anda mais.",
    "visual": {
     "tipo": "porta",
     "modo": "arco"
@@ -347,7 +354,7 @@
    ]
   },
   {
-   "fala": "E que um adulto e uma criança conseguem equilibrar uma gangorra.",
+   "fala": "E que um adulto perto do eixo pode equilibrar uma criança longe dele, na gangorra.",
    "visual": {
     "tipo": "porta",
     "modo": "gangorra"
@@ -357,10 +364,10 @@
    ]
   },
   {
-   "fala": "No fundo é tudo a mesma ideia. Longe do eixo, a força rende mais.",
+   "fala": "No fundo é tudo a mesma ideia. Longe do eixo, a mesma força gira mais.",
    "visual": {
     "tipo": "veredito",
-    "texto": "LONGE DO EIXO RENDE MAIS",
+    "texto": "LONGE DO EIXO GIRA MAIS",
     "cor": "verde"
    },
    "som": [

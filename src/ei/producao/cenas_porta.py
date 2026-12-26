@@ -51,10 +51,12 @@ def porta(ctx, t, dur, v):
             ctx.save(); ctx.translate(0, y - EY); _planta(ctx, 0); _mao(ctx, dd, 0, tam * k + 8, c); ctx.restore(); texto(ctx, val, 700 if dd == 15 else 520, y + 100, 100, c, contorno=16)
     elif m == 'conta':
         for y, a, b, c in ((640, '2 kgf', '75 cm', 'verde'), (900, '10 kgf', '15 cm', 'vermelho')):
-            texto(ctx, a, 200, y, 96, c, contorno=16, largura_max=300); texto(ctx, '×', 395, y, 80, 'branco', contorno=12); texto(ctx, b, 580, y, 96, 'ciano', contorno=16, largura_max=300)
-            if v.get('resultado') and t > .5:
-                texto(ctx, '= 150', 890, y, 104 * pop(t - .5, .3), 'amarelo', contorno=16)
-        texto(ctx, 'FORÇA × DISTÂNCIA', CX, 460, 70, 'branco', contorno=12)
+            texto(ctx, a, 300, y, 104, c, contorno=16, largura_max=360); texto(ctx, '×', 530, y, 84, 'branco', contorno=12); texto(ctx, b, 760, y, 104, 'ciano', contorno=16, largura_max=360)
+            if v.get('igual') and t > .5:
+                texto(ctx, '= ' + v['igual'], CX, y + 105, 84 * pop(t - .5, .3), 'amarelo', contorno=16)
+        texto(ctx, 'FORÇA × DISTÂNCIA', CX, 440, 74, 'branco', contorno=12); texto(ctx, 'empurrando em ângulo reto (90°)', CX, 520, 46, 'branco', contorno=10)
+        if v.get('si') and t > .9:
+            texto(ctx, 'ou ' + v['si'], CX, 1120, 58, 'branco', contorno=12)
     elif m == 'arco':
         a = .7 * ease_in_out(clamp((t - .2) / 1.2)); _planta(ctx, a)
         for dd, c in ((75, 'verde'), (15, 'vermelho')):

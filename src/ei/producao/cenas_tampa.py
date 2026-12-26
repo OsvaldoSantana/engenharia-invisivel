@@ -101,6 +101,8 @@ def tampa(ctx, t, dur, v):
         for y in (topo, base):
             ctx.move_to(180, y); ctx.line_to(900, y); preencher(ctx, None, lw=8, stroke=cor('ciano'))
         _medida(ctx, 960, topo, 960, base, '', 'amarelo', 0, 0); texto(ctx, 'SEMPRE A MESMA ALTURA', CX, 1180, 62, 'amarelo', contorno=12)
+    if v.get('nota'):
+        texto(ctx, v['nota'], CX, 470, 42, 'branco', contorno=9)
     _tela(ctx, v, t, y=290)
 
 

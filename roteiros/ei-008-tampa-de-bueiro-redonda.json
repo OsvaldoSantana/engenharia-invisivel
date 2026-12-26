@@ -2,7 +2,7 @@
  "id": "ei-008-tampa-de-bueiro-redonda",
  "formula": "F3",
  "titulo": "Por que a tampa do bueiro é redonda? 🕳️",
- "descricao": "Tem a ver com um atalho que todo quadrado tem e o círculo não. As medidas são de exemplo: tampa de 60 cm e buraco de 56 cm. É uma das razões, não a única.",
+ "descricao": "Tem a ver com um atalho que todo quadrado tem e o círculo não. Desenho ideal, com medidas de exemplo: tampa de 60 cm e buraco de 56 cm. É uma das razões, não a única. O formato não substitui trava, resistência nem inspeção. Não mexa em tampa de bueiro.",
  "tags": [
   "bueiro",
   "tampa redonda",
@@ -31,11 +31,11 @@
     "formula": "buraco * 2 ** 0.5"
    }
   },
-  "nota": "Medidas de exemplo. A tampa redonda não passa porque o buraco tem uma borda de apoio e é menor que ela em qualquer direção. Há outras razões citadas para o formato (poço circular, rolar, encaixar sem girar) e há tampas quadradas em uso. Largura constante: círculo e triângulo de Reuleaux, entre outros.",
+  "nota": "Placa fina, borda de apoio intacta, medidas de exemplo. A tampa redonda não passa porque o buraco tem uma borda de apoio e é menor que ela em qualquer direção. Há outras razões citadas para o formato (poço circular, rolar, encaixar sem girar) e há tampas quadradas em uso. Largura constante: círculo e triângulo de Reuleaux, entre outros. A forma não substitui trava, resistência, inspeção nem procedimento de segurança.",
   "fontes": [
    "Science News, Rolling with Reuleaux: tampa circular não passa na abertura; qualquer forma de largura constante serve",
    "Grinnell College (Chamberland): curvas de largura constante, tampa rola e encaixa em qualquer posição",
-   "Geometria: diagonal do quadrado = lado × raiz de 2"
+   "MIT 18.095 (IAP 2012), convexidade: curvas de largura constante. https://math.mit.edu/classes/18.095/2012IAP/Lecture08_hw.pdf . Diagonal do quadrado = lado × raiz de 2"
   ]
  },
  "afirmacoes": [
@@ -210,7 +210,8 @@
    "visual": {
     "tipo": "tampa",
     "modo": "cair",
-    "raiox": true
+    "raiox": true,
+    "nota": "desenho ideal: chapa fina, sem trava"
    },
    "som": [
     "raiox"
@@ -273,7 +274,7 @@
    ]
   },
   {
-   "fala": "E ainda vem com bônus. Ela é pesada, mas dá pra levar rolando.",
+   "fala": "E tem bônus. A redonda rola. Mas é pesada, e quem mexe nela é equipe treinada.",
    "visual": {
     "tipo": "tampa",
     "modo": "rolar",
@@ -307,7 +308,7 @@
    ]
   },
   {
-   "fala": "Existe mesmo. Aí o cuidado pra ela não cair tem que vir de outro lugar.",
+   "fala": "Existe mesmo. Nem toda quadrada cai. Depende da borda, da folga e da trava.",
    "visual": {
     "tipo": "boneco",
     "expressao": "feliz",

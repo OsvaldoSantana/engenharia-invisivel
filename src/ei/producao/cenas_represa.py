@@ -49,7 +49,8 @@ def represa(ctx, t, dur, v):
         ctx.rectangle(x0 - 40, 430, 40, 690); preencher(ctx, MURO, lw=9); _agua(ctx, x0, 700, 480, 1120, t); ctx.rectangle(700, 430, 110, 690); preencher(ctx, MURO, lw=9)
         for i in range(1, 6):      # o mesmo empurrão, desenhado do lado de fora para caber
             y = 480 + 640 * (i - .4) / 5; seta(ctx, 830, y, 830 + 220 * (i - .4) / 5 * k + 12, y, 'vermelho', lw=14)
-        texto(ctx, 'SÓ ISSO DE ÁGUA', 300, 640, 58, 'ciano', contorno=12, largura_max=500); seta(ctx, 420, 700, 640, 780, 'ciano', lw=12)
+        texto(ctx, 'LAGO CURTINHO', 300, 640, 58, 'ciano', contorno=12, largura_max=500); seta(ctx, 420, 700, 640, 780, 'ciano', lw=12)
+        texto(ctx, '10 m', 960, 420, 60, 'amarelo', contorno=12)
         boneco(ctx, 230, 1120, 330, 'surpreso', 'aponta', t)
     elif m == 'forma':
         ctx.rectangle(0, 1120, W, H); preencher(ctx, '#7A5230', lw=8); _agua(ctx, -20, 480, 480, 1120, t)
@@ -61,4 +62,7 @@ def represa(ctx, t, dur, v):
         for x, h, val, n, c, L in ((360, 300, '1×', 3, 'ciano', 130), (900, 600, '4×', 6, 'laranja', 260)):
             _agua(ctx, x - 330, x, 1160 - h, 1160, t); ctx.rectangle(x, 1160 - h - 40, 60, h + 40); preencher(ctx, MURO, lw=8)
             _empurrao(ctx, x, 1160 - h, 1160, L, k, n=n); texto(ctx, val, x - 170, 1160 - h - 90, 130 * pop(t - .2, .3) if t > .2 else 1, c, contorno=20)
+    if m != 'duelo' or v.get('setas'):
+        texto(ctx, {'duelo': 'mesma fundura, mesma largura de parede', 'palmo': 'mesma fundura e largura · desenho sem escala'}.get(m, 'água parada, de um lado só · sem escala'),
+              CX, 1245 if m != 'duelo' else 395, 42, 'branco', contorno=9)
     _tela(ctx, v, t, y=270)
