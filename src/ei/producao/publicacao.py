@@ -12,7 +12,8 @@ Registro: dados/publicacoes.json, gravado só por transação na main (registro.
 
 Sem a reivindicação na main, nenhum byte sai. Depois dela, qualquer queda deixa o vídeo INCERTO: ele não é reenviado
 até ser achado no canal pela etiqueta. Reserva sem reivindicação é segura de soltar: nada saiu.
-Entre a última leitura da main e o YouTube não há atomicidade; o vídeo sobe privado e agendado, e dá para cancelar.
+A main é relida depois da reivindicação. O ponto de não retorno é o primeiro pedido ao YouTube: daí em diante, revogar
+na main não cancela; o vídeo sobe privado e agendado, e o cancelamento é no YouTube.
 """
 import argparse
 import hashlib
@@ -237,6 +238,20 @@ def soltar(i, dono):
     registro.transacao(f'Libera a reserva de {i}', muda)
 
 
+def _soltar(i, dono):
+    """Solta sem esconder o erro que trouxe até aqui. Se não conseguir, a entrada fica na main e nada é reenviado."""
+    try:
+        soltar(i, dono)
+    except Exception as x:
+        print(f'::warning::{i}: não consegui soltar a reserva ({type(x).__name__}); ela fica travada na main.')
+
+
+def ultima_conferencia(i, reserva):
+    """Relê a main já com a reivindicação feita. É o último cancelamento possível deste lado."""
+    if any(reserva.get(k) != v for k, v in liberado(registro.Main(), i)[2].items()):
+        raise Recusado(f'{i}: aprovação, horário, homologação ou roteiro mudou depois da reserva')
+
+
 def enviar(i, saida):
     m = registro.Main(); reg = m.json(REG); reserva = (reg.get('videos') or {}).get(i) or {}
     if reserva.get('estado') != 'enviando' or reserva.get('tentativa') or reserva.get('execucao') != execucao():
@@ -248,13 +263,18 @@ def enviar(i, saida):
         tk = youtube.token(); youtube.conferir_canal(tk, m.json('config/canal.json')['nome'], reg['canal_id'])
         reivindicar(i, reserva, ficha)
     except Exception:
-        soltar(i, lambda e: e == reserva)      # se outro processo já reivindicou, a entrada mudou e não é tocada
+        _soltar(i, lambda e: e == reserva)      # se outro processo já reivindicou, a entrada mudou e não é tocada
         raise
-    # daqui em diante, qualquer queda deixa a tentativa na main: INCERTO, sem reenvio
+    try:
+        ultima_conferencia(i, reserva)
+    except Exception:
+        _soltar(i, lambda e: e.get('tentativa') == ficha)      # nada saiu: a tentativa é nossa e pode ser desfeita
+        raise
+    # PONTO DE NÃO RETORNO. Daqui em diante, revogar na main não cancela mais: só no YouTube. Qualquer queda deixa a tentativa na main: INCERTO, sem reenvio
     try:
         vid = youtube.enviar_video(tk, mp4, corpo, sha256=reserva['sha256'])
     except youtube.EnvioRecusado:
-        soltar(i, lambda e: e.get('tentativa') == ficha)      # o YouTube recusou antes do primeiro byte
+        _soltar(i, lambda e: e.get('tentativa') == ficha)      # o YouTube recusou antes do primeiro byte
         raise
     dados = {'id': i, 'video_id': vid, 'formula': roteiro['formula'], 'titulo': roteiro['titulo'], 'trilha': roteiro.get('trilha', 'animada'),
              'duracao_s': rel['duracao_s'], 'segundos_de_render': rel['segundos_de_render'], 'linha_do_tempo': rel['linha_do_tempo']}

@@ -128,6 +128,43 @@ class TestCorrida(unittest.TestCase):
                     self.rodar('enviar', ID)
                 self.assertEqual(self.envio.call_count, 1)
 
+    def test_leitura_da_main_nao_mexe_em_referencia_comum(self):
+        """Causa da falha do QA R02: o fetch também atualizava refs/remotes/origin/main, disputada entre processos."""
+        self.na_main('dados/estoque.json', lambda x: x.update(outro={})); ref = lambda: git(self.job, 'rev-parse', 'refs/remotes/origin/main').stdout
+        antes = ref(); nova = R.Main().sha; self.assertEqual(ref(), antes); self.assertNotEqual(nova, antes.strip())
+        self.assertEqual(git(self.job, 'for-each-ref', 'refs/ei').stdout, '')
+
+    def test_fetch_com_trava_passageira_tenta_de_novo_e_falha_fixa_aparece(self):
+        real = R._git; vezes = []
+
+        def git_(*a, **k):
+            if a[0] == 'fetch':
+                vezes.append(1)
+                if len(vezes) <= ate:
+                    raise subprocess.CalledProcessError(1, a, stderr=b"error: cannot lock ref")
+            return real(*a, **k)
+        with mock.patch.object(R, '_git', git_), mock.patch.object(R, 'PAUSA', 0):
+            ate = 2; self.assertTrue(R.Main().sha); vezes.clear(); ate = 99
+            with self.assertRaises(subprocess.CalledProcessError):
+                R.Main()
+
+    def test_falha_ao_soltar_nao_esconde_o_motivo(self):
+        self.reservar(); self.mp4.write_bytes(b'outro'); log = io.StringIO()
+        with mock.patch.object(P, 'soltar', side_effect=RuntimeError('trava')), contextlib.redirect_stdout(log), self.assertRaises(P.Recusado) as e:
+            P.enviar(ID, self.saida)
+        self.assertIn('sha256 em disco', str(e.exception)); self.assertIn('RuntimeError', log.getvalue()); self.envio.assert_not_called()
+
+    def test_revogacao_depois_da_reivindicacao_e_antes_do_primeiro_byte_cancela(self):
+        real = P.reivindicar
+        for arq, muda in (('config/canal.json', lambda x: x['publicacao'].update(ligada=False)), ('dados/homologacoes.json', lambda x: x[ID].update(revogada=True)),
+                          ('config/canal.json', lambda x: x['publicacao'].update(hora_utc=1))):
+            self.setUp(); self.reservar()
+
+            def reivindica(*a):
+                real(*a); self.na_main(arq, muda)
+            with mock.patch.object(P, 'reivindicar', reivindica):
+                self.recusa()
+
     def test_recusa_certa_do_youtube_solta_a_vaga(self):
         self.reservar(); self.envio.side_effect = Y.EnvioRecusado('400')
         with self.assertRaises(Y.EnvioRecusado):

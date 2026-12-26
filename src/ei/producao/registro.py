@@ -8,12 +8,16 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
 ROBO = {f'GIT_{q}_{k}': v for q in ('AUTHOR', 'COMMITTER')
         for k, v in (('NAME', 'github-actions[bot]'), ('EMAIL', '41898282+github-actions[bot]@users.noreply.github.com'))}
+
+
+PAUSA = .5      # segundos entre tentativas de leitura
 
 
 class SemGravacao(RuntimeError):
@@ -34,8 +38,14 @@ class Main:
 
     def __init__(self):
         ref = f'refs/ei/{uuid.uuid4().hex}'
-        _git('fetch', '-q', '--no-write-fetch-head', 'origin', f'+refs/heads/main:{ref}')
-        self.sha = _git('rev-parse', ref).stdout.decode().strip(); _git('update-ref', '-d', ref)
+        for n in range(4):
+            try:      # --refmap= vazio: sem ele o Git também atualiza refs/remotes/origin/main, e dois processos brigam pela trava
+                _git('fetch', '-q', '--refmap=', '--no-write-fetch-head', 'origin', f'+refs/heads/main:{ref}'); break
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                if n == 3:
+                    raise
+                time.sleep(PAUSA * (n + 1))
+        self.sha = _git('rev-parse', ref).stdout.decode().strip(); _git('update-ref', '-d', ref, ok=False)      # limpeza; sobra não atrapalha
 
     def bytes(self, caminho):
         r = _git('show', f'{self.sha}:{caminho}', ok=False)

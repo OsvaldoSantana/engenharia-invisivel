@@ -7,7 +7,8 @@
 2. Pega o próximo da `fila` que tenha **homologação independente** e baixa do estoque o MP4 exato. Nada é renderizado aqui.
 3. **Reserva** a vaga na main: confere MP4, relatório e roteiro por hash e prende junto o horário, a aprovação, o canal, a homologação e a origem do MP4.
 4. **Reivindica** o envio na main, antes do primeiro byte. Relê tudo; se algo mudou desde a reserva, cancela. Se dois processos chegam juntos, mesmo da mesma execução, só um push entra e só ele envia.
-5. Envia agendado para as 19h de Brasília e grava o recibo.
+5. **Última conferência:** relê a main já com a reivindicação feita. Revogou ou mudou, cancela e solta a vaga.
+6. Envia agendado para as 19h de Brasília e grava o recibo.
 
 Toda gravação é uma transação na main (`registro.py`): lê num commit fixo, faz push sem força e relê se perdeu a corrida.
 
@@ -17,7 +18,7 @@ Toda gravação é uma transação na main (`registro.py`): lê num commit fixo,
 | depois da reivindicação | tentativa sem recibo | `INCERTO`: não reenvia até achar o vídeo no canal |
 | o YouTube recusou no início | nada | nada saiu; a vaga é solta |
 
-Entre a última leitura da main e o YouTube não há atomicidade. O vídeo sobe privado e agendado, então ainda dá para cancelar no Studio. Para parar tudo: `"ligada": false` em `config/canal.json`.
+**Ponto de não retorno: o primeiro pedido ao YouTube**, logo depois da última conferência. Git e YouTube não têm transação em comum, então revogar na main depois disso não cancela. O vídeo sobe privado e agendado: até a hora marcada, o cancelamento é no Studio. Para parar tudo antes: `"ligada": false` em `config/canal.json`.
 
 ## Homologar (`dados/homologacoes.json`)
 O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em `config/canal.json`, nunca o produtor) escreve o parecer em `dados/pareceres/`, citando o hash do MP4, e os dois entram por PR:
@@ -28,7 +29,7 @@ O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em
   "sha256": "…", "roteiro_sha256": "…", "relatorio_sha256": "…",
   "itens": {"fatos": "aprovado", "audiovisual": "aprovado", "direitos": "aprovado"}}}
 ```
-Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O código confere que o parecer existe, tem o hash informado e fala daquele MP4, e que o arquivo ainda está na validade (80 dias). **Não prova quem escreveu:** a autoria se confere no PR.
+Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O código confere que o parecer existe, tem o hash informado e fala daquele MP4, e que o arquivo ainda está na validade (80 dias). **Não prova quem escreveu:** a autoria se confere no PR. **Falta uma cópia de reserva** do MP4 homologado fora do artefato, que vence em 90 dias; até existir, publicar dentro da validade.
 
 O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga EI-01 a EI-08, que não publica. A publicação tem chave própria em `config/canal.json`.
 
@@ -43,7 +44,7 @@ O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga
 - Um Short sozinho fez 38% das views. Poucos vídeos puxam o canal, então vale testar formatos diferentes cedo e repetir o que estourar.
 
 ## Segredos (só em GitHub Secrets)
-`YT_OAUTH`: um segredo só, com o cliente e a autorização. Entra inteiro ou não entra, e a gravação não apaga nada. Os três antigos (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`) só valem se ele não existir. Sem credencial, Publicar falha com `BLOQUEADO`.
+`YT_OAUTH`: um segredo só, com o cliente e a autorização. Entra inteiro ou não entra, e a gravação não apaga nada. Os três antigos (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`) só valem se ele não existir. Sem credencial, Publicar falha com `BLOQUEADO`. **Para revogar**, apagar `YT_OAUTH` não basta se os três antigos existirem: conferir os quatro nomes e retirar o acesso do app na conta Google.
 Escopos: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
 
 ## Canal (criado em 22/12/2026)
