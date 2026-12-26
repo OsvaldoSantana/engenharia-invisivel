@@ -83,8 +83,8 @@ class TestLegendas(unittest.TestCase):
 
     def test_legenda_presa_a_versao_do_roteiro(self):
         with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / 'ei-x.json'; p.write_bytes(b'{}')
-            cfg = {'rodape': 'R', 'legendas': {'ei-x': {'roteiro_sha256': hashlib.sha256(b'{}').hexdigest(),
+            p = Path(d) / 'ei-x.json'; p.write_bytes(b'{"cenas":[]}')
+            cfg = {'rodape': 'R', 'legendas': {'ei-x': {'roteiro_sha256': hashlib.sha256(b'{"cenas":[]}').hexdigest(),
                                                         'instagram': {'texto': 'T', 'tags': ['a']}}}}
             self.assertEqual(I.legenda(cfg, 'ei-x', 'instagram', d), 'T\n\nR\n\n#a')
             p.write_bytes(b'{ }')
