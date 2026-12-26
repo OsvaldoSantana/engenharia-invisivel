@@ -93,6 +93,16 @@ class TestParecer(unittest.TestCase):
             self.assertTrue(montagem.conferir_tempos(ruim, r, 1), ruim)
 
     @unittest.skipUnless(importlib.util.find_spec('num2words'), 'num2words não instalado')
+    def test_escuta_junta_numero_e_unidade_partidos(self):
+        import importlib.util
+        s = importlib.util.spec_from_file_location('ouvir', RAIZ / 'scripts/ouvir.py'); o = importlib.util.module_from_spec(s); s.loader.exec_module(o)
+        c = lambda a, b: o.comparar([(w, 0) for w in a.split()], [(w, 0) for w in b.split()])['trocas']
+        for a, b in (('cinco quilos', '5 kg'), ('sete mil e oitocentos', '7 .800'), ('dez metros por segundo', '10 m/s.'), ('cinco toneladas por metro quadrado', '5 tf/m²'),
+                     ('menos cinco quilos', '-5 kg'), ('menos cinco quilos', '- 5 kg'), ('um vírgula cinco quilos', '1 ,5 kg')):
+            self.assertEqual(c(a, b), [], (a, b))
+        for a, b in (('cinco quilos', '-5 kg'), ('cinco quilos', '5 t'), ('dez metros', '10 m/s'), ('cinco toneladas', '5 tf/m²'), ('cinco quilos', '6 kg')):
+            self.assertTrue(any(t['numero_ou_unidade'] for t in c(a, b)), (a, b))
+
     def test_escuta_entende_numero_brasileiro(self):
         s = importlib.util.spec_from_file_location('ouvir', RAIZ / 'scripts/ouvir.py'); o = importlib.util.module_from_spec(s); s.loader.exec_module(o); n = lambda x: ' '.join(o.normal(x))
         for a, b in (('1.000.000', 'um milhao'), ('4,3 bilhões', 'quatro virgula tres bilhoes'), ('1,5 kg', 'um virgula cinco quilos'), ('1000 kg', 'mil quilos'), ('7.800 litros', 'sete mil e oitocentos litros'), ('5%', 'cinco por cento'), ('2016.', 'dois mil e dezesseis')):

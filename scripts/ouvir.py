@@ -16,8 +16,10 @@ import unicodedata
 from pathlib import Path
 
 MODELO, REVISAO = 'deepdml/faster-whisper-large-v3-turbo-ct2', '4df90f75321148c3a29a9e2351b7ddf8f5b115a8'
-MEDIDAS = {'kg': 'quilos', 't': 'toneladas', 'm': 'metros', 'cm': 'centímetros', 'mm': 'milímetros', 'km': 'quilômetros', 'l': 'litros', 'ml': 'mililitros', 'm²': 'metros quadrados', 'm³': 'metros cúbicos'}
-NUMERO = re.compile(r'zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezess\w+|dezoito|dezenove|\w+nta|vinte|cem|cento|\w+cent[oa]s|mil|\w+lhao|\w+lhoes|'
+MEDIDAS = {'kg': 'quilos', 't': 'toneladas', 'm': 'metros', 'cm': 'centímetros', 'mm': 'milímetros', 'km': 'quilômetros', 'l': 'litros', 'ml': 'mililitros', 'm²': 'metros quadrados', 'm³': 'metros cúbicos',
+           'm/s': 'metros por segundo', 'km/h': 'quilômetros por hora', 'tf': 'toneladas', 'kgf': 'quilos', 'tf/m²': 'toneladas por metro quadrado', 't/m²': 'toneladas por metro quadrado'}
+UNIDADE = '|'.join(re.escape(u) for u in sorted(MEDIDAS, key=len, reverse=True))
+NUMERO = re.compile(r'zero|menos|segundos?|quilometros?|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezess\w+|dezoito|dezenove|\w+nta|vinte|cem|cento|\w+cent[oa]s|mil|\w+lhao|\w+lhoes|'
                     r'metros?|centimetros?|milimetros?|mililitros?|litros?|quilos?|toneladas?|graus?|vezes|quadrados?|cubicos?|triplo|dobro|metade')
 
 
@@ -26,15 +28,27 @@ def normal(s):
     def fala(m):      # '1.000.000' é um milhão; '1,5 kg' é um vírgula cinco quilos
         x = m.group(1).replace('.', '').replace(',', '.'); n = num2words(float(x) if '.' in x else int(x), lang='pt_BR')
         return f" {n} {MEDIDAS[m.group(2)] if m.group(2) else ''} "
-    s = s.lower().replace('-', ' '); s = re.sub(r'(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:\s*(kg|km|cm|mm|ml|m²|m³|t|m|l)(?![a-zà-ú²³]))?', fala, s)
+    s = re.sub(r'(?<!\w)[-−](?=\d)', ' menos ', s.lower()).replace('-', ' '); s = re.sub(r'(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:\s*(' + UNIDADE + r')(?![a-zà-ú²³/]))?', fala, s)
     s = s.replace('%', ' por cento ').replace('m²', ' metros quadrados ').replace('m³', ' metros cúbicos ')
     s = ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
     return re.sub(r'[^a-z0-9 ]', ' ', s).split()
 
 
+def juntar(palavras):
+    """A transcrição parte o número em pedaços: '7' + '.800' e '5' + 'kg' são uma coisa só; '-' solto vale para o número seguinte."""
+    out = []
+    for p, t in palavras:
+        antes = out[-1][0].strip() if out else ''; q = p.strip()
+        if (re.fullmatch(r'[-−]?\d[\d.,]*', antes) and (re.match(r'[.,]\d', q) or re.fullmatch(f'(?:{UNIDADE})[.,;:!?]*', q.lower()))) or (antes in ('-', '−') and q[:1].isdigit()):
+            out[-1] = (antes + q, out[-1][1])
+        else:
+            out.append((p, t))
+    return out
+
+
 def comparar(esperado, ouvido):
     """As duas listas são [(palavra, início)]. Devolve números, trocas e o desvio de tempo das palavras iguais."""
-    a = [(w, t) for p, t in esperado for w in normal(p)]; b = [(w, t) for p, t in ouvido for w in normal(p)]
+    a = [(w, t) for p, t in juntar(esperado) for w in normal(p)]; b = [(w, t) for p, t in juntar(ouvido) for w in normal(p)]
     sm = difflib.SequenceMatcher(None, [w for w, _ in a], [w for w, _ in b], autojunk=False)
     iguais = [(a[m.a + i][1], b[m.b + i][1]) for m in sm.get_matching_blocks() for i in range(m.size)]; dif = [abs(x - y) for x, y in iguais]
     trocas = [{'aos': round(a[min(i, len(a) - 1)][1], 1), 'esperado': ' '.join(w for w, _ in a[i:j]), 'ouviu': ' '.join(w for w, _ in b[k:m]),
