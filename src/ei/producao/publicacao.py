@@ -72,13 +72,45 @@ def _normal(x):
     return youtube._norm(x)
 
 
+def conferir_retidos(reg, videos, canal_id):
+    """Vídeo retirado por erro tem que ser VISTO no canal certo, em privado e sem agendamento. Na dúvida, para tudo.
+
+    Ausência na leitura não é prova de nada (a lista do YouTube às vezes omite vídeo). Só deixa de ser exigido com
+    'exclusao_comprovada': {'em', 'por', 'evidencia'} gravada por PR; e, se voltar a aparecer, também para."""
+    achados = {}
+    for v in videos:
+        achados.setdefault(v['id'], []).append(v)
+    for vid, r in (reg.get('retidos') or {}).items():
+        def falha(motivo):
+            raise ReciboDivergente(f'{vid}: vídeo retido {motivo}; nada será enviado até conferir no Studio')
+        if any(e.get('video_id') == vid for e in reg['videos'].values()):
+            falha('voltou a ser o vídeo de um episódio no registro')
+        x = r.get('exclusao_comprovada') if isinstance(r, dict) else None; vistos = achados.get(vid, [])
+        if x is not None:
+            if not isinstance(x, dict) or not homologacao.quando(x.get('em')) or not all(isinstance(x.get(k), str) and x[k].strip() for k in ('por', 'evidencia')):
+                falha('com exclusão mal registrada')
+            if vistos:
+                falha('dado como excluído apareceu no canal')
+            continue
+        if not vistos:
+            falha('não apareceu na leitura do canal')
+        for v in vistos:
+            if not canal_id or (v.get('snippet') or {}).get('channelId') != canal_id:
+                falha('não é deste canal, ou o canal não foi conferido')
+            s = v.get('status') or {}
+            if s.get('privacyStatus') != 'private' or s.get('publishAt'):
+                falha('está público, não listado ou agendado')
+
+
 def conciliar(reg, videos, titulos=None, canal_id=None):
     """Põe no registro o que o canal já tem. Devolve os IDs cujo envio segue incerto.
 
     Recibo manual (sem a etiqueta) só é confirmado se o título do vídeo for o do roteiro. Etiqueta de outro episódio
     no vídeo do recibo é erro: para tudo."""
-    titulos = titulos or {}; dono = {e['video_id']: i for i, e in reg['videos'].items() if e.get('video_id')}
+    conferir_retidos(reg, videos, canal_id); titulos = titulos or {}; dono = {e['video_id']: i for i, e in reg['videos'].items() if e.get('video_id')}
     for v in videos:
+        if v['id'] in (reg.get('retidos') or {}):      # já conferido acima; não conta como o vídeo do episódio
+            continue
         if canal_id and v['snippet'].get('channelId') != canal_id:
             raise ReciboDivergente('o registro aponta para um vídeo que não é deste canal; nada foi enviado')
         tags = [x for x in v['snippet'].get('tags') or [] if x.startswith('ei-')]
@@ -117,6 +149,8 @@ def situacao(e, agora):
         return 'PUBLICADO' if e.get('publico_agora', True) else 'SAIU_DO_AR'
     if e['estado'] == 'enviando':
         return 'INCERTO'
+    if e['estado'] == 'aguarda_substituto':
+        return 'AGUARDA_SUBSTITUTO'
     if not e.get('publicar_em'):
         return 'A_CONFERIR'
     return 'AGENDADO' if datetime.fromisoformat(e['publicar_em'].replace('Z', '+00:00')) > agora else 'A_CONFERIR'
@@ -318,7 +352,7 @@ def conferir(cfg, reg, agora, homologacoes, manifesto, get=youtube.get):
         raise SystemExit('registro sem canal_id; nada conferido')
     tk = youtube.token(); canal = youtube.conferir_canal(tk, cfg['nome'], reg['canal_id'], get=get)
     print(f"canal: {canal['id']} conferido")
-    videos = youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()], get=get)
+    videos = youtube.videos_do_canal(tk, canal, [*(e.get('video_id') for e in reg['videos'].values()), *(reg.get('retidos') or {})], get=get)
     print(f'leitura dos vídeos: ok ({len(videos)})')
     copia = json.loads(json.dumps(reg)); conciliar(copia, videos, titulos_do_registro(copia), reg['canal_id'])
     vistos = {v['id'] for v in videos}
@@ -349,7 +383,7 @@ def main(argv=None):
             print('::warning::Publicação desligada em config/canal.json.')
             _saida('estado', 'DESLIGADO'); return _saida('id', '')
         tk = youtube.token(); canal = youtube.conferir_canal(tk, cfg['nome'], reg['canal_id'])
-        videos = youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()]); visto = {}
+        videos = youtube.videos_do_canal(tk, canal, [*(e.get('video_id') for e in reg['videos'].values()), *(reg.get('retidos') or {})]); visto = {}
 
         def concilia(m):
             r = m.json(REG); r['canal_id'] = r.get('canal_id') or canal['id']; soltar_velhas(r, agora)

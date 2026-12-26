@@ -61,30 +61,56 @@ class TestCasoRealEI003(unittest.TestCase):
         self.r = json.loads((ROOT / 'roteiros' / 'ei-003-ciclovia-tim-maia.json').read_text(encoding='utf-8'))
 
     def test_contas_jato_contra_peso_da_placa(self):
-        e = self.r['calculos']['entradas']; res = self.r['calculos']['resultados']
-        p = .5 * e['densidade_agua_mar_kg_m3'] * e['velocidade_jato_exemplo_m_s'] ** 2 / 1000
-        self.assertAlmostEqual(p, res['pressao_jato_kpa'], delta=.1)
-        self.assertAlmostEqual(p / e['g_m_s2'], res['pressao_jato_t_m2'], delta=.05)
-        peso = e['espessura_placa_exemplo_m'] * e['peso_especifico_concreto_kn_m3']
-        self.assertAlmostEqual(peso, res['peso_placa_kn_m2'], delta=.01)
-        self.assertAlmostEqual(peso / e['g_m_s2'], res['peso_placa_t_m2'], delta=.01)
-        self.assertEqual(round(p / peso), res['razao_empuxo_sobre_peso'])
-        # a fala arredonda: 10 m/s = 36 km/h; ~5 t/m²; ~meia tonelada
-        falas = ' '.join(c['fala'] for c in self.r['cenas'])
-        self.assertAlmostEqual(e['velocidade_jato_exemplo_m_s'] * 3.6, 36)
-        for trecho in ('trinta e seis quilômetros por hora', 'cinco toneladas', 'meia tonelada', 'vinte centímetros'):
-            self.assertIn(trecho, falas)
-        self.assertIn('exemplo', falas, 'número ilustrativo tem de ser dito como exemplo')
+        from ei.producao import fatos
+        G, erros = fatos.grandezas(self.r['calculos']); self.assertEqual(erros, [])
+        self.assertAlmostEqual(G['empurra'][0], .5 * 1025 * 10 ** 2 / 9806.65, places=3); self.assertAlmostEqual(G['pesa'][0], .2 * 2.5)
+        for i in (10, 11):
+            self.assertIn('exemplo', self.r['cenas'][i]['fala'], 'número ilustrativo tem de ser dito como exemplo')
 
     def test_regras_de_caso_real(self):
-        self.assertTrue(self.r.get('sensivel'))
-        self.assertEqual(self.r.get('trilha'), 'sobria')
-        falas = ' '.join(c['fala'] for c in self.r['cenas']).lower()
-        self.assertIn('perícia', falas)
-        self.assertIn('justiça', falas)
+        self.assertTrue(self.r.get('sensivel')); self.assertEqual(self.r.get('trilha'), 'sobria'); self.assertIn('memória das vítimas', self.r['descricao'])
         fontes = ' '.join(self.r['calculos']['fontes'])
-        for oficial in ('Crea-RJ', 'TJRJ'):
+        for oficial in ('Crea-RJ', 'TJRJ', '0229670-38.2016.8.19.0001'):
             self.assertIn(oficial, fontes)
+        self.assertIn('Segundo o conselho de engenharia', self.r['cenas'][5]['fala']); self.assertIn('explicação do conselho de engenharia', self.r['cenas'][13]['fala'])      # opinião técnica tem dono
+
+    def test_nada_de_processo_penal_no_que_o_publico_ve_ou_ouve(self):
+        """Erro de 26/12/2026: o vídeo citava a condenação de 2020, revertida em 2023. Vale para fala, tela, metadado e código do desenho."""
+        import inspect
+        import re
+        from ei.producao import cenas
+        ruim = re.compile(r'conden|\bprocesso\b|homic[ií]d|culpos|culpad|absolv|\br[ée]us?\b|crimin|\bpen(al|as?)\b|\bjusti[çc]a|respons[aá]ve|negligen|justica', re.I)
+        publico = [self.r['titulo'], *self.r['tags']] + [c['fala'] for c in self.r['cenas']] + [json.dumps(c['visual'], ensure_ascii=False) for c in self.r['cenas']]
+        for t in publico + [inspect.getsource(cenas.ciclovia).replace('nada de processo ou culpa', '')]:
+            self.assertIsNone(ruim.search(t), t[:200])
+        self.assertEqual(ruim.findall(self.r['descricao'].replace('não aponta culpados', '')), [])
+        for x in ('não considerado', 'fora do projeto'):      # falha de projeto é ponto em disputa: não se afirma
+            self.assertNotIn(x, ' '.join(publico).lower() + inspect.getsource(cenas.ciclovia).lower())
+
+    def test_textos_do_ei003_respeitam_5_por_cento_em_todo_o_tempo(self):
+        """Mede cada texto a cada décimo de segundo, com o zoom da câmera daquele instante."""
+        import cairocffi as cairo
+        from ei.producao import H, W, cenas
+        from ei.producao.montagem import PUNCH
+        original = cenas.texto; achados = []; z = 1.0; ctx = None
+
+        def espia(c, s, x, y, tam, *a, **k):
+            w, t = original(c, s, x, y, tam, *a, **k); anc = k.get('ancora', 'centro'); esq = x - w / 2 if anc == 'centro' else x - w if anc == 'direita' else x
+            for xx in (esq, esq + w):
+                p = c.user_to_device(xx, y)[0]
+                if s.strip() and not .05 * W <= p <= .95 * W:
+                    achados.append((n, round(q, 1), s, round(p)))
+            return w, t
+        try:
+            cenas.texto = espia; sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, 64)
+            for n, c in enumerate(self.r['cenas']):
+                dur = max(1.5, len(c['fala'].split()) * .36); v = {**c['visual'], '_credito': 'Foto: Fernando Frazão/Agência Brasil · CC BY 3.0 br'}
+                for i in range(int(dur * 10)):
+                    q = i / 10; ctx = cairo.Context(sup); z = 1 + .06 * max(0, 1 - q / PUNCH) + .035 * min(1, q / dur)
+                    ctx.translate(W / 2, H * .42); ctx.scale(z, z); ctx.translate(-W / 2, -H * .42); cenas.CENAS[v['tipo']](ctx, q, dur, v)
+        finally:
+            cenas.texto = original
+        self.assertEqual(achados, [])
 
     def test_caso_sensivel_exige_trilha_sobria(self):
         from ei.producao.roteiro import RoteiroInvalido, validar

@@ -13,7 +13,7 @@ try:
 except ImportError:
     TEM = False
 RAIZ = Path(__file__).resolve().parents[1]
-FORA = {'ei-003-ciclovia-tim-maia'}      # já agendado pelo Studio; não é renderizado de novo
+FORA = set()
 
 
 @unittest.skipUnless(TEM, 'requirements-producao.txt não instalado')
