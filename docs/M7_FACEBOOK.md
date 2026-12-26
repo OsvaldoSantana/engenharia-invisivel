@@ -7,7 +7,7 @@
 - **Envio do arquivo:** aceita o MP4 direto, sem endereço público.
 - **Arquivo:** 9:16, 1080x1920, 24 a 60 qps fixos, H.264, 4:2:0, GOP fechado de 2 a 5 s, AAC LC a 128 kbps ou mais, estéreo, 48 kHz.
 - **Duração: 3 a 90 s.** `python -m ei.redes.facebook estoque` mostra quem passa. Em 26/12, EI-001 (90,7 s) e EI-004 (104,3 s) ficam de fora.
-- **A conferir no próximo render:** GOP, áudio estéreo e quadros por segundo fixos no MP4 real.
+- **Medido em três MP4 do estoque (EI-005, EI-006 e EI-009):** áudio mono e um quadro-chave a cada 8,3 s. A especificação pede estéreo e GOP fechado de 2 a 5 s, então o arquivo do YouTube não serve direto. Não precisa redesenhar: uma cópia só para o Facebook, recodificada do MP4 homologado (`-g 60 -keyint_min 60 -sc_threshold 0 -flags +cgop -ac 2`). A cópia tem outro hash e precisa de homologação própria. Não testado na API.
 - **Legenda:** a mesma do Instagram, de `config/redes.json` (PR 82). MP4 original, sem marca d'água de outra rede.
 - **Identidade:** nome de Página se repete. Antes de qualquer leitura, `config/facebook.json` precisa do ID, do endereço e de quem confirmou os dois na própria Página (`confirmado`: por, em, evidencia). A conferência exige os três iguais: ID, endereço e nome.
 - **Conferir o Facebook (dry-run)** reprova token pessoal, de outra Página ou de Página fora do ar. Não segue redirecionamento e mostra só o código numérico do erro.
