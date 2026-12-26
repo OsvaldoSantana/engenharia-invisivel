@@ -72,7 +72,7 @@ O Osvaldo perguntou se os sites do governo não tinham o arquivo, e têm. O **Ar
 ### Suspensão (26/12/2026)
 
 - **Resultado:** a sessão 2 terminou no Kaggle (época 348, passo 89.846). O processo do GitHub acabou em falha porque só espera 5h30. As 5 amostras ficaram com semelhança de 0,925 a 0,987 com falantes da base, acima do limite de 0,90.
-- **Decisão:** a voz não entra na produção e o treino com essa base para. As falas são públicas, mas não há consentimento dos falantes para gerar voz sintética. O `kaggle-kernel.yml` recusa `kaggle/treino-voz`.
+- **Decisão:** a voz não entra na produção e o treino com essa base para. As falas são públicas, mas não há consentimento dos falantes para gerar voz sintética. O workflow que enviava qualquer pasta ao Kaggle foi removido.
 - **Produção:** segue a Piper faber, com hash conferido.
 - **Voz nova:** só com base consentida, licenciada ou sintética original, e aprovada por `src/ei/homologacao_voz.py`: 50 frases inéditas ou mais, 20 termos técnicos, erro de transcrição comparado com a faber, pior semelhança abaixo de 0,90, teste cego e hash.
 
@@ -84,3 +84,10 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 - **Método** (`kaggle/voz-propria`): Piper com vários falantes a partir da faber. Os nordestinos formam um grupo só; os outros brasileiros entram separados, até 20 min cada. A voz do canal é a média dos vetores, com 60% no grupo nordestino.
 - **Avaliação:** 60 falas do canal fora do treino, erro de transcrição contra a faber e pior semelhança com qualquer doador. Depois, teste cego e `src/ei/homologacao_voz.py`. A produção segue com a faber.
 - **Privacidade:** áudio e checkpoint ficam no Kaggle privado; aqui só sai o relatório agregado.
+
+### Portão de direitos (26/12/2026, depois do QA independente)
+
+- **A execução 51898364924 não será promovida, distribuída nem repetida.** A base (espelho do Common Voice) tem licença CC0, mas não traz autorização específica de adulto para voz sintética comercial. O resultado, se sair, serve só para saber se o método funciona.
+- **Falhas do método a corrigir antes de outra base:** o grupo nordestino foi medido pela média, não pessoa a pessoa; os falantes de teste não foram separados dos de treino; o modelo com vários falantes guarda o vetor de cada um; a retomada não foi provada.
+- **Treino novo:** `voz-propria.yml` só dispara com `kaggle/voz-propria/direitos.json` aprovado por `python -m ei.homologacao_voz treino`: cada fonte com hash, licença, evidência, falante adulto e autorização para voz sintética comercial, ou base sem pessoa real.
+- **Voz pronta:** 60 frases inéditas, 20 termos técnicos, erro comparado com a faber, semelhança doador a doador, falantes de teste separados, modelo sem vetores individuais, teste cego e hash.
