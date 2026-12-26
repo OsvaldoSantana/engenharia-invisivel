@@ -5,8 +5,8 @@ from . import W, H
 from .desenho import boneco, clamp, cor, ease_in_out, ease_out_back, ease_out_cubic, fundo, pop, preencher, raiox_fundo, seta, texto
 
 CX = W / 2
-Y_RODAPE = 1222
-LINHAS = ((700, 'DEITADA', 'laranja', 26, 30), (1050, 'EM PÉ', 'ciano', 78, 4))    # y, nome, cor, altura em px, flecha em px
+Y_RODAPE = 1212
+LINHAS = ((690, 'DEITADA', 'laranja', 26, 30), (1036, 'EM PÉ', 'ciano', 78, 4))    # y, nome, cor, altura em px, flecha em px
 
 
 def _viga(ctx, y, h, flecha, c, borda=(.08, .07, .16), x0=170, x1=910):
