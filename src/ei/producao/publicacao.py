@@ -1,6 +1,7 @@
 """Publicação automática: escolhe o próximo da fila, reserva, envia agendado e registra o recibo.
 
     python -m ei.producao.publicacao planejar            # escreve id=... em GITHUB_OUTPUT (vazio = nada a fazer)
+    python -m ei.producao.publicacao conferir            # dry-run: lê o canal e o Analytics, não grava nem envia
     python -m ei.producao.publicacao reservar ID         # grava a intenção antes do envio
     python -m ei.producao.publicacao enviar ID --saida saida
 
@@ -100,8 +101,38 @@ def _saida(chave, valor):
     print(f'{chave}={valor}')
 
 
+def candidatos(cfg, reg):
+    """O que falta da fila e, disso, o que está liberado (com aprovação por versão, só a versão aprovada)."""
+    pub = cfg['publicacao']; faltam = [i for i in cfg['fila'] if i not in reg['videos']]
+    if not pub.get('exige_aprovacao_da_versao'):
+        return faltam, faltam
+    ok = pub.get('versoes_aprovadas') or {}
+    return faltam, [i for i in faltam if ok.get(i) == versao_do_roteiro(i)]
+
+
+def conferir(cfg, reg, agora, get=youtube.get):
+    """Dry-run: só leitura. Exige o ID fixado do canal e não imprime métricas, porque o log do repositório é público."""
+    if not reg.get('canal_id'):
+        raise SystemExit('registro sem canal_id; nada conferido')
+    tk = youtube.token(); canal = youtube.conferir_canal(tk, cfg['nome'], reg['canal_id'], get=get)
+    print(f"canal: {canal['id']} conferido")
+    videos = youtube.videos_do_canal(tk, canal, [e.get('video_id') for e in reg['videos'].values()], get=get)
+    print(f'leitura dos vídeos: ok ({len(videos)})')
+    copia = json.loads(json.dumps(reg)); conciliar(copia, videos)
+    vistos = {v['id']: v['status'] for v in videos}
+    for i, e in sorted(copia['videos'].items()):
+        st = vistos.get(e.get('video_id'))
+        print(f"{i}: {situacao(e, agora)}, " + (f"no canal como {st.get('privacyStatus')}, agenda {st.get('publishAt')}" if st else 'não achado no canal'))
+    dia = str(agora.date())
+    get(youtube.ANALYTICS, {'ids': 'channel==MINE', 'startDate': dia, 'endDate': dia, 'metrics': 'views'}, tk)
+    print('leitura do Analytics: ok')
+    pub = cfg['publicacao']; faltam, fila = candidatos(cfg, copia)
+    alvo = escolher(copia, fila, agora, pub['hora_utc'], pub['por_dia'])
+    print(f'::notice::DRY-RUN, nada gravado nem enviado. Na fila: {len(faltam)}; liberados: {len(fila)}. Agora iria: {alvo or "nada"}.')
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser(); p.add_argument('acao', choices=['planejar', 'reservar', 'enviar'])
+    p = argparse.ArgumentParser(); p.add_argument('acao', choices=['planejar', 'conferir', 'reservar', 'enviar'])
     p.add_argument('id', nargs='?'); p.add_argument('--saida', default='saida')
     a = p.parse_args(argv)
     cfg = ler(CONFIG); reg = ler(REGISTRO, {'canal_id': None, 'videos': {}}); pub = cfg['publicacao']
@@ -122,16 +153,18 @@ def main(argv=None):
         for i in incertos:
             print(f'::warning::{i}: envio anterior incerto e vídeo não achado no canal; não será reenviado sem conferência.')
         gravar(REGISTRO, reg)
-        faltam = [i for i in cfg['fila'] if i not in reg['videos']]; fila = faltam
-        if pub.get('exige_aprovacao_da_versao'):
-            ok = pub.get('versoes_aprovadas') or {}
-            fila = [i for i in faltam if ok.get(i) == versao_do_roteiro(i)]
+        faltam, fila = candidatos(cfg, reg)
         alvo = escolher(reg, fila, agora, pub['hora_utc'], pub['por_dia'])
         estado = ('PLANEJADO' if alvo else 'FILA_VAZIA' if not faltam else 'AGUARDA_APROVACAO' if not fila else 'EM_DIA')
         nivel = 'notice' if estado in ('PLANEJADO', 'EM_DIA') else 'warning'
         print(f'::{nivel}::{estado}. Na fila: {len(faltam)}. Agora: {alvo or "nada a enviar"}.')
         _saida('estado', estado)
         return _saida('id', alvo or '')
+    if a.acao == 'conferir':
+        if not youtube.configurado():
+            print('::error title=Conferência bloqueada::Faltam os segredos YT_*. Nada foi lido.')
+            raise SystemExit(2)
+        return conferir(cfg, reg, agora)
     if a.acao == 'reservar':
         if a.id in reg['videos']:
             raise SystemExit(f'{a.id} já está no registro')

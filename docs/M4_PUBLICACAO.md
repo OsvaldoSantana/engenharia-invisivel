@@ -29,7 +29,8 @@ Escopos: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
 ## Canal (criado em 22/12/2026)
 - youtube.com/@EngenhariaInvisivelRaioX, ID `UC6r1dZH9XHMfOVI7RjZqB2g`, conta de marca do titular.
 - Ícone e capa: `scripts/identidade.py`, em `identidade/`.
-- Autorização: cliente OAuth "App para computador" no projeto `historias-da-tronqueira` e `scripts/autorizar_youtube.ps1` no PowerShell. O script confere o canal, grava os três segredos e apaga o JSON.
+- Autorização: cliente OAuth "App para computador" no projeto `historias-da-tronqueira` e `scripts/autorizar_youtube.ps1` no PowerShell. O script exige o caminho do JSON, confere as três permissões e o canal, grava os três segredos e não apaga arquivo nenhum.
+- Conferência sem publicar: workflow **Conferir o canal (dry-run)**, só leitura.
 
 ## Estados e estoque (26/12/2026)
 De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os segredos, e o render dependia dessa mesma etapa. Agora:

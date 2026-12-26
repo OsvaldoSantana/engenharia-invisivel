@@ -1,4 +1,6 @@
 """Publicação e aprendizado, sem rede."""
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -87,6 +89,49 @@ class TestEnvio(unittest.TestCase):
     def test_qa_reprovado_nao_envia(self):
         e, r = self.rodar(aprovado=False)
         self.assertIsInstance(e, SystemExit); self.assertEqual(r['estado'], 'enviando')
+
+    def conferir(self, canal='C', analytics=None):
+        pedidos = []
+        def get(url, params, _tk):
+            pedidos.append(url)
+            if url.endswith('/channels'):
+                return {'items': [{'id': canal, 'snippet': {'title': 'Engenharia Invisível'},
+                                   'contentDetails': {'relatedPlaylists': {'uploads': 'U'}}}]}
+            if url.endswith('/playlistItems'):
+                return {'items': []}
+            if url == Y.ANALYTICS:
+                if analytics:
+                    raise analytics
+                return {'rows': [[987654]]}
+            return {'items': [video('outra', 'v9', privacyStatus='private', publishAt='2026-12-26T22:00:00Z')]}
+        reg = {'canal_id': 'C', 'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': 'v9', 'publicar_em': '2026-12-26T22:00:00Z'}}}
+        cfg = {'nome': 'Engenharia Invisível', 'fila': ['ei-001-pum-mundial', 'ei-003-x'],
+               'publicacao': {'hora_utc': 22, 'por_dia': 1, 'exige_aprovacao_da_versao': True, 'versoes_aprovadas': {}}}
+        antes = json.dumps(reg); saida = io.StringIO()
+        with mock.patch.object(Y, 'token', lambda: 't'), mock.patch.object(P, 'gravar') as g, \
+                mock.patch.object(Y, 'enviar_video') as env, contextlib.redirect_stdout(saida):
+            P.conferir(cfg, reg, AGORA, get=get)
+        g.assert_not_called(); env.assert_not_called(); self.assertEqual(json.dumps(reg), antes)
+        return saida.getvalue(), pedidos
+
+    def test_dry_run_le_tudo_sem_gravar_nem_mostrar_metricas(self):
+        texto, pedidos = self.conferir()
+        self.assertIn(Y.ANALYTICS, pedidos)
+        self.assertIn('ei-003-x: AGENDADO, no canal como private, agenda 2026-12-26T22:00:00Z', texto)
+        self.assertIn('Na fila: 1; liberados: 0. Agora iria: nada.', texto)
+        self.assertNotIn('987654', texto)
+
+    def test_dry_run_reprova_canal_errado_e_analytics_recusado(self):
+        with self.assertRaises(Y.CanalErrado):
+            self.conferir(canal='OUTRO')
+        with self.assertRaises(RuntimeError):
+            self.conferir(analytics=RuntimeError('403'))
+
+    def test_dry_run_sem_segredos_falha(self):
+        with mock.patch.object(Y, 'configurado', lambda: False), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as e:
+                P.main(['conferir'])
+        self.assertEqual(e.exception.code, 2)
 
     def test_canal_errado_e_barrado(self):
         def get(_u, _p, _t):
