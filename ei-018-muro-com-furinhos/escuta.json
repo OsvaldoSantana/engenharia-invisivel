@@ -1,56 +1,68 @@
 {
  "id": "ei-018-muro-com-furinhos",
- "mp4_sha256": "4ed0817c3410b3c9d3c97e1d6e356259db4a36682c73c39f19dfdf79355a8372",
+ "mp4_sha256": "a688a6cb70d19baf46a84eead09f4138cafac9b5db002339bb1e49cf1cc2a028",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 247,
- "iguais": 239,
+ "iguais": 237,
  "aviso": null,
- "com_tempo": 235,
- "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 233,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 28.3,
+   "aos": 1.3,
+   "esperado": "furo",
+   "ouviu": "furos",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 8.4,
+   "esperado": "atras",
+   "ouviu": "arras",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 27.8,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 31.3,
+   "aos": 29.6,
+   "esperado": "",
+   "ouviu": "a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 30.7,
    "esperado": "pro",
    "ouviu": "para o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 35.6,
+   "aos": 35.1,
    "esperado": "e meia",
    "ouviu": "virgula cinco",
    "numero_ou_unidade": true
   },
   {
-   "aos": 55.7,
+   "aos": 55.2,
    "esperado": "barbaca",
    "ouviu": "barbacan",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.9,
+   "aos": 63.1,
+   "esperado": "pingando",
+   "ouviu": "pindando",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 69.6,
    "esperado": "mato ou",
    "ouviu": "mata o",
    "numero_ou_unidade": false
-  },
-  {
-   "aos": 75.0,
-   "esperado": "rachou",
-   "ouviu": "achou",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 84.0,
-   "esperado": "",
-   "ouviu": "um",
-   "numero_ou_unidade": true
   }
  ]
 }

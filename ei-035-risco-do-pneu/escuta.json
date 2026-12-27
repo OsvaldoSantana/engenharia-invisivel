@@ -1,15 +1,21 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "31d605f19b278c1069c9ecac96fc6567a4237f20b64a60f472c998b7f11d0568",
+ "mp4_sha256": "e7c7761ebe6a09ea7af857cc8a44093283a386a3f6a6c9a7b0352ced7a358234",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 248,
- "iguais": 245,
+ "palavras": 258,
+ "iguais": 248,
  "aviso": null,
  "com_tempo": 242,
- "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 1,
+ "desvio_mediano_s": 0.061,
+ "fora_de_meio_segundo": 0,
  "trocas": [
+  {
+   "aos": 0.2,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 2.3,
    "esperado": "no",
@@ -17,19 +23,49 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 12.4,
+   "aos": 6.0,
+   "esperado": "pra",
+   "ouviu": "para a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 12.2,
    "esperado": "borracha",
    "ouviu": "do racha",
    "numero_ou_unidade": false
   },
   {
-   "aos": 55.6,
+   "aos": 21.4,
    "esperado": "",
-   "ouviu": "quilometros",
+   "ouviu": "virgula cinco",
    "numero_ou_unidade": true
   },
   {
-   "aos": 67.1,
+   "aos": 22.1,
+   "esperado": "e meio",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 33.4,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 43.1,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.5,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 70.4,
    "esperado": "gastou",
    "ouviu": "bastou",
    "numero_ou_unidade": false

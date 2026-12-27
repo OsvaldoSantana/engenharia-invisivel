@@ -1,19 +1,19 @@
 {
  "id": "ei-033-concreto-nao-seca",
- "mp4_sha256": "95bec8afdf7e1f7b717037221d3fe525b5553397ff8c62e44ce5644ade373912",
+ "mp4_sha256": "f9374df4871c8da8a1ef93edcf21698da26330840b1af9f6283388ebf77d72e0",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 228,
- "iguais": 219,
+ "palavras": 240,
+ "iguais": 231,
  "aviso": null,
- "com_tempo": 214,
- "desvio_mediano_s": 0.07,
- "fora_de_meio_segundo": 5,
+ "com_tempo": 225,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "por que molham o",
-   "ouviu": "porque mora um",
+   "ouviu": "porque molha um",
    "numero_ou_unidade": true
   },
   {
@@ -23,33 +23,27 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.9,
+   "aos": 15.8,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 30.7,
+   "aos": 30.4,
    "esperado": "reagindo",
    "ouviu": "e agindo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 50.9,
-   "esperado": "casca",
-   "ouviu": "casta e",
+   "aos": 49.5,
+   "esperado": "a",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 54.3,
+   "aos": 57.5,
    "esperado": "rachar",
    "ouviu": "achar",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 83.0,
-   "esperado": "",
-   "ouviu": "o",
    "numero_ou_unidade": false
   }
  ]

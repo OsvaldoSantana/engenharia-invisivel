@@ -1,25 +1,43 @@
 {
  "id": "ei-031-fio-de-alta-tensao",
- "mp4_sha256": "872cb03d411c8dd160b40875d22886218a6d1a1223bdb04e5768f7854e0a58d4",
+ "mp4_sha256": "75e93cb22aa8217830cd7e199d68ca6c9003c8bbee19e7abcd45f4e74a0b71a3",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 222,
- "iguais": 220,
+ "palavras": 235,
+ "iguais": 231,
  "aviso": null,
- "com_tempo": 208,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 10,
+ "com_tempo": 218,
+ "desvio_mediano_s": 0.061,
+ "fora_de_meio_segundo": 11,
  "trocas": [
   {
    "aos": 12.9,
-   "esperado": "esse",
-   "ouviu": "e se",
+   "esperado": "esse calor",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.4,
+   "aos": 13.4,
+   "esperado": "",
+   "ouviu": "se calora a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 13.8,
+   "esperado": "",
+   "ouviu": "e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 33.5,
    "esperado": "quilowatts",
    "ouviu": "kw",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 48.1,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   }
  ]

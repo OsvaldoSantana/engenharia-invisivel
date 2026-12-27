@@ -1,14 +1,14 @@
 {
  "id": "ei-001-pum-mundial",
- "mp4_sha256": "cb46b721ce924b1778b8534a44e88470ddf390334fb930681d08951c225745c0",
+ "mp4_sha256": "119ff342b16cb57e19f2f242d2912f3423472b88865fe59d107ccb920d26aeb4",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 241,
- "iguais": 234,
+ "iguais": 232,
  "aviso": null,
- "com_tempo": 226,
- "desvio_mediano_s": 0.062,
- "fora_de_meio_segundo": 9,
+ "com_tempo": 224,
+ "desvio_mediano_s": 0.06,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
    "aos": 1.3,
@@ -17,33 +17,51 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 34.3,
+   "aos": 34.4,
    "esperado": "bora",
    "ouviu": "fora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.3,
+   "aos": 37.6,
    "esperado": "nitrogenio",
    "ouviu": "netrogenio",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.1,
+   "aos": 53.7,
+   "esperado": "pinguinho",
+   "ouviu": "pindinho",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 58.3,
    "esperado": "e",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 63.8,
-   "esperado": "vacas soltam",
-   "ouviu": "vaca soltou",
+   "aos": 63.5,
+   "esperado": "bois",
+   "ouviu": "boi",
    "numero_ou_unidade": false
   },
   {
-   "aos": 75.7,
+   "aos": 63.9,
+   "esperado": "vacas",
+   "ouviu": "vaca",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 75.9,
    "esperado": "arrota",
-   "ouviu": "rota",
+   "ouviu": "vota",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 81.7,
+   "esperado": "e",
+   "ouviu": "",
    "numero_ou_unidade": false
   }
  ]

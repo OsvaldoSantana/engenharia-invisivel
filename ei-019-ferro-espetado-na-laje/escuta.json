@@ -1,19 +1,19 @@
 {
  "id": "ei-019-ferro-espetado-na-laje",
- "mp4_sha256": "6bebb95616bc1bf863405d73533904fd2bf691aaa608c29a528775692d310e94",
+ "mp4_sha256": "005a894b3b7616b1e905edfb34c90e0621861db283d77d68249bb66e88d4415e",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 248,
- "iguais": 239,
+ "iguais": 240,
  "aviso": null,
- "com_tempo": 233,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 19,
+ "com_tempo": 234,
+ "desvio_mediano_s": 0.065,
+ "fora_de_meio_segundo": 10,
  "trocas": [
   {
-   "aos": 0.5,
-   "esperado": "deixam",
-   "ouviu": "deixa um",
+   "aos": 0.2,
+   "esperado": "por que deixam",
+   "ouviu": "porque deixa um",
    "numero_ou_unidade": true
   },
   {
@@ -23,16 +23,10 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 18.9,
-   "esperado": "puxa",
-   "ouviu": "puxe",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 24.8,
-   "esperado": "aco la",
-   "ouviu": "a solar",
-   "numero_ou_unidade": false
+   "aos": 12.9,
+   "esperado": "num",
+   "ouviu": "um",
+   "numero_ou_unidade": true
   },
   {
    "aos": 28.5,
@@ -41,21 +35,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.4,
-   "esperado": "",
-   "ouviu": "um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 66.4,
-   "esperado": "o",
-   "ouviu": "",
+   "aos": 59.3,
+   "esperado": "pro",
+   "ouviu": "para o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 83.2,
-   "esperado": "tem laje",
-   "ouviu": "vem la de",
+   "aos": 60.8,
+   "esperado": "espera",
+   "ouviu": "espelha",
    "numero_ou_unidade": false
   }
  ]

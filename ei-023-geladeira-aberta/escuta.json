@@ -1,15 +1,21 @@
 {
  "id": "ei-023-geladeira-aberta",
- "mp4_sha256": "1adb42519b3d1195a84333ac05a4f708464177fa9ac8cbb032e675614c4c8cfd",
+ "mp4_sha256": "59fe88257dc41464b1b25eb635d9059f945e50eab74f126c97f70c8ec2fef933",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 236,
  "iguais": 230,
  "aviso": null,
  "com_tempo": 220,
- "desvio_mediano_s": 0.07,
+ "desvio_mediano_s": 0.069,
  "fora_de_meio_segundo": 8,
  "trocas": [
+  {
+   "aos": 8.2,
+   "esperado": "arzinho",
+   "ouviu": "aizinho",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 16.2,
    "esperado": "bora",
@@ -17,27 +23,21 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 28.8,
+   "aos": 27.5,
+   "esperado": "watts",
+   "ouviu": "votos",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 28.7,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.2,
+   "aos": 33.1,
    "esperado": "essa energia",
    "ouviu": "a sinergia",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 38.5,
-   "esperado": "abre",
-   "ouviu": "abrir",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 44.4,
-   "esperado": "sobram",
-   "ouviu": "sobem",
    "numero_ou_unidade": false
   }
  ]

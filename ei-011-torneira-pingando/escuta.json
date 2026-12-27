@@ -1,15 +1,27 @@
 {
  "id": "ei-011-torneira-pingando",
- "mp4_sha256": "57a9c4619c4386fe01031cd198cc999eec2c9e16978fddfcd9d6f0ca432f6613",
+ "mp4_sha256": "09bc63dc8cd81954884ba1cd892abdb5fd5233b6260381454e9c96fdc9974ed0",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 239,
- "iguais": 230,
+ "iguais": 234,
  "aviso": null,
- "com_tempo": 217,
- "desvio_mediano_s": 0.072,
+ "com_tempo": 221,
+ "desvio_mediano_s": 0.068,
  "fora_de_meio_segundo": 0,
  "trocas": [
+  {
+   "aos": 0.8,
+   "esperado": "pingando",
+   "ouviu": "pindando",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 1.6,
+   "esperado": "quanta",
+   "ouviu": "a conta",
+   "numero_ou_unidade": true
+  },
   {
    "aos": 7.6,
    "esperado": "liga",
@@ -23,33 +35,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.9,
-   "esperado": "essa pele",
-   "ouviu": "a satelite",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 22.0,
-   "esperado": "ai",
-   "ouviu": "dai",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 44.2,
-   "esperado": "por",
-   "ouviu": "foi",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 55.4,
-   "esperado": "seriam",
-   "ouviu": "seria",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.9,
-   "esperado": "vedacao gasta",
-   "ouviu": "vidacao que esta",
+   "aos": 20.5,
+   "esperado": "pesada",
+   "ouviu": "pisada",
    "numero_ou_unidade": false
   }
  ]

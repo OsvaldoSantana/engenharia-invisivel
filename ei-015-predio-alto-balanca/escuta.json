@@ -1,50 +1,44 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "f954f2a41bd8701b8f49dde3af46378cbcd91afa0bc33600b2f281c85fed923f",
+ "mp4_sha256": "662be2773dd541a871648a2f956fed434731f30b8773d930d392b08a535285eb",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 250,
+ "iguais": 252,
  "aviso": null,
- "com_tempo": 247,
+ "com_tempo": 251,
  "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 5,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 0.5,
-   "esperado": "alto balanca",
-   "ouviu": "autobalanca",
+   "aos": 0.6,
+   "esperado": "alto",
+   "ouviu": "auto",
    "numero_ou_unidade": false
   },
   {
-   "aos": 16.8,
+   "aos": 16.7,
    "esperado": "entorta",
    "ouviu": "entorna",
    "numero_ou_unidade": false
   },
   {
-   "aos": 46.2,
-   "esperado": "meta",
-   "ouviu": "neta",
+   "aos": 56.4,
+   "esperado": "em taiwan",
+   "ouviu": "entao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.3,
+   "aos": 60.0,
    "esperado": "bora",
-   "ouviu": "hora",
+   "ouviu": "cora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 76.9,
-   "esperado": "trinca nova",
-   "ouviu": "tem canova",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 78.7,
-   "esperado": "e",
-   "ouviu": "a",
-   "numero_ou_unidade": false
+   "aos": 62.0,
+   "esperado": "seiscentos",
+   "ouviu": "sessenta",
+   "numero_ou_unidade": true
   }
  ]
 }

@@ -1,31 +1,37 @@
 {
  "id": "ei-012-elevador-vazio-quer-subir",
- "mp4_sha256": "5ecb9734b18210b7a6373adb009e7b81caacc3d9c6c464f925c736148d89a581",
+ "mp4_sha256": "51df2ae9edc1068dedb5011b0129a6689be77db18a40a9c99d7ae5799d948391",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 238,
- "iguais": 233,
+ "iguais": 232,
  "aviso": null,
- "com_tempo": 229,
- "desvio_mediano_s": 0.064,
+ "com_tempo": 228,
+ "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 52.5,
+   "aos": 44.1,
+   "esperado": "e lotado",
+   "ouviu": "pilotado",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 52.8,
    "esperado": "raio x",
    "ouviu": "raios giz",
    "numero_ou_unidade": false
   },
   {
-   "aos": 78.5,
+   "aos": 78.6,
    "esperado": "guincho",
    "ouviu": "bicho",
    "numero_ou_unidade": false
   },
   {
-   "aos": 80.7,
-   "esperado": "gangorra na",
-   "ouviu": "dangoana",
+   "aos": 80.8,
+   "esperado": "gangorra",
+   "ouviu": "dangorra",
    "numero_ou_unidade": false
   }
  ]

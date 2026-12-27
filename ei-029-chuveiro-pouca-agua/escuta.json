@@ -1,37 +1,49 @@
 {
  "id": "ei-029-chuveiro-pouca-agua",
- "mp4_sha256": "c214de74bdaa53f151e1b906a9c8599e3dae00ba319ded5a7148982a0c289d8e",
+ "mp4_sha256": "608b3009b9cccbeaa714930696d505b5316ba62c9537b3452915f604da93a057",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 224,
- "iguais": 219,
+ "palavras": 235,
+ "iguais": 228,
  "aviso": null,
- "com_tempo": 212,
- "desvio_mediano_s": 0.07,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 216,
+ "desvio_mediano_s": 0.067,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 31.9,
-   "esperado": "watts",
-   "ouviu": "volts",
+   "aos": 42.2,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 44.8,
+   "aos": 43.0,
+   "esperado": "raio",
+   "ouviu": "rar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 48.3,
    "esperado": "ganhou",
    "ouviu": "banho",
    "numero_ou_unidade": false
   },
   {
-   "aos": 63.4,
+   "aos": 53.5,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 66.9,
    "esperado": "desliga falta",
    "ouviu": "desleida alta",
    "numero_ou_unidade": false
   },
   {
-   "aos": 71.3,
+   "aos": 74.7,
    "esperado": "encurta",
-   "ouviu": "encurpa",
+   "ouviu": "encurpe",
    "numero_ou_unidade": false
   }
  ]
