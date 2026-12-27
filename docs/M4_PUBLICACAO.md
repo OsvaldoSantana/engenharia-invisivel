@@ -66,3 +66,22 @@ De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os se
 - **Homologação:** desde 26/12 a publicação é automática, só para MP4 com QA independente. Substitui a aprovação do titular por versão.
 - **Métricas** ficam desligadas (`metricas_publicas: false`) até o titular liberar a divulgação.
 - **EI-003** foi agendado pelo Studio, fora deste pipeline: `jguxt5T9418`, 26/12 às 19h de Brasília.
+
+## Registro multiplataforma (Fase 0, 27/12/2026)
+
+`dados/publicacoes.json` tem três blocos: `videos` (legado do pipeline do YouTube: reserva, reivindicação e recibo — continua sendo a fonte dele), `retidos` e, desde a Fase 0, `plataformas`: por episódio × plataforma, `{id, url, publicado_em, origem, mp4_sha256, views_d1, views_d7, observacoes_views, declaracao_ia, notas}`. Post numa plataforma não tira o episódio da fila de outra. Antes de postar, a trava é `ja_publicado(registro, episodio, plataforma)` em `src/ei/producao/publicacao.py` (para o YouTube ela também consulta o legado `videos`, e envio incerto conta como publicado). `registrar_plataforma()` recusa duplicar e exige id, url, publicado_em e origem.
+
+Backfill de 27/12/2026: Instagram @engenhariainvisivelraiox — EI-003 Ciclovia (26/12, 1.501 Views observadas em 27/12 12h43 BRT), EI-014 Elefante vs salto fino (noite de 26/12, 1.345 Views em 27/12 12h43 BRT) e EI-001 Pum mundial (27/12 12h53 BRT); YouTube EI-003 `QJ-M1BNccgE` espelhado do legado. Só fato datado entra: sem hora exata de publicação, a observação não vira `views_d1`; `views_d1`/`views_d7` ficam `null` até haver observação na janela, e `mp4_sha256` fica `null` onde o arquivo postado não foi confirmado (não se presume o hash do estoque).
+
+**Cadência final (titular, 27/12/2026):** postar o próximo a cada 1.000 Views do vídeo anterior ou 24h após ele, o que vier primeiro, **sem limite diário**. Em `config/canal.json`: bloco `cadencia` e `publicacao.por_dia: null` (sem teto no agendamento; número positivo voltaria a ser teto). A publicação automática do YouTube segue desligada pelo bloqueio vigente — cadência editorial não liga o pipeline.
+
+## Declaração de mídia sintética/IA (Fase 0, 27/12/2026)
+
+Base: pesquisa de 27/12/2026, seção 1.5. O conteúdo é animação procedural não-realista com narração TTS genérica (Piper), que não imita pessoa real. Decisão conservadora vigente, espelhada em `declaracao_ia` no registro e em `DECLARACAO_IA` no código; **ratificação do titular pendente**:
+
+| Plataforma | Declarar? | Fundamento |
+|---|---|---|
+| YouTube | Sim, `status.containsSyntheticMedia: true` | Animação irrealista é isenta, mas TTS genérico não é endereçado pela política; declarar custa no máximo o rótulo na descrição expandida. A descrição já divulga "narração por voz sintética". Antes era `false`; mudou na Fase 0. |
+| Instagram | Sim, selo de IA (`ai_info`) | Áudio que soa real sem rótulo perde recomendação (descoberta por não seguidores); na dúvida sobre a voz, rotular. Os Reels já saem com `ai_info`; origem (autodeclaração × detecção) a confirmar no app. |
+| Facebook | Sim, selo de IA (`ai_info`) | Mesma regra Meta do Instagram. |
+| TikTok | Sim, rótulo de IA | Provavelmente não obrigatório para animação estilizada + TTS genérico, mas incentivado e sem custo de distribuição declarado. |

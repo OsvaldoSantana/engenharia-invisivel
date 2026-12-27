@@ -32,14 +32,14 @@ class Resp:
 
 @unittest.skipUnless(TEM, 'requirements-producao.txt não instalado')
 class TestFila(unittest.TestCase):
-    def test_um_por_dia_e_no_maximo_um_dia_a_frente(self):
+    def test_teto_explicito_de_um_por_dia_e_no_maximo_um_dia_a_frente(self):  # padrão atual é sem teto (cadência 27/dez/2026)
         reg = {'videos': {}}
         self.assertEqual(P.escolher(reg, FILA, AGORA, 22), 'ei-001-a')
         reg['videos']['ei-001-a'] = {'estado': 'enviado', 'publicar_em': '2026-12-22T22:00:00Z'}
-        self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22)), '2026-12-23T22:00:00Z')
+        self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22, 1)), '2026-12-23T22:00:00Z')
         self.assertEqual(P.escolher(reg, FILA, AGORA, 22), 'ei-002-b')
         reg['videos']['x'] = {'estado': 'enviado', 'publicar_em': '2026-12-23T22:00:00Z'}
-        self.assertIsNone(P.escolher(reg, FILA, AGORA, 22))
+        self.assertIsNone(P.escolher(reg, FILA, AGORA, 22, 1))
 
     def test_vaga_em_cima_da_hora_passa_para_amanha(self):
         self.assertEqual(P.iso(P.proxima_vaga({'videos': {}}, AGORA.replace(hour=21, minute=30), 22)), '2026-12-23T22:00:00Z')
@@ -164,6 +164,60 @@ class TestAprendizado(unittest.TestCase):
             return {'columnHeaders': [{'name': 'views'}], 'rows': [[7]]}
         m = A.medir('t', self.FICHA, AGORA - timedelta(days=2), AGORA, get)
         self.assertEqual((m['views'], m['curva'], m['completo']), (7, [], False))
+
+
+@unittest.skipUnless(TEM, 'requirements-producao.txt não instalado')
+class TestRegistroMultiplataforma(unittest.TestCase):
+    def test_ja_publicado_por_plataforma_sem_contaminar_a_outra(self):
+        reg = {'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': 'QJ-M1BNccgE'}},
+               'plataformas': {'ei-001-a': {'instagram': {'id': '179', 'url': 'https://www.instagram.com/reel/x/'}}}}
+        self.assertTrue(P.ja_publicado(reg, 'ei-001-a', 'instagram'))
+        self.assertFalse(P.ja_publicado(reg, 'ei-001-a', 'youtube'))       # IG não tira da fila do YouTube
+        self.assertTrue(P.ja_publicado(reg, 'ei-003-x', 'youtube'))        # legado videos conta
+        self.assertFalse(P.ja_publicado(reg, 'ei-003-x', 'tiktok'))
+        reg['videos']['ei-002-b'] = {'estado': 'enviando'}                  # incerto: não reenviar
+        self.assertTrue(P.ja_publicado(reg, 'ei-002-b', 'youtube'))
+        with self.assertRaises(ValueError):
+            P.ja_publicado(reg, 'ei-001-a', 'orkut')
+
+    def test_registrar_recusa_duplicar_e_nao_inventa_views(self):
+        reg = {'videos': {}}
+        e = P.registrar_plataforma(reg, 'ei-001-a', 'instagram',
+                                   {'id': '179', 'url': 'https://www.instagram.com/reel/x/',
+                                    'publicado_em': '2026-12-27T12:53:00-03:00', 'origem': 'teste'})
+        self.assertIsNone(e['views_d1']); self.assertIsNone(e['views_d7']); self.assertIsNone(e['mp4_sha256'])
+        with self.assertRaises(P.ReciboDivergente):
+            P.registrar_plataforma(reg, 'ei-001-a', 'instagram',
+                                   {'id': '180', 'url': 'https://www.instagram.com/reel/y/',
+                                    'publicado_em': '2026-12-28', 'origem': 'teste'})
+        with self.assertRaises(ValueError):
+            P.registrar_plataforma(reg, 'ei-002-b', 'tiktok', {'id': '1'})
+
+    def test_backfill_fase0_fatos_datados_e_fila_do_youtube_intacta(self):
+        reg = json.loads((RAIZ / 'dados/publicacoes.json').read_text(encoding='utf-8'))
+        ig = {i: reg['plataformas'][i]['instagram'] for i in
+              ('ei-001-pum-mundial', 'ei-003-ciclovia-tim-maia', 'ei-014-elefante-ou-salto-fino')}
+        self.assertEqual(ig['ei-003-ciclovia-tim-maia']['observacoes_views'][0]['views'], 1501)
+        self.assertEqual(ig['ei-014-elefante-ou-salto-fino']['observacoes_views'][0]['views'], 1345)
+        for e in ig.values():      # observação fora de janela conhecida não vira D+1/D+7
+            self.assertIsNone(e['views_d1']); self.assertIsNone(e['views_d7'])
+        self.assertEqual(reg['videos']['ei-003-ciclovia-tim-maia']['video_id'], 'QJ-M1BNccgE')
+        self.assertTrue(P.ja_publicado(reg, 'ei-003-ciclovia-tim-maia', 'youtube'))
+        self.assertFalse(P.ja_publicado(reg, 'ei-001-pum-mundial', 'youtube'))
+        self.assertEqual(P.escolher(reg, ['ei-001-pum-mundial'], AGORA, 22), 'ei-001-pum-mundial')
+
+    def test_declaracao_ia_conservadora_no_corpo_e_sem_teto_diario(self):
+        roteiro = {'titulo': 'T', 'descricao': 'D', 'id': 'ei-001-a', 'tags': []}
+        c = P.corpo_do_video(roteiro, [], AGORA)
+        self.assertIs(c['status']['containsSyntheticMedia'], True)
+        self.assertIn('voz sintética', c['snippet']['description'])
+        self.assertEqual(P.DECLARACAO_IA, {'youtube': True, 'instagram': True, 'facebook': True, 'tiktok': True})
+        reg = {'videos': {f'ei-00{k}-x': {'estado': 'enviado', 'publicar_em': '2026-12-22T22:00:00Z'} for k in range(3)}}
+        self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22, None)), '2026-12-22T22:00:00Z')   # sem limite diário
+        self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22, 1)), '2026-12-23T22:00:00Z')      # teto explícito segue valendo
+        cfg = json.loads((RAIZ / 'config/canal.json').read_text(encoding='utf-8'))
+        self.assertIsNone(cfg['publicacao']['por_dia']); self.assertIsNone(cfg['cadencia']['limite_diario'])
+        self.assertEqual((cfg['cadencia']['views_gatilho'], cfg['cadencia']['horas_maximas']), (1000, 24))
 
 
 if __name__ == '__main__':

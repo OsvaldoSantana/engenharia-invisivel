@@ -38,3 +38,9 @@ Todo vídeo precisa passar por todos os itens antes de publicar. Um item reprova
 
 ## Fora do escopo por enquanto
 Anúncios pagos, infraestrutura paga, uso do notebook da Volga para render (o render roda no Actions), treinamento de modelos e outras redes antes do P2.
+
+## Adendo — 27/12/2026 (Fase 0; não apaga o texto acima)
+
+- **Governança:** Claude ficou sem cota em 27/12/2026; Muse assumiu operação, postagens e revisão. Produtor e revisor são papéis separados e auto-homologação continua proibida. Revisão por outra IA não é auditoria humana independente; se produtor e revisor forem do mesmo fornecedor/família de modelo, a limitação é declarada no parecer. Nomear o revisor independente viável segue pendente do titular.
+- **Cadência:** substitui o "ritmo inicial de 1 Short por dia" dos Parâmetros. Regra final do titular: postar o próximo a cada 1.000 Views do vídeo anterior ou 24h após ele, o que vier primeiro, **sem limite diário** (`config/canal.json`, bloco `cadencia`).
+- **Plataformas:** o canal já publica também no Instagram (@engenhariainvisivelraiox), além do YouTube; o registro por episódio × plataforma vive em `dados/publicacoes.json` (`plataformas`). Facebook/TikTok entram quando houver rota e consentimento, já com declaração de IA definida (ver `docs/M4_PUBLICACAO.md`).

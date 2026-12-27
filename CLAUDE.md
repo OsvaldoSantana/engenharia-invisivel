@@ -15,3 +15,13 @@ Canal de Shorts sobre engenharia do dia a dia, com animação procedural em cód
 - Nenhum segredo no Git: chaves só em GitHub Secrets.
 - Gasto pago só dentro do teto em `config/policy.json`. Se algo cobrado der resultado incerto, ele não é repetido sem conciliar antes.
 - Passos que dependem do Osvaldo (contas, chaves, cliques) vão clique a clique, um passo por vez; os de Git vão como comandos de PowerShell.
+
+## Atualização de governança — 27/12/2026 (Fase 0)
+
+O histórico acima fica como registro; onde esta seção conflitar com ele, vale esta seção.
+
+- **Claude sem cota desde 27/12/2026.** A dependência de um único fornecedor/modelo se materializou (risco R10/R15). **Muse assumiu a operação, as postagens e a revisão** do canal a partir dessa data, até decisão contrária do titular. Se a cota do Claude voltar, papéis são redistribuídos por decisão do titular, não por retorno automático ao desenho anterior.
+- **Produtor × revisor, sem auto-homologação.** Quem produz um vídeo (roteiro, cena, render, legenda) não homologa o próprio trabalho. A homologação continua exigindo revisor diferente do produtor, parecer citando o hash do MP4 (`docs/M4_PUBLICACAO.md`). Nomear o revisor independente viável é decisão do titular (Fase 0, item 0.4) e segue pendente.
+- **Limitação da revisão por IA.** Revisão feita por outro modelo de IA não é auditoria humana independente. Se produtor e revisor forem do mesmo fornecedor ou da mesma família de modelo, a limitação é maior (erros e vieses correlacionados) e deve ser declarada explicitamente no parecer. O código confere existência e hash do parecer, não a autoria nem a independência real de quem revisou.
+- **Cadência final (titular, 27/12/2026):** postar o próximo vídeo a cada 1.000 Views do vídeo anterior **ou** 24h após ele, o que vier primeiro, **sem limite diário**. Registrado em `config/canal.json` (`cadencia`, `publicacao.por_dia: null`). Substitui qualquer regra de no máximo 1 post/dia.
+- **Registro multiplataforma e declaração de IA:** ver `docs/M4_PUBLICACAO.md` e `dados/publicacoes.json` (`plataformas`, `declaracao_ia`). Antes de postar, conferir `ja_publicado()` na plataforma de destino.
