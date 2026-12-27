@@ -1,23 +1,17 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "2296a115b37c00db249f7c0c641d6bbe6d7f116b28b6d443c3787df9802f3a46",
+ "mp4_sha256": "f954f2a41bd8701b8f49dde3af46378cbcd91afa0bc33600b2f281c85fed923f",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 248,
+ "iguais": 250,
  "aviso": null,
- "com_tempo": 246,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 3,
+ "com_tempo": 247,
+ "desvio_mediano_s": 0.065,
+ "fora_de_meio_segundo": 5,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "",
-   "ouviu": "o",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 0.6,
+   "aos": 0.5,
    "esperado": "alto balanca",
    "ouviu": "autobalanca",
    "numero_ou_unidade": false
@@ -29,9 +23,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.6,
-   "esperado": "em taiwan",
-   "ouviu": "entao",
+   "aos": 46.2,
+   "esperado": "meta",
+   "ouviu": "neta",
    "numero_ou_unidade": false
   },
   {
@@ -41,22 +35,16 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.2,
-   "esperado": "seiscentos",
-   "ouviu": "sessenta",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 78.8,
-   "esperado": "e",
-   "ouviu": "a",
+   "aos": 76.9,
+   "esperado": "trinca nova",
+   "ouviu": "tem canova",
    "numero_ou_unidade": false
   },
   {
-   "aos": 80.5,
-   "esperado": "chama um",
-   "ouviu": "chamam o",
-   "numero_ou_unidade": true
+   "aos": 78.7,
+   "esperado": "e",
+   "ouviu": "a",
+   "numero_ou_unidade": false
   }
  ]
 }
