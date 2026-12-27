@@ -100,7 +100,12 @@ class TestRegistroExperimentos(unittest.TestCase):
                           'criterio_decisao', 'janela', 'status', 'variantes', 'posts'):
                 self.assertIn(campo, e, f"{e['id']} sem {campo}")
             self.assertIn(e['status'], ('planejado', 'preparado', 'em_coleta', 'concluido', 'pausado'))
-            self.assertEqual(e['posts'], [])   # nenhum post etiquetado ainda; base é texto, não amostra
+            # posts etiquetados podem existir (coleta começou em
+            # 27/12/2026); cada um aponta variante declarada
+            self.assertIsInstance(e['posts'], list)
+            for post in e['posts']:
+                self.assertIn(post['variante'],
+                              [v['id'] for v in e['variantes']], e['id'])
             soma = sum(v['amostra_minima'] for v in e['variantes'] if v['amostra_minima'] is not None)
             self.assertEqual(soma, e['amostra_minima'], e['id'])
 

@@ -71,7 +71,8 @@ class TestOptInLegado(unittest.TestCase):
                 with self.subTest(arq.name):
                     r = carregar(arq)
                     self.assertEqual(EN.validar(r), [])
-                    self.assertEqual(EN.plano(r), [None] * len(r['cenas']))
+                    if arq.name < 'ei-048':   # lote 5 tem direção
+                        self.assertEqual(EN.plano(r), [None] * len(r['cenas']))
         for arq in sorted((RAIZ / 'roteiros' / 'demo')
                           .glob('ei-90[1-9]-*.json')):
             with self.subTest(arq.name):

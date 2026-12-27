@@ -273,7 +273,7 @@ def _quebra(ctx, s, tam, larg):
 _SELOS = {
     ('aposta_errada', 'texto'): 'MINHA APOSTA',
     ('aposta_errada', 'correcao'): 'APOSTEI ERRADO',
-    ('confissao', 'texto'): 'CONFISSÃO DO ZÉ',
+    ('confissao', 'texto'): 'CONFISSÃO DO CAPITÃO',
     ('confissao', 'correcao'): 'A CONTA VENCEU',
     ('duvida', 'texto'): 'EU NÃO SABIA',
     ('duvida', 'correcao'): 'A CONTA RESPONDEU',

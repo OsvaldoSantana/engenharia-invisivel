@@ -1,0 +1,555 @@
+{
+ "id": "ei-050-baldes-piscina-olimpica",
+ "formula": "F6",
+ "versao_schema": 2,
+ "titulo": "Quantos baldes enchem uma piscina olímpica? 🏊",
+ "descricao": "Cinquenta por vinte e cinco metros, dois metros de fundura no exemplo clássico: dois milhões e quinhentos mil litros, ou duzentos e cinquenta mil baldes de dez litros. Ressalva: a regra atual da World Aquatics pede dois metros e meio de fundura em Olimpíada e Mundial, e aí a fila cresce; balde e ritmo são hipóteses declaradas do exemplo.",
+ "tags": [
+  "piscina",
+  "balde",
+  "agua",
+  "volume",
+  "engenharia"
+ ],
+ "opiniao": {
+  "texto": "Eu prefiro encher piscina com mangueira, porque balde cobra caro das costas.",
+  "alvo": "habito"
+ },
+ "humor": {
+  "reacao": "capacete_gira",
+  "cena_payoff": 10,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-049-telha-de-barro",
+   "texto": "Igual à telha do episódio passado, a água de novo aprontou quietinha."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "foto_ou_pergunta",
+   "texto": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "Você encheria a piscina de balde ou de mangueira?",
+   "opcoes": [
+    "De balde",
+    "De mangueira"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "comprimento": {
+    "valor": 50,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "largura": {
+    "valor": 25,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "profundidade": {
+    "valor": 2,
+    "unidade": "m",
+    "fonte": 1,
+    "hipotese": "fundura clássica do exemplo, mínimo das Facilities Rules da FINA 2021–2025; a regra atual pede mais em Olimpíada e Mundial"
+   },
+   "profundidade_atual": {
+    "valor": 2.5,
+    "unidade": "m",
+    "fonte": 2
+   },
+   "balde": {
+    "valor": 10,
+    "unidade": "L",
+    "hipotese": "balde comum de limpeza cheio, volume de exemplo"
+   },
+   "chute": {
+    "valor": 100000,
+    "unidade": "baldes",
+    "hipotese": "limiar redondo da pergunta binária, não é resultado"
+   },
+   "ritmo": {
+    "valor": 1,
+    "unidade": "baldes/min",
+    "hipotese": "ritmo hipotético sem parar, só para dimensionar o absurdo"
+   },
+   "minutos_dia": {
+    "valor": 1440,
+    "unidade": "min/dia",
+    "hipotese": "conversão de calendário do dia inteiro, sem pausa"
+   }
+  },
+  "resultados": {
+   "volume": {
+    "valor": 2500,
+    "unidade": "m3",
+    "formula": "comprimento * largura * profundidade"
+   },
+   "volume_litros": {
+    "valor": 2500000,
+    "unidade": "L",
+    "formula": "volume"
+   },
+   "baldes": {
+    "valor": 250000,
+    "unidade": "baldes",
+    "formula": "volume / balde"
+   },
+   "tempo_min": {
+    "valor": 250000,
+    "unidade": "min",
+    "formula": "baldes / ritmo"
+   },
+   "tempo_dias": {
+    "valor": 173.61,
+    "unidade": "dia",
+    "formula": "tempo_min / minutos_dia"
+   },
+   "baldes_atual": {
+    "valor": 312500,
+    "unidade": "baldes",
+    "formula": "comprimento * largura * profundidade_atual / balde"
+   }
+  },
+  "nota": "Volume de caixa retangular: comprimento vezes largura vezes fundura. No exemplo clássico, cinquenta por vinte e cinco por dois metros são dois mil e quinhentos metros cúbicos, dois milhões e quinhentos mil litros; dividido pelo balde de dez litros, duzentos e cinquenta mil baldes. A um balde por minuto sem parar, são duzentos e cinquenta mil minutos, perto de cento e setenta e quatro dias. Ressalva: a fundura de dois metros é o mínimo clássico; a regra atual pede dois metros e meio em Olimpíada e Mundial, o que levaria a trezentos e doze mil e quinhentos baldes no mesmo exemplo. Piscina real tem borda, escada e nível abaixo da borda: o exemplo é a caixa ideal declarada.",
+  "fontes": [
+   "World Aquatics, Competition Regulations (página oficial das regras vigentes): piscina longa de cinquenta metros e largura mínima de vinte e cinco metros em Olimpíada e Mundial. https://www.worldaquatics.com/rules/competition-regulations",
+   "Olympic-size swimming pool (Wikipedia, citando as FINA Facilities Rules 2021–2025): cinquenta por vinte e cinco metros, fundura mínima clássica de dois metros e volume de dois milhões e quinhentos mil litros nessa fundura nominal. https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+   "EWAC Pools, Competition Pool Dimensions (citando os Competition Regulations da World Aquatics vigentes em 2026): fundura mínima atual de dois metros e meio em Olimpíada e Mundial. https://www.ewacpools.com/knowledge-base/competition-pool-dimensions/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "chute"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "comprimento"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "largura"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "profundidade"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "comprimento",
+    "largura",
+    "volume"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "volume_litros"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "balde"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10,
+    17,
+    19
+   ],
+   "diz": [
+    "baldes"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "ritmo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "tempo_dias"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "profundidade_atual"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "baldes_atual"
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Quantos baldes enchem uma piscina olímpica inteira?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "abertura",
+    "tela": "QUANTOS BALDES?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler de respeito: água que não acaba mais.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "contexto",
+    "mascote": "neutro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Você chuta mais ou menos de cem mil baldes?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "aposta",
+    "mascote": "aposta",
+    "pergunta": "MAIS OU MENOS DE 100 MIL?",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "ciano"
+     ]
+    ]
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "ciano"
+     ]
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "De comprimento, a piscina olímpica tem cinquenta metros oficiais.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "medida",
+    "valor": "50 m",
+    "nota": "comprimento oficial"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "De largura, são vinte e cinco metros de parede a parede.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "medida",
+    "valor": "25 m",
+    "nota": "largura oficial"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No exemplo clássico, a fundura fica em dois metros certinhos.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "medida",
+    "valor": "2 m",
+    "nota": "fundura do exemplo clássico"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Multiplicando tudo, cabem dois mil e quinhentos metros cúbicos de água.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "conta",
+    "valores": [
+     "50 m",
+     "25 m"
+    ],
+    "resultado": "2.500 m³",
+    "nota": "vezes a fundura do exemplo"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Isso vira dois milhões e quinhentos mil litros.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "litros",
+    "valor": "2,5 MILHÕES DE LITROS"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Nosso balde de exemplo carrega dez litros cheios.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "balde",
+    "valor": "10 L",
+    "mascote": "neutro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Dividindo tudo, são duzentos e cinquenta mil baldes enfileirados.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "payoff",
+    "valor": "250 MIL BALDES",
+    "mascote": "espanto"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "cta",
+    "texto": "SEGUE PRA PRÓXIMA CONTA",
+    "mascote": "aposta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Num ritmo de um balde por minuto, sem parar.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "ritmo",
+    "valor": "1 BALDE POR MINUTO",
+    "mascote": "neutro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Isso dá cento e setenta e quatro dias de balde atrás de balde.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "dias",
+    "valor": "174 DIAS",
+    "nota": "sem parar, dia e noite",
+    "mascote": "espanto"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Igual à telha do episódio passado, a água de novo aprontou quietinha.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "callback",
+    "tela": "DE NOVO?!",
+    "mascote": "ironia"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta da conta: a regra atual pede dois metros e cinquenta centímetros de fundura.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "ressalva",
+    "valor": "2,5 m",
+    "nota": "fundura mínima atual em Olimpíada e Mundial"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Aí seriam trezentos e doze mil e quinhentos baldes.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "sensibilidade",
+    "valor": "312.500 BALDES",
+    "mascote": "espanto"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O veredito: piscina olímpica não se enche de balde, nem com paciência.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "veredito",
+    "texto": "250 MIL BALDES",
+    "mascote": "veredito"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Eu prefiro encher piscina com mangueira, porque balde cobra caro das costas.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "opiniao",
+    "tela": "EU ACHO:",
+    "mascote": "ironia"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "fechamento",
+    "texto": "250 MIL BALDES",
+    "tela": "MANDA A PAUTA"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você encheria a piscina de balde ou de mangueira? Comenta: de balde ou de mangueira. Fonte: World Aquatics, piscina de cinquenta por vinte e cinco metros; o exemplo clássico usa dois metros de fundura e balde de dez litros, e a regra atual pede dois metros e meio em Olimpíada e Mundial."
+}
