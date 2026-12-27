@@ -1,17 +1,17 @@
 {
  "id": "ei-023-geladeira-aberta",
- "mp4_sha256": "681905183227d58efd9b4c5ac640b2c075fbe136cc54f3870bc9400e39bcc857",
+ "mp4_sha256": "1adb42519b3d1195a84333ac05a4f708464177fa9ac8cbb032e675614c4c8cfd",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 236,
- "iguais": 234,
+ "iguais": 230,
  "aviso": null,
- "com_tempo": 224,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 220,
+ "desvio_mediano_s": 0.07,
+ "fora_de_meio_segundo": 8,
  "trocas": [
   {
-   "aos": 16.3,
+   "aos": 16.2,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
@@ -20,6 +20,24 @@
    "aos": 28.8,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 33.2,
+   "esperado": "essa energia",
+   "ouviu": "a sinergia",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 38.5,
+   "esperado": "abre",
+   "ouviu": "abrir",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 44.4,
+   "esperado": "sobram",
+   "ouviu": "sobem",
    "numero_ou_unidade": false
   }
  ]
