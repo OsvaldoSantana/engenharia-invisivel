@@ -122,6 +122,39 @@ def preparar_fotos(roteiro, fotos_dir):
     return usados
 
 
+AUDIO_I, AUDIO_TP, AUDIO_LRA = -15, -3, 11   # alvo de loudness e teto de pico real (QA exige pico <= -1.5 dBTP)
+
+
+def filtro_audio(wav, ff=None):
+    """Cadeia de áudio do encode: loudnorm em duas passadas + limiter final já a 48 kHz.
+
+    EI-005/EI-021 reprovaram no QA de estoque com pico de -0.8 dBTP: o loudnorm de passada
+    única (dinâmico, TP=-2) seguido de limiter a 192 kHz e downsample para 48 kHz deixava
+    transiente de efeito (boom/suspense sobre a voz) escapar acima do teto depois do AAC —
+    e o resultado variava com a versão do FFmpeg (local passava, no CI reprovava). Medir o
+    mix antes (1ª passada) e normalizar com os valores medidos (2ª passada, TP=-3) torna o
+    ganho determinístico; o limiter a 48 kHz, depois do resample, segura o overshoot do AAC.
+    O QA (medir) continua medindo o MP4 pronto, depois do encode.
+    """
+    ff = ff or shutil.which('ffmpeg')
+    if not ff:
+        raise RuntimeError('ffmpeg não encontrado')
+    r = subprocess.run([ff, '-hide_banner', '-nostats', '-i', str(wav), '-af',
+                        f'loudnorm=I={AUDIO_I}:TP={AUDIO_TP}:LRA={AUDIO_LRA}:print_format=json', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    try:
+        medido = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
+        params = ':'.join(f'{k}={medido[v]}' for k, v in
+                          [('measured_I', 'input_i'), ('measured_TP', 'input_tp'), ('measured_LRA', 'input_lra'),
+                           ('measured_thresh', 'input_thresh'), ('offset', 'target_offset')])
+    except (ValueError, KeyError) as e:
+        raise RuntimeError(f'medição loudnorm falhou: {r.stderr[-500:]}') from e
+    filtro = (f'loudnorm=I={AUDIO_I}:TP={AUDIO_TP}:LRA={AUDIO_LRA}:{params}:linear=true,'
+              'aresample=48000,alimiter=limit=0.63:attack=1:release=50:level=false,atrim=start_sample=1024')
+    return filtro, {'alvo_lufs': AUDIO_I, 'alvo_pico_dbtp': AUDIO_TP,
+                    'mix_lufs': float(medido['input_i']), 'mix_pico_dbtp': float(medido['input_tp'])}
+
+
 def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     import cairocffi as cairo
     from ..audiovisual import RATE
@@ -146,9 +179,10 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     if not ff:
         raise RuntimeError('ffmpeg não encontrado')
     # Sem lista de edição e com áudio a 128 kbps, como o Instagram pede. O atrim deixa o começo do AAC no lugar dos 21 ms cortados: sincronia igual.
+    af, audio_info = filtro_audio(wav, ff)
     cmd = [ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{ow}x{oh}', '-r', str(FPS), '-i', '-',
            '-i', str(wav), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
-           '-af', 'loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.68:attack=1:release=50:level=false,aresample=48000,atrim=start_sample=1024', '-bf', '0', '-flags', '+cgop', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+           '-af', af, '-bf', '0', '-flags', '+cgop', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
            '-use_editlist', '0', '-movflags', '+faststart', '-shortest', str(mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, ow, oh)
@@ -175,6 +209,7 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     if proc.wait() != 0:
         raise RuntimeError('ffmpeg falhou')
     relatorio = qa(roteiro, cenas, total, mp4, rascunho)
+    relatorio['audio'] = audio_info
     relatorio['creditos_fotos'] = creditos
     relatorio['linha_do_tempo'] = linha_do_tempo(roteiro, cenas)
     relatorio['palavras'] = palavras_no_tempo(cenas)
