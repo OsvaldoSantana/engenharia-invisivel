@@ -1,14 +1,14 @@
 {
  "id": "ei-032-ponte-de-pedra-sem-cola",
- "mp4_sha256": "5d6a9ad8ebf408cb268d8a407de96690dbff621b19a6316b5fe34e5e7f409855",
+ "mp4_sha256": "2fe98e645fec461bfc6ef4e3afb27afb47103805499ddd98322c58fb62ddbb87",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 252,
- "iguais": 243,
+ "iguais": 237,
  "aviso": null,
- "com_tempo": 233,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 8,
+ "com_tempo": 224,
+ "desvio_mediano_s": 0.061,
+ "fora_de_meio_segundo": 7,
  "trocas": [
   {
    "aos": 0.2,
@@ -23,13 +23,19 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.1,
-   "esperado": "bora",
-   "ouviu": "hora",
+   "aos": 8.0,
+   "esperado": "levava",
+   "ouviu": "devava",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.6,
+   "aos": 29.2,
+   "esperado": "bora",
+   "ouviu": "cora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 32.7,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
@@ -41,15 +47,33 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 50.7,
+   "aos": 50.8,
    "esperado": "centimetro quadrado",
    "ouviu": "c metros quadrados",
    "numero_ou_unidade": true
   },
   {
-   "aos": 56.8,
+   "aos": 53.1,
+   "esperado": "bom so",
+   "ouviu": "bonsoi",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 57.0,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 60.6,
+   "esperado": "faltar",
+   "ouviu": "rotar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 62.6,
+   "esperado": "ninguem trava",
+   "ouviu": "nem entrava",
    "numero_ou_unidade": false
   }
  ]

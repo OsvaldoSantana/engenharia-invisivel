@@ -1,41 +1,47 @@
 {
  "id": "ei-021-quanto-pesa-uma-nuvem",
- "mp4_sha256": "03b19daea2e29eea5e2b0138e3763b524cc550f6e06a8070bcfbeb623294ef24",
+ "mp4_sha256": "e5db121cb653e25044fa311327efbe120a8c3e774b2bdc2ecd538abbce373069",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 251,
  "iguais": 246,
  "aviso": null,
  "com_tempo": 243,
- "desvio_mediano_s": 0.069,
- "fora_de_meio_segundo": 0,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 4,
  "trocas": [
   {
-   "aos": 32.1,
+   "aos": 18.5,
+   "esperado": "grama",
+   "ouviu": "brama",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 25.4,
+   "esperado": "cabe",
+   "ouviu": "capa",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 27.9,
+   "esperado": "grama",
+   "ouviu": "brama",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 32.3,
    "esperado": "",
    "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 46.5,
-   "esperado": "gotinha cai",
-   "ouviu": "voltinha cada",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 55.3,
+   "aos": 55.6,
    "esperado": "e",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 76.6,
-   "esperado": "gota",
-   "ouviu": "bota",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 80.3,
+   "aos": 80.7,
    "esperado": "juntou",
    "ouviu": "juntam",
    "numero_ou_unidade": false

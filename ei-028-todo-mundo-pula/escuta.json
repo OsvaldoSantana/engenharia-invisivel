@@ -1,38 +1,44 @@
 {
  "id": "ei-028-todo-mundo-pula",
- "mp4_sha256": "68d40f74d5d7a52ef1480205bc983d17a8b0280f86a05e869cd6d26514f2c158",
+ "mp4_sha256": "cf4f8ff6a6f6bbc4297f85838891870c9c55397b11d492db49332d5593a8695f",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 242,
- "iguais": 239,
+ "iguais": 237,
  "aviso": null,
- "com_tempo": 234,
- "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 233,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 16.0,
+   "aos": 15.9,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.6,
-   "esperado": "ta",
-   "ouviu": "ah",
+   "aos": 55.0,
+   "esperado": "vira",
+   "ouviu": "ir",
    "numero_ou_unidade": false
   },
   {
-   "aos": 51.9,
-   "esperado": "poe",
-   "ouviu": "um virgula",
-   "numero_ou_unidade": true
+   "aos": 59.1,
+   "esperado": "cabe",
+   "ouviu": "capa",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 62.2,
+   "aos": 62.6,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
+  },
+  {
+   "aos": 65.9,
+   "esperado": "o metro",
+   "ouviu": "um metros",
+   "numero_ou_unidade": true
   }
  ]
 }

@@ -1,14 +1,14 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "662be2773dd541a871648a2f956fed434731f30b8773d930d392b08a535285eb",
+ "mp4_sha256": "cd12094f70fc241927065d3a757045acfb6185b872ad092a7803dabf9d52dcb1",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 252,
+ "iguais": 249,
  "aviso": null,
- "com_tempo": 251,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 247,
+ "desvio_mediano_s": 0.069,
+ "fora_de_meio_segundo": 3,
  "trocas": [
   {
    "aos": 0.6,
@@ -17,28 +17,46 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 16.7,
+   "aos": 4.0,
+   "esperado": "mexesse",
+   "ouviu": "mexer em",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 16.9,
    "esperado": "entorta",
    "ouviu": "entorna",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.4,
+   "aos": 40.2,
+   "esperado": "gasta",
+   "ouviu": "dasta",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 56.9,
    "esperado": "em taiwan",
    "ouviu": "entao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.0,
+   "aos": 60.5,
    "esperado": "bora",
-   "ouviu": "cora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.0,
+   "aos": 62.5,
    "esperado": "seiscentos",
    "ouviu": "sessenta",
    "numero_ou_unidade": true
+  },
+  {
+   "aos": 79.0,
+   "esperado": "e",
+   "ouviu": "a",
+   "numero_ou_unidade": false
   }
  ]
 }

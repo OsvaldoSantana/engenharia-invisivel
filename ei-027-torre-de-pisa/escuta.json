@@ -1,43 +1,49 @@
 {
  "id": "ei-027-torre-de-pisa",
- "mp4_sha256": "7a53d555ff7272a77dd94f6f9d2424d414b1fc4e05912dd56775a65bb2c0af7b",
+ "mp4_sha256": "8342802b0185c5bdf193384332633900d3825f1cb132680e7aee046fdc97e8bb",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 254,
  "iguais": 250,
  "aviso": null,
  "com_tempo": 241,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 0,
+ "desvio_mediano_s": 0.063,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "por que",
-   "ouviu": "porque",
+   "aos": 7.2,
+   "esperado": "ali",
+   "ouviu": "ai",
    "numero_ou_unidade": false
   },
   {
-   "aos": 31.5,
+   "aos": 17.8,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 31.3,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 46.6,
+   "aos": 46.3,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.0,
-   "esperado": "",
-   "ouviu": "a",
+   "aos": 47.4,
+   "esperado": "cavar",
+   "ouviu": "a vara",
    "numero_ou_unidade": false
   },
   {
-   "aos": 72.3,
-   "esperado": "endireitaram",
-   "ouviu": "indireitaram",
+   "aos": 72.0,
+   "esperado": "",
+   "ouviu": "me",
    "numero_ou_unidade": false
   }
  ]

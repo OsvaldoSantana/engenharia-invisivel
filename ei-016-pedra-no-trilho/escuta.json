@@ -1,47 +1,35 @@
 {
  "id": "ei-016-pedra-no-trilho",
- "mp4_sha256": "b7ada60bc5c4618cb7c6e2118e74e7f78dd7c5d2d05e99ca64e22d67557ee7a6",
+ "mp4_sha256": "3ddef7178f781464e9f31970fdde4be61539476f38f3da320658cc939080e032",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 250,
- "iguais": 244,
+ "iguais": 246,
  "aviso": null,
- "com_tempo": 243,
- "desvio_mediano_s": 0.061,
+ "com_tempo": 245,
+ "desvio_mediano_s": 0.059,
  "fora_de_meio_segundo": 2,
  "trocas": [
   {
    "aos": 11.5,
-   "esperado": "o",
-   "ouviu": "um",
-   "numero_ou_unidade": true
+   "esperado": "o vagao",
+   "ouviu": "vadao",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 23.7,
+   "aos": 23.6,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.5,
-   "esperado": "dormente",
-   "ouviu": "doente",
+   "aos": 60.5,
+   "esperado": "",
+   "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.6,
-   "esperado": "bolinha",
-   "ouviu": "a olhinha",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 62.3,
-   "esperado": "trilho",
-   "ouviu": "trio",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 65.3,
+   "aos": 65.2,
    "esperado": "pro",
    "ouviu": "para o",
    "numero_ou_unidade": false

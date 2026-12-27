@@ -1,14 +1,14 @@
 {
  "id": "ei-019-ferro-espetado-na-laje",
- "mp4_sha256": "005a894b3b7616b1e905edfb34c90e0621861db283d77d68249bb66e88d4415e",
+ "mp4_sha256": "81de8d2b7d8fcf137db62421b7655bad8449fd712f8660da11d823951c4b3a16",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 248,
- "iguais": 240,
+ "iguais": 238,
  "aviso": null,
- "com_tempo": 234,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 10,
+ "com_tempo": 230,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
    "aos": 0.2,
@@ -23,27 +23,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 12.9,
-   "esperado": "num",
+   "aos": 18.9,
+   "esperado": "puxa",
+   "ouviu": "poxa",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 24.9,
+   "esperado": "aco",
+   "ouviu": "a sua",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.4,
+   "esperado": "",
    "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 28.5,
-   "esperado": "vigas",
-   "ouviu": "vidas",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 59.3,
+   "aos": 59.4,
    "esperado": "pro",
    "ouviu": "para o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.8,
+   "aos": 60.9,
    "esperado": "espera",
    "ouviu": "espelha",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 83.1,
+   "esperado": "tem laje",
+   "ouviu": "vem la ja",
    "numero_ou_unidade": false
   }
  ]

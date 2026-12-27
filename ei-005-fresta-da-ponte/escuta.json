@@ -1,15 +1,21 @@
 {
  "id": "ei-005-fresta-da-ponte",
- "mp4_sha256": "a3a1c217c460d826327481e01246ee9b89b5d0cb0f0af1f113407be725d118b6",
+ "mp4_sha256": "6a1fec0bf3e273c2be423bbc0bd89b9b45294e51a5e26bb67dafcc7c23f10999",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 270,
- "iguais": 265,
+ "iguais": 261,
  "aviso": null,
- "com_tempo": 262,
- "desvio_mediano_s": 0.07,
+ "com_tempo": 258,
+ "desvio_mediano_s": 0.067,
  "fora_de_meio_segundo": 0,
  "trocas": [
+  {
+   "aos": 1.1,
+   "esperado": "rasgo",
+   "ouviu": "rasbo",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 30.0,
    "esperado": "bora",
@@ -17,40 +23,40 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.8,
+   "aos": 43.9,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.1,
-   "esperado": "trinca",
-   "ouviu": "enca",
+   "aos": 52.0,
+   "esperado": "noite esfria",
+   "ouviu": "noites frias",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.2,
-   "esperado": "",
-   "ouviu": "que",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 59.1,
-   "esperado": "",
-   "ouviu": "que",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 68.7,
+   "aos": 68.8,
    "esperado": "e",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 77.2,
+   "aos": 72.6,
+   "esperado": "e",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 77.4,
    "esperado": "o",
    "ouviu": "um",
    "numero_ou_unidade": true
+  },
+  {
+   "aos": 81.4,
+   "esperado": "folga",
+   "ouviu": "falva",
+   "numero_ou_unidade": false
   }
  ]
 }
