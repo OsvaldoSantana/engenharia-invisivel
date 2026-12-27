@@ -1,0 +1,232 @@
+{
+ "id": "ei-902-demo-opiniao-calha",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que a calha entope justo na chuva forte? 🌧️",
+ "descricao": "Demonstração do campo opiniao (carisma item 3), fora da fila. Conta de exemplo: lâmina de chuva sobre um telhado vira volume que a calha precisa escoar.",
+ "tags": [
+  "calha",
+  "chuva",
+  "telhado",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Pra mim, calha se limpa no tempo seco, porque na chuva ela já virou rio com pressa.",
+  "alvo": "habito"
+ },
+ "calculos": {
+  "entradas": {
+   "area": {
+    "valor": 50,
+    "unidade": "m2",
+    "hipotese": "área de telhado de exemplo"
+   },
+   "chuva": {
+    "valor": 20,
+    "unidade": "mm",
+    "hipotese": "lâmina de chuva de exemplo em uma hora forte"
+   }
+  },
+  "resultados": {
+   "volume": {
+    "valor": 1000,
+    "unidade": "L",
+    "formula": "area * chuva"
+   }
+  },
+  "nota": "Volume = área × lâmina: 50 m² × 20 mm = 1 m³ = 1.000 L naquela hora de exemplo, sem contar perdas nem inclinação.",
+  "fontes": [
+   "Volume de lâmina sobre área: V = A·h",
+   "Área e lâmina são hipóteses de exemplo declaradas nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "area"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "chuva"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6,
+    7
+   ],
+   "diz": [
+    "volume"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a calha entope justo na chuva forte?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "LOGO NA CHUVA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Porque é na chuva forte que ela recebe o trabalho de verdade.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O telhado inteiro funciona como um funil apontado pra calha.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe um telhado de cinquenta metros quadrados, bem comum.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "50 m²"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E uma chuva forte jogando vinte milímetros de água nele.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "20 mm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Parece uma laminha fina, quase nada espalhado no telhado.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Juntando tudo, são mil litros descendo pra calha naquela hora.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "1.000 L"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Mil litros procurando a mesma saída estreita, ao mesmo tempo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Aí qualquer folha esquecida vira barragem no pior momento.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A água volta, transborda e procura outro caminho, geralmente a parede.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: calha não entope na chuva, ela revela o entupimento.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "REVELA NA CHUVA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Pra mim, calha se limpa no tempo seco, porque na chuva ela já virou rio com pressa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Me conta: sua calha tá limpa ou esquecida? Segue o Engenharia Invisível pra próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Calha se limpa no tempo seco: sim ou não? Fonte: volume = área × lâmina de chuva, valores de exemplo.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 3 do carisma (campo opiniao). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ }
+}

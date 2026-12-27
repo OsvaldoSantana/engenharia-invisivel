@@ -1,0 +1,249 @@
+{
+ "id": "ei-903-demo-opiniao-varal",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que o varal cede justo com a roupa molhada? 👕",
+ "descricao": "Demonstração do campo opiniao (carisma item 3), fora da fila. Conta de exemplo: a água retida no tecido soma massa que o varal precisa sustentar.",
+ "tags": [
+  "varal",
+  "roupa",
+  "peso",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Eu desconfio de varal que parece firme só com roupa seca, porque a prova de verdade vem molhada.",
+  "alvo": "intuicao"
+ },
+ "calculos": {
+  "entradas": {
+   "seca": {
+    "valor": 2,
+    "unidade": "kg",
+    "hipotese": "massa de exemplo da roupa seca"
+   },
+   "molhada": {
+    "valor": 5,
+    "unidade": "kg",
+    "hipotese": "massa de exemplo da mesma roupa molhada"
+   }
+  },
+  "resultados": {
+   "agua": {
+    "valor": 3,
+    "unidade": "kg",
+    "formula": "molhada - seca"
+   },
+   "razao": {
+    "valor": 2.5,
+    "unidade": "x",
+    "formula": "molhada / seca"
+   }
+  },
+  "nota": "Exemplo: 5 kg molhada menos 2 kg seca = 3 kg de água retida; razão 5/2 = 2,5. Tecido e torção mudam o valor real.",
+  "fontes": [
+   "Conservação de massa: massa molhada = tecido + água retida",
+   "Massas são hipóteses de exemplo declaradas nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "seca"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "molhada"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "agua"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "compara": "razao",
+   "maior_que": 2.4,
+   "menor_que": 2.6,
+   "diz": [
+    "razao"
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o varal cede justo com a roupa molhada?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "CEDE MOLHADO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Porque roupa molhada não é só roupa: é roupa carregando água.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O tecido funciona como esponja fina, segurando água entre os fios.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe uma leva de roupa seca pesando dois quilos no varal.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "2 kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Saindo da máquina, a mesma leva pode pesar cinco quilos.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "5 kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ninguém pendurou pedra nenhuma: a diferença é só água.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "São três quilos de água escondidos dentro do tecido.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "3 kg DE ÁGUA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Na conta, o varal recebe bem mais peso do que recebia no seco.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "2,5× O PESO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E esse peso extra fica puxando o fio pra baixo, sem pausa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O fio estica um pouco, a barriga do varal cresce e a roupa desce.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: quem testa o varal não é a roupa, é a água nela.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "É A ÁGUA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Eu desconfio de varal que parece firme só com roupa seca, porque a prova de verdade vem molhada.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Me conta: seu varal já desceu com você? Segue o Engenharia Invisível pra próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Varal se testa com roupa molhada: sim ou não? Fonte: massa molhada = tecido + água retida, valores de exemplo.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 3 do carisma (campo opiniao). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ }
+}
