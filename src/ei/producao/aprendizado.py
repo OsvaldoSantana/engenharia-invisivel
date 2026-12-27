@@ -101,6 +101,34 @@ def relatorio(videos, agora):
     return '\n'.join(L) + '\n'
 
 
+def publico(video_id, abrir=None):
+    """Conferência pública sem credencial, via oEmbed oficial: o vídeo existe e é do canal?
+
+    Não traz Views nem retenção (isso é Analytics, com OAuth do titular) e não raspa página.
+    Devolve {'titulo', 'autor', 'canal_url'} ou None se o YouTube não reconhecer o vídeo como público.
+    """
+    import json as _json
+    import urllib.parse
+    import urllib.request
+    abrir = abrir or urllib.request.urlopen
+    u = 'https://www.youtube.com/oembed?' + urllib.parse.urlencode(
+        {'url': f'https://www.youtube.com/shorts/{video_id}', 'format': 'json'})
+    try:
+        with abrir(u, timeout=20) as r:
+            d = _json.load(r)
+    except Exception:
+        return None
+    return {'titulo': d.get('title'), 'autor': d.get('author_name'), 'canal_url': d.get('author_url')}
+
+
+def estado(cfg=None, env=None):
+    """Estado real do aprendizado, sem expor segredo: o que está ligado e o que falta do titular."""
+    cfg = P.ler(P.CONFIG) if cfg is None else cfg
+    return {'metricas_publicas': bool(cfg.get('metricas_publicas')),
+            'credencial_yt_configurada': youtube.configurado(env),
+            'publicacao_ligada': bool((cfg.get('publicacao') or {}).get('ligada'))}
+
+
 def main():
     if not P.ler(P.CONFIG).get('metricas_publicas'):
         print('::notice::Métricas privadas: o repositório é público e o titular ainda não liberou a divulgação.'); return

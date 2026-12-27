@@ -57,18 +57,13 @@
     "limite_diario": null,
     "decidido_em": "2026-12-27",
     "por": "titular",
-    "nota": "por_dia null em publicacao = sem teto diário no agendamento; publicação automática do YouTube segue desligada (bloqueio vigente)"
+    "nota": "Titular, 27/12/2026: sem limite diário (mínimo de 1/dia pelo prazo de 24h; vários/dia se bater 1.000 Views). por_dia null em publicacao = sem teto diário no agendamento; publicação automática do YouTube segue desligada (bloqueio vigente) e ainda não implementa esta cadência — ver docs/FASE0_HOMOLOGACAO_FILA_CTA.md.",
+    "views_para_o_proximo": 1000,
+    "horas_maximas_entre_posts": 24
   },
   "metricas_publicas": false,
   "estoque": {
     "dias_de_roteiro": 14,
     "mp4_prontos": 7
-  },
-  "cadencia": {
-    "regra": "postar o próximo a cada 1.000 Views do anterior OU a cada 24 horas do vídeo anterior, o que vier primeiro",
-    "views_para_o_proximo": 1000,
-    "horas_maximas_entre_posts": 24,
-    "limite_diario": null,
-    "nota": "Titular, 27/12/2026: sem limite diário (mínimo de 1/dia pelo prazo de 24h; vários/dia se bater 1.000 Views). O campo publicacao.por_dia governa só o agendador automático do YouTube (desligado, com bloqueio) e ainda não implementa esta cadência — ver docs/FASE0_HOMOLOGACAO_FILA_CTA.md."
   }
 }
