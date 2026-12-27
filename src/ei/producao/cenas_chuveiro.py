@@ -1,4 +1,4 @@
-"""Chuveiro elétrico. Modos: banho, dentro, calor, ritmo, reparte, pizza, potencia, jato, dupla, inverno, escala, desliga, luz, economia. Cor da água: azul = fria, laranja = morna, vermelha = quente. Sem escala; só o termômetro tem régua (4 a 56 °C)."""
+"""Chuveiro elétrico. Modos: banho, dentro, calor, ritmo, reparte, pizza, potencia, jato, inverno, escala, desliga, luz, economia. Cor da água: azul = fria, laranja = morna, vermelha = quente. Sem escala; só o termômetro tem régua (4 a 56 °C)."""
 import math
 
 from . import W, H
@@ -129,20 +129,17 @@ def chuveiro(ctx, t, dur, v):
         texto(ctx, val, 800, 760, 100, 'ciano', contorno=17, largura_max=440); texto(ctx, 'por minuto', 800, 845, 58, 'ciano', contorno=12)
         if t > dur * .35:
             z = pop(t - dur * .35, .35); texto(ctx, rot, 800, 1010, 132 * z, 'laranja' if q < .6 else 'vermelho', contorno=20, largura_max=450); texto(ctx, 'mais quente', 800, 1120, 62, 'branco', contorno=12, largura_max=440)
-    elif m == 'dupla':
-        for x, ab, q, a, b, c in ((285, 1, .45, v['esq'][0], v['esq'][1], 'laranja'), (795, .5, .95, v['dir'][0], v['dir'][1], 'vermelho')):
-            _agua(ctx, x, 745, 965, 360, ab, q, t); _corpo(ctx, x, 750, 390); texto(ctx, a, x, 1030, 84, 'ciano', contorno=14, largura_max=440); texto(ctx, b, x, 1140, 112, c, contorno=18, largura_max=440)
-        ctx.move_to(CX, 440); ctx.line_to(CX, 1190); preencher(ctx, None, lw=8, stroke=(1, 1, 1, .4))
     elif m == 'inverno':
         ctx.rectangle(-20, 620, W + 40, 130); preencher(ctx, 'cinza', lw=11); ctx.rectangle(-20, 648, W + 40, 74); preencher(ctx, FRIA, lw=6)
         for i in range(5):
             f = (t * .45 + i / 5) % 1; seta(ctx, -120 + 1200 * f, 685, -10 + 1200 * f, 685, 'branco', lw=14)
-        boneco(ctx, 270 + 7 * math.sin(t * 40), 1190, 400, 'triste', None, t, cor_corpo='azul')
-        for i in range(12):
-            x = (i * 197 + 60) % W; y = 190 + (i * i * 83 + i * 151 + t * 110) % 400
-            if y < 590:
-                for j in range(3):
-                    a = j * math.pi / 3 + t; ctx.move_to(x - 17 * math.cos(a), y - 17 * math.sin(a)); ctx.line_to(x + 17 * math.cos(a), y + 17 * math.sin(a)); preencher(ctx, None, lw=6, stroke=(1, 1, 1, .8))
+        for i in range(6):      # vento frio
+            f = (t * .55 + i * .37) % 1; x, y = -420 + 1700 * f, 400 + (i * 83) % 190
+            for esp, c in ((18, (.08, .07, .16)), (9, (1, 1, 1))):
+                ctx.new_path(); ctx.move_to(x, y); ctx.curve_to(x + 110, y - 34, x + 190, y + 34, x + 300, y); preencher(ctx, None, lw=esp, stroke=c)
+        bx, by = 270 + 7 * math.sin(t * 40), 1190; boneco(ctx, bx, by, 400, 'triste', None, t, cor_corpo='azul'); yc = by - 240      # cachecol
+        ctx.new_path(); ctx.move_to(bx + 30, yc + 10); ctx.curve_to(bx + 120, yc + 10 * math.sin(t * 9), bx + 150, yc + 60, bx + 215, yc + 24 + 18 * math.sin(t * 9)); ctx.line_to(bx + 215, yc + 74 + 18 * math.sin(t * 9)); ctx.curve_to(bx + 150, yc + 105, bx + 110, yc + 50, bx + 30, yc + 55); ctx.close_path(); preencher(ctx, 'vermelho', lw=9)
+        ret_arredondado(ctx, bx - 88, yc - 22, 176, 54, 26); preencher(ctx, 'vermelho', lw=9)
         texto(ctx, val, 730, 920, 190 * pop(t - .2, .35) if t > .2 else 1, 'ciano', contorno=22); texto(ctx, 'água da rede', 730, 1060, 62, 'branco', contorno=12)
     elif m == 'escala':
         y0, y1 = 420, 1080; T = lambda c: y1 - 30 - (y1 - y0 - 50) * (c - 4) / 52; fim = v['px']; at = 18 + (fim - 18) * ease_out_cubic(clamp((t - .35) / .9)); q = (at - 4) / 52; c = .08 + (at - 18) / 26 * .9; x = 340
@@ -159,9 +156,12 @@ def chuveiro(ctx, t, dur, v):
         _mola(ctx, 610, 700, 290, t, acesa=g < .8); texto(ctx, 'SEM PRESSÃO', 610, 1190, 78, 'branco', contorno=13)
     elif m == 'luz':
         for x, ab, q in ((290, 1, .45), (790, .4, .95)):
-            _agua(ctx, x, 620, 780, 210, ab, q, t); _corpo(ctx, x, 625, 210); ret_arredondado(ctx, x - 165, 830, 330, 260, 34); preencher(ctx, '#DDE3F2', lw=11); ctx.save(); ctx.translate(x, 960); ctx.scale(1, .26); ctx.arc(0, 0, 118, 0, 2 * math.pi); ctx.restore(); preencher(ctx, 'cinza', lw=9)
-            a = t * 3.2; ctx.arc(x + 100 * math.cos(a), 960 + 26 * math.sin(a), 14, 0, 2 * math.pi); preencher(ctx, 'vermelho', lw=5); texto(ctx, 'MEDIDOR', x, 880, 46, 'amarelo', contorno=10); texto(ctx, 'por minuto', x, 1045, 48, 'branco', contorno=10); texto(ctx, 'ABERTO' if ab == 1 else 'QUASE FECHADO', x, 1155, 62, 'branco', contorno=12, largura_max=440)
-        texto(ctx, '=', CX, 960, 130, 'verde', contorno=18)
+            _agua(ctx, x, 620, 780, 210, ab, q, t); _corpo(ctx, x, 625, 210); ret_arredondado(ctx, x - 165, 830, 330, 210, 34); preencher(ctx, '#DDE3F2', lw=11); ret_arredondado(ctx, x - 140, 910, 280, 100, 18); preencher(ctx, '#20304A', lw=9)
+            for j in range(3):      # números rodando, iguais nos dois
+                ctx.rectangle(x - 126 + j * 50, 922, 44, 76); preencher(ctx, 'branco', lw=5); ctx.save(); ctx.rectangle(x - 124 + j * 50, 924, 40, 72); ctx.clip(); g = t * 1.6 / 10 ** (2 - j) + (0, 4, 2)[j]; f = clamp((g % 1 - .6) / .4) if j == 2 else 0
+                texto(ctx, str(int(g) % 10), x - 104 + j * 50, 960 - 72 * f, 58, '#20304A', contorno=0); texto(ctx, str((int(g) + 1) % 10), x - 104 + j * 50, 1032 - 72 * f, 58, '#20304A', contorno=0); ctx.restore()
+            texto(ctx, 'kWh', x + 82, 960, 52, 'amarelo', contorno=6, largura_max=104); texto(ctx, 'MEDIDOR', x, 880, 46, 'amarelo', contorno=10); texto(ctx, 'ABERTO' if ab == 1 else 'QUASE FECHADO', x, 1110, 62, 'branco', contorno=12, largura_max=440)
+        texto(ctx, 'por minuto de banho', CX, 1215, 56, 'amarelo', contorno=12); texto(ctx, '=', CX, 960, 130, 'verde', contorno=18)
     elif m == 'economia':
         for i, (y, c, a, b) in enumerate(((590, 'amarelo', 'BANHO MAIS CURTO', 'GASTA MENOS LUZ'), (960, 'ciano', 'FECHAR UM POUCO', 'GASTA MENOS ÁGUA'))):
             if t < i * dur * .45:

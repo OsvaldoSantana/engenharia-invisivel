@@ -131,7 +131,7 @@ def isopor(ctx, t, dur, v):
         if v.get('folga'):
             for i in range(20):      # quanto mais longe do meio, mais esforço
                 z = (i + .5) / 20; e = 2 * z - 1; _faixa(ctx, y, h, f, cor('vermelho' if e < 0 else 'verde', abs(e) ** 1.2 * .95), i / 20, (i + 1.1) / 20)
-            _faixa(ctx, y, h, f, None, lw=8, borda=cor('raiox_linha')); texto(ctx, v['folga'], CX, y + h / 2 + f, 62 * pop(t - .3, .4) if t > .3 else 1, 'branco', contorno=14)
+            _faixa(ctx, y, h, f, None, lw=8, borda=cor('raiox_linha')); texto(ctx, v['folga'], CX, y + h / 2 - 30 + f, 62 * pop(t - .3, .4) if t > .3 else 1, 'branco', contorno=14)
             texto(ctx, 'aperta', 235, y - 60, 62, 'vermelho', contorno=12); texto(ctx, 'puxa', 300, y + h + 125, 62, 'verde', contorno=12)
         else:
             if v.get('aco'):
@@ -171,7 +171,7 @@ def isopor(ctx, t, dur, v):
             for a, b in BLOCOS:
                 bx = X0 + (a + b) / 2 * E; q = 9 * math.sin(t * 5 + a); seta(ctx, bx, y + 6.5 * E + q * .3, bx, y + 21 * E + q, 'amarelo', lw=24); ctx.set_dash([14, 10]); ctx.rectangle(X0 + a * E, y + 4 * E, (b - a) * E, 5 * E); preencher(ctx, cor('amarelo', .25), lw=6, stroke=cor('amarelo')); ctx.set_dash([])
         elif mi == 'vazio':
-            _paredes(ctx, y + 12 * E + 8, 1160, cor('raiox_linha', .22), cor('raiox_linha')); _secao(ctx, y, 'vazio', ease_in_out(clamp((t - .3) / .9)))
+            _secao(ctx, y, 'vazio', ease_in_out(clamp((t - .3) / .9)))
         else:
             _secao(ctx, y, 'eps', ease_in_out(clamp((t - .15) / .9)) if v.get('troca') else 1.0, (.45 + .35 * math.sin(t * 6)) if v.get('costela') else 0)
         ctx.restore()

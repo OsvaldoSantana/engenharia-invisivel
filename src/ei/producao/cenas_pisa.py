@@ -1,4 +1,4 @@
-"""Torre de Pisa. Modos: praca, solo, obra, linha, bloco, base, bola, fechada, cava, conta, topo. Sul à direita. Torre de 55 m; 14 px/m na praça, 9 no solo, 42 na base."""
+"""Torre de Pisa. Modos: praca, solo, obra, linha, bloco, chao, base, bola, fechada, cava, conta, topo. Sul à direita. Torre de 55 m; 14 px/m na praça, 9 no solo, 42 na base."""
 import math
 
 from . import W, H
@@ -95,7 +95,7 @@ def pisa(ctx, t, dur, v):
         q = t / dur
         for i, xx in enumerate((120, 460)):
             if i == 0:
-                a = 13 * ease_out_cubic(t / .6) + .8 * math.sin(t * 5)
+                u = max(0, t - dur * .22); a = 13 * ease_out_cubic(t / .5) if not u else 13 * abs(math.cos(u * 4.5)) * math.exp(-2.4 * u)      # solta: balança e assenta
             else:
                 a = 13 + (crit + 4 - 13) * ease_in_out((q - .42) / .2); a += (90 - a) * clamp((q - .62) / .16) ** 2
             px = xx + w; ctx.save(); ctx.translate(px, ch); ctx.rotate(math.radians(a)); ctx.rectangle(-w, -h, w, h); preencher(ctx, 'verde' if i == 0 else 'laranja', lw=12); ctx.restore()
@@ -106,6 +106,12 @@ def pisa(ctx, t, dur, v):
         texto(ctx, 'DENTRO', 260, 560, 84, 'verde', contorno=16, largura_max=400)
         if q > .5:
             texto(ctx, 'FORA', 740, 560, 84 * pop(t - dur * .5, .3), 'laranja', contorno=16)
+    elif m == 'chao':      # o mesmo bloco inclinado em dois chãos
+        fundo(ctx, W, H, 'noite1', 'roxo', t=t); ch = 1040; k = ease_in_out((t - .5) / max(.6, dur - .9)); ctx.rectangle(-20, ch, CX + 20, H); preencher(ctx, '#8A90A8', lw=10)
+        af = 90 * k; ctx.move_to(CX, ch); ctx.curve_to(CX + 60, ch, CX + 90, ch + .3 * af, CX + 170, ch + .3 * af); ctx.line_to(CX + 370, ch + af); ctx.curve_to(CX + 430, ch + af, CX + 450, ch, W + 20, ch); ctx.line_to(W + 20, H); ctx.line_to(CX, H); ctx.close_path(); preencher(ctx, '#7A5C8E', lw=10)
+        for xx, yy, g_, c in ((CX - 270, ch, 6 * abs(math.cos(t * 5)) * math.exp(-2.6 * t), 'verde'), (CX + 270, ch + .65 * af, 4 + 13 * k, 'laranja')):
+            A = math.radians(g_); ctx.save(); ctx.translate(xx + (85 if c == 'verde' else 0), yy); ctx.rotate(A); ctx.rectangle(-170 if c == 'verde' else -85, -400, 170, 400); preencher(ctx, c, lw=12); ctx.restore()
+        texto(ctx, 'DURO', CX - 270, 1130, 84, 'verde', contorno=16); texto(ctx, 'MOLE', CX + 270, 1200, 84, 'laranja', contorno=16)
     elif m == 'base':
         s = 42; ch = 800; x = CX; raiox_fundo(ctx, W, H, t); ctx.rectangle(-20, ch, W + 40, H); preencher(ctx, '#5A4334', lw=8); ctx.save(); ctx.rectangle(0, 400, W, 1200); ctx.clip(); _torre(ctx, x, ch, s, g, alfa=.6); ctx.restore()
         a = math.radians(g); bx, by = x - 3 * s * math.sin(a), ch + 3 * s * math.cos(a); dx = 2.3 * s; k = ease_out_cubic((t - .2) / .7); yb = by + dx * math.tan(a)
@@ -122,8 +128,8 @@ def pisa(ctx, t, dur, v):
     elif m == 'bola':
         s = 11; ch = 975; raiox_fundo(ctx, W, H, t); q = clamp(t / (dur * .92)); deg = 3 + 9 * (math.floor(q * 3) + ease_in_out((q * 3) % 1)) / 3 if q < 1 else 12; af = 7 * (deg - 3)
         ctx.move_to(-20, ch); ctx.line_to(CX + 40, ch); ctx.curve_to(CX + 80, ch, CX + 90, ch + af, CX + 150, ch + af); ctx.curve_to(CX + 230, ch + af, CX + 250, ch, CX + 330, ch); ctx.line_to(W + 20, ch); ctx.line_to(W + 20, H); ctx.line_to(-20, H); ctx.close_path(); preencher(ctx, '#7A5C8E', lw=9)
-        _torre(ctx, CX, ch + af * .45, s, deg, alfa=.9); k = (deg - 3) / 9; seta(ctx, CX + 9 * s, ch + 62 + af, CX + 9 * s, ch + 118 + 62 * k + af, 'vermelho', lw=22 + 16 * k)
-        par = int(q * 6) % 2; texto(ctx, 'AFUNDA' if par else 'INCLINA', 250, 640, 100, 'vermelho' if par else 'amarelo', contorno=18, largura_max=400); texto(ctx, 'inclinação exagerada', CX, 1240, 46, 'branco', contorno=10)
+        _torre(ctx, CX, ch + af * .45, s, deg, alfa=.9); k = (deg - 3) / 9; seta(ctx, CX + 9 * s, ch + 48 + af, CX + 9 * s, ch + 100 + 45 * k + af, 'vermelho', lw=22 + 16 * k)
+        par = int(q * 6) % 2; texto(ctx, 'AFUNDA' if par else 'INCLINA', 858 if par else 250, ch + 150 if par else 640, 92 if par else 100, 'vermelho' if par else 'amarelo', contorno=18, largura_max=330 if par else 400); texto(ctx, 'inclinação exagerada', CX, 1240, 46, 'branco', contorno=10)
     elif m == 'cava':
         z = v.get('_z', 1); s = 12 * z; ch = 1010 if z == 1 else 720; x = CX - 20 if z == 1 else CX + 40 * z; tira = v.get('_tira'); q = ease_in_out((t - .4) / (dur - .7)) if tira else 0; raiox_fundo(ctx, W, H, t); ctx.rectangle(-20, ch, W + 40, H); preencher(ctx, '#7A5C8E', lw=8)
         deg = g + (1.2 if tira else 0) - (1.7 * q if tira else 0); a = math.radians(deg); _torre(ctx, x, ch, s, deg, alfa=1); ex, ey = x - 9.8 * s * math.cos(a) - 3 * s * math.sin(a), ch - 9.8 * s * math.sin(a) + 3 * s * math.cos(a)
@@ -138,7 +144,7 @@ def pisa(ctx, t, dur, v):
             xs = x - 10.4 * s; seta(ctx, xs, ch - 290, xs, ch - 2.6 * s - 20 + 10 * math.sin(t * 6), 'verde', lw=26); texto(ctx, 'BAIXA', xs - 70, ch - 350, 78, 'verde', contorno=16, largura_max=290); texto(ctx, 'giro exagerado', CX, 1240, 46, 'branco', contorno=10)
         else:
             b = 10 * math.sin(t * 6); texto(ctx, 'LADO ALTO', 230, 660, 76, 'verde', contorno=16, largura_max=370); seta(ctx, x - 9.6 * s, 740 + b, x - 9.6 * s, ch - 50 + b, 'verde', lw=24)
-            texto(ctx, 'LADO BAIXO', 870, 790, 60, 'vermelho', contorno=14, largura_max=330); seta(ctx, x + 10.6 * s, 850 + b, x + 10.6 * s, ch - 20 + b, 'vermelho', lw=18)
+            texto(ctx, 'LADO BAIXO', 870, 790, 60, 'vermelho', contorno=14, largura_max=330)
     elif m == 'conta':
         raiox_fundo(ctx, W, H, t); x0, y0, s = 270, 1150, 12.6; k = ease_in_out((t - .2) / .9); tx, ty = _torre(ctx, x0, y0, s, 9 * k + .01, curva=0, base=False, alfa=.85); _tracejada(ctx, x0, y0, x0, ty - 40, 'branco')
         if tx - x0 > 40:

@@ -2,7 +2,7 @@
  "id": "ei-026-guindaste-cresce-sozinho",
  "formula": "F5",
  "titulo": "O guindaste que levanta a si mesmo 🏗️",
- "descricao": "Uma gaiola com macaco hidráulico empurra a parte de cima, abre um vão e recebe mais um pedaço de torre. A conta supõe pedaços de seis metros e andares de três. É um dos métodos de subida, feito por equipe habilitada e com projeto; existem outros.",
+ "descricao": "Uma gaiola com macaco hidráulico empurra a parte de cima, abre um vão e recebe mais um pedaço de torre. A comparação supõe pedaços de seis metros e andares de três. É um dos métodos de subida, feito por equipe habilitada e com projeto; existem outros.",
  "tags": [
   "guindaste",
   "grua",
@@ -19,11 +19,6 @@
     "fonte": 0,
     "hipotese": "valor de exemplo; os tamanhos variam (há módulos de 5,8 m, fonte 1)"
    },
-   "subida": {
-    "valor": 60,
-    "unidade": "m",
-    "hipotese": "subida de exemplo"
-   },
    "andar": {
     "valor": 3,
     "unidade": "m",
@@ -31,18 +26,13 @@
    }
   },
   "resultados": {
-   "encaixes": {
-    "valor": 10,
-    "unidade": "vezes",
-    "formula": "subida / modulo"
-   },
    "andares_por_modulo": {
     "valor": 2,
     "unidade": "andares",
     "formula": "modulo / andar"
    }
   },
-  "nota": "Método de subida externa com gaiola. O número de encaixes supõe módulos iguais. A altura sem amarração, o equilíbrio e a ordem das etapas vêm do manual de cada máquina. Desenhos esquemáticos. Há também gruas que sobem por dentro do prédio.",
+  "nota": "Método de subida externa com gaiola. A altura sem amarração, o equilíbrio e a ordem das etapas vêm do manual de cada máquina. Desenhos esquemáticos. Há também gruas que sobem por dentro do prédio.",
   "fontes": [
    "HowStuffWorks, How Tower Cranes Work (lida): guindaste móvel monta o início; pendura-se um peso no braço para equilibrar o contrapeso; solta-se a unidade de giro; macacos hidráulicos empurram 20 pés (6 m); o próprio guindaste ergue outro módulo de 20 pés até o vão e ele é aparafusado; altura máxima livre de exemplo 80 m, passa disso amarrado ao prédio; na desmontagem o processo se inverte e guindastes menores tiram o resto. https://science.howstuffworks.com/transport/engines-equipment/tower-crane.htm/printable",
    "Fabricante, ficha técnica de grua 280 HC-L (lida): módulo padrão de torre de 5,8 m, módulo de guia para subida de 12,3 m; 11 módulos dão 72,3 m de altura. https://assets-cdn.liebherr.com/assets/api/22cdd3db-de88-499d-be5d-42a1bd994dd8/Original",
@@ -67,7 +57,7 @@
     9,
     10,
     11,
-    18
+    17
    ],
    "fontes": [
     0,
@@ -100,23 +90,9 @@
    ]
   },
   {
-   "id": "A4",
-   "cenas": [
-    13
-   ],
-   "diz": [
-    "subida",
-    "modulo",
-    "encaixes"
-   ],
-   "fontes": [
-    0
-   ]
-  },
-  {
    "id": "A5",
    "cenas": [
-    14
+    13
    ],
    "fontes": [
     0,
@@ -126,7 +102,7 @@
   {
    "id": "A6",
    "cenas": [
-    16
+    15
    ],
    "fontes": [
     0,
@@ -136,7 +112,7 @@
   {
    "id": "A7",
    "cenas": [
-    17
+    16
    ],
    "fontes": [
     5,
@@ -330,20 +306,6 @@
    ]
   },
   {
-   "fala": "Pra subir mais sessenta metros, divide por seis. Dá dez.",
-   "visual": {
-    "tipo": "grua",
-    "modo": "conta",
-    "a": "60 m",
-    "b": "6 m",
-    "c": "10"
-   },
-   "som": [
-    "tique",
-    "ding"
-   ]
-  },
-  {
    "fala": "Só que torre comprida balança. Depois de certa altura, prendem ela no prédio.",
    "visual": {
     "tipo": "grua",
@@ -378,7 +340,7 @@
    ]
   },
   {
-   "fala": "E se não couber? Montam um guindaste menor no telhado, pra desmontar o grandão.",
+   "fala": "E se o prédio atrapalhar a descida? Montam um guindaste menor no telhado, pra desmontar o grandão.",
    "visual": {
     "tipo": "grua",
     "modo": "telhado"
@@ -405,7 +367,7 @@
     "modo": "cidade",
     "cresce": true,
     "final": true,
-    "tela": "VOCÊ SUBIRIA?"
+    "tela": "VOCÊ TRABALHARIA?"
    },
    "som": [
     "pop"

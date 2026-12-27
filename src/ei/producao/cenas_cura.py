@@ -1,4 +1,4 @@
-"""Cura do concreto. Modos: molhar, bebe, varal, dentro, graos, trava, saco, balde, receita, sol, casca, racha, metade, dias, manta, prazo, fundo. Sem escala, menos balde e garrafa (mesma escala de volume) e as barras."""
+"""Cura do concreto. Modos: molhar, bebe, varal, dentro, graos, trava, saco, balde, receita, sol, casca, racha, metade, manta, prazo, fundo. Sem escala, menos balde e garrafa (mesma escala de volume) e as barras."""
 import math
 import random
 
@@ -6,7 +6,7 @@ from . import W, H
 from .desenho import boca, boneco, clamp, copo, cor, ease_in_out, ease_out_cubic, fundo, olhos, pop, preencher, raiox_fundo, ret_arredondado, seta, set_cor, texto
 
 CX = W / 2
-CINZA, UMIDO, AGUA, CHAO, LINHA = '#C3C6CF', '#8A90A3', '#3EA0FF', 1160, (.08, .07, .16)
+CINZA, UMIDO, AGUA, CHAO, LINHA, JUTA = '#C3C6CF', '#8A90A3', '#3EA0FF', 1160, (.08, .07, .16), '#F0B45A'
 
 
 def _rot(ctx, s, x, y, tam=60, c='branco', **k):
@@ -71,10 +71,8 @@ def _garrafa(ctx, x, base, h, nivel):
     ctx.rectangle(x - w * .22, base - h, w * .44, h * .09); preencher(ctx, 'vermelho', lw=8)
 
 
-def _saco(ctx, x, base, w, h, valor, nivel=0.0):
+def _saco(ctx, x, base, w, h, valor):
     ctx.save(); ret_arredondado(ctx, x - w / 2, base - h, w, h, 46); ctx.clip(); ctx.rectangle(x - w, base - h, 2 * w, h); preencher(ctx, '#D9C39A', lw=0)
-    if nivel > 0:
-        ctx.rectangle(x - w, base - h * nivel, 2 * w, h); preencher(ctx, AGUA, lw=8)
     ctx.restore(); ret_arredondado(ctx, x - w / 2, base - h, w, h, 46); preencher(ctx, None, lw=14)
     for s in (-1, 1):
         ctx.move_to(x + s * w * .5, base - h + 40); ctx.line_to(x + s * w * .4, base - h + 90); preencher(ctx, None, lw=8)
@@ -128,22 +126,23 @@ def cura(ctx, t, dur, v):
                 for j in range(1, 6):
                     ctx.line_to(-e * math.cos(j * math.pi / 3), -e * math.sin(j * math.pi / 3))
                 ctx.close_path(); preencher(ctx, cor('verde', .85), lw=7); ctx.restore()
-        for x in (330, CX, 750):
-            seta(ctx, x, 470 + 12 * math.sin(t * 6), x, 632, 'ciano', lw=22)
-        _rot(ctx, 'ÁGUA', CX, 400, 84, 'ciano')
+        _rot(ctx, 'ÁGUA', CX if q < .45 else 290, 480, 92, 'ciano')
+        if q >= .45:      # a água da mistura vira pedra ali dentro mesmo
+            seta(ctx, 462, 480, 596, 480, 'branco', lw=20); _rot(ctx, 'PEDRA', 780, 480, 92 * pop((q - .45) * max(1, dur * .8), .3), 'verde')
     elif m in ('graos', 'trava'):
         ctx.rectangle(-20, 380, W + 40, 780); preencher(ctx, cor(AGUA, .2), lw=0)
         pts = ((290, 620, 96), (750, 690, 116), (390, 980, 106)) if m == 'graos' else tuple((110 + (i % 5) * 215 + (100 if (i // 5) % 2 else 0), 535 + (i // 5) * 178, 48 + 10 * (i * 7 % 3)) for i in range(20))
         for i, (x, y, r) in enumerate(pts):
             _grao(ctx, x + 7 * math.sin(t * 2 + i) * (1 - lento), y + 7 * math.cos(t * 2.3 + i) * (1 - lento), r, (r * .95 if m == 'graos' else 112) * lento, t, seed=i + 2)
         if m == 'graos':
-            _rot(ctx, 'água', 890, 1050, 66, 'ciano'); _rot(ctx, 'cimento', 750, 690, 52, 'branco')
+            _rot(ctx, 'ÁGUA', 860, 1060, 84, 'branco'); _rot(ctx, 'cimento', 750, 690, 60, 'branco', largura_max=236)
             if t > dur * .55:
                 _rot(ctx, 'CROSTA NOVA', CX, 320, 84 * pop(t - dur * .55, .3), 'verde')
     elif m == 'saco':
-        n = v.get('nivel', 0) / 100; q = pop(t, .4); ctx.save(); ctx.translate(CX, 1130); ctx.scale(q, q) if not n else None; _saco(ctx, 0, 0, 560, 700, v.get('valor', ''), n * ease_in_out(clamp(t / 1.2))); ctx.restore()
-        if n and t > .7:
-            _rot(ctx, v.get('parte', ''), CX, 1130 - 700 * n / 2, 104 * pop(t - .7, .3), 'branco')
+        n = v.get('nivel', 0) / 100; q = pop(t, .4); a = ease_in_out(clamp(t / .6)) if n else 0; ctx.save(); ctx.translate(CX - 190 * a, 1130); ctx.scale(q, q) if not n else None; _saco(ctx, 0, 0, 560, 700, v.get('valor', '')); ctx.restore()
+        if n and t > .5:      # coluna de água ao lado, com 23% da área do saco
+            h = 700 * 560 / 330 * n * ease_in_out(clamp((t - .5) / .9)); ctx.rectangle(680, 1130 - h, 330, max(4, h)); preencher(ctx, AGUA, lw=13)
+            _rot(ctx, v.get('parte', ''), 845, 1130 - h - 190, 116 * pop(t - .5, .3), 'branco', largura_max=360); _rot(ctx, 'DE ÁGUA', 845, 1130 - h - 80, 80 * pop(t - .5, .3), 'ciano', largura_max=360)
     elif m == 'balde':      # 10 L e 1,5 L na mesma escala de volume
         ctx.rectangle(-20, 1080, W + 40, H); preencher(ctx, '#2A2450', lw=9); q = ease_in_out(clamp(t / 1.0)); p = ease_in_out(clamp((t - 1.0) / .6)); _balde(ctx, 380, 1080, 460, q); _garrafa(ctx, 850, 1080, 430, p * .9)
         if q < 1:
@@ -168,6 +167,8 @@ def cura(ctx, t, dur, v):
         ctx.rectangle(110, 460, 860, max(4, e)); preencher(ctx, cor('vermelho', .5), lw=9, stroke=cor('raiox_linha'))
         for i in range(30):
             x, y = rnd.uniform(160, 920), rnd.uniform(500, 1100); vivo = y > 460 + e + 20; z = (.5 + .5 * math.sin(t * 7 + i)) if vivo else 0
+            if vivo and 150 < x < 930 and 815 < y < 965:      # livra o texto
+                continue
             if vivo:
                 _gota(ctx, x, y, 13 + 5 * z, lw=4)
             else:
@@ -192,23 +193,19 @@ def cura(ctx, t, dur, v):
             h = 580 * f * ease_in_out(clamp(t / 1.1)); ctx.rectangle(x - 145, base - h, 290, max(4, h)); preencher(ctx, c, lw=12); y = base - 125      # corpo de prova na frente da barra
             ctx.rectangle(x - 55, y - 60, 110, 165); preencher(ctx, UMIDO if f == 1 else '#E4DCC8', lw=9); _brita(ctx, x - 75, y - 78, 150, 200, 9, seed=int(x))
             _gota(ctx, x, y - 95 - 8 * math.sin(t * 5), 24) if f == 1 else [seta(ctx, x + dx, y - 72, x + dx, y - 125 - 8 * math.sin(t * 5), 'branco', lw=9) for dx in (-34, 34)]
-            _rot(ctx, r, x, base + 65, 58, c, largura_max=430)
+            _rot(ctx, r, x, base + 65, 62, 'branco', largura_max=440)
         ctx.set_dash([26, 20]); ctx.move_to(480, base - 580); ctx.line_to(960, base - 580); preencher(ctx, None, lw=9, stroke=cor('verde')); ctx.set_dash([])
-    elif m == 'dias':
-        base = 1080; ctx.move_to(90, base); ctx.line_to(990, base); preencher(ctx, None, lw=12, stroke=cor('branco'))
-        for i, (x, (d, p)) in enumerate(zip((310, 770), v['pontos'])):
-            h = 6.2 * p * ease_in_out(clamp((t - .15 - .35 * i) / .9)); ctx.rectangle(x - 150, base - h, 300, max(4, h)); preencher(ctx, 'laranja' if i == 0 else 'verde', lw=12); _rot(ctx, f'{d} dias', x, base + 65, 72, 'branco')
-            if h > 200:
-                texto(ctx, f'{p}%', x, base - h / 2, 118, 'branco', contorno=20)
     elif m == 'manta':
         _sol(ctx, 160, 480, 62, t); _laje(ctx, molhado=0); q = ease_in_out(clamp(t / 1.0)); ctx.new_path(); ctx.move_to(-20, 902)
         for i in range(29):
-            ctx.line_to(-20 + i * 40 * q, 872 + 9 * math.sin(i * 1.3 + t * 2))
-        ctx.line_to(-20 + 1120 * q, 902); ctx.close_path(); preencher(ctx, 'ciano', lw=10)
-        ctx.arc(-20 + 1120 * q, 862, 44 * (1 - q) + 4, 0, 2 * math.pi); preencher(ctx, 'ciano', lw=9)
+            ctx.line_to(-20 + i * 40 * q, 868 + 4 * math.sin(i * 1.3))
+        ctx.line_to(-20 + 1120 * q, 902); ctx.close_path(); preencher(ctx, JUTA, lw=10)
+        for i in range(int(56 * q)):      # trama do pano
+            ctx.move_to(-10 + i * 20, 896); ctx.line_to(2 + i * 20, 880); preencher(ctx, None, lw=4, stroke=cor('#8A5A2B'))
+        ctx.arc(-20 + 1120 * q, 862, 44 * (1 - q) + 4, 0, 2 * math.pi); preencher(ctx, JUTA, lw=9)
         for i in range(7):      # a gota sobe, bate na manta e volta
             s = (t * .9 + i / 7) % 1; _gota(ctx, 90 + i * 150, 965 - 46 * math.sin(math.pi * s), 15, lw=5)
-        boneco(ctx, 850, 872, 360, 'feliz', 'aponta', t, cor_corpo='laranja', vira=-1, epi=True); _rot(ctx, 'MANTA MOLHADA', 370, 660, 74, 'ciano', largura_max=600); seta(ctx, 370, 720, 370, 850 - 8 * math.sin(t * 5), 'ciano', lw=20)
+        boneco(ctx, 850, 872, 360, 'feliz', 'aponta', t, cor_corpo='laranja', vira=-1, epi=True); _rot(ctx, 'MANTA MOLHADA', 370, 660, 74, JUTA, largura_max=600); seta(ctx, 370, 720, 370, 850 - 8 * math.sin(t * 5), JUTA, lw=20)
     elif m == 'prazo':
         boneco(ctx, 330, 1160, 720, 'falando', 'aponta', t, cor_corpo='laranja', epi=True); ctx.save(); ctx.translate(780, 740); ctx.rotate(.05 + .02 * math.sin(t * 4)); s = pop(t, .4); ctx.scale(s, s)
         ret_arredondado(ctx, -190, -230, 380, 460, 26); preencher(ctx, 'branco', lw=13); ctx.rectangle(-190, -230, 380, 90); preencher(ctx, 'vermelho', lw=11)

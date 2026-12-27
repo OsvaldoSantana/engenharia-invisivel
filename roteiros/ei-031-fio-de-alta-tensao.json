@@ -2,7 +2,7 @@
  "id": "ei-031-fio-de-alta-tensao",
  "formula": "F3",
  "titulo": "Por que a energia viaja com tanta voltagem? ⚡",
- "descricao": "Dez vezes mais voltagem pede dez vezes menos corrente, e o calor perdido no fio cai cem vezes. A cidade, a linha e o chuveiro de cinco quilowatts são valores de exemplo, com o mesmo fio nos dois casos. Fio de rua é perigoso: fique longe e chame a distribuidora.",
+ "descricao": "Dez vezes mais voltagem pede dez vezes menos corrente, e o calor perdido no fio cai cem vezes. A cidade, a linha e o chuveiro de cinco quilowatts são valores de exemplo, com o mesmo fio nos dois casos. Conta simplificada, com dois fios. Fio de rua é perigoso: fique longe e chame a distribuidora.",
  "tags": [
   "energia elétrica",
   "alta tensão",
@@ -215,8 +215,7 @@
   {
    "id": "A8",
    "cenas": [
-    10,
-    11
+    10
    ],
    "diz": [
     "razao",
@@ -230,7 +229,7 @@
   {
    "id": "A9",
    "cenas": [
-    12
+    11
    ],
    "diz": [
     "chuveiros_baixa",
@@ -240,7 +239,7 @@
   {
    "id": "A10",
    "cenas": [
-    13
+    12
    ],
    "diz": [
     "chuveiros_alta",
@@ -250,7 +249,7 @@
   {
    "id": "A11",
    "cenas": [
-    15
+    14
    ],
    "compara": "discos_min",
    "maior_que": 20,
@@ -264,10 +263,10 @@
   {
    "id": "A12",
    "cenas": [
-    14,
+    13,
+    15,
     16,
-    17,
-    19
+    18
    ],
    "diz": [
     "v_alta",
@@ -283,7 +282,7 @@
   {
    "id": "A13",
    "cenas": [
-    18
+    17
    ],
    "fontes": [
     6
@@ -406,7 +405,7 @@
    ]
   },
   {
-   "fala": "Dez vezes menos corrente. E o calor? Cai cem vezes.",
+   "fala": "Dez vezes menos corrente. E o calor? Cai dez vezes dez: cem vezes.",
    "visual": {
     "tipo": "linha",
     "modo": "calor",
@@ -417,19 +416,7 @@
    ]
   },
   {
-   "fala": "É que o calor depende da corrente vezes ela mesma. Dez vezes dez, cem.",
-   "visual": {
-    "tipo": "linha",
-    "modo": "calor",
-    "fixo": true,
-    "tela": "10 × 10 = 100"
-   },
-   "som": [
-    "raiox"
-   ]
-  },
-  {
-   "fala": "Nesse exemplo, é chuveiro à toa. Com voltagem baixa, dois mil.",
+   "fala": "Nesse exemplo, o calor perdido vira chuveiro ligado à toa. Com voltagem baixa, dois mil.",
    "visual": {
     "tipo": "linha",
     "modo": "chuveiros",
@@ -464,7 +451,7 @@
    ]
   },
   {
-   "fala": "Porque voltagem alta pula pelo ar. Numa torre dessas, os pratinhos isolantes passam de vinte.",
+   "fala": "Porque voltagem alta pula pelo ar. Numa torre dessas, os pratinhos que isolam o fio do metal passam de vinte.",
    "visual": {
     "tipo": "linha",
     "modo": "pratos",
@@ -511,10 +498,10 @@
    ]
   },
   {
-   "fala": "Resumindo: alta na estrada, baixa em casa.",
+   "fala": "Resumindo: alta na viagem, baixa em casa.",
    "visual": {
     "tipo": "veredito",
-    "texto": "ALTA NA ESTRADA, BAIXA EM CASA",
+    "texto": "ALTA NA VIAGEM, BAIXA EM CASA",
     "cor": "verde"
    },
    "som": [

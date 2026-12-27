@@ -159,7 +159,9 @@ def linha(ctx, t, dur, v):
             for i in range(8):
                 x = (i * 170 - t * 260) % 1360 - 170; ctx.rectangle(x, yy - 5, 90, 10); set_cor(ctx, 'branco'); ctx.fill()
         if v.get('mostra'):
-            _caminhao(ctx, CX, 1010, 720, 5, t); texto(ctx, 'VOLTAGEM = CARGA DE CADA UM', CX, 360, 62, 'amarelo', contorno=14); texto(ctx, 'CORRENTE = QUANTOS PASSAM', CX, 460, 62, 'ciano', contorno=14)
+            _caminhao(ctx, CX, 1010, 720, 5, t); texto(ctx, 'VOLTAGEM', CX, 252, 100, 'amarelo', contorno=17); texto(ctx, 'carga de cada caminhão', CX, 338, 62, 'branco', contorno=13)
+            if t > dur * .55:
+                texto(ctx, 'CORRENTE', CX, 428, 100 * pop(t - dur * .55, .3), 'ciano', contorno=17); texto(ctx, 'quantos passam', CX, 512, 62, 'branco', contorno=13)
         else:
             q = clamp((t - dur * .5) / .35); tx = 1300 * ease_in_out(q)
             if q < 1:
@@ -179,7 +181,7 @@ def linha(ctx, t, dur, v):
                 texto(ctx, amp, 1010, y + 112, 92, 'ciano', ancora='direita', contorno=16)
         texto(ctx, 'mesma energia entregue', CX, 330, 56, 'branco', contorno=12)
     elif m == 'calor':
-        q = clamp((t - dur * .5) / (dur * .25)) if not v.get('fixo') else 0
+        q = clamp((t - dur * .5) / (dur * .25)) 
         for i in range(100):
             x, y = 180 + (i % 10) * 80, 590 + (i // 10) * 65; vivo = i == 99 or (i / 99) >= q; s = 58
             if vivo:
@@ -188,8 +190,6 @@ def linha(ctx, t, dur, v):
                 ctx.arc(x, y - 22, 9, 0, 2 * math.pi); set_cor(ctx, (1, 1, 1, .16)); ctx.fill()
         if q >= 1:
             ctx.arc(900, 1150, 74 + 6 * math.sin(t * 7), 0, 2 * math.pi); preencher(ctx, None, lw=13, stroke=cor('verde'))
-        if v.get('fixo'):
-            texto(ctx, '10', 85, 850, 92, 'ciano', contorno=16); texto(ctx, '10', CX, 480, 92, 'ciano', contorno=16)
     elif m == 'chuveiros':
         n = v['quantos']; ac = int(n * clamp(t / .8)) if n > 100 else n
         for i in range(2000):
@@ -227,7 +227,7 @@ def linha(ctx, t, dur, v):
         for i, (x, y, l, s) in enumerate(((60, 560, 330, v['v1']), (390, 780, 330, v['v2']), (720, 1000, 330, v['v3']))):
             f = ease_out_cubic((t - .1 - .3 * i) / .4); ctx.rectangle(x, y + 500 * (1 - f), l, H); preencher(ctx, ('#7B4DFF', '#5A3AC4', '#3FA34D')[i], lw=10)
             if f > .9:
-                texto(ctx, s, x + l / 2, y + 70, 64, 'branco', contorno=13, largura_max=300); texto(ctx, ('estrada', 'rua', 'tomada')[i], x + l / 2, y + 140, 54, 'amarelo', contorno=12)
+                texto(ctx, s, x + l / 2, y + 70, 64, 'branco', contorno=13, largura_max=300); texto(ctx, ('viagem', 'rua', 'tomada')[i], x + l / 2, y + 140, 54, 'amarelo', contorno=12)
         _torre(ctx, 215, 556, 270, 5, 5); ctx.rectangle(545, 590, 20, 190); preencher(ctx, '#A9A49A', lw=7); ctx.rectangle(490, 606, 130, 14); preencher(ctx, '#7A5A3A', lw=6); ret_arredondado(ctx, 570, 640, 56, 70, 10); preencher(ctx, 'cinza', lw=7); _casa(ctx, 885, 996, 150)
         f = (t * .7) % 1; pts = [(215, 330), (420, 480), (550, 590), (720, 760), (885, 850)]; g = f * 4; i = int(g); q = g - i; ctx.arc(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * q, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * q - 60 * math.sin(math.pi * q), 20 - 3 * i, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=7)
     elif m == 'poste':
@@ -239,10 +239,11 @@ def linha(ctx, t, dur, v):
         for j in range(3):
             _linha(ctx, _curva((-60, -760 + j * 30), (300, -760 + j * 30), 14), 12, FIO)
         ctx.rectangle(180, -800, 44, 800); preencher(ctx, '#A9A49A', lw=16); ctx.rectangle(60, -750, 290, 30); preencher(ctx, '#7A5A3A', lw=14); ctx.restore()
-        x, y = 800 + 50 * math.sin(t * 2.2), 560 + 26 * math.sin(t * 3.1); pts = _curva((900, 960), (x, y + 60), 60); _linha(ctx, pts, 6, 'branco'); ctx.save(); ctx.translate(x, y); ctx.rotate(.18 * math.sin(t * 2.7)); ctx.move_to(0, -120); ctx.line_to(95, 0); ctx.line_to(0, 120); ctx.line_to(-95, 0); ctx.close_path(); preencher(ctx, 'rosa', lw=11); _linha(ctx, [(0, -120), (0, 120)], 7); _linha(ctx, [(-95, 0), (95, 0)], 7)
-        for i in range(6):
-            ctx.arc(-10 - i * 14 + 12 * math.sin(t * 6 - i), 150 + i * 30, 12, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=5)
+        x, y = 800 + 50 * math.sin(t * 2.2), 560 + 26 * math.sin(t * 3.1); mx, my = 850 - .3 * 330, 1190 - (.85 + .04 * math.sin(t * 9)) * 330; pts = _curva((mx, my), (x, y), 40); _linha(ctx, pts, 6, 'branco'); ctx.save(); ctx.translate(x, y); ctx.rotate(.18 * math.sin(t * 2.7)); ctx.move_to(0, -120); ctx.line_to(95, 0); ctx.line_to(0, 120); ctx.line_to(-95, 0); ctx.close_path(); preencher(ctx, 'rosa', lw=11); _linha(ctx, [(0, -120), (0, 120)], 7); _linha(ctx, [(-95, 0), (95, 0)], 7)
+        rab = [(0, 120)] + [(-10 - i * 14 + 12 * math.sin(t * 6 - i), 150 + i * 30) for i in range(6)]; _linha(ctx, rab, 7)
+        for bx, by in rab[1:]:
+            ctx.arc(bx, by, 12, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=5)
         ctx.restore()
         from .desenho import boneco
-        boneco(ctx, 850, 1190, 330, 'feliz', 'comemora', t); seta(ctx, 420, 1010, 190, 1010, 'amarelo', lw=16); seta(ctx, 420, 1010, 680, 1010, 'amarelo', lw=16); texto(ctx, 'LONGE', 435, 930, 100 * pop(t - .2, .35), 'amarelo', contorno=18)
+        boneco(ctx, 850, 1190, 330, 'feliz', 'comemora', t); ctx.arc(mx, my, 12, 0, 2 * math.pi); preencher(ctx, 'branco', lw=5); seta(ctx, 420, 1010, 190, 1010, 'amarelo', lw=16); seta(ctx, 420, 1010, 680, 1010, 'amarelo', lw=16); texto(ctx, 'LONGE', 435, 930, 100 * pop(t - .2, .35), 'amarelo', contorno=18)
     _tela(ctx, v, t, y=290)

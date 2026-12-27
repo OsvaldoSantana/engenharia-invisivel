@@ -1,10 +1,10 @@
-"""Arco de pedra sem argamassa. Modos: gancho, cola, aqueduto, predio, muitos, junta, cunha, presa, fluxo, aperto, palito, balanca, barras, falta, desaba, molde, sobe, chave, pes. Aqueduto e prédio na mesma escala (px por m); arco isolado sem escala."""
+"""Arco de pedra sem argamassa. Modos: gancho, cola, aqueduto, muitos, junta, cunha, presa, fluxo, aperto, palito, balanca, barras, falta, desaba, molde, sobe, chave, pes. Aqueduto em escala (px por m); arco isolado sem escala."""
 import math
 
 import cairocffi as cairo
 
 from . import W, H
-from .desenho import boneco, clamp, cor, ease_in_out, ease_out_cubic, fundo, pop, predio, preencher, raiox_fundo, ret_arredondado, seta, set_cor, texto
+from .desenho import boneco, clamp, cor, ease_in_out, ease_out_cubic, fundo, pop, preencher, raiox_fundo, ret_arredondado, seta, set_cor, texto
 
 CX = W / 2
 PEDRAS = ('#D3CBBC', '#BDB4A5', '#C9C0B0', '#B2A999')
@@ -108,7 +108,7 @@ def arco(ctx, t, dur, v):
             q = ease_in_out(clamp((t - .07 * abs(i - N // 2 if i != N // 2 else 6)) / .55)); folga = 13 * (.5 + .5 * math.sin(t * 5)) * q * (0 if v.get('final') else 1)
             _pedra(ctx, i, dy=(-170 if i == N // 2 else -480) * (1 - q), giro=.6 * (1 - q) * (1 if i % 2 else -1), abre=folga)
         if v.get('final'):
-            boneco(ctx, 300 + 480 * ease_in_out(clamp(t / max(1.2, dur))), CHAO, 340, 'surpreso', None, t)
+            boneco(ctx, 330 + 290 * ease_in_out(clamp(t / max(1.2, dur))), CHAO, 340, 'surpreso', None, t)
     elif m == 'cola':      # a cola é o peso
         ctx.save(); ctx.translate(0, 170); _solo(ctx, c='#3A5A3A'); _pes(ctx)
         for i in range(N):
@@ -121,10 +121,6 @@ def arco(ctx, t, dur, v):
             y = 592 + (t * 1.6 + i / 3) % 1 * 55; ctx.arc(CX, y, 11, 0, 2 * math.pi); preencher(ctx, 'laranja', lw=6)
     elif m == 'aqueduto':
         _solo(ctx); _aqueduto(ctx, -60 - 120 * ease_in_out(clamp(t / max(1.5, dur))), CHAO, 27, 7, t)
-    elif m == 'predio':
-        _solo(ctx); e = 27; _aqueduto(ctx, 560, CHAO, e, 3, t)
-        h = 28 * e * k; ctx.save(); ctx.rectangle(0, CHAO - h, W, h); ctx.clip(); predio(ctx, 330, CHAO, 250, 27 * e, andares=9, c='rosa'); ctx.restore()
-        seta(ctx, 120, CHAO - 14 * e, 120, CHAO - 28.1 * e * max(.6, k), 'amarelo', lw=14); seta(ctx, 120, CHAO - 14 * e, 120, CHAO, 'amarelo', lw=14)
     elif m == 'muitos':
         _solo(ctx); _aqueduto(ctx, -40 - (t * 330) % (6.9 * 21), CHAO, 21, 9, t)
         if v.get('rotulo') and t > .35 * dur:

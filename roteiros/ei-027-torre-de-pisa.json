@@ -62,6 +62,16 @@
     "valor": 848,
     "unidade": "dia",
     "fonte": 0
+   },
+   "ano_fechou": {
+    "valor": 1990,
+    "unidade": "ano",
+    "fonte": 2
+   },
+   "ano_cavou": {
+    "valor": 1999,
+    "unidade": "ano",
+    "fonte": 0
    }
   },
   "resultados": {
@@ -84,6 +94,11 @@
     "valor": 2.32,
     "unidade": "ano",
     "formula": "obra / 1"
+   },
+   "espera": {
+    "valor": 9,
+    "unidade": "ano",
+    "formula": "ano_cavou - ano_fechou"
    }
   },
   "nota": "Ângulo pequeno: deslocamento = altura × ângulo em radianos. 55 × π × 0,5 / 180 = 0,48 m. O medido publicado é 44 cm (fontes 1 e 5); a Institution of Civil Engineers cita 38 cm. A diferença para 48 cm é esperada: a torre é curva, a altura de referência varia e a vara reta é uma simplificação. A distância de 2,3 m é a excentricidade da carga na base antes da obra. A regra da base vale para corpo rígido em chão firme; em solo mole existe a instabilidade por inclinação, por isso a torre corria risco mesmo com o peso dentro da base. Não se afirma data de queda.",
@@ -145,7 +160,7 @@
     5,
     6,
     8,
-    18
+    17
    ],
    "fontes": [
     3,
@@ -245,8 +260,7 @@
   {
    "id": "A14",
    "cenas": [
-    16,
-    17
+    16
    ],
    "fontes": [
     5,
@@ -263,6 +277,19 @@
    "menor_que": 2.5,
    "fontes": [
     0
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "espera"
+   ],
+   "fontes": [
+    0,
+    2
    ]
   }
  ],
@@ -361,9 +388,9 @@
   {
    "fala": "Só que essa regra é pra chão duro.",
    "visual": {
-    "tipo": "boneco",
-    "expressao": "desdem",
-    "tela": "CHÃO DURO"
+    "tipo": "pisa",
+    "modo": "chao",
+    "tela": "CHÃO DURO?"
    },
    "som": [
     "derrota"
@@ -392,7 +419,7 @@
    ]
   },
   {
-   "fala": "Aí veio a ideia doida: cavar embaixo dela, só que do lado alto.",
+   "fala": "Nove anos depois, a ideia doida: cavar embaixo dela, só que do lado alto.",
    "visual": {
     "tipo": "pisa",
     "modo": "cava",
@@ -461,17 +488,6 @@
    },
    "som": [
     "derrota"
-   ]
-  },
-  {
-   "fala": "Deixaram torta de propósito.",
-   "visual": {
-    "tipo": "veredito",
-    "texto": "TORTA DE PROPÓSITO",
-    "cor": "verde"
-   },
-   "som": [
-    "boom"
    ]
   },
   {

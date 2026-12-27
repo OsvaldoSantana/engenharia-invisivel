@@ -19,11 +19,6 @@
     "unidade": "m",
     "fonte": 0
    },
-   "andar": {
-    "valor": 3,
-    "unidade": "m",
-    "hipotese": "altura de um andar comum, com a laje"
-   },
    "arcos": {
     "valor": 166,
     "unidade": "1",
@@ -66,11 +61,6 @@
    }
   },
   "resultados": {
-   "andares": {
-    "valor": 9.37,
-    "unidade": "andares",
-    "formula": "altura / andar"
-   },
    "idade": {
     "valor": 1914,
     "unidade": "ano",
@@ -126,23 +116,9 @@
    ]
   },
   {
-   "id": "A2",
-   "cenas": [
-    3
-   ],
-   "diz": [
-    "altura",
-    "andares"
-   ],
-   "fontes": [
-    0,
-    1
-   ]
-  },
-  {
    "id": "A3",
    "cenas": [
-    4
+    3
    ],
    "compara": "arcos",
    "maior_que": 160,
@@ -155,7 +131,7 @@
   {
    "id": "A4",
    "cenas": [
-    4
+    3
    ],
    "diz": [
     "idade"
@@ -170,7 +146,7 @@
    "cenas": [
     0,
     1,
-    5
+    4
    ],
    "fontes": [
     0,
@@ -180,10 +156,10 @@
   {
    "id": "A6",
    "cenas": [
+    5,
     6,
     7,
-    8,
-    19
+    18
    ],
    "fontes": [
     4,
@@ -194,7 +170,7 @@
   {
    "id": "A7",
    "cenas": [
-    9
+    8
    ],
    "fontes": [
     7
@@ -203,8 +179,8 @@
   {
    "id": "A8",
    "cenas": [
-    10,
-    11
+    9,
+    10
    ],
    "diz": [
     "lado",
@@ -219,7 +195,7 @@
   {
    "id": "A9",
    "cenas": [
-    12
+    11
    ],
    "diz": [
     "tensao_estudo",
@@ -235,11 +211,11 @@
   {
    "id": "A12",
    "cenas": [
+    12,
     13,
     14,
     15,
-    16,
-    17
+    16
    ],
    "fontes": [
     4,
@@ -249,7 +225,7 @@
   {
    "id": "A13",
    "cenas": [
-    18
+    17
    ],
    "fontes": [
     4,
@@ -292,17 +268,6 @@
    ]
   },
   {
-   "fala": "Tem vinte e oito metros de altura. Um prédio de nove andares.",
-   "visual": {
-    "tipo": "arco",
-    "modo": "predio",
-    "tela": "28 METROS"
-   },
-   "som": [
-    "pop"
-   ]
-  },
-  {
    "fala": "Os arcos são mais de cento e sessenta. Têm quase dois mil anos, e alguns já foram refeitos.",
    "visual": {
     "tipo": "arco",
@@ -326,7 +291,7 @@
    ]
   },
   {
-   "fala": "O segredo é o formato: cada pedra é uma cunha, mais larga em cima.",
+   "fala": "O segredo é o formato: cada pedra do arco é uma cunha, mais larga em cima.",
    "visual": {
     "tipo": "arco",
     "modo": "cunha"
@@ -366,7 +331,7 @@
    ]
   },
   {
-   "fala": "Quanto aperto? Imagina um palito de granito de um centímetro, da altura do aqueduto.",
+   "fala": "Quanto aperto? Imagina um palito de granito de um centímetro, com os vinte e oito metros do aqueduto.",
    "visual": {
     "tipo": "arco",
     "modo": "palito",
@@ -391,7 +356,7 @@
    ]
   },
   {
-   "fala": "Nos pilares, um estudo achou até oito quilos por centímetro quadrado. Granito bom só esmaga acima de mil e trezentos.",
+   "fala": "Nos pilares, um estudo achou até oito quilos em cada centímetro quadrado. Granito bom só esmaga acima de mil e trezentos.",
    "visual": {
     "tipo": "arco",
     "modo": "barras",
@@ -472,7 +437,7 @@
    ]
   },
   {
-   "fala": "Resumindo: o peso é que prende as pedras.",
+   "fala": "Resumindo: o formato trava, e o peso aperta.",
    "visual": {
     "tipo": "veredito",
     "texto": "O PESO É A COLA",

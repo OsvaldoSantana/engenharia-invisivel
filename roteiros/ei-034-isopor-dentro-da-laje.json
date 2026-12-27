@@ -76,7 +76,7 @@
     "formula": "alivio * quarto"
    }
   },
-  "nota": "Peso próprio da laje maciça de 12 cm: 0,12 m × 2.500 kg/m³ = 300 kg/m². Painel treliçado nervurado com EPS, 12 cm de altura total: 218 kgf/m² no catálogo lido (0,057 m³ de concreto por m²: base 3 cm + capa 4 cm deixam 5 cm para o EPS). 300 − 218 = 82; × 12 m² = 984 kg. Quilo, aqui, é a massa; no catálogo, kgf/m². Só peso próprio, sem revestimento, piso ou uso. Mesma altura não quer dizer mesma capacidade: vão, carga, armadura e cisalhamento são do projeto; por isso o vídeo não diz que uma substitui a outra. 'Quase não trabalha' vale para as tensões normais da flexão, que passam por zero na linha neutra; no miolo há cisalhamento, levado pelas costelas (nervuras). Na laje fissurada o concreto tracionado é desprezado e o aço leva a tração. Dobra exagerada, larguras de bloco e costela ilustrativas; um terço do miolo em concreto bate com o volume do catálogo. 'Isopor' é o nome popular do EPS no Brasil e também é marca registrada; a fala usa só o nome popular, uma vez.",
+  "nota": "Peso próprio da laje maciça de 12 cm: 0,12 m × 2.500 kg/m³ = 300 kg/m². Painel treliçado nervurado com EPS, 12 cm de altura total: 218 kgf/m² no catálogo lido (0,057 m³ por m² de concreto lançado na obra, fora a base, por dedução: 0,087 × 2.500 = 218; base 3 cm + capa 4 cm deixam 5 cm para o EPS). 300 − 218 = 82; × 12 m² = 984 kg. Quilo, aqui, é a massa; no catálogo, kgf/m². Só peso próprio, sem revestimento, piso ou uso. Mesma altura não quer dizer mesma capacidade: vão, carga, armadura e cisalhamento são do projeto; por isso o vídeo não diz que uma substitui a outra. 'Quase não trabalha' vale para as tensões normais da flexão, que passam por zero na linha neutra; no miolo há cisalhamento, levado pelas costelas (nervuras). Na laje fissurada o concreto tracionado é desprezado e o aço leva a tração. Dobra exagerada, larguras de bloco e costela ilustrativas; um terço do miolo em concreto bate com o volume do catálogo. 'Isopor' é o nome popular do EPS no Brasil e também é marca registrada; a fala usa só o nome popular, uma vez.",
   "fontes": [
    "Pre-Mold RM, catálogo do painel treliçado nervurado com EPS (PTN-30). Lido: altura total 12 cm (treliça 8, capa 4, EPS 5): peso próprio 218 kgf/m² e 0,057 m³ de concreto por m². https://api.aecweb.com.br/cls/catalogos/Pre_mold_RM/Pre_mold_RM_paineltrelnerveps.pdf",
    "Revista Eletrônica de Engenharia Civil (UFG), comparação de lajes. Lido: a NBR 6118 indica 2.500 kg/m³ para o concreto armado. https://revistas.ufg.br/reec/article/download/57832/39943/370198 . Mesmo valor (25 kN/m³) na apostila de cargas da PUCRS: https://www.politecnica.pucrs.br/professores/giugliani/ARQUITETURA_-_Sistemas_Estruturais_II/02_Cargas_Atuantes_sobre_Estruturas.pdf",
@@ -334,7 +334,7 @@
    ]
   },
   {
-   "fala": "Entre os blocos, costelas de concreto ligam em cima com embaixo.",
+   "fala": "Entre os blocos, costelas de concreto ligam a parte de cima com a de baixo.",
    "visual": {
     "tipo": "isopor",
     "modo": "corte",
@@ -353,14 +353,14 @@
     "tipo": "isopor",
     "modo": "balanca",
     "valor": "300 kg",
-    "rotulo": "1 m² DE LAJE MACIÇA"
+    "rotulo": "1 m² DE LAJE MACIÇA, 12 cm"
    },
    "som": [
     "boom"
    ]
   },
   {
-   "fala": "Com espuma, na mesma altura, um catálogo dá duzentos e dezoito quilos.",
+   "fala": "Com espuma, na mesma altura, um modelo de catálogo dá duzentos e dezoito quilos.",
    "visual": {
     "tipo": "isopor",
     "modo": "balanca",
@@ -412,7 +412,7 @@
    ]
   },
   {
-   "fala": "E se a espuma sumisse depois de pronta? A laje continuava lá.",
+   "fala": "E se a espuma sumisse com a laje pronta? A laje continuava lá.",
    "visual": {
     "tipo": "isopor",
     "modo": "corte",
@@ -424,7 +424,7 @@
    ]
   },
   {
-   "fala": "Ela nem entra na conta da força. Só vira molde pro concreto mole.",
+   "fala": "A espuma só serve de molde pro concreto mole.",
    "visual": {
     "tipo": "isopor",
     "modo": "forma",

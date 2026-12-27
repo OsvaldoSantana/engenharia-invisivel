@@ -1,4 +1,4 @@
-"""Degrau diferente. Modos: sobe, dif, pe, qual, baixa, pct, piso, conta, faixa, iguais, trena. Escalas: dif e pe 20 px/cm; piso 14 px/cm; conta 13 px/cm; em sobe, qual, baixa, pct e trena a diferença é exagerada."""
+"""Degrau diferente. Modos: sobe, dif, pe, qual, baixa, pct, piso, iguais, trena. Escalas: dif e pe 20 px/cm; piso 14 px/cm; em sobe, qual, baixa, pct e trena a diferença é exagerada."""
 import math
 
 from . import W, H
@@ -83,7 +83,7 @@ def _trilha(x):
 
 def degrau(ctx, t, dur, v):
     from .cenas import _tela
-    m = v.get('modo', 'sobe'); k = ease_out_cubic(t / .7); rx = m in ('pe', 'conta')
+    m = v.get('modo', 'sobe'); k = ease_out_cubic(t / .7); rx = m == 'pe'
     raiox_fundo(ctx, W, H, t) if rx else fundo(ctx, W, H, 'noite1', '#1E5AA8' if m in ('sobe', 'trena', 'baixa') else 'roxo', t=t, bolinhas=m not in ('sobe', 'trena', 'baixa'))
     if m == 'sobe':
         n = v.get('n', 6); G = 900 / n; h = G * .625; torto = v.get('_torto', 0) if v.get('mostra') or v.get('tropeca') else 0
@@ -97,7 +97,7 @@ def degrau(ctx, t, dur, v):
         if v.get('tropeca'):
             p = min(v.get('_de', 1.0) + 2.6 * t, torto - 1 + .7); q = ease_out_cubic((v.get('_de', 1.0) + 2.6 * t - p) / .8); cx, cy = _anda(ctx, p, s, x0, y0, alts, G, t, 'surpreso', q, corda=corda)
             if q > 0:
-                xq, yq = x0 + (torto - 1) * G, y0 - sum(alts[:torto])
+                xq, yq = x0 + (torto - 1) * G + .02 * s, y0 - sum(alts[:torto]) + .06 * s
                 for i in range(7):
                     a = -math.pi * (.12 + .76 * i / 6); r = 44 + 30 * pop((t * 1.6) % 1, .6); ctx.move_to(xq + 28 * math.cos(a), yq + 28 * math.sin(a)); ctx.line_to(xq + r * math.cos(a), yq + r * math.sin(a)); preencher(ctx, None, lw=11, stroke=cor('amarelo'))
         else:
@@ -133,7 +133,7 @@ def degrau(ctx, t, dur, v):
         _tenis(ctx, x, _trilha(x) + 3 * math.sin(t * 8), .2 * (1 - clamp((x - QX) / 340)))
         if v.get('folga') and t > .8:
             seta(ctx, QX + 34, QY - 84 - 120, QX + 34, QY - 84, 'amarelo', lw=12); seta(ctx, QX + 34, y + 130, QX + 34, y + 4, 'amarelo', lw=12)
-            texto(ctx, 'folga', 860, 575, 70, 'branco', contorno=12); texto(ctx, v['folga'], 860, 670, 120 * pop(t - .8, .35), 'amarelo', contorno=20, largura_max=330)
+            texto(ctx, v.get('rotulo', 'folga'), 860, 575, 70, 'branco', contorno=12, largura_max=330); texto(ctx, v['folga'], 860, 670, 120 * pop(t - .8, .35), 'amarelo', contorno=20, largura_max=330)
         if not d:
             texto(ctx, 'quina', 800, QY + 80, 66, 'branco', contorno=12)
     elif m == 'qual':
@@ -146,13 +146,13 @@ def degrau(ctx, t, dur, v):
     elif m == 'baixa':
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#4A3560', lw=8)
         _escada(ctx, 40, 1130, [66 * max(.02, k)] * 10, 50, c='#7D86A8'); dd = 34 * abs(math.sin(t * 4)); _escada(ctx, 640, 1130, [88, 88 + dd, 88 - dd], 125, 2)
-        texto(ctx, 'ALTA', 200, 560, 90, 'branco', contorno=16); texto(ctx, 'BAIXINHA', 810, 660, 80, 'vermelho', contorno=16); texto(ctx, 'E TORTA', 810, 750, 80, 'vermelho', contorno=16)
+        texto(ctx, 'ALTA', 200, 560, 90, 'branco', contorno=16); texto(ctx, 'BAIXINHA', 810, 660, 80, 'vermelho', contorno=16); texto(ctx, 'E DESIGUAL', 810, 750, 80, 'vermelho', contorno=16)
         texto(ctx, 'diferença exagerada no desenho', CX, 1190, 40, 'branco', contorno=9)
     elif m == 'pct':
         for i in range(10):
             x, y = 90 + (i % 5) * 186, 820 + (i // 5) * 260; q = ease_out_cubic((t - .35 - .13 * i) / .3) if i < 6 else 0; dd = 26 * q; ruim = q > .3
             _escada(ctx, x, y, [44, 44 + dd, 44 - dd, 44], 38, 2 if ruim else None, c='#8E3B4E' if ruim else '#3FA34D', lw=6)
-        texto(ctx, v['valor'], CX, 480, 200 * pop(t - .1, .4), 'vermelho', contorno=26); texto(ctx, 'das escadas, com degraus desiguais', CX, 1165, 54, 'branco', contorno=12)
+        texto(ctx, v['valor'], CX, 480, 200 * pop(t - .1, .4), 'vermelho', contorno=26); texto(ctx, 'das escadas onde alguém caiu', CX, 1132, 60, 'branco', contorno=12); texto(ctx, 'tinham degraus desiguais', CX, 1204, 60, 'vermelho', contorno=12)
     elif m == 'piso':
         q = 1 if v.get('fixo') else 0; d = 28 * q; y0 = 1080; xe = 420 if q else -470 + 890 * ease_out_cubic((t - .35) / .8)
         ctx.move_to(-20, y0); ctx.line_to(420, y0); ctx.line_to(420, y0 - 245); ctx.line_to(812, y0 - 245); ctx.line_to(812, y0 - 490); ctx.line_to(W + 20, y0 - 490); ctx.line_to(W + 20, H + 20); ctx.line_to(-20, H + 20); ctx.close_path(); preencher(ctx, MAD, lw=11)
@@ -161,26 +161,6 @@ def degrau(ctx, t, dur, v):
             _cota(ctx, 372, y0 - d, y0 - 245, 'vermelho', 12); texto(ctx, v['um'], 190, y0 - 150, 88 * (1 + .06 * math.sin(t * 7)), 'vermelho', contorno=16, largura_max=300); _cota(ctx, 764, y0 - 245, y0 - 490, 'verde', 12); texto(ctx, v['dois'], 590, y0 - 370, 88, 'verde', contorno=16, largura_max=290)
         else:
             texto(ctx, 'primeiro degrau', 740, y0 - 170, 58, 'branco', contorno=12)
-    elif m == 'conta':
-        P = [(170, 1130), (170, 902), (534, 902), (534, 675), (898, 675)]; ctx.move_to(*P[0])
-        for q in P[1:] + [(1100, 675), (1100, 1130)]:
-            ctx.line_to(*q)
-        ctx.close_path(); preencher(ctx, '#0E4A6B', lw=0)
-        for i, (a, b, c) in enumerate(((0, 1, 'amarelo'), (2, 3, 'amarelo'), (1, 2, 'ciano'))):
-            f = ease_out_cubic((t - .15 - .35 * i) / .35)
-            if f > 0:
-                (x1, y1), (x2, y2) = P[a], P[b]; ctx.move_to(x1, y1); ctx.line_to(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f); preencher(ctx, None, lw=26, stroke=cor(c))
-        a, b = v.get('a', 'altura'), v.get('b', 'onde pisa'); texto(ctx, a, 344, 1015, 78, 'amarelo', contorno=14, largura_max=280); texto(ctx, a, 710, 790, 78, 'amarelo', contorno=14, largura_max=280); texto(ctx, b, 352, 830, 78, 'ciano', contorno=14, largura_max=320)
-        texto(ctx, '2 × ALTURA + PISADA', CX, 420, 78, 'branco', contorno=14)
-        if v.get('soma') and t > .9:
-            texto(ctx, v['soma'], CX, 550, 116 * pop(t - .9, .35), 'verde', contorno=18)
-    elif m == 'faixa':
-        X = lambda cm: 100 + (cm - 60) * 110
-        ctx.rectangle(X(60) - 30, 640, 8 * 110 + 60, 130); preencher(ctx, 'amarelo', lw=11); ctx.rectangle(X(63), 640, 220 * k + .1, 130); preencher(ctx, 'verde', lw=9)
-        for i in range(9):
-            ctx.move_to(X(60 + i), 640); ctx.line_to(X(60 + i), 690); preencher(ctx, None, lw=8)
-        texto(ctx, v['lo'], X(63) - 40, 830, 74, 'verde', contorno=14); texto(ctx, v['hi'], X(65) + 40, 830, 74, 'verde', contorno=14); yy = 610 - 90 * abs(math.cos(min(t, 1.2) * 4)) * (1 - clamp(t / 1.2)); seta(ctx, X(63), yy - 130, X(63), yy, 'branco', lw=22); texto(ctx, 'a nossa', X(63), yy - 175, 66, 'branco', contorno=12)
-        ctx.rectangle(-20, 1230, W + 40, H); preencher(ctx, '#4A3560', lw=8); _anda(ctx, .8 + 1.15 * t, 330, 0, 1230, [], 175, t)
     elif m == 'iguais':
         _escada(ctx, 90, 1200, [106] * 6, 150, fim=W + 40)
         for i in range(6):
@@ -195,6 +175,6 @@ def degrau(ctx, t, dur, v):
             ctx.move_to(x, y - j * 18 - 34); ctx.line_to(x + (18 if j % 2 else 26), y - j * 18 - 34); preencher(ctx, None, lw=4)
         ret_arredondado(ctx, x - 64, y - 74, 100, 74, 18); preencher(ctx, 'laranja', lw=9)
         for j in range(i + (1 if t > i * .6 + .35 else 0)):
-            ruim = j == 2; texto(ctx, 'OPA!' if ruim else 'ok', 110 + j * G + (118 if ruim else 80), 1200 - sum(alts[:j + 1]) - 60, (110 if ruim else 76) * (1 + (.06 * math.sin(t * 8) if ruim else 0)), 'vermelho' if ruim else 'verde', contorno=16)
+            ruim = j == 2; texto(ctx, 'OPA!' if ruim else 'ok', 110 + j * G + (100 if ruim else 50), 1200 - sum(alts[:j + 1]) - 60, (84 if ruim else 70) * (1 + (.06 * math.sin(t * 8) if ruim else 0)), 'vermelho' if ruim else 'verde', contorno=16)
         texto(ctx, 'diferença exagerada no desenho', CX, 1246, 40, 'branco', contorno=9)
     _tela(ctx, v, t, y=290)

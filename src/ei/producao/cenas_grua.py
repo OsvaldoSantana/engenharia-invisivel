@@ -1,4 +1,4 @@
-"""Grua que cresce. Modos: cidade, inicio, pecas, zoom, balanca, altura, conta, amarra, desce, telhado. Escala: 10 px/m de longe, 40 px/m no zoom, módulo de 6 m."""
+"""Grua que cresce. Modos: cidade, inicio, pecas, zoom, balanca, altura, amarra, desce, telhado. Escala: 10 px/m de longe, 40 px/m no zoom, módulo de 6 m."""
 import math
 
 from . import W, H
@@ -76,8 +76,9 @@ def _zoom(ctx, t, dur, v, rx):
     ctx.save(); ctx.translate(0, desl); yt = y0 - lift
     for i in range(0, 5):      # torre já montada
         _peca(ctx, x, y0 + (i + 1) * h, w, h, AMA, 13)
-    if ent > 0:                # pedaço novo entra pelo lado aberto
-        xs = x + 480 * (1 - ent); _peca(ctx, xs, y0, w, h, 'verde', 13)
+    xs = x + 480 * (1 - ent)
+    if ent > 0 or f == 'entra':      # pedaço novo entra pelo lado aberto
+        _peca(ctx, xs, y0, w, h, 'verde', 13)
     ctx.restore(); yg = desl if f == 'ciclo' else 0; yt += yg
     if f in ('vao', 'entra', 'ciclo'):      # trilho que guia o pedaço novo
         ctx.rectangle(x + 40, yt + 4, 520, 18); preencher(ctx, CINZA, lw=7)
@@ -108,7 +109,7 @@ def _zoom(ctx, t, dur, v, rx):
 
 def grua(ctx, t, dur, v):
     from .cenas import _tela
-    m = v.get('modo', 'cidade'); rx = m in ('conta', 'balanca') or v.get('_rx')
+    m = v.get('modo', 'cidade'); rx = m == 'balanca' or v.get('_rx')
     raiox_fundo(ctx, W, H, t) if rx else fundo(ctx, W, H, '#2C7BD6', '#9AD8FF', t=t, bolinhas=False) if m in ('cidade', 'inicio', 'amarra', 'desce', 'telhado') else fundo(ctx, W, H, 'noite1', '#1E5AA8', t=t)
     if m in ('cidade', 'inicio', 'amarra', 'desce'):
         for i, (nx, ny) in enumerate(((180, 520), (900, 700), (640, 430))):      # nuvens
@@ -145,6 +146,8 @@ def grua(ctx, t, dur, v):
         fase = v.get('fase')
         if fase == 'gaiola':
             texto(ctx, 'GAIOLA', 895, 860, 74, AZ, contorno=16, largura_max=240); seta(ctx, 765, 860, 708, 860, AZ, lw=14)
+        elif fase == 'solta' and t > .9:
+            texto(ctx, 'PARAFUSOS', 918, 850, 54 * pop(t - .9, .3), 'laranja', contorno=12, largura_max=256)
         elif fase == 'macaco':
             texto(ctx, 'MACACO', 215, 1050, 80, 'vermelho', contorno=16, largura_max=320); seta(ctx, 330, 1000, 420, 930, 'vermelho', lw=16)
         elif fase == 'ciclo':
@@ -154,6 +157,7 @@ def grua(ctx, t, dur, v):
         _topo(ctx, 0, 0, e, 8, lanca=48, contra=16, carro=30, cabo=9, carga='bloco'); ctx.restore()
         for i in range(5):
             _peca(ctx, x, y + (i + 1) * 6 * e, 2.4 * e, 6 * e, AMA, 7)
+        g, L = 2.9 * e, 11 * e; _ripas(ctx, [(x - g, y, x - g, y + L), (x + g, y, x + g, y + L), (x - g, y, x + g, y), (x - g, y + L, x + g, y + L), (x - g, y + .6 * L, x + g, y + .6 * L), (x - g, y + .6 * L, x + g, y + L)], AZ, 8)      # gaiola já no lugar
         k = .6 + .4 * ease_out_cubic(t / .8); xa, xb = x - 14.2 * e, x + 30 * e
         seta(ctx, xa, y + 40, xa, y + 40 + 230 * k, 'vermelho', lw=30); seta(ctx, xb, y + 160, xb, y + 160 + 115 * k, 'verde', lw=22)
         texto(ctx, 'contrapeso', 206, y + 330, 54, 'vermelho', contorno=12, largura_max=290); texto(ctx, 'peso no braço', xb, y + 330, 54, 'verde', contorno=12)
@@ -165,15 +169,6 @@ def grua(ctx, t, dur, v):
         boneco(ctx, 620, b - 14, 1.75 * e, 'feliz', None, t, epi=True); boneco(ctx, 620, b - 3 * e - 14, 1.75 * e, 'feliz', None, t + 1, epi=True)
         _peca(ctx, 290, b, 230, 6 * e * k, 'verde', 20)
         seta(ctx, 110, b - 3 * e, 110, b - 6 * e, 'branco', lw=12); seta(ctx, 110, b - 3 * e, 110, b, 'branco', lw=12); texto(ctx, v.get('valor', ''), 290, b - 6 * e - 80, 130 * pop(t - .3, .35), 'verde', contorno=20)
-    elif m == 'conta':
-        n = min(10, int(max(0, t - .3) / .16)); e = 9
-        _peca(ctx, 170, CHAO, 40, 74, AMA, 8)
-        for i in range(n):
-            _peca(ctx, 170, CHAO - 74 * (i + 1), 40, 74, 'verde', 8)
-        texto(ctx, v.get('a', ''), 640, 480, 130, 'branco', contorno=18); texto(ctx, '÷ ' + v.get('b', ''), 640, 640, 130, 'ciano', contorno=18)
-        ctx.rectangle(420, 730, 440, 12); preencher(ctx, 'branco', lw=6)
-        if t > dur * .55:
-            k = pop(t - dur * .55, .35); texto(ctx, v.get('c', ''), 640, 860, 200 * k, 'verde', contorno=24); texto(ctx, 'ENCAIXES', 640, 1020, 100 * k, 'verde', contorno=18)
     elif m == 'amarra':
         _predio(ctx, 420, 270, 19); preso = clamp((t - dur * .5) / .5); dx = 16 * math.sin(t * 5) * (1 - preso)
         yt = _longe(ctx, 250, 11, dx=dx, lanca=46, carro=32, cabo=5, carga='bloco')

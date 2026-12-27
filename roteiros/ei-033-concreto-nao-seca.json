@@ -2,7 +2,7 @@
  "id": "ei-033-concreto-nao-seca",
  "formula": "F3",
  "titulo": "Por que molham o concreto depois de pronto? 💦",
- "descricao": "Concreto não endurece como roupa que seca: o cimento reage com a água. A conta supõe um saco de 50 kg reagindo por completo, com 23% da massa em água ligada; não é receita de massa. Jeito e prazo de cura são definidos pelo responsável pela obra.",
+ "descricao": "Concreto não endurece como roupa que seca: o cimento reage com a água. A conta supõe um saco de 50 kg reagindo por completo, com 23% da massa em água ligada; não é receita de massa. Jeito e prazo de cura são definidos pelo responsável pela obra. A metade da força vale para peça fina, seca ao ar o tempo todo.",
  "tags": [
   "concreto",
   "cura do concreto",
@@ -27,7 +27,7 @@
    "densidade_agua": {
     "valor": 1,
     "unidade": "kg/L",
-    "fonte": 7
+    "fonte": 6
    },
    "balde": {
     "valor": 10,
@@ -38,26 +38,6 @@
     "valor": 0.5,
     "unidade": "x",
     "fonte": 3
-   },
-   "sete": {
-    "valor": 7,
-    "unidade": "dia",
-    "hipotese": "uma semana"
-   },
-   "vinte_oito": {
-    "valor": 28,
-    "unidade": "dia",
-    "hipotese": "idade usual de referência"
-   },
-   "forca_7": {
-    "valor": 68,
-    "unidade": "%",
-    "fonte": 5
-   },
-   "forca_28": {
-    "valor": 100,
-    "unidade": "%",
-    "hipotese": "referência da comparação"
    }
   },
   "resultados": {
@@ -72,14 +52,13 @@
     "formula": "agua - balde"
    }
   },
-  "nota": "Água quimicamente ligada: 50 kg × 0,23 = 11,5 kg = 11,5 L, se todo o cimento reagisse. Na obra parte do cimento não reage, e a mistura precisa de mais água (a do gel e a da trabalhabilidade); por isso o vídeo diz que não é receita e não dá relação água/cimento. Os 50% de quem seca no ar valem para corpo de prova pequeno mantido no ar o tempo todo; em peça grossa o efeito se concentra na superfície. Força aos 7 dias depende do cimento e da temperatura: o fator lido é 0,68 para CP II, com autores entre 0,60 e 0,88; cimento de alta resistência inicial passa disso. NBR 14931:2004, segundo o artigo citado: elemento de superfície é curado até atingir 15 MPa; a edição vigente deve ser consultada pelo responsável. Debaixo d'água o lançamento exige técnica própria, para a água não lavar o cimento. 'Crosta' é o gel e os cristais da hidratação; 'pedra' é a pasta endurecida. Desenhos sem escala, menos balde, garrafa e barras.",
+  "nota": "Água quimicamente ligada: 50 kg × 0,23 = 11,5 kg = 11,5 L, se todo o cimento reagisse. Na obra parte do cimento não reage, e a mistura precisa de mais água (a do gel e a da trabalhabilidade); por isso o vídeo diz que não é receita e não dá relação água/cimento. Os 50% de quem seca no ar valem para corpo de prova pequeno mantido no ar o tempo todo; em peça grossa o efeito se concentra na superfície. NBR 14931:2004, segundo o artigo citado: elemento de superfície é curado até atingir 15 MPa; a edição vigente deve ser consultada pelo responsável. Debaixo d'água o lançamento exige técnica própria, para a água não lavar o cimento. 'Crosta' é o gel e os cristais da hidratação; 'pedra' é a pasta endurecida. Desenhos sem escala, menos balde, garrafa e barras.",
   "fontes": [
    "NIST IR 6295 (Meeks e Carino), Curing of High-Performance Concrete: água quimicamente combinada = 23% da massa do cimento hidratado; em cura selada, relação água/cimento crítica de 0,42 ou mais para hidratar tudo; hidratação desacelera abaixo de 80% de umidade; superfície mal curada fica seriamente enfraquecida. https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6295.pdf",
    "ACI, FAQ 792: só cerca de 0,2 da massa em água combina quimicamente; hidratação completa pede água/cimento de cerca de 0,4. https://concrete.org/tools/frequentlyaskedquestions.aspx?faqid=792",
-   "PCA/American Cement Association, Cement & Concrete FAQ: o cimento reage com a água e pode fazer isso debaixo d'água; concreto fresco pode ser colocado sob a água e endurece. https://www.cement.org/cement-concrete-faq/",
+   "PCA/American Cement Association, Cement & Concrete FAQ: o cimento reage com a água e pode fazer isso debaixo d'água; concreto fresco pode ser colocado sob a água e endurece; 'Everything else being equal, a lower water content results in stronger concrete' (mais água na mistura, menos resistência). https://www.cement.org/cement-concrete-faq/",
    "Penn State, CE 584, Curing Concrete: concreto deixado secar no ar ganha só 50% da resistência do concreto mantido úmido o tempo todo; métodos: água, coberturas molhadas, plástico, membrana. https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html",
    "FHWA (2005), guia de cura, resumo de normas: falta de cura afeta sobretudo o concreto da superfície; taxa de evaporação alta exige medidas contra fissura de retração plástica. https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/05038/007.cfm",
-   "Uniube, trabalho sobre resistência por idade com cimento CP II: fator 0,68 aos 7 dias (NBR 7680:1983); outros autores de 0,60 a 0,88. https://dspace.uniube.br/bitstream/123456789/1455/1/download%20%2818%29.pdf",
    "Artigo em core.ac.uk/download/297686617.pdf, citando a NBR 14931:2004: elementos de superfície curados até fck igual ou maior que 15 MPa; a cura evita a evaporação da água e assegura a hidratação",
    "Densidade da água: 1 kg por litro"
   ]
@@ -94,12 +73,12 @@
     3,
     4,
     5,
-    18
+    17
    ],
    "fontes": [
     0,
     2,
-    6
+    5
    ]
   },
   {
@@ -128,7 +107,7 @@
    ],
    "fontes": [
     0,
-    7
+    6
    ]
   },
   {
@@ -138,7 +117,8 @@
    ],
    "fontes": [
     0,
-    1
+    1,
+    2
    ]
   },
   {
@@ -166,35 +146,20 @@
    ]
   },
   {
-   "id": "A7",
-   "cenas": [
-    14
-   ],
-   "diz": [
-    "sete",
-    "vinte_oito",
-    "forca_7",
-    "forca_28"
-   ],
-   "fontes": [
-    5
-   ]
-  },
-  {
    "id": "A8",
    "cenas": [
-    15,
-    16
+    14,
+    15
    ],
    "fontes": [
     3,
-    6
+    5
    ]
   },
   {
    "id": "A9",
    "cenas": [
-    17
+    16
    ],
    "fontes": [
     2
@@ -284,7 +249,7 @@
     "modo": "saco",
     "valor": "50 kg",
     "nivel": 23,
-    "parte": "23%"
+    "parte": "+ 23%"
    },
    "som": [
     "tique"
@@ -304,7 +269,7 @@
    ]
   },
   {
-   "fala": "Só não é receita, tá? A massa de verdade leva mais água.",
+   "fala": "Só não é receita, tá? A água da mistura é outra conta, e exagerar enfraquece.",
    "visual": {
     "tipo": "cura",
     "modo": "receita",
@@ -356,28 +321,6 @@
    },
    "som": [
     "boom"
-   ]
-  },
-  {
-   "fala": "Com sete dias, ele costuma ter uns setenta por cento da força dos vinte e oito.",
-   "visual": {
-    "tipo": "cura",
-    "modo": "dias",
-    "pontos": [
-     [
-      7,
-      70
-     ],
-     [
-      28,
-      100
-     ]
-    ],
-    "tela": "FORÇA"
-   },
-   "som": [
-    "tique",
-    "tique"
    ]
   },
   {

@@ -1,4 +1,4 @@
-"""Riscos (sulcos) do pneu. Modos: roda, pegada, chuva, faixa, moeda, litros, garrafas, sulcos, corte, lado, esquia, veloc, twi, longe. Moeda e lâmina: 70 px por mm; o resto sem escala. Água = ciano, borracha no chão = verde."""
+"""Riscos (sulcos) do pneu. Modos: roda, pegada, chuva, faixa, moeda, litros, sulcos, corte, lado, esquia, veloc, twi, longe. Moeda e lâmina: 70 px por mm; o resto sem escala. Água = ciano, borracha no chão = verde."""
 import math
 import random
 
@@ -85,16 +85,6 @@ def _pegada(ctx, x, y, w, h, liso, k=1.0, agua=0.0, t=0.0):
     ctx.restore(); ret_arredondado(ctx, x - w / 2, y - h / 2, w, h, w * .22); preencher(ctx, None, lw=10)
 
 
-def _garrafa(ctx, x, y, h, nivel):
-    """Garrafa de dois litros, sem rótulo; (x, y) = base."""
-    w = h * .34
-    def forma():
-        ctx.move_to(x - w / 2, y); ctx.line_to(x - w / 2, y - h * .62); ctx.curve_to(x - w / 2, y - h * .8, x - w * .17, y - h * .8, x - w * .17, y - h * .92); ctx.line_to(x + w * .17, y - h * .92)
-        ctx.curve_to(x + w * .17, y - h * .8, x + w / 2, y - h * .8, x + w / 2, y - h * .62); ctx.line_to(x + w / 2, y); ctx.close_path()
-    forma(); preencher(ctx, (1, 1, 1, .16), lw=0); ctx.save(); forma(); ctx.clip(); ctx.rectangle(x - w, y - h * .9 * nivel, 2 * w, h); preencher(ctx, 'ciano', lw=0); ctx.restore(); forma(); preencher(ctx, None, lw=9)
-    ctx.rectangle(x - w * .22, y - h, w * .44, h * .085); preencher(ctx, 'vermelho', lw=7)
-
-
 def pneu(ctx, t, dur, v):
     from .cenas import _tela
     m = v.get('modo', 'roda'); k = ease_out_cubic(clamp(t / .8)); raio = m in ('sulcos', 'lado')
@@ -118,7 +108,7 @@ def pneu(ctx, t, dur, v):
                 for i in range(3):
                     x = CX + s_ * (300 + i * 60); y = 560 + i * 90 + 30 * math.sin(t * 9 + i); ctx.move_to(x, y); ctx.line_to(x, y + 200); preencher(ctx, None, lw=12, stroke=cor('amarelo', .8 - .2 * i))
     elif m == 'pegada':
-        for x, liso, nome in ((290, False, 'COM RISCO'), (790, True, 'LISO')):
+        for x, liso, nome in ((290, False, 'COM RISCO'), (790, True, 'DE CORRIDA')):
             _pegada(ctx, x, 770, 330, 520, liso, ease_in_out(clamp((t - .1) / .8))); texto(ctx, nome, x, 1090, 70, 'branco', contorno=14)
         texto(ctx, 'o que encosta no chão', CX, 450, 62, 'verde', contorno=13)
     elif m == 'chuva':
@@ -147,14 +137,11 @@ def pneu(ctx, t, dur, v):
         d = (1 - ease_out_cubic(clamp((t - .4) / .5))) * -520; ret_arredondado(ctx, 610, y - 1.95 * mm + d, 640, 1.95 * mm, 16); preencher(ctx, 'amarelo', lw=10)
         for i in range(14):
             ctx.move_to(650 + i * 34, y - 1.95 * mm + 22 + d); ctx.rel_line_to(0, 1.95 * mm - 44); preencher(ctx, None, lw=8, stroke=cor('#B98A12'))
+        for r_, c in ((92, '#E8B93A'), (60, '#D5DAE4')):      # a mesma moeda de frente, pra reconhecer
+            ctx.new_path(); ctx.arc(815, 590, r_ * pop(t - .4, .35) if t > .4 else 1, 0, 2 * math.pi); preencher(ctx, c, lw=8)
+        if t > .6:
+            texto(ctx, '1 real', 815, 590, 40, '#3A3E52', contorno=0, largura_max=104)
         texto(ctx, 'água', 270, y - 215, 80, 'ciano', contorno=15); texto(ctx, 'moeda', 815, y - 215, 80, 'amarelo', contorno=15); texto(ctx, 'vista de lado, bem de perto', CX, 1100, 56, 'branco', contorno=12)
-    elif m == 'garrafas':
-        q = clamp((t % 1.6) / 1.0) * v['_n']      # enche tudo em 1 s, depois repete
-        for i in range(4):
-            _garrafa(ctx, 165 + i * 250, 1110, 560, clamp(q - i))
-        ctx.rectangle(40, 1112, W - 80, 26); preencher(ctx, '#C98B4E', lw=8)
-        if v.get('rotulo'):
-            texto(ctx, v['rotulo'], CX, 470, 64, 'branco', contorno=13)
     elif m == 'litros':      # de cima da pista: a água que está na frente do pneu
         _pista(ctx, 1000, False, t); ctx.rectangle(400, 935, W, 65); preencher(ctx, 'ciano', lw=9); _roda(ctx, 330, 790, 212, t * 9); _respingo(ctx, 480, 940, 330, t, 1); _respingo(ctx, 520, 940, 230, t + .3, 1)
         texto(ctx, v['valor'], 740, 500, 150 * pop(t - .3, .35) if t > .3 else 1, 'ciano', contorno=22, largura_max=520); texto(ctx, v['rotulo'], 740, 625, 72, 'branco', contorno=13); texto(ctx, v['vel'], 740, 370, 84, 'amarelo', contorno=15)
@@ -167,7 +154,7 @@ def pneu(ctx, t, dur, v):
         for s_ in (-1, 1):
             for j in range(3):
                 d = 14 * math.sin(t * 8 + j); seta(ctx, x + s_ * (w / 2 - 20), y - 190 + j * 190, x + s_ * (w / 2 + 120 + d), y - 160 + j * 190, 'ciano', lw=20)
-        texto(ctx, 'FRENTE', 165, 420, 60, 'branco', contorno=12); seta(ctx, 165, 560, 165, 462, 'branco', lw=14)
+        texto(ctx, 'FRENTE', 160, 350, 60, 'branco', contorno=12); seta(ctx, 160, 490, 160, 392, 'branco', lw=14)
     elif m == 'corte':      # de frente, cortado: borracha, sulco, água, asfalto
         car = v.get('careca'); y = 960; g = ease_in_out(clamp((t - .2) / .8)); alt = 60; sob = alt * g if car else 0
         ctx.rectangle(-20, y, W + 40, H); preencher(ctx, ASF, lw=10); ctx.rectangle(-20, y - alt, W + 40, alt); preencher(ctx, 'ciano', lw=0)
@@ -184,7 +171,7 @@ def pneu(ctx, t, dur, v):
                 ctx.rectangle(a, y - 12, 165, 18); preencher(ctx, cor('verde', .5 + .5 * abs(math.sin(t * 5))), lw=0)
                 if i < 3:
                     q = 70 + 100 * g + 6 * math.sin(t * 9 + i); ctx.rectangle(a + 171, y - q, 28, q); preencher(ctx, 'ciano', lw=0)
-            texto(ctx, 'ENCOSTOU', CX, 1070, 88, 'verde', contorno=16); texto(ctx, 'água no sulco', 540, 500, 62, 'ciano', contorno=13); seta(ctx, 540, 540, 540, 790, 'ciano', lw=14)
+            texto(ctx, 'ENCOSTOU', CX, 1070, 88, 'verde', contorno=16); texto(ctx, 'água no risco', 540, 500, 62, 'ciano', contorno=13); seta(ctx, 540, 540, 540, 790, 'ciano', lw=14)
     elif m == 'lado':      # a cunha de água levanta o pneu careca
         s = ease_in_out(clamp((t - .4) / 1.0)); r = 250; y = 1040; alt = 58; cy = y - r - 4 - alt * s; ctx.rectangle(-20, y, W + 40, H); preencher(ctx, ASF, lw=9, stroke=cor('raiox_linha'))
         ctx.move_to(W + 20, y); ctx.line_to(W + 20, y - alt); ctx.line_to(800, y - alt); ctx.curve_to(720, y - alt - 20, 690, y - alt - 110, 620, y - 60 - 40 * s); ctx.line_to(420, y - alt * s - 1); ctx.line_to(-20, y - alt * .45 * s - 1); ctx.line_to(-20, y); ctx.close_path(); preencher(ctx, cor('ciano', .8), lw=0)
@@ -230,7 +217,7 @@ def pneu(ctx, t, dur, v):
                 seta(ctx, 345, a, 345, b, 'ciano', lw=12)
             if t > .8:
                 texto(ctx, v['valor'], 345, 790, 110 * pop(t - .8, .3), 'ciano', contorno=17); texto(ctx, 'moeda', 720, 800, 70 * pop(t - .8, .3), 'amarelo', contorno=14)
-            texto(ctx, 'sulco no limite, bem de perto', CX, fun + 90, 58, 'branco', contorno=13)
+            texto(ctx, 'borracha pra cima, bem de perto', CX, fun + 90, 58, 'branco', contorno=13)
     elif m == 'longe':
         _chuva(ctx, t, 80); _pista(ctx, 1080, True, t * .35); u = ease_in_out(clamp(t / 1.2)); xa, xb = 230 - 40 * u, 800 + 70 * u; _carro(ctx, xa, 1084, 330, t, 'verde', 4); _carro(ctx, xb, 1084, 330, t, 'azul', 4)
         for d in (-1, 1):

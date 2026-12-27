@@ -65,6 +65,7 @@ def pulo(ctx, t, dur, v):
             ctx.save(); ctx.translate(CX, y); ctx.rotate((i - 4) * .2); boneco(ctx, 0, -342 - 90 * p, 160, 'surpreso' if p > .1 else 'feliz', 'comemora' if p > .1 else None, t + i, cor_corpo=CORES[i % 6]); ctx.restore()
         for x in (110, 970):
             seta(ctx, x, 880, x, 990 + 90 * p, 'vermelho', lw=26)
+        texto(ctx, 'movimento exagerado', CX, 1240, 46, 'branco', contorno=10)
     elif m == 'espalhado':
         terra(ctx, CX, 780, 230, rot=.3); a = ease_in_out(clamp((t - .2) / .6))
         for i in range(8):
@@ -131,14 +132,14 @@ def pulo(ctx, t, dur, v):
             seta(ctx, a, b, c, d, 'ciano', lw=10)
         texto(ctx, '1 metro', cx, 1150, 64, 'ciano', contorno=12); texto(ctx, '1 metro', 795, y, 64, 'ciano', ancora='esquerda', contorno=12, largura_max=230); texto(ctx, val, CX, 350, 110, 'amarelo', contorno=18)
     elif m == 'quadrado':
-        x0, y0, L = 80, 440, 640; ctx.rectangle(x0, y0, L, L); preencher(ctx, '#F4D58D', lw=14); n = 16
+        x0, y0, L = 80, 420, 620; ctx.rectangle(x0, y0, L, L); preencher(ctx, '#F4D58D', lw=14); n = 16
         for j in range(n):
             for i in range(n):
                 if (i + j) / (2 * n) < k:
                     _cabeca(ctx, x0 + (i + .5) * L / n, y0 + (j + .5) * L / n + 2 * math.sin(t * 6 + i * 2 + j), 9.5, CORES[(i * 7 + j * 3) % 6])
-        for a, b, c, d in ((x0 + L / 2, 1135, x0, 1135), (x0 + L / 2, 1135, x0 + L, 1135), (765, y0 + L / 2, 765, y0), (765, y0 + L / 2, 765, y0 + L)):
+        for a, b, c, d in ((x0 + L / 2, 1090, x0, 1090), (x0 + L / 2, 1090, x0 + L, 1090), (752, y0 + L / 2, 752, y0), (752, y0 + L / 2, 752, y0 + L)):
             seta(ctx, a, b, c, d, 'ciano', lw=12)
-        texto(ctx, val, x0 + L / 2, 1210, 84, 'ciano', contorno=14); texto(ctx, val, 805, y0 + L / 2, 80, 'ciano', ancora='esquerda', contorno=13, largura_max=215); texto(ctx, '8 BILHÕES DE PESSOAS', CX, 345, 74, 'amarelo', contorno=14, largura_max=900)
+        texto(ctx, val, x0 + L / 2, 1165, 84, 'ciano', contorno=14); texto(ctx, val, 805, y0 + L / 2, 80, 'ciano', ancora='esquerda', contorno=13, largura_max=215); texto(ctx, '8 BILHÕES DE PESSOAS', CX, 345, 74, 'amarelo', contorno=14, largura_max=900)
     elif m == 'sergipe':
         e = 3.3; ctx.save(); ctx.translate(CX + 10, 800); z = pop(t, .4); ctx.scale(z, z); ctx.move_to(SE[0][0] * e, -SE[0][1] * e)
         for a, b in SE[1:]:
