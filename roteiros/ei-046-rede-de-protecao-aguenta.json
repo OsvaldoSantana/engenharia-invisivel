@@ -1,0 +1,437 @@
+{
+ "id": "ei-046-rede-de-protecao-aguenta",
+ "formula": "F2",
+ "titulo": "Isso aguenta? Rede de janela e criança se apoiando 🪟",
+ "descricao": "Isso aguenta? com ensaio, não com achismo: rede de proteção normatizada (ABNT NBR 16046, valores da edição de 2012 nos resumos citados) ensaia tração mínima de 500 N por malha nova e 320 N após envelhecimento acelerado, impacto de 600 J com saco de 40 kg e gancho instalado com mínimo de 30 kgf. Guarda-corpo privativo (ABNT NBR 14718) ensaia 400 N/m no uso e 680 N/m na carga de segurança. Nada disso é convite pra testar em casa: rede é proteção, não brinquedo, e instalação e revisão são profissionais.",
+ "tags": [
+  "rede de proteção",
+  "janela",
+  "varanda",
+  "guarda-corpo",
+  "segurança",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "crianca": {
+    "valor": 20,
+    "unidade": "kg",
+    "hipotese": "criança de exemplo, só para imaginar a cena; a força horizontal do apoio não é conhecida e não entra na conta"
+   },
+   "tracao_malha": {
+    "valor": 500,
+    "unidade": "N",
+    "fonte": 0
+   },
+   "tracao_envelhecida": {
+    "valor": 320,
+    "unidade": "N",
+    "fonte": 0
+   },
+   "impacto": {
+    "valor": 600,
+    "unidade": "J",
+    "fonte": 0
+   },
+   "saco": {
+    "valor": 40,
+    "unidade": "kg",
+    "fonte": 0
+   },
+   "gancho": {
+    "valor": 30,
+    "unidade": "kgf",
+    "fonte": 1
+   },
+   "guarda_uso": {
+    "valor": 400,
+    "unidade": "N/m",
+    "fonte": 2
+   },
+   "guarda_seguranca": {
+    "valor": 680,
+    "unidade": "N/m",
+    "fonte": 2
+   },
+   "gravidade": {
+    "valor": 9.80665,
+    "unidade": "N/kgf",
+    "hipotese": "conversão padrão entre newton e quilograma-força"
+   }
+  },
+  "resultados": {
+   "malha_kgf": {
+    "valor": 50.99,
+    "unidade": "kgf",
+    "formula": "tracao_malha / gravidade"
+   },
+   "queda": {
+    "valor": 36,
+    "unidade": "%",
+    "formula": "(tracao_malha - tracao_envelhecida) / tracao_malha"
+   },
+   "guarda_uso_kgf": {
+    "valor": 40.79,
+    "unidade": "kgf/m",
+    "formula": "guarda_uso / gravidade"
+   },
+   "guarda_seguranca_kgf": {
+    "valor": 69.34,
+    "unidade": "kgf/m",
+    "formula": "guarda_seguranca / gravidade"
+   }
+  },
+  "nota": "A conta converte os ensaios normatizados para quilograma-força e mede a queda do envelhecimento: tração por malha de 500 N (rede nova) para 320 N (após envelhecimento acelerado) é queda de 36%; 500 N ≈ 51 kgf por malha. O conjunto instalado também é ensaiado a impacto de 600 J com saco de 40 kg em movimento pendular, e cada elemento de fixação deve resistir a no mínimo 30 kgf verificado com dinamômetro (NBR 16046-1/-3, resumos citados; a parte 1 ganhou edição nova em 2026, cujos valores não foram conferidos aqui). Guarda-corpo é outra barreira e outro ensaio: esforço estático horizontal de 400 N/m (uso privativo, ≈41 kgf/m) e 680 N/m na carga de segurança (≈69 kgf/m), conforme resumo da NBR 14718 via IPT/NBR 15575. Limites: ensaio de laboratório em rede nova e bem instalada não aprova a rede da sua janela; sol, idade, furo errado e gancho frouxo mudam tudo, a força de uma criança se apoiando varia e não foi calculada, e ninguém deve testar em casa. Rede é proteção, não brinquedo; instalação e revisão profissionais.",
+  "fontes": [
+   "Resumo dos ensaios da ABNT NBR 16046-1 (via IPT): tração mínima de 500 N/malha nova e 320 N/malha após envelhecimento acelerado; impacto de 600 J com saco de 40 kg em movimento pendular. https://www.condominioemordem.com.br/redes/",
+   "ABNT NBR 16046-3 (instalação), resumo técnico: cada elemento de fixação resiste a no mínimo 30 kgf, verificado com dinamômetro manual; ganchos a no máximo 35 cm. https://www.telaprotecaofrancasp.com/normas-tecnicas-nbr",
+   "IPT, seminário da norma de desempenho citando a ABNT NBR 14718: esforço estático horizontal de 400 N/m (uso privativo) e 680 N/m (carga de segurança), aplicado na altura do peitoril. https://escriba.ipt.br/pdf/172261.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "crianca"
+   ],
+   "hipotese": "criança de exemplo; força do apoio não calculada"
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    7,
+    8
+   ],
+   "diz": [
+    "tracao_malha"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "gravidade",
+    "malha_kgf"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "impacto"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "saco"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7,
+    11
+   ],
+   "diz": [
+    "tracao_envelhecida"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "queda"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    15,
+    16
+   ],
+   "diz": [
+    "guarda_uso_kgf",
+    "guarda_seguranca_kgf"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "gancho"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Isso aguenta uma criança se apoiando?",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "gancho",
+    "tela": "ISSO AGUENTA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a resposta mora nos ensaios, não no achismo.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "crianca"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Onde a força concentra: no meio ou nos ganchos?",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem testar em casa.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Imagina uma criança de vinte quilos encostando na rede da janela.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "crianca"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: a malha espalha a força pras bordas.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "raiox"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Quem recebe o puxão final é a corda e os ganchos.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "ganchos"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Rede nova: tração mínima de quinhentos por malha, no laboratório.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "comparador",
+    "valores": [
+     "500",
+     "320"
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Isso dá uns cinquenta e um quilos de força por malha.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "conta",
+    "valores": [
+     "500",
+     "9,8"
+    ],
+    "resultado": "51 kgf"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "O conjunto também ensaia impacto de seiscentos, com saco pendular.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "impacto",
+    "valor": "600",
+    "tela": "IMPACTO"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "No ensaio, um saco de quarenta quilos bate na rede instalada.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "ganchos",
+    "tela": "SACO DE ENSAIO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Depois do envelhecimento, o mínimo cai pra trezentos e vinte.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "barra",
+    "valor": "320"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "É uma queda de trinta e seis por cento no ensaio.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "barra",
+    "valor": "-36%"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "veredito",
+    "texto": "PROTEÇÃO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E o guarda-corpo da varanda, que é outra barreira, outro ensaio.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "guarda"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Uso privativo: quarenta e um quilos de força por metro.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "guarda_conta",
+    "valores": [
+     "41",
+     "69"
+    ]
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na carga de segurança, sobe pra sessenta e nove por metro.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "guarda_conta",
+    "valores": [
+     "41",
+     "69"
+    ]
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Cada gancho instalado também tem ensaio mínimo: trinta quilos de força.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "ganchos"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ressalva forte: rede é proteção, não brinquedo, e instalação é profissional.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "ressalva",
+    "tela": "NÃO TESTE EM CASA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E é por isso que ninguém testa isso em casa.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "gancho",
+    "final": true,
+    "tela": "PROTEÇÃO, NÃO BRINQUEDO"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você chutou no meio ou nos ganchos? Fontes: ABNT NBR 16046, edição de 2012 nos resumos citados (tração de 500 N/malha nova, 320 N envelhecida, impacto de 600 J; gancho com mínimo de 30 kgf) e NBR 14718 via IPT (guarda-corpo privativo 400 N/m, segurança 680 N/m). Ensaio não aprova a sua rede: instalação e revisão são profissionais, e ninguém testa em casa."
+}
