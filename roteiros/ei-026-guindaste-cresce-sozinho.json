@@ -1,0 +1,378 @@
+{
+ "id": "ei-026-guindaste-cresce-sozinho",
+ "formula": "F5",
+ "titulo": "O guindaste que levanta a si mesmo 🏗️",
+ "descricao": "Uma gaiola com macaco hidráulico empurra a parte de cima, abre um vão e recebe mais um pedaço de torre. A comparação supõe pedaços de seis metros e andares de três. É um dos métodos de subida, feito por equipe habilitada e com projeto; existem outros.",
+ "tags": [
+  "guindaste",
+  "grua",
+  "construção",
+  "prédio",
+  "macaco hidráulico",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "modulo": {
+    "valor": 6,
+    "unidade": "m",
+    "fonte": 0,
+    "hipotese": "valor de exemplo; os tamanhos variam (há módulos de 5,8 m, fonte 1)"
+   },
+   "andar": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "altura típica de um andar residencial, de piso a piso"
+   }
+  },
+  "resultados": {
+   "andares_por_modulo": {
+    "valor": 2,
+    "unidade": "andares",
+    "formula": "modulo / andar"
+   }
+  },
+  "nota": "Método de subida externa com gaiola. A altura sem amarração, o equilíbrio e a ordem das etapas vêm do manual de cada máquina. Desenhos esquemáticos. Há também gruas que sobem por dentro do prédio.",
+  "fontes": [
+   "HowStuffWorks, How Tower Cranes Work (lida): guindaste móvel monta o início; pendura-se um peso no braço para equilibrar o contrapeso; solta-se a unidade de giro; macacos hidráulicos empurram 20 pés (6 m); o próprio guindaste ergue outro módulo de 20 pés até o vão e ele é aparafusado; altura máxima livre de exemplo 80 m, passa disso amarrado ao prédio; na desmontagem o processo se inverte e guindastes menores tiram o resto. https://science.howstuffworks.com/transport/engines-equipment/tower-crane.htm/printable",
+   "Fabricante, ficha técnica de grua 280 HC-L (lida): módulo padrão de torre de 5,8 m, módulo de guia para subida de 12,3 m; 11 módulos dão 72,3 m de altura. https://assets-cdn.liebherr.com/assets/api/22cdd3db-de88-499d-be5d-42a1bd994dd8/Original",
+   "Fabricante, manual do dispositivo de subida KWH (lido): gaiola com polias-guia, cilindro hidráulico, unidade hidráulica e travessa para aumentar a torre durante a obra; serve para montar e desmontar módulos. https://www.wolffkran.com/resources/ecics_1317.pdf",
+   "Construction Industry Council de Hong Kong, Guidelines on Safety of Tower Cranes, apêndice B (lido): equilibrar a grua, levantar com macaco hidráulico, pôr o módulo na gaiola telescópica. https://www.cic.hk/files/page/50/Guidelines%20on%20Safety%20of%20Tower%20Cranes%20%28Version%202%29%20July%202010%20-%20e.pdf",
+   "NR-18, itens 18.10.1.36 a 18.10.1.38 (lida): ancoragem na edificação conforme fabricante e projeto de profissional habilitado; na montagem, telescopagem e desmontagem o sistema hidráulico é operado de fora da torre. https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-18-atualizada-2026.pdf",
+   "Cranes Today, Derrick does the job (lida): grua colada ao prédio não conseguia descer sozinha; um guindaste menor montado no alto a desmontou. https://www.cranestodaymagazine.com/analysis/derrick-does-the-job/",
+   "SkyriseCities, Explainer: Derrick (lida): em prédio alto, a grua iça para o telhado as peças do guindaste menor que depois a desmonta. https://skyrisecities.com/news/2016/07/explainer-derrick"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    17
+   ],
+   "fontes": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "modulo",
+    "andares_por_modulo"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    15
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    5,
+    6
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Como o guindaste da obra foi parar lá em cima?",
+   "visual": {
+    "tipo": "grua",
+    "modo": "cidade",
+    "cresce": true,
+    "tela": "COMO SUBIU?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: esse tipo de guindaste consegue levantar a si mesmo.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "ciclo"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Primeiro, um guindaste com rodas monta só o comecinho dele.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "inicio",
+    "tela": "1. O COMEÇO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A torre é feita de pedaços empilhados, que nem bloco de montar.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "pecas"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Pra crescer, uma gaiola de aço abraça a torre.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "gaiola",
+    "tela": "2. ABRAÇAR",
+    "_z": [
+     1.3,
+     520,
+     860
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Antes de subir, a equipe equilibra os dois braços, que nem balança.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "balanca",
+    "tela": "3. EQUILIBRAR"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí soltam a parte de cima. Agora, quem carrega ela é a gaiola.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "solta",
+    "tela": "4. SOLTAR",
+    "_z": [
+     1.7,
+     520,
+     800
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: ali dentro tem um macaco hidráulico, tipo o de oficina.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "macaco",
+    "_rx": true,
+    "_z": [
+     1.45,
+     500,
+     960
+    ]
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ele empurra tudo pra cima: cabine, braços e contrapeso.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "sobe",
+    "_rx": true,
+    "tela": "5. EMPURRAR"
+   },
+   "som": [
+    "raiox",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Olha só: abriu um vão no meio da torre.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "vao",
+    "tela": "ABRIU UM VÃO",
+    "_z": [
+     1.3,
+     520,
+     630
+    ]
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O pedaço novo, que o próprio guindaste pescou do chão, entra bem ali.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "entra",
+    "tela": "6. ENCAIXAR",
+    "_z": [
+     1.15,
+     600,
+     640
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A equipe prende tudo, e pronto. Ele acabou de ficar mais alto.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "zoom",
+    "fase": "prende",
+    "tela": "7. PRENDER",
+    "_z": [
+     1.5,
+     520,
+     600
+    ]
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Vamos supor que cada pedaço tenha seis metros. São uns dois andares.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "altura",
+    "valor": "6 m"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que torre comprida balança. Depois de certa altura, prendem ela no prédio.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "amarra",
+    "tela": "AMARRADA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Beleza, subiu. E pra descer, com o prédio pronto do lado?",
+   "visual": {
+    "tipo": "grua",
+    "modo": "cidade",
+    "pronto": true,
+    "tela": "E PRA DESCER?"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Ele faz tudo ao contrário: tira um pedaço e abaixa, tira outro e abaixa.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "desce",
+    "tela": "AO CONTRÁRIO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E se o prédio atrapalhar a descida? Montam um guindaste menor no telhado, pra desmontar o grandão.",
+   "visual": {
+    "tipo": "grua",
+    "modo": "telhado"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então é isso: ele sobe com a obra, um pedaço de cada vez.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "UM PEDAÇO DE CADA VEZ",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você trabalharia naquela cabine?",
+   "visual": {
+    "tipo": "grua",
+    "modo": "cidade",
+    "cresce": true,
+    "final": true,
+    "tela": "VOCÊ TRABALHARIA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

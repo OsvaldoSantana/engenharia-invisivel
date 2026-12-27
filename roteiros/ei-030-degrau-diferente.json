@@ -1,0 +1,404 @@
+{
+ "id": "ei-030-degrau-diferente",
+ "formula": "F3",
+ "titulo": "Por que um degrau diferente derruba a gente? 👣",
+ "descricao": "Depois de poucos degraus, o pé repete o passo. No experimento citado, um degrau um centímetro mais alto tirou nove milímetros da folga do pé na subida, que era de uns quatro centímetros. O piso novo de dois centímetros é um exemplo.",
+ "tags": [
+  "escada",
+  "degrau",
+  "tropeço",
+  "fórmula de Blondel",
+  "engenharia",
+  "arquitetura"
+ ],
+ "calculos": {
+  "entradas": {
+   "folga": {
+    "valor": 4.2,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "a_mais": {
+    "valor": 1,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "queda_folga": {
+    "valor": 9,
+    "unidade": "mm",
+    "fonte": 0
+   },
+   "com_variacao": {
+    "valor": 60,
+    "unidade": "%",
+    "fonte": 0
+   },
+   "piso_novo": {
+    "valor": 2,
+    "unidade": "cm",
+    "hipotese": "exemplo: revestimento novo aplicado por cima do antigo só no andar de baixo"
+   },
+   "altura": {
+    "valor": 17.5,
+    "unidade": "cm",
+    "hipotese": "degrau de exemplo, dentro da faixa de 16 a 18 cm da norma"
+   }
+  },
+  "resultados": {
+   "folga_nova": {
+    "valor": 3.3,
+    "unidade": "cm",
+    "formula": "folga - queda_folga"
+   },
+   "primeiro": {
+    "valor": 15.5,
+    "unidade": "cm",
+    "formula": "altura - piso_novo"
+   }
+  },
+  "nota": "A folga é a distância entre a ponta do pé e a quina do degrau na subida (média dos dois grupos do estudo, perto de 42 mm). A queda de cerca de 9 mm é a do resumo do artigo; o segundo estudo mediu 8 mm. Os 60% descrevem escadas onde houve queda; mostram associação, não provam que a variação causou cada queda. O exemplo do piso supõe revestimento novo só no andar de baixo, sem mexer na escada. Nos desenhos de boneco a diferença de altura é exagerada; nos quadros de perto (20 px por cm) está em escala.",
+  "fontes": [
+   "Negotiating stairs with an inconsistent riser: implications for stepping safety (Applied Ergonomics), manuscrito lido no repositório da Liverpool John Moores University: escada de 7 degraus (20 cm de altura, 25 cm de piso); o degrau 3 subiu 10 mm. Na subida, a folga do pé caiu cerca de 9 mm nos dois grupos (médias sem mudança: 41,6 mm nos jovens e 42,0 mm nos idosos). Os participantes não souberam identificar corretamente as mudanças nem os degraus; houve três toques da ponta do pé na subida; todos usavam cinto de cinco pontos preso a um trilho. Cita Roys e Wright (2005): o padrão de passo se firma depois de uns três degraus; e Cohen et al. (2009): em 80 quedas analisadas, 60% das escadas tinham variação de altura entre degraus. https://researchonline.ljmu.ac.uk/id/eprint/13279/3/Negotiating%20stairs%20with%20an%20inconsistent%20riser%20Implications%20for%20stepping%20safety.pdf",
+   "Using a stair horizontal-vertical illusion to increase foot clearance over an inconsistently taller stair-riser (PMC8439448): repetiu o teste com um degrau 1 cm mais alto; a folga caiu 0,8 cm e os participantes não identificaram a diferença; confirma os 60% das escadas em 80 relatos de queda. https://pmc.ncbi.nlm.nih.gov/articles/PMC8439448",
+   "NIST/NBS Building Science Series 120, Guidelines for Stair Safety (1979): a maioria das pessoas olha para os dois primeiros degraus; quem confirma nos primeiros degraus que a escada é como imaginou espera menos o erro; recomenda medidas uniformes. https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience120.pdf",
+   "ABNT NBR 9077 (texto de 1993 publicado pelo MPRJ), item 4.7.3.1: num mesmo lanço, larguras e alturas iguais; altura entre 16 e 18 cm; fórmula de Blondel 63 cm ≤ 2h + b ≤ 64 cm. https://www.mprj.mp.br/documents/20184/74453/nbr_9077_saidas_de_emergencia_em_edificios_2001.pdf",
+   "Guia Prático de Acessibilidade (Governo do Estado de São Paulo), que transcreve a NBR 9050: degraus uniformes, piso de 0,28 a 0,32 m, espelho de 0,16 a 0,18 m e 0,63 m < p + 2e < 0,65 m. https://saude.sp.gov.br/resources/centro-pioneiro-em-atencao-psicossocial-ajje/homepage/downloads/deficiencia-e-acessibilidade/guiapraticodeacessibilidade.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    5,
+    7
+   ],
+   "diz": [
+    "a_mais"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "folga"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6,
+    9
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "queda_folga",
+    "a_mais"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "com_variacao"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12,
+    13
+   ],
+   "diz": [
+    "piso_novo",
+    "altura",
+    "primeiro"
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    14,
+    15,
+    16
+   ],
+   "fontes": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que um degrau diferente derruba a gente?",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "sobe",
+    "_torto": 4,
+    "tropeca": true,
+    "_de": 1.2,
+    "tela": "TROPEÇOU?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: basta um centímetro pra enganar o pé.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "dif",
+    "valor": "+1 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Nos primeiros degraus, você olha, e o pé aprende a altura.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "sobe",
+    "perto": true,
+    "olha": true,
+    "_de": 0.3,
+    "_ate": 2,
+    "ritmo": 0.7
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Lá pelo terceiro, ele já vai no automático.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "sobe",
+    "assobia": true,
+    "tam": 340,
+    "_de": 1,
+    "ritmo": 1.3,
+    "_ate": 4,
+    "tela": "AUTOMÁTICO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: o pé passa a uns quatro centímetros da quina.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "pe",
+    "folga": "4 cm"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Num laboratório, cientistas deixaram um único degrau um centímetro mais alto.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "sobe",
+    "n": 7,
+    "tam": 330,
+    "_torto": 3,
+    "mostra": true,
+    "cinto": true,
+    "seta": "+1 cm",
+    "_de": 0,
+    "ritmo": 1.1,
+    "_ate": 2
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Quem usou a escada não soube dizer qual era.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "qual"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E o pé repetiu o mesmo passo. Só que a quina subiu.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "pe",
+    "mais": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A folga encolheu nove milímetros. Quem já passava raspando, bate.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "pe",
+    "mais": true,
+    "fixo": true,
+    "folga": "9 mm",
+    "rotulo": "encolheu"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Teve até quem batesse o pé na quina. Ainda bem que estava de cinto.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "sobe",
+    "n": 7,
+    "tam": 330,
+    "_torto": 3,
+    "tropeca": true,
+    "cinto": true,
+    "_de": 0.6
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Então a escada traiçoeira pode ser baixinha, com um degrau diferente.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "baixa"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Num estudo de quedas, sessenta por cento das escadas tinham degraus desiguais.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "pct",
+    "valor": "60%"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Dá pra criar um sem querer. Vamos supor: piso novo na sala, dois centímetros mais alto.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "piso",
+    "novo": "+2 cm"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O primeiro degrau encolhe: de dezessete e meio pra quinze e meio. Aí o segundo pega você de surpresa.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "piso",
+    "fixo": true,
+    "novo": "+2 cm",
+    "um": "15,5 cm",
+    "dois": "17,5 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E a regra de ouro: no mesmo lance, tudo igual.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "iguais",
+    "tela": "TODOS IGUAIS"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Passa a trena na sua. Achou um diferente? Chama um profissional.",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "trena"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "No fim, o pé só não gosta de surpresa.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "DEGRAU SEM SURPRESA",
+    "cor": "verde"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me conta: qual escada já te pegou?",
+   "visual": {
+    "tipo": "degrau",
+    "modo": "sobe",
+    "_torto": 4,
+    "tropeca": true,
+    "_de": 1.2,
+    "tela": "QUAL ESCADA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}
