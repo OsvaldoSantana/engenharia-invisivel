@@ -1,4 +1,5 @@
 """Fase 1 — Medir: coleta de Insights do Instagram e painel mínimo por taxas.
+Fase 2 — Testar: seção "Experimentos" do painel, agrupando por experimento/variante.
 
     PYTHONPATH=src python -m ei.producao.metricas            # coleta, grava registro e painel
     PYTHONPATH=src python -m ei.producao.metricas --painel   # só regenera dados/PAINEL.md do registro
@@ -10,6 +11,12 @@ A coleta roda onde o conector do Instagram existe (máquina do operador/Muse), c
 inventado. views_d1/views_d7 só são preenchidos pela primeira observação com idade >= 24h/168h
 (a coleta diária faz isso cair perto da janela; a idade real fica registrada na observação).
 429 do Instagram para a coleta inteira na hora, sem nova tentativa na mesma rodada.
+
+Experimentos (docs/FASE2_EXPERIMENTOS.md): o protocolo vive em dados/experimentos.json e o
+painel agrupa os posts etiquetados em plataformas.<episódio>.instagram com
+{"experimento": "E4", "variante": "F5"} ou, para dois experimentos ortogonais em paralelo,
+{"experimentos": [{"experimento": ..., "variante": ...}, ...]}. Sem post etiquetado, cada
+experimento aparece como "aguardando amostra (0/N)"; taxa sem dado é "–", nunca zero.
 """
 import json
 import re
@@ -112,7 +119,96 @@ def _fmt(v, sufixo=''):
     return '–' if v is None else f'{v:g}{sufixo}' if isinstance(v, (int, float)) else str(v)
 
 
-def painel(reg, roteiros, agora):
+def ler_experimentos():
+    """Registro da Fase 2 (dados/experimentos.json); arquivo ausente = nenhum experimento."""
+    d = P.ler(P.RAIZ / 'dados' / 'experimentos.json', {'experimentos': []})
+    return d.get('experimentos') or []
+
+
+def _etiquetas(ig):
+    """[(experimento, variante)] de um post registrado; aceita etiqueta única ou lista."""
+    brutas = ig.get('experimentos') or []
+    if ig.get('experimento'):
+        brutas = [{'experimento': ig.get('experimento'), 'variante': ig.get('variante')}, *brutas]
+    return [(str(e['experimento']), str(e.get('variante') or '–'))
+            for e in brutas if isinstance(e, dict) and e.get('experimento')]
+
+
+def _mediana(valores):
+    v = sorted(x for x in valores if x is not None)
+    if not v:
+        return None
+    meio = len(v) // 2
+    return v[meio] if len(v) % 2 else round((v[meio - 1] + v[meio]) / 2, 1)
+
+
+def _taxa_soma(obs, campos):
+    """(shares+saves)/1.000 Views de um post; qualquer parcela ausente = None, não zero."""
+    if not obs or not obs.get('views') or any(obs.get(c) is None for c in campos):
+        return None
+    return round(1000 * sum(obs[c] for c in campos) / obs['views'], 1)
+
+
+def secao_experimentos(reg, experimentos):
+    """Agrupa os posts etiquetados por experimento/variante; sem amostra, diz quanto falta.
+
+    Taxas são a mediana por post (um post que estoura não decide sozinho) e Views somadas
+    são só contexto de tamanho. Variante com amostra_minima null (base/controle/observação)
+    aparece na tabela, mas não conta para fechar a amostra do experimento.
+    """
+    por_exp = {}
+    for episodio, plataformas in sorted((reg.get('plataformas') or {}).items()):
+        ig = (plataformas or {}).get('instagram') or {}
+        obs = (ig.get('observacoes') or [None])[-1]
+        for exp_id, variante in _etiquetas(ig):
+            por_exp.setdefault(exp_id, {}).setdefault(variante, []).append((episodio, obs))
+    L = ['## Experimentos', '',
+         'Protocolo e critério pré-escrito em `docs/FASE2_EXPERIMENTOS.md`; registro em '
+         '`dados/experimentos.json`. Taxas = mediana por post; decisão só com a amostra mínima '
+         'completa e D+7 do último post. Abaixo disso, nada conclui.', '']
+    conhecidos = set()
+    for exp in experimentos or []:
+        exp_id, meta = exp.get('id'), exp.get('amostra_minima')
+        conhecidos.add(exp_id)
+        variantes = {v.get('id'): v for v in exp.get('variantes') or []}
+        grupos = por_exp.get(exp_id) or {}
+        contam = sum(len(posts) for var, posts in grupos.items()
+                     if (variantes.get(var) or {}).get('amostra_minima') is not None)
+        cabeca = f"### {exp_id} — {exp.get('nome', '')} ({exp.get('status', '–')})"
+        if not grupos:
+            L += [cabeca, '',
+                  f"aguardando amostra (0/{_fmt(meta)}) · métrica primária: {exp.get('metrica_primaria', '–')}", '']
+            continue
+        if meta is not None and contam >= meta:
+            estado = (f'amostra mínima atingida ({contam}/{meta}) — decisão só após o D+7 do último '
+                      'post, pelo critério pré-escrito')
+        else:
+            estado = f'amostra parcial ({contam}/{_fmt(meta)}) — não concluir'
+        L += [cabeca, '', f"{estado} · métrica primária: {exp.get('metrica_primaria', '–')}", '',
+              '| Variante | Posts | Views (soma) | Share+Save/1k | Follows/1k | Comments/1k | Skip mediano | Watch mediano |',
+              '|---|---|---|---|---|---|---|---|']
+        ordem = [v for v in variantes if v in grupos] + sorted(v for v in grupos if v not in variantes)
+        for var in ordem:
+            posts = grupos[var]
+            meta_var = (variantes.get(var) or {}).get('amostra_minima')
+            views = [o.get('views') for _, o in posts if o and o.get('views') is not None]
+            L.append(f"| {var} | {len(posts)}/{_fmt(meta_var)} | "
+                     f"{_fmt(sum(views) if views else None)} | "
+                     f"{_fmt(_mediana([_taxa_soma(o, ('shares', 'saves')) for _, o in posts]))} | "
+                     f"{_fmt(_mediana([_taxa(o, 'follows') if o else None for _, o in posts]))} | "
+                     f"{_fmt(_mediana([_taxa(o, 'comments') if o else None for _, o in posts]))} | "
+                     f"{_fmt(_mediana([o.get('reels_skip_rate_pct') if o else None for _, o in posts]), '%')} | "
+                     f"{_fmt(_mediana([o.get('average_watch_time_s') if o else None for _, o in posts]), ' s')} |")
+        L.append('')
+    for exp_id in sorted(set(por_exp) - conhecidos):
+        posts = [ep for grupo in por_exp[exp_id].values() for ep, _ in grupo]
+        L += [f'### {exp_id} — (sem registro em dados/experimentos.json)', '',
+              f"Posts etiquetados: {', '.join(posts)}. Conferir a etiqueta; sem protocolo "
+              'pré-escrito, não entra em decisão.', '']
+    return L
+
+
+def painel(reg, roteiros, agora, experimentos=None):
     """1 página: por vídeo e agregado, taxas por 1.000 Views. Amostra pequena dita em voz alta."""
     linhas = []
     for episodio, plataformas in sorted((reg.get('plataformas') or {}).items()):
@@ -146,7 +242,8 @@ def painel(reg, roteiros, agora):
               for c in agg) + '.', '',
           '## Hooks (primeira fala)', '']
     L += [f"- {x['episodio']} ({x['formula']}): “{x['hook']}”" for x in linhas]
-    L += ['', '## O que ainda não dá para concluir', '',
+    L += [''] + secao_experimentos(reg, ler_experimentos() if experimentos is None else experimentos)
+    L += ['## O que ainda não dá para concluir', '',
           f'- Amostra de {len(linhas)} vídeo(s): nenhuma fórmula, hook ou duração “venceu”. Comparação por fórmula pede ≥3 posts por fórmula (Fase 2, E4).',
           '- Vídeo com poucas horas no ar tem skip rate e Average watch time imaturos; Insights pode atrasar até ~48 h.',
           '- Follows/1k perto de zero com descoberta forte é o gargalo a testar (CTA de série, E3/E5), não prova de que o conteúdo é ruim.',
@@ -176,7 +273,7 @@ def main(argv=None):
                   f"Follows {_fmt(o.get('follows'))}, skip {_fmt(o.get('reels_skip_rate_pct'), '%')}, "
                   f"Average watch time {_fmt(o.get('average_watch_time_s'), ' s')} (idade {_fmt(o.get('idade_h'), ' h')})")
     destino = P.RAIZ / 'dados' / 'PAINEL.md'
-    destino.write_text(painel(reg, roteiros_do_disco(), agora), encoding='utf-8')
+    destino.write_text(painel(reg, roteiros_do_disco(), agora, ler_experimentos()), encoding='utf-8')
     print(f'painel: {destino}')
 
 
