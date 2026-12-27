@@ -1,0 +1,256 @@
+{
+ "id": "ei-905-demo-vulnerabilidade-porta",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que a porta do armário bate sozinha quando venta? 🚪",
+ "descricao": "Demonstração do campo vulnerabilidade (carisma item 4, padrão confissao ficcional), fora da fila. A confissão é história inventada do personagem. A conta usa vento e porta de exemplo; o resultado real depende de janela, dobradiça e trinco.",
+ "tags": [
+  "vento",
+  "porta",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Pra mim, porta de armário solta se resolve no trinco, não no susto da madrugada.",
+  "alvo": "habito"
+ },
+ "vulnerabilidade": {
+  "padrao": "confissao",
+  "ficcional": true,
+  "texto": "Confesso: nessa história inventada, eu já achei que era fantasma na cozinha.",
+  "correcao": "A conta me corrigiu: o fantasma era só pressão do vento na porta leve."
+ },
+ "calculos": {
+  "entradas": {
+   "velocidade": {
+    "valor": 5,
+    "unidade": "m/s",
+    "hipotese": "vento de exemplo entrando pela janela"
+   },
+   "coef_q": {
+    "valor": 0.6,
+    "unidade": "kg/m3",
+    "hipotese": "coeficiente da pressão dinâmica do vento arredondado (0,613 na NBR 6123)"
+   },
+   "area": {
+    "valor": 0.5,
+    "unidade": "m2",
+    "hipotese": "área de exemplo de uma porta de armário"
+   }
+  },
+  "resultados": {
+   "pressao": {
+    "valor": 15,
+    "unidade": "Pa",
+    "formula": "coef_q * velocidade ** 2"
+   },
+   "forca": {
+    "valor": 7.5,
+    "unidade": "N",
+    "formula": "pressao * area"
+   },
+   "forca_kgf": {
+    "valor": 0.76,
+    "unidade": "kgf",
+    "formula": "forca"
+   }
+  },
+  "nota": "Exemplo: q = 0,6 · 5² = 15 Pa; força = 15 · 0,5 = 7,5 N ≈ 0,76 kgf sobre a porta. Janela, dobradiça, trinco e rajada reais mudam o valor.",
+  "fontes": [
+   "Pressão dinâmica do vento q = 0,613·V² (ABNT NBR 6123), coeficiente arredondado e declarado nas entradas",
+   "Velocidade do vento e área da porta são hipóteses de exemplo declaradas nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "velocidade"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    6
+   ],
+   "compara": "forca_kgf",
+   "menor_que": 1,
+   "diz": [
+    "forca_kgf"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a porta do armário bate sozinha quando venta?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "PORTA BATENDO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Confesso: nessa história inventada, eu já achei que era fantasma na cozinha.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "CONFESSO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A porta mexia sem ninguém encostar, e a imaginação fez o resto.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe um vento de cinco metros por segundo entrando pela janela.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "5 m/s"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ar em movimento empurra o que encontra, igualzinho a uma mão invisível.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A pressão desse vento, multiplicada pela área da porta, vira força de verdade.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Na conta, é menos de um quilo de força empurrando a porta leve do armário.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EMPURRÃO DO VENTO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Parece pouco, mas força longe da dobradiça gira a porta com facilidade.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Aí ela acelera no caminho e bate no batente fazendo aquele barulho.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Janela aberta de um lado e porta solta do outro: o vento acha o caminho.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: não era fantasma, era o ar empurrando a porta.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "NÃO ERA FANTASMA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "A conta me corrigiu: o fantasma era só pressão do vento na porta leve.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "A CONTA VENCEU"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra mim, porta de armário solta se resolve no trinco, não no susto da madrugada.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Me conta: qual barulho da sua casa já te enganou? Segue o Engenharia Invisível pra próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Qual barulho da sua casa já pareceu fantasma? Fonte: pressão dinâmica do vento (NBR 6123), valores de exemplo. A confissão é história inventada do personagem.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 4 do carisma (campo vulnerabilidade, confissao ficcional marcada). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ }
+}
