@@ -87,12 +87,12 @@ jobs:
         if: steps.baixa.outcome == 'success'
         continue-on-error: true
         run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
           pip install -q faster-whisper num2words
           python scripts/ouvir.py $(dirname $(find saida -name relatorio.json))
       - name: Quadros do MP4 e envio
         if: steps.baixa.outcome == 'success'
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
           python scripts/kit_revisao.py saida kit
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if git fetch -q origin revisao; then git checkout -q -B revisao FETCH_HEAD; else git checkout -q --orphan revisao && git rm -rfq .; fi

@@ -1,0 +1,492 @@
+{
+ "id": "ei-022-descarga-ao-mesmo-tempo",
+ "formula": "F6",
+ "titulo": "E se o Brasil desse descarga ao mesmo tempo? 🚽",
+ "descricao": "A conta usa uma descarga de seis litros por pessoa, todo mundo no mesmo segundo, e as caixas enchendo em quatro minutos. É um exagero de propósito: com um vaso por casa, o volume cai para cerca de um terço.",
+ "tags": [
+  "descarga",
+  "banheiro",
+  "água",
+  "saneamento",
+  "Cataratas do Iguaçu",
+  "engenharia",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "pessoas": {
+    "valor": 214200000,
+    "unidade": "pessoas",
+    "fonte": 0
+   },
+   "descarga": {
+    "valor": 6,
+    "unidade": "L",
+    "hipotese": "descarga econômica de cerca de 6 litros (volume da meta do PBQP-H; a norma citada na fonte 2 usa 6,8 L)"
+   },
+   "garrafa": {
+    "valor": 2,
+    "unidade": "L",
+    "hipotese": "garrafa de refrigerante de dois litros"
+   },
+   "casas": {
+    "valor": 71000000,
+    "unidade": "1",
+    "fonte": 3
+   },
+   "cataratas": {
+    "valor": 1500,
+    "unidade": "m3/s",
+    "fonte": 4
+   },
+   "enchimento": {
+    "valor": 4,
+    "unidade": "min",
+    "fonte": 2
+   },
+   "um_vaso": {
+    "valor": 1,
+    "unidade": "1",
+    "hipotese": "um vaso por casa"
+   }
+  },
+  "resultados": {
+   "total": {
+    "valor": 1285200000,
+    "unidade": "L",
+    "formula": "pessoas * descarga"
+   },
+   "garrafas": {
+    "valor": 3,
+    "unidade": "garrafas",
+    "formula": "descarga / garrafa"
+   },
+   "minutos": {
+    "valor": 14.28,
+    "unidade": "min",
+    "formula": "total / cataratas"
+   },
+   "pico": {
+    "valor": 3.57,
+    "unidade": "x",
+    "formula": "total / enchimento / cataratas"
+   },
+   "total_casas": {
+    "valor": 426000000,
+    "unidade": "L",
+    "formula": "casas * um_vaso * descarga"
+   },
+   "pico_casas": {
+    "valor": 1.183,
+    "unidade": "x",
+    "formula": "total_casas / enchimento / cataratas"
+   }
+  },
+  "nota": "214,2 milhões × 6 L = 1,285 bilhão de litros. Cataratas a 1.500 m³/s: 857 s, ou 14 min. Reposição em 4 min: 5,4 milhões de L/s, 3,6 vezes a vazão média das Cataratas; com um vaso em cada um dos 71 milhões de domicílios com banheiro exclusivo, 1,8 milhão de L/s, 1,2 vez. Com 6,8 L tudo sobe 13%. É cenário de exagero: supõe caixa acoplada ligada direto na rede, enchendo em vazão constante; caixa-d'água, válvula de parede e poço mudam a conta. O gráfico do vídeo é desenho sem escala.",
+  "fontes": [
+   "IBGE, Estimativas da População 2026, 214,2 milhões de pessoas em 1º de julho de 2026, lido na Agência Brasil. https://agenciabrasil.ebc.com.br/economia/noticia/2026-08/crescimento-populacional-caiu-para-037-em-2026-estima-ibge",
+   "Ambiente Construído (UFRGS), desempenho de bacias de volume reduzido: meta do PBQP-H de volume máximo de descarga em torno de 6 litros. https://seer.ufrgs.br/ambienteconstruido/article/download/3434/1851/11782",
+   "Chahin e Dias (AESABESP, trabalho 9478): a ABNT NBR 15491 limita a 240 segundos o enchimento da caixa de descarga até o volume útil menos 200 mL; bacias por gravidade usam 6,8 litros por descarga. https://tratamentodeagua.com.br/wp-content/uploads/2019/01/9478.pdf",
+   "IBGE, Censo 2022, lido na Agência Gov: 71 milhões de domicílios com ao menos um banheiro de uso exclusivo. https://agenciagov.ebc.com.br/noticias/202402/domicilios-com-coleta-de-esgoto-crescem-18-pontos-percentuais-desde-2000",
+   "ICMBio, Parque Nacional do Iguaçu: a vazão média do rio fica em torno de 1.500 m³ por segundo. https://www.icmbio.gov.br/parnaiguacu/guia-do-visitante/24-atrativos.html",
+   "UFPR, TH028, Rede de distribuição de água: rede dimensionada com o coeficiente da hora de maior consumo; pressão mínima conferida com a demanda de pico. https://docs.ufpr.br/~rtkishi.dhs/TH028/TH028_09_Rede.pdf",
+   "Global News, com Vicki Campbell, diretora das estações de água da EPCOR (Edmonton): picos de consumo entre os períodos dos jogos de hóquei; operadores aceleram as bombas no fim de cada período. https://globalnews.ca/news/10522989/edmonton-oilers-playoffs-epcor-bathroom-breaks",
+   "Universidade da Carolina do Norte (EFC), dados da EPCOR na final olímpica de hóquei de 2010: a vazão caiu durante a transmissão e disparou no fim de cada período. https://efc.web.unc.edu/2014/06/13/snapshot-the-big-flush/",
+   "Silva, N. R. (UnB, 2008): o uso da caixa-d'água domiciliar amortece os picos de consumo e reduz a vazão de entrada das casas. https://www.repositorio.unb.br/bitstream/10482/6205/1/2008_NilceReginadaSilva.pdf",
+   "Hidráulica básica: a perda de carga num tubo cresce com a vazão, então a pressão na ponta cai quando muita gente puxa junto (equação de Darcy-Weisbach; não é número do vídeo)"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "pessoas"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "descarga",
+    "garrafas",
+    "garrafa"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "pessoas",
+    "descarga",
+    "total"
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "minutos"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6
+   ],
+   "fontes": [
+    2
+   ],
+   "hipotese": "mecanismo de boia comum: o nível desce, a boia desce e a entrada abre"
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "enchimento"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "compara": "pico",
+   "maior_que": 3,
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "um_vaso"
+   ],
+   "compara": "pico_casas",
+   "maior_que": 1,
+   "fontes": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    10
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    13,
+    14,
+    15
+   ],
+   "fontes": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    16,
+    17
+   ],
+   "fontes": [
+    8
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    1,
+    11,
+    12
+   ],
+   "fontes": [
+    9
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "E se o Brasil inteiro desse descarga junto?",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "vaso",
+    "tela": "TODOS JUNTOS?"
+   },
+   "som": [
+    "boom",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Spoiler: a descarga é só o começo do aperto.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "coro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Somos uns duzentos e quatorze milhões de pessoas.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "povo",
+    "valor": "214 MILHÕES",
+    "rotulo": "DE PESSOAS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vamos supor seis litros por descarga. São três garrafas de dois litros.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "garrafas",
+    "valor": "6 LITROS",
+    "rotulo": "CADA DESCARGA, NO EXEMPLO",
+    "cada": "2 L"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Multiplica, e dá quase um bilhão e trezentos milhões de litros.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "conta",
+    "linhas": [
+     [
+      "214 MILHÕES",
+      "DE PESSOAS",
+      "amarelo"
+     ],
+     [
+      "× 6 LITROS",
+      "CADA UMA",
+      "branco"
+     ]
+    ],
+    "valor": "≈ 1,3 BILHÃO",
+    "rotulo": "DE LITROS"
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Na vazão média, são uns quatorze minutos de Cataratas do Iguaçu.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "cataratas",
+    "valor": "14 MINUTOS",
+    "rotulo": "DE CATARATAS DO IGUAÇU"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Agora vem o aperto. A caixinha esvazia, a boia desce e abre a entrada de água.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "tanque",
+    "estado": "esvazia",
+    "tela": "A BOIA DESCE"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Todas as caixinhas querem encher juntas, digamos em quatro minutos, o limite da norma.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "tanque",
+    "estado": "enche",
+    "tela": "4 MINUTOS"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com todas ligadas direto na rua, teria que passar mais que o triplo das Cataratas nos canos.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "cano",
+    "n": 3,
+    "tela": "MAIS DE 3× AS CATARATAS"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E com um vaso só por casa? Ainda dá mais água que as Cataratas.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "cano",
+    "n": 1,
+    "tela": "MAIS QUE AS CATARATAS",
+    "rotulo": "UM VASO POR CASA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A rede é pensada pra hora de maior consumo, não pra todo mundo no mesmo segundo.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "rua",
+    "tela": "HORA DE PICO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com tanta gente puxando, a pressão cai.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "rua",
+    "aperto": true,
+    "tela": "TODOS JUNTOS"
+   },
+   "som": [
+    "raiox",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Quem é ligado direto na rua pode ficar com um fiozinho no banho.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "chuveiro"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Essa correria pro banheiro existe, em tamanho menor. Em Edmonton, no Canadá, em jogo de hóquei.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "jogo",
+    "tela": "EM EDMONTON"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Jogo rolando, o consumo de água cai. Chegou o intervalo, dispara.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "grafico",
+    "tudo": true,
+    "tela": "DISPAROU!"
+   },
+   "som": [
+    "suspense",
+    "boom"
+   ]
+  },
+  {
+   "fala": "A equipe da água já espera e acelera as bombas.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "bombas"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Aqui, muita casa tem ajuda no telhado: a caixa-d'água.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "casa",
+    "tela": "A AJUDA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ela atende a descarga na hora e puxa da rua mais devagar. O pico na rede diminui.",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "casa",
+    "setas": true
+   },
+   "som": [
+    "raiox",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Pode dar descarga tranquilo. Só não combina com o país inteiro.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "CADA UM NA SUA HORA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: quem na sua casa esquece de dar descarga?",
+   "visual": {
+    "tipo": "descarga",
+    "modo": "vaso",
+    "tela": "QUEM ESQUECE?",
+    "cara": "desdem"
+   },
+   "som": [
+    "pop",
+    "whoosh"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}
