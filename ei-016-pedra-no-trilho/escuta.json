@@ -1,55 +1,49 @@
 {
  "id": "ei-016-pedra-no-trilho",
- "mp4_sha256": "e80e978f5ac3ac5ef6e2923223482f3e0ab83b5f866410374c6d3460f1ab08cc",
+ "mp4_sha256": "f09ce077b608f5fdc6dac7100577f2238525d30a197dcb06d6c1e57427d41907",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 250,
- "iguais": 241,
+ "iguais": 245,
  "aviso": null,
- "com_tempo": 240,
- "desvio_mediano_s": 0.061,
+ "com_tempo": 244,
+ "desvio_mediano_s": 0.06,
  "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 11.6,
+   "aos": 11.5,
    "esperado": "o",
    "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 23.7,
+   "aos": 23.5,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.5,
+   "aos": 49.4,
    "esperado": "no",
-   "ouviu": "um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 60.6,
-   "esperado": "bolinha",
-   "ouviu": "a olhinha",
+   "ouviu": "o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 61.4,
-   "esperado": "escorregar",
-   "ouviu": "escorredar",
+   "aos": 60.5,
+   "esperado": "",
+   "ouviu": "a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 62.1,
+   "esperado": "trilho",
+   "ouviu": "trio",
    "numero_ou_unidade": false
   },
   {
    "aos": 65.2,
    "esperado": "pro",
    "ouviu": "para o",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 74.8,
-   "esperado": "e limpar ou",
-   "ouviu": "ela imparou",
    "numero_ou_unidade": false
   }
  ]

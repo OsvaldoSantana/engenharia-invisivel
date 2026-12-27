@@ -1,44 +1,50 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "3ea021ec8c46ff6c5d212f15bbd4b403521e06ed6e75f95a564e12ab5cf2409d",
+ "mp4_sha256": "114189676d6ac77f41709ce0dc71fb17ece59f6614ee30747bb8511da61d5605",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 252,
+ "iguais": 251,
  "aviso": null,
- "com_tempo": 251,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 3,
+ "com_tempo": 247,
+ "desvio_mediano_s": 0.07,
+ "fora_de_meio_segundo": 6,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "",
-   "ouviu": "o",
+   "aos": 0.6,
+   "esperado": "alto",
+   "ouviu": "auto",
    "numero_ou_unidade": false
   },
   {
-   "aos": 0.5,
-   "esperado": "alto balanca",
-   "ouviu": "autobalanca",
+   "aos": 16.8,
+   "esperado": "entorta",
+   "ouviu": "entorna",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.6,
+   "aos": 57.8,
+   "esperado": "pendurar",
+   "ouviu": "pinturar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 60.2,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.6,
-   "esperado": "seiscentos",
-   "ouviu": "sessenta",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 80.8,
+   "aos": 80.3,
    "esperado": "chama um",
    "ouviu": "chamam o",
    "numero_ou_unidade": true
+  },
+  {
+   "aos": 84.2,
+   "esperado": "diz",
+   "ouviu": "disse",
+   "numero_ou_unidade": false
   }
  ]
 }

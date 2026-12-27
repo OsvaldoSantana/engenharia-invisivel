@@ -1,6 +1,6 @@
 {
  "id": "ei-026-guindaste-cresce-sozinho",
- "mp4_sha256": "f06fea5a8560622c3612b28fd6da348276e5cf4ceb9e8e075d30c7f81c73df81",
+ "mp4_sha256": "4c2c36c71740d8363af1c749357f7cc57a59252f1f333d0268a21eebd04cd130",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 236,
@@ -8,40 +8,34 @@
  "aviso": null,
  "com_tempo": 227,
  "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 0,
+ "fora_de_meio_segundo": 4,
  "trocas": [
   {
-   "aos": 27.3,
-   "esperado": "um macaco",
-   "ouviu": "uma capa",
+   "aos": 20.8,
+   "esperado": "soltam a",
+   "ouviu": "solta uma",
    "numero_ou_unidade": true
   },
   {
-   "aos": 28.5,
+   "aos": 28.6,
    "esperado": "o",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.9,
-   "esperado": "empurra",
-   "ouviu": "implica",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 35.1,
+   "aos": 35.2,
    "esperado": "abriu",
-   "ouviu": "abri",
+   "ouviu": "abrir",
    "numero_ou_unidade": false
   },
   {
-   "aos": 45.4,
-   "esperado": "segue",
-   "ouviu": "sede",
+   "aos": 47.4,
+   "esperado": "raio",
+   "ouviu": "rar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 51.9,
+   "aos": 52.0,
    "esperado": "uns",
    "ouviu": "os",
    "numero_ou_unidade": false
@@ -50,6 +44,12 @@
    "aos": 53.8,
    "esperado": "",
    "ouviu": "a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 72.4,
+   "esperado": "grandao",
+   "ouviu": "brandao",
    "numero_ou_unidade": false
   }
  ]

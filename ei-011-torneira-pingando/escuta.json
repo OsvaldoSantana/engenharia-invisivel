@@ -1,35 +1,29 @@
 {
  "id": "ei-011-torneira-pingando",
- "mp4_sha256": "5c92d3ebaa1f900d436d12ba5d46bdc808331604c20d1431eebae5b911805922",
+ "mp4_sha256": "1109c415cc36e8cecb1a0afb3d933dc9e8a9a49b4ba8001685a990a044ff0508",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 239,
- "iguais": 231,
+ "iguais": 234,
  "aviso": null,
- "com_tempo": 218,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 221,
+ "desvio_mediano_s": 0.07,
+ "fora_de_meio_segundo": 0,
  "trocas": [
-  {
-   "aos": 0.7,
-   "esperado": "pingando",
-   "ouviu": "pindando",
-   "numero_ou_unidade": false
-  },
   {
    "aos": 1.6,
    "esperado": "quanta",
-   "ouviu": "quanto a",
+   "ouviu": "a conta",
    "numero_ou_unidade": true
   },
   {
    "aos": 7.5,
    "esperado": "liga",
-   "ouviu": "lida",
+   "ouviu": "leida",
    "numero_ou_unidade": false
   },
   {
-   "aos": 12.8,
+   "aos": 12.7,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
@@ -41,21 +35,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 35.2,
+   "aos": 35.4,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 44.1,
-   "esperado": "por",
-   "ouviu": "pra",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.8,
-   "esperado": "vedacao gasta",
-   "ouviu": "vidacao que asta",
+   "aos": 60.7,
+   "esperado": "vedacao",
+   "ouviu": "vidacao",
    "numero_ou_unidade": false
   }
  ]

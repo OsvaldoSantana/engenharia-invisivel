@@ -1,19 +1,31 @@
 {
  "id": "ei-039-caixa-dagua-na-rajada",
- "mp4_sha256": "d53dc90c6e4e00d7349fafd6b0196a72b56ec2f7c3274a87a76b41627c9a5c0c",
+ "mp4_sha256": "fe5c62a8c1c1c7f0226ebe3a3cef1191b9176c911b88fec623aa02865f7915d4",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 215,
- "iguais": 202,
+ "iguais": 201,
  "aviso": null,
- "com_tempo": 193,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 192,
+ "desvio_mediano_s": 0.062,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 9.6,
-   "esperado": "empurrando ou",
-   "ouviu": "empuvando o",
+   "aos": 0.2,
+   "esperado": "rajadas",
+   "ouviu": "rajada",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 1.4,
+   "esperado": "derrubam",
+   "ouviu": "derrubou um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 10.0,
+   "esperado": "ou",
+   "ouviu": "o",
    "numero_ou_unidade": false
   },
   {
@@ -25,13 +37,7 @@
   {
    "aos": 19.0,
    "esperado": "bora",
-   "ouviu": "borea",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 22.2,
-   "esperado": "empurrao",
-   "ouviu": "empuvao",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
@@ -43,35 +49,41 @@
   {
    "aos": 37.1,
    "esperado": "vento",
-   "ouviu": "pento",
+   "ouviu": "benton",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.1,
-   "esperado": "parafuso",
-   "ouviu": "parfuso",
+   "aos": 42.1,
+   "esperado": "raio",
+   "ouviu": "rar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.1,
+   "aos": 47.9,
+   "esperado": "e",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 57.0,
    "esperado": "ferrugem",
    "ouviu": "fevugem",
    "numero_ou_unidade": false
   },
   {
-   "aos": 61.5,
-   "esperado": "mora",
-   "ouviu": "morre",
+   "aos": 69.7,
+   "esperado": "vento",
+   "ouviu": "dentro",
    "numero_ou_unidade": false
   },
   {
-   "aos": 74.2,
+   "aos": 73.9,
    "esperado": "setenta",
    "ouviu": "se tenta",
    "numero_ou_unidade": true
   },
   {
-   "aos": 74.9,
+   "aos": 74.7,
    "esperado": "fazem numa",
    "ouviu": "fazendo uma",
    "numero_ou_unidade": true

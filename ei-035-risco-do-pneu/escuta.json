@@ -1,43 +1,61 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "2f1c90c62b66a2c66256e1b8e9bc42e741f2b17f412e8eb131bc1931750584d7",
+ "mp4_sha256": "3a45d1d86ecacf776da01687052ec35185fa473a0eb41e54d1fb5c482c77d332",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 254,
+ "iguais": 249,
  "aviso": null,
- "com_tempo": 250,
- "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 245,
+ "desvio_mediano_s": 0.061,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 2.2,
-   "esperado": "no",
-   "ouviu": "um",
-   "numero_ou_unidade": true
+   "aos": 0.2,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 12.3,
+   "aos": 6.0,
+   "esperado": "pra",
+   "ouviu": "para a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 12.2,
    "esperado": "borracha",
    "ouviu": "do racha",
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.4,
+   "aos": 33.5,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 43.2,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.2,
-   "esperado": "",
-   "ouviu": "e",
+   "aos": 49.5,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.7,
-   "esperado": "pra",
-   "ouviu": "para",
+   "aos": 61.6,
+   "esperado": "lei",
+   "ouviu": "laser",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 70.7,
+   "esperado": "ate ele",
+   "ouviu": "a tele",
    "numero_ou_unidade": false
   }
  ]

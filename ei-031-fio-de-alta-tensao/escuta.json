@@ -1,13 +1,13 @@
 {
  "id": "ei-031-fio-de-alta-tensao",
- "mp4_sha256": "daa1db263df94913d876c7bc26a73da8f231226ddf0f29bb46c990d2949f46e6",
+ "mp4_sha256": "f2f7e97ea532a9a94b97a0940685cb00b63feff66ee3157dae152e6eecea3056",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 235,
- "iguais": 232,
+ "iguais": 226,
  "aviso": null,
- "com_tempo": 219,
- "desvio_mediano_s": 0.062,
+ "com_tempo": 212,
+ "desvio_mediano_s": 0.063,
  "fora_de_meio_segundo": 9,
  "trocas": [
   {
@@ -17,15 +17,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.4,
+   "aos": 33.3,
    "esperado": "quilowatts",
    "ouviu": "kw",
    "numero_ou_unidade": false
   },
   {
-   "aos": 48.1,
+   "aos": 46.7,
+   "esperado": "segue o",
+   "ouviu": "sai do",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 47.9,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 69.0,
+   "esperado": "treze",
+   "ouviu": "tres",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 75.2,
+   "esperado": "ou",
+   "ouviu": "mil",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 79.1,
+   "esperado": "pipa so",
+   "ouviu": "e passou",
    "numero_ou_unidade": false
   }
  ]

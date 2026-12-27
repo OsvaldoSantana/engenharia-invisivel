@@ -1,14 +1,14 @@
 {
  "id": "ei-033-concreto-nao-seca",
- "mp4_sha256": "08312bc10c6f735f1873c449f019a00bfdbde2761fd0582aa8fbba2adcbae702",
+ "mp4_sha256": "5e635506f0b9058bb3cbbbb6a559f5a67879edadede84398fc00ad2cd40569f8",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 240,
- "iguais": 230,
+ "iguais": 224,
  "aviso": null,
- "com_tempo": 224,
+ "com_tempo": 218,
  "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 10,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
    "aos": 0.2,
@@ -17,39 +17,51 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 7.3,
+   "aos": 7.4,
    "esperado": "roupa",
    "ouviu": "opa",
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.9,
+   "aos": 15.8,
    "esperado": "bora",
-   "ouviu": "fora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 27.8,
-   "esperado": "pega um",
-   "ouviu": "e num",
+   "aos": 30.6,
+   "esperado": "reagindo",
+   "ouviu": "e agente",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 34.7,
+   "esperado": "",
+   "ouviu": "virgula cinco",
    "numero_ou_unidade": true
   },
   {
-   "aos": 49.8,
-   "esperado": "a",
+   "aos": 35.0,
+   "esperado": "e meio",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 54.5,
-   "esperado": "",
-   "ouviu": "e",
+   "aos": 40.5,
+   "esperado": "raio",
+   "ouviu": "rar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.7,
-   "esperado": "rachar",
-   "ouviu": "achar",
+   "aos": 48.8,
+   "esperado": "sol e vento roubam a",
+   "ouviu": "so o evento rouba uma",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 54.0,
+   "esperado": "casca",
+   "ouviu": "casta e",
    "numero_ou_unidade": false
   }
  ]
