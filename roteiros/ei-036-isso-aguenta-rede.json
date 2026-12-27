@@ -1,0 +1,468 @@
+{
+ "id": "ei-036-isso-aguenta-rede",
+ "formula": "F2",
+ "titulo": "Isso aguenta? #01: cada gancho da rede sente metade ou o peso inteiro? 🪢",
+ "descricao": "Quiz com pausa: comente seu chute antes da conta. Pessoa de 80 kg parada, rede simétrica, corda a 30 graus da horizontal: cada gancho sente 80 kgf, o peso inteiro. Esticada a 15 graus, salta para cerca de 155 kgf por gancho. É conta de papel, com a pessoa parada: sentar de uma vez e balançar somam força. A conta não aprova parede, gancho nem bucha: quem decide a fixação é o profissional, olhando a sua casa.",
+ "tags": [
+  "rede de dormir",
+  "gancho de rede",
+  "isso aguenta",
+  "física",
+  "engenharia",
+  "casa"
+ ],
+ "calculos": {
+  "entradas": {
+   "massa": {
+    "valor": 80,
+    "unidade": "kg",
+    "hipotese": "pessoa de exemplo"
+   },
+   "peso": {
+    "valor": 80,
+    "unidade": "kgf",
+    "hipotese": "a mesma pessoa, parada: 80 kg pesam 80 kgf"
+   },
+   "angulo30": {
+    "valor": 30,
+    "unidade": "C",
+    "fonte": 1,
+    "hipotese": "grau de inclinação da corda com a horizontal (C = grau); faixa de 30 a 45 graus do manual"
+   },
+   "angulo15": {
+    "valor": 15,
+    "unidade": "C",
+    "hipotese": "rede esticada de exemplo, em graus com a horizontal (C = grau)"
+   },
+   "seno30": {
+    "valor": 0.5,
+    "unidade": "1",
+    "hipotese": "seno de 30 graus"
+   },
+   "seno15": {
+    "valor": 0.258819,
+    "unidade": "1",
+    "hipotese": "seno de 15 graus"
+   },
+   "cosseno30": {
+    "valor": 0.866025,
+    "unidade": "1",
+    "hipotese": "cosseno de 30 graus"
+   }
+  },
+  "resultados": {
+   "metade": {
+    "valor": 40,
+    "unidade": "kgf",
+    "formula": "peso / 2"
+   },
+   "tracao30": {
+    "valor": 80,
+    "unidade": "kgf",
+    "formula": "peso / (2 * seno30)"
+   },
+   "vertical_cada": {
+    "valor": 40,
+    "unidade": "kgf",
+    "formula": "tracao30 * seno30"
+   },
+   "horizontal30": {
+    "valor": 69.282,
+    "unidade": "kgf",
+    "formula": "tracao30 * cosseno30"
+   },
+   "tracao15": {
+    "valor": 154.548,
+    "unidade": "kgf",
+    "formula": "peso / (2 * seno15)"
+   },
+   "razao15": {
+    "valor": 1.93185,
+    "unidade": "x",
+    "formula": "tracao15 / peso"
+   }
+  },
+  "nota": "Equilíbrio estático, rede simétrica e pessoa parada no meio: a componente vertical de cada corda é T·senθ e as duas somam o peso, logo T = peso/(2·senθ). A 30 graus, senθ = 0,5 e T iguala o peso; a 15 graus, T é 1,93 vez o peso. A componente horizontal a 30 graus é T·cosθ = 69 kgf puxando cada gancho para dentro do cômodo. Fora da conta: peso da rede, assimetria, sentar de uma vez, balanço, elasticidade da corda e a resistência de parede, gancho e bucha. Desenho esquemático, ângulos exagerados para leitura.",
+  "fontes": [
+   "OpenStax, University Physics v. 1, cap. 12 (equilíbrio estático): em repouso, a soma das forças é zero; a componente vertical da tração inclinada é T·senθ. https://openstax.org/details/books/university-physics-volume-1",
+   "Manual de fabricante de rede de descanso: curvatura com ângulo ideal de 30 a 45 graus e ganchos, armadores e buchas adequados ao tipo de parede. https://redesdedormir.com/produtos/rede-de-descanso-terra-sol-telha-com-bege/"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Isso aguenta? Rede com uma pessoa de oitenta quilos: cada gancho sente quanto?",
+   "visual": {
+    "tipo": "rede",
+    "modo": "gancho",
+    "tela": "ISSO AGUENTA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Metade do peso, quarenta quilos de força? Ou o peso inteiro, oitenta?",
+   "visual": {
+    "tipo": "rede",
+    "modo": "aposta",
+    "valores": [
+     "40 kgf",
+     "80 kgf"
+    ]
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A intuição diz metade, porque são dois ganchos dividindo o peso.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "dois",
+    "tela": "DOIS GANCHOS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que a corda não puxa pra cima. Ela puxa inclinada, de lado.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "inclinada",
+    "tela": "PUXA INCLINADA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: a força da corda se divide em duas partes.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "raiox",
+    "tela": "RAIO-X"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Uma parte aponta pra cima. É ela que carrega o peso.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "sobe",
+    "tela": "PARTE QUE SOBE"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A outra aponta pra parede, tentando arrancar o gancho.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "parede",
+    "valor": "69 kgf",
+    "tela": "PUXÃO PRA PAREDE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Na rede bem armada, a corda faz trinta graus com a horizontal.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "angulo",
+    "valor": "30°",
+    "rodape": "ângulo do manual do fabricante"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Nesse ângulo, só metade da força da corda aponta pra cima.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "metade_cima",
+    "tela": "SÓ METADE SOBE"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra parte de cima dar quarenta, a corda inteira precisa puxar oitenta.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "conta",
+    "valores": [
+     "40 kgf",
+     "80 kgf"
+    ]
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Veredito: cada gancho sente o peso inteiro. Segue o Engenharia Invisível pro próximo Isso aguenta?",
+   "visual": {
+    "tipo": "rede",
+    "modo": "barra",
+    "amp": 1.0,
+    "rotulo": "80 kgf EM CADA GANCHO"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E se armar a rede esticada, com quinze graus?",
+   "visual": {
+    "tipo": "rede",
+    "modo": "esticada",
+    "valor": "15°"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A força em cada gancho salta pra cento e cinquenta e cinco quilos de força.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "barra",
+    "amp": 1.93,
+    "rotulo": "155 kgf EM CADA GANCHO"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Quase o dobro do peso da pessoa. Parado, sem balançar.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "dobro",
+    "tela": "QUASE O DOBRO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Sentou de uma vez ou balançou? O tranco soma força por cima disso.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "tranco",
+    "tela": "E O TRANCO?"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "E a conta não aprova a sua parede: bloco furado e drywall são outro capítulo.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "parede2",
+    "tela": "A PAREDE É OUTRA CONTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Quem decide gancho, bucha e parede é o profissional, olhando a sua casa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "epi": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Resumindo: rede esticada cobra caro dos ganchos. Deixa a barriga da rede trabalhar.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "REDE ESTICADA COBRA CARO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E é por isso que cada gancho sente o peso inteiro.",
+   "visual": {
+    "tipo": "rede",
+    "modo": "gancho",
+    "final": true,
+    "tela": "ISSO AGUENTA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0
+   ],
+   "diz": [
+    "massa"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    1,
+    3
+   ],
+   "diz": [
+    "metade",
+    "peso",
+    "seno30"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "horizontal30"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "angulo30"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "seno30"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "vertical_cada",
+    "tracao30"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "angulo15"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "tracao15"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "razao15"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    15
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    16,
+    17
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "comentario_fixado": "Isso aguenta? #01 · Você chutou metade ou o peso inteiro? Fonte: OpenStax, University Physics v. 1, cap. 12 (equilíbrio estático); ângulo de 30° de manual de fabricante de rede. Conta de papel, pessoa parada: balanço e tranco aumentam a força, e quem decide a fixação é o profissional."
+}
