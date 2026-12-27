@@ -1,4 +1,4 @@
-# Painel mínimo — Engenharia Invisível (27/12/2026 13:46 BRT)
+# Painel mínimo — Engenharia Invisível (27/12/2026 13:51 BRT)
 
 Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no
 Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.
@@ -20,6 +20,34 @@ Taxas agregadas por 1.000 Views: likes 27, comments 0.3, shares 0.7, saves 0.3, 
 - ei-001-pum-mundial (F6): “E se todo mundo do planeta peidasse ao mesmo tempo?”
 - ei-003-ciclovia-tim-maia (F1): “Como uma onda conseguiu arrancar uma ciclovia de concreto?”
 - ei-014-elefante-ou-salto-fino (F3): “Quem aperta mais o chão: um elefante ou um salto fino?”
+
+## Experimentos
+
+Protocolo e critério pré-escrito em `docs/FASE2_EXPERIMENTOS.md`; registro em `dados/experimentos.json`. Taxas = mediana por post; decisão só com a amostra mínima completa e D+7 do último post. Abaixo disso, nada conclui.
+
+### E1 — Duração 50s vs. 86s (planejado)
+
+aguardando amostra (0/12) · métrica primária: share+save/1.000 Views (mediana por post), com Reels skip rate como trava
+
+### E2 — Hook de 3s (planejado)
+
+aguardando amostra (0/12) · métrica primária: Reels skip rate % (mediana por post)
+
+### E3 — CTA/loop (preparado)
+
+aguardando amostra (0/8) · métrica primária: follows/1.000 Views (mediana por post)
+
+### E4 — Fórmulas intercaladas (em_coleta)
+
+aguardando amostra (0/12) · métrica primária: share+save/1.000 Views e follows/1.000 Views por fórmula (mediana por post)
+
+### E5 — Série nomeada (planejado)
+
+aguardando amostra (0/6) · métrica primária: follows/1.000 Views (mediana por post)
+
+### E6 — "Isso aguenta?" (planejado)
+
+aguardando amostra (0/4) · métrica primária: comments/1.000 Views (mediana por post), com Reels skip rate como trava
 
 ## O que ainda não dá para concluir
 
