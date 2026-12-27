@@ -1,0 +1,317 @@
+{
+  "gerado_em": "2026-12-27T17:24:13.314753+00:00",
+  "janela_dias": 21,
+  "regra_editorial": "Caso sensível (vítimas ou culpa) exige homologação e aprovação do titular; o radar não produz roteiro de caso sensível.",
+  "feeds": [
+    {
+      "nome": "Agência Brasil — últimas notícias",
+      "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+      "ok": false,
+      "itens": 0,
+      "erro": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "nome": "G1 — Brasil",
+      "url": "https://g1.globo.com/rss/g1/brasil/",
+      "ok": false,
+      "itens": 0,
+      "erro": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "nome": "G1 — geral",
+      "url": "https://g1.globo.com/rss/g1/",
+      "ok": false,
+      "itens": 0,
+      "erro": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "nome": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/feed/",
+      "ok": true,
+      "itens": 60,
+      "erro": null
+    },
+    {
+      "nome": "BBC News Brasil",
+      "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+      "ok": true,
+      "itens": 31,
+      "erro": null
+    },
+    {
+      "nome": "Metrópoles",
+      "url": "https://www.metropoles.com/feed",
+      "ok": true,
+      "itens": 20,
+      "erro": null
+    },
+    {
+      "nome": "Poder360",
+      "url": "https://www.poder360.com.br/feed/",
+      "ok": true,
+      "itens": 10,
+      "erro": null
+    },
+    {
+      "nome": "Folha de S.Paulo — em cima da hora",
+      "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+      "ok": false,
+      "itens": 0,
+      "erro": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "nome": "UOL Notícias",
+      "url": "https://rss.uol.com.br/feed/noticias.xml",
+      "ok": false,
+      "itens": 0,
+      "erro": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "nome": "Google Notícias — desabou/cedeu",
+      "url": "https://news.google.com/rss/search?q=%22desabou%22%20OR%20%22cedeu%22%20OR%20%22desmoronou%22%20%28ponte%20OR%20viaduto%20OR%20muro%20OR%20pr%C3%A9dio%20OR%20cobertura%29%20when%3A21d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "ok": false,
+      "itens": 0,
+      "erro": "HTTPError: HTTP Error 503: Service Unavailable"
+    },
+    {
+      "nome": "Google Notícias — interditado/rachadura",
+      "url": "https://news.google.com/rss/search?q=%22interditado%22%20OR%20%22interditada%22%20OR%20%22rachadura%22%20%28ponte%20OR%20viaduto%20OR%20barragem%20OR%20pr%C3%A9dio%20OR%20marquise%20OR%20passarela%29%20when%3A21d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "ok": false,
+      "itens": 0,
+      "erro": "HTTPError: HTTP Error 503: Service Unavailable"
+    },
+    {
+      "nome": "Google Notícias — rompeu/barragem/muro",
+      "url": "https://news.google.com/rss/search?q=%22rompeu%22%20OR%20%22rompimento%22%20%28barragem%20OR%20adutora%20OR%20muro%20OR%20encosta%20OR%20talude%29%20when%3A21d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "ok": false,
+      "itens": 0,
+      "erro": "HTTPError: HTTP Error 503: Service Unavailable"
+    }
+  ],
+  "candidatos": [
+    {
+      "titulo": "Com ponte que cedeu e pistas alagadas, MS chega a 34 interdições em rodovias",
+      "fonte": "Diário Pantanal (republicação)",
+      "link": "https://diariopantanal.com.br/noticia/com-ponte-que-cedeu-e-pistas-alagadas-ms-chega-a-34-interdicoes-em-rodovias-veja-rotas",
+      "publicado_em": "2026-12-20T16:00:00+00:00",
+      "termos": [
+        "cedeu"
+      ],
+      "estrutura": "ponte",
+      "conta_sugerida": {
+        "fenomeno": "ponte",
+        "conta": "carga da correnteza/cheia e erosão da fundação (ou carga móvel vs capacidade)",
+        "formula": "arrasto F = ½·ρ·v²·Cd·A; erosão localizada no pilar reduz o apoio até ceder"
+      },
+      "pontuacao": {
+        "total": 74,
+        "caso_real": 30,
+        "conta_na_tela": 25,
+        "fonte_citavel": 12,
+        "atualidade": 7,
+        "penalidade_risco": 0
+      },
+      "risco": {
+        "nivel": "baixo",
+        "vitimas": [],
+        "culpa": [],
+        "impacto_humano": [],
+        "investigacao_em_curso": []
+      },
+      "sensivel": false,
+      "resumo": "Ponte no km 8 da MS-384, entre Ponta Porã e Antônio João, cedeu após chuvas fortes; trecho sem rota alternativa. Boletim BPMRv/Agesul de 20/12 contou 34 interdições em rodovias de MS. Ponta Porã acumulou 266,4 mm de chuva em 72 horas (Cemtec). Sem vítimas relatadas na matéria. Intake manual via busca em 27/12/2026, porque os feeds acessíveis da VM não cobriam o caso.",
+      "fonte_original": "g1 Mato Grosso do Sul",
+      "origem": "manual"
+    },
+    {
+      "titulo": "Parte do piso de condomínio desaba na Vila Formosa, na Zona Leste de SP, e 26 famílias deixam seus apartamentos",
+      "fonte": "NC News (republicação, atualizado 20/12/2026)",
+      "link": "https://ncnews.com.br/2026/12/20/piso-de-condominio-desaba-zl-casa-zs-sp/",
+      "publicado_em": "2026-12-20T18:45:00+00:00",
+      "termos": [
+        "desabou",
+        "desaba"
+      ],
+      "estrutura": "laje",
+      "conta_sugerida": {
+        "fenomeno": "laje",
+        "conta": "carga distribuída (kN/m²) vs capacidade da laje",
+        "formula": "somar peso próprio + uso; comparar com a carga de projeto (NBR 6120)"
+      },
+      "pontuacao": {
+        "total": 73,
+        "caso_real": 30,
+        "conta_na_tela": 25,
+        "fonte_citavel": 12,
+        "atualidade": 11,
+        "penalidade_risco": -5
+      },
+      "risco": {
+        "nivel": "atencao",
+        "vitimas": [],
+        "culpa": [],
+        "impacto_humano": [
+          "deixaram o predio"
+        ],
+        "investigacao_em_curso": []
+      },
+      "sensivel": false,
+      "resumo": "Parte do piso de condomínio na Vila Formosa (SP) desabou na manhã de 19/12, na região da garagem, onde havia obra há cerca de um mês. Defesa Civil interditou 29 apartamentos e imóveis vizinhos; 26 famílias deixaram o prédio. Hipótese citada: encharcamento e instabilidade do solo após chuvas. Sem conclusão sobre causas nem responsabilidades; sem vítimas relatadas. Intake manual via busca em 27/12/2026.",
+      "fonte_original": "g1 São Paulo",
+      "origem": "manual"
+    },
+    {
+      "titulo": "Temporal provoca desabamento de muro e deixa família desalojada em Visconde do Rio Branco",
+      "fonte": "Guia Cataguases",
+      "link": "https://guiacataguases.com.br/nova/noticias/temporal-provoca-desabamento-de-muro-e-deixa-familia-desalojada-em-visconde-do-rio-branco/",
+      "publicado_em": "2026-12-18T12:00:00+00:00",
+      "termos": [
+        "desabamento"
+      ],
+      "estrutura": "muro",
+      "conta_sugerida": {
+        "fenomeno": "muro",
+        "conta": "empuxo de terra saturada pela chuva vs drenagem do muro de arrimo",
+        "formula": "empuxo ativo Ka·γ·h²/2; γ sobe e a poropressão empurra quando o dreno entope"
+      },
+      "pontuacao": {
+        "total": 67,
+        "caso_real": 30,
+        "conta_na_tela": 25,
+        "fonte_citavel": 10,
+        "atualidade": 7,
+        "penalidade_risco": -5
+      },
+      "risco": {
+        "nivel": "atencao",
+        "vitimas": [],
+        "culpa": [],
+        "impacto_humano": [
+          "desalojada",
+          "desalojadas"
+        ],
+        "investigacao_em_curso": []
+      },
+      "sensivel": false,
+      "resumo": "Chuva de 29 mm em 20 minutos na noite de 17/12 provocou o desabamento de um muro que atingiu a casa de uma família em Visconde do Rio Branco (MG); três pessoas ficaram desalojadas. Sem vítimas relatadas. Intake manual via busca em 27/12/2026.",
+      "fonte_original": null,
+      "origem": "manual"
+    },
+    {
+      "titulo": "Prédios são interditados após queda de caixa d'água durante ventania em SP",
+      "fonte": "Portal das Rádios (republicação)",
+      "link": "http://portaldasradios.com.br/noticias/predios-sao-interditados-apos-queda-de-caixa-dagua-durante-ventania-em-sp-1796820805262-97",
+      "publicado_em": "2026-12-09T12:00:00+00:00",
+      "termos": [
+        "colapsou",
+        "tombou"
+      ],
+      "estrutura": "caixa d agua",
+      "conta_sugerida": {
+        "fenomeno": "caixa d agua",
+        "conta": "massa da água e momento de tombamento pelo vento",
+        "formula": "1 m³ de água = 1 t; momento do vento q·A·h vs momento restaurador peso·base/2"
+      },
+      "pontuacao": {
+        "total": 65,
+        "caso_real": 30,
+        "conta_na_tela": 25,
+        "fonte_citavel": 12,
+        "atualidade": 3,
+        "penalidade_risco": -5
+      },
+      "risco": {
+        "nivel": "atencao",
+        "vitimas": [],
+        "culpa": [],
+        "impacto_humano": [
+          "desalojadas"
+        ],
+        "investigacao_em_curso": []
+      },
+      "sensivel": false,
+      "resumo": "Caixa d'água de condomínio no Parque Jandaia, Guarulhos, colapsou e tombou durante ventania em 07/12, com rajadas de até 70 km/h segundo a Prefeitura. Defesa Civil interditou 8 prédios (216 apartamentos, mais de 860 pessoas desalojadas) após sinais de deterioração em outros reservatórios. Não houve registro de vítimas. Intake manual via busca em 27/12/2026.",
+      "fonte_original": "CNN Brasil",
+      "origem": "manual"
+    }
+  ],
+  "sensiveis": [
+    {
+      "titulo": "Ponte cai na PR-082 após rompimento de barragem e enxurrada arrasta caminhonete no Paraná",
+      "fonte": "MT de Perto (com informações do g1 e da Agência Estado)",
+      "link": "https://mtdeperto.com.br/noticias/corpo-de-engenheira-gravida-e-encontrado-apos-ponte-cair-no-parana/",
+      "publicado_em": "2026-12-10T23:20:00+00:00",
+      "termos": [
+        "desabou",
+        "rompimento"
+      ],
+      "estrutura": "barragem",
+      "conta_sugerida": {
+        "fenomeno": "barragem",
+        "conta": "pressão hidrostática crescendo com a profundidade e força total na face",
+        "formula": "p = ρ·g·h; F = ½·ρ·g·h² por metro de largura"
+      },
+      "pontuacao": {
+        "total": 50,
+        "caso_real": 30,
+        "conta_na_tela": 25,
+        "fonte_citavel": 12,
+        "atualidade": 3,
+        "penalidade_risco": -20
+      },
+      "risco": {
+        "nivel": "sensivel",
+        "vitimas": [
+          "morreu",
+          "vitima"
+        ],
+        "culpa": [],
+        "impacto_humano": [],
+        "investigacao_em_curso": []
+      },
+      "sensivel": true,
+      "resumo": "Na madrugada de 09/12, ponte da PR-082 entre Ivaté e Icaraíma (PR) desabou durante chuvas fortes; segundo os bombeiros, o rompimento de uma barragem provocou enxurrada que arrastou uma caminhonete. Uma ocupante morreu e o outro ocupante sobreviveu. Caso com vítima: sensível, sem roteiro sem homologação e aprovação do titular. Intake manual via busca em 27/12/2026.",
+      "fonte_original": "g1 / Agência Estado",
+      "origem": "manual"
+    },
+    {
+      "titulo": "Casa de três andares desaba em Juiz de Fora (MG) após chuva forte",
+      "fonte": "The Insider",
+      "link": "https://www.theinsider.com.br/brasil/casa-de-tres-andares-desaba-e-deixa-tres-desaparecidos-em-juiz-de-fora-mg",
+      "publicado_em": "2026-12-20T23:00:00+00:00",
+      "termos": [
+        "desabou",
+        "desaba"
+      ],
+      "estrutura": "casa",
+      "conta_sugerida": {
+        "fenomeno": "casa",
+        "conta": "carga que a estrutura recebia vs capacidade dela",
+        "formula": "reconstruir a carga do dia (chuva, vento, peso) e comparar com o projeto"
+      },
+      "pontuacao": {
+        "total": 43,
+        "caso_real": 30,
+        "conta_na_tela": 12,
+        "fonte_citavel": 10,
+        "atualidade": 11,
+        "penalidade_risco": -20
+      },
+      "risco": {
+        "nivel": "sensivel",
+        "vitimas": [
+          "mortes",
+          "vitimas",
+          "desaparecidas"
+        ],
+        "culpa": [],
+        "impacto_humano": [],
+        "investigacao_em_curso": []
+      },
+      "sensivel": true,
+      "resumo": "Casa de três andares desabou em 20/12 no bairro Granbery, Juiz de Fora (MG), após chuva forte; bombeiros relataram pessoas desaparecidas e mortes no episódio, e um segundo imóvel desabou no bairro Borboleta na mesma noite. Caso com vítimas: sensível, sem roteiro sem homologação e aprovação do titular. Intake manual via busca em 27/12/2026.",
+      "fonte_original": null,
+      "origem": "manual"
+    }
+  ]
+}
