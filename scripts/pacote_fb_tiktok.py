@@ -15,6 +15,10 @@ Para cada episódio, monta <saida>/<id>/ com:
                       (de dados/publicacoes.json), campos de registro D+1/D+7
                       vazios para preencher depois da postagem manual
   - metadados.md      resumo legível + checklist de 1 minuto
+  - (com reciprocidade, Carisma item 6) comentario_fixado.txt,
+    stories_enquete.txt e reciprocidade.json: textos prontos p/ fixar/
+    enquete e registro de origem/consentimento do episódio-resposta.
+    Roteiro sem o campo gera pacote idêntico ao de antes.
 
 O gerador NÃO posta: Facebook depende do consentimento profissional da Página
 e o TikTok não tem rota pública automática própria (auditoria da Content
@@ -69,22 +73,34 @@ def primeira_frase(texto):
     return (m.group(1) if m else texto.strip()).strip()
 
 
+def _reciprocidade(roteiro):
+    # Import tardio: pacote de legado não depende do módulo novo.
+    if not roteiro.get('reciprocidade'):
+        return None
+    from ei.producao import reciprocidade
+    return reciprocidade.textos(roteiro)
+
+
 def legenda_facebook(roteiro):
-    return '\n\n'.join([
-        roteiro['titulo'].strip(),
-        roteiro['descricao'].strip(),
-        DECLARACAO,
-        ' '.join(hashtags(roteiro)),
-    ]) + '\n'
+    partes = [roteiro['titulo'].strip(), roteiro['descricao'].strip()]
+    rec = _reciprocidade(roteiro)
+    if rec:
+        if rec.get('credito'):
+            partes.append(rec['credito'])
+        if rec.get('legenda_pauta'):
+            partes.append(rec['legenda_pauta'])
+    partes += [DECLARACAO, ' '.join(hashtags(roteiro))]
+    return '\n\n'.join(partes) + '\n'
 
 
 def legenda_tiktok(roteiro):
-    return '\n\n'.join([
-        roteiro['titulo'].strip(),
-        primeira_frase(roteiro['descricao']),
-        DECLARACAO_CURTA,
-        ' '.join(hashtags(roteiro)),
-    ]) + '\n'
+    partes = [roteiro['titulo'].strip(),
+              primeira_frase(roteiro['descricao'])]
+    rec = _reciprocidade(roteiro)
+    if rec and rec.get('fechamento'):
+        partes.append(rec['fechamento'])
+    partes += [DECLARACAO_CURTA, ' '.join(hashtags(roteiro))]
+    return '\n\n'.join(partes) + '\n'
 
 
 def declaracao_ia():
@@ -101,8 +117,17 @@ def sha256(arquivo):
     return h.hexdigest()
 
 
+def _ler_roteiro(id_):
+    for pasta in ('roteiros', 'roteiros/demo', 'roteiros/variantes'):
+        arq = RAIZ / pasta / f'{id_}.json'
+        if arq.exists():
+            return json.loads(arq.read_text(encoding='utf-8'))
+    raise FileNotFoundError(f'roteiro {id_} não encontrado em roteiros/, '
+                            'roteiros/demo/ nem roteiros/variantes/')
+
+
 def gerar_pacote(id_, mp4, saida):
-    roteiro = json.loads((RAIZ / 'roteiros' / f'{id_}.json').read_text(encoding='utf-8'))
+    roteiro = _ler_roteiro(id_)
     mp4 = Path(mp4)
     if not mp4.exists():
         raise FileNotFoundError(f'MP4 do episódio {id_} não encontrado: {mp4}')
@@ -118,6 +143,17 @@ def gerar_pacote(id_, mp4, saida):
     (pasta / 'legenda_facebook.txt').write_text(legenda_facebook(roteiro), encoding='utf-8')
     (pasta / 'legenda_tiktok.txt').write_text(legenda_tiktok(roteiro), encoding='utf-8')
 
+    rec = _reciprocidade(roteiro)
+    if rec:
+        if rec.get('comentario_fixado'):
+            (pasta / 'comentario_fixado.txt').write_text(
+                rec['comentario_fixado'] + '\n', encoding='utf-8')
+        if rec.get('stories_enquete'):
+            (pasta / 'stories_enquete.txt').write_text(
+                rec['stories_enquete']['texto'] + '\n', encoding='utf-8')
+        (pasta / 'reciprocidade.json').write_text(
+            json.dumps(rec, ensure_ascii=False, indent=2), encoding='utf-8')
+
     decl = declaracao_ia()
     pacote = {
         'id': id_,
@@ -131,6 +167,7 @@ def gerar_pacote(id_, mp4, saida):
             'facebook': {'publicado_em': None, 'url': None, 'views_d1': None, 'views_d7': None},
             'tiktok': {'publicado_em': None, 'url': None, 'views_d1': None, 'views_d7': None},
         },
+        **({'reciprocidade': rec} if rec else {}),
         'nota': 'Pacote gerado localmente; nada foi publicado. Postagem manual conforme '
                 'docs/FASE3_FACEBOOK_TIKTOK.md; depois registrar URL e views D+1/D+7 em '
                 'dados/publicacoes.json (plataformas.<id>.facebook/tiktok).',
@@ -148,7 +185,16 @@ def gerar_pacote(id_, mp4, saida):
         f'(declarar: {decl["tiktok"].get("declarar")})\n\n'
         f'## Legenda Facebook\n{legenda_facebook(roteiro)}\n'
         f'## Legenda TikTok\n{legenda_tiktok(roteiro)}\n'
-        '## Checklist de 1 minuto\n'
+        + (('## Reciprocidade (manual, nada postado)\n'
+            + (f"- Comentário fixado: `comentario_fixado.txt`\n"
+               if rec.get('comentario_fixado') else '')
+            + (f"- Enquete de Stories: `stories_enquete.txt`\n"
+               if rec.get('stories_enquete') else '')
+            + (f"- Crédito: {rec['credito']}\n" if rec.get('credito') else '')
+            + '\n'.join(f'- Moderação: {item}'
+                         for item in rec['checklist_moderacao']) + '\n\n')
+           if rec else '')
+        + '## Checklist de 1 minuto\n'
         'Ver docs/FASE3_FACEBOOK_TIKTOK.md (consentimento FB, upload TikTok, registro D+1/D+7).\n',
         encoding='utf-8')
     return pacote
