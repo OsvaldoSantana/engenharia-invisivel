@@ -27,19 +27,22 @@ def versao(i):
     usados = {CENAS[k].__module__.split('.')[-1] for k in tipos}      # cena nova não refaz vídeo que não a usa
     # componentes.py (Fase 3), mascote.py (Carisma item 1), ritual.py
     # (Carisma item 2), opiniao.py (Carisma item 3) e
-    # vulnerabilidade.py (Carisma item 4) e humor.py (Carisma item 5)
+    # vulnerabilidade.py (Carisma item 4), humor.py (Carisma item 5)
+    # e reciprocidade.py (Carisma item 6)
     # só entram no hash de quem os importa: biblioteca/personagem/
-    # ritual/opinião/vulnerabilidade/humor novos não refazem vídeo
+    # ritual/opinião/vulnerabilidade/humor/reciprocidade novos não refazem vídeo
     # pronto que não os usa, mas mudar um deles refaz quem usa.
-    # ritual.py, opiniao.py, vulnerabilidade.py e humor.py importam
-    # mascote.py (e vulnerabilidade.py/humor.py importam opiniao.py),
+    # ritual.py, opiniao.py, vulnerabilidade.py, humor.py e
+    # reciprocidade.py importam
+    # mascote.py (e vulnerabilidade.py/humor.py/reciprocidade.py
+    # importam opiniao.py),
     # então quem usa um deles também depende do mascote (e da opinião).
-    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor'}
+    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade'}
     fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
                      for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
     usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}
     usa_opcional['opiniao'] = (usa_opcional['opiniao'] or usa_opcional['vulnerabilidade']
-                               or usa_opcional['humor'])
+                               or usa_opcional['humor'] or usa_opcional['reciprocidade'])
     usa_opcional['mascote'] = (usa_opcional['mascote'] or usa_opcional['ritual']
                                or usa_opcional['opiniao'])
     arquivos = [P.RAIZ / 'roteiros' / f'{i}.json', P.RAIZ / 'config/pronuncia.json', P.RAIZ / 'config/procedencia.json', P.RAIZ / 'scripts/baixar_voz.py', *sorted((P.RAIZ / 'docs/licencas').glob('*.md')),
