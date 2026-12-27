@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['roteiros/**.json', 'src/ei/producao/**.py', 'config/canal.json', 'config/pronuncia.json', 'config/procedencia.json', 'docs/licencas/**', 'scripts/baixar_voz.py', '.github/workflows/estoque.yml']
+    paths: ['roteiros/**.json', 'src/ei/producao/**.py', 'config/canal.json', 'config/pronuncia.json', 'config/procedencia.json', 'docs/licencas/**', 'scripts/baixar_voz.py', 'scripts/kit_revisao.py', '.github/workflows/estoque.yml']
 permissions:
   contents: write
 concurrency:
@@ -62,3 +62,39 @@ jobs:
         run: |
           python -m ei.producao.estoque resumo
           test "${{ steps.render.outputs.falhou }}" = 0
+  kit:      # apoio à revisão: quadros do MP4 pronto e escuta por outro programa, na branch "revisao"; não homologa
+    needs: estoque
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        id: baixa
+        continue-on-error: true
+        with:
+          name: estoque-${{ github.run_number }}
+          path: saida
+      - uses: actions/cache@v4
+        if: steps.baixa.outcome == 'success'
+        with:
+          path: ~/.cache/huggingface
+          key: ouvir-large-v3-turbo-ct2
+      - name: Escuta cega
+        if: steps.baixa.outcome == 'success'
+        continue-on-error: true
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+          pip install -q faster-whisper num2words
+          python scripts/ouvir.py $(dirname $(find saida -name relatorio.json))
+      - name: Quadros do MP4 e envio
+        if: steps.baixa.outcome == 'success'
+        run: |
+          python scripts/kit_revisao.py saida kit
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch -q origin revisao; then git checkout -q -B revisao FETCH_HEAD; else git checkout -q --orphan revisao && git rm -rfq .; fi
+          for d in kit/*/; do i=$(basename "$d"); rm -rf "$i"; cp -r "$d" "$i"; git add "$i"; done
+          git commit -qm "Kit de revisão: execução ${{ github.run_number }}" && git push -q origin revisao
