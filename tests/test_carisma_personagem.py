@@ -31,7 +31,7 @@ class TestMascote(unittest.TestCase):
     def test_expressoes_e_nomes(self):
         self.assertEqual(M.EXPRESSOES,
                          ('neutro', 'espanto', 'ironia', 'veredito', 'aposta'))
-        self.assertEqual(M.NOME_PROVISORIO, 'Zé Prumo')
+        self.assertEqual(M.NOME, 'Capitão Prancheta')
         self.assertEqual(M.OPCOES_NOME,
                          ('Zé Prumo', 'Capitão Prancheta', 'Mestre Arco'))
 

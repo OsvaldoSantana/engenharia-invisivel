@@ -34,7 +34,7 @@ from . import H, W
 from .desenho import fundo, largura_texto, pop, preencher, ret_arredondado, texto
 from .fatos import GARANTIA
 from .girias import _sem_acento
-from .mascote import CORES, NOME_PROVISORIO, mascote
+from .mascote import CORES, NOME, mascote
 from .opiniao import JURIDICO, REGIAO
 from .roteiro import RoteiroInvalido, bloqueios
 
@@ -438,7 +438,7 @@ def rotulo(r):
     if rec.get('episodio_resposta'):
         partes.append('resposta a '
                       + rec['episodio_resposta']['origem']['episodio_origem'])
-    return f"{NOME_PROVISORIO} pede pauta: " + '; '.join(partes)
+    return f"{NOME} pede pauta: " + '; '.join(partes)
 
 
 # --- desenho opt-in do fechamento ---------------------------------------

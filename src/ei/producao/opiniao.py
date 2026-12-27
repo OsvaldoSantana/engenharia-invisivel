@@ -47,7 +47,7 @@ from . import H, W
 from .desenho import clamp, cor, ease_out_cubic, fundo, largura_texto, pop, preencher, ret_arredondado, texto
 from .fatos import GARANTIA
 from .girias import NUMERO, _sem_acento
-from .mascote import CORES, NOME_PROVISORIO, mascote
+from .mascote import CORES, NOME, mascote
 from .roteiro import RoteiroInvalido, bloqueios
 
 CX = W / 2
@@ -210,7 +210,7 @@ def cena_opiniao(r):
 
 def rotulo(r):
     """Rótulo da opinião p/ tela/descrição: separa juízo de fato."""
-    return f"Opinião do {NOME_PROVISORIO}: {r['opiniao']['texto'].strip()}"
+    return f"Opinião do {NOME}: {r['opiniao']['texto'].strip()}"
 
 
 def _quebra(ctx, s, tam, larg):
