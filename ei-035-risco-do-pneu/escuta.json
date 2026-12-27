@@ -1,0 +1,38 @@
+{
+ "id": "ei-035-risco-do-pneu",
+ "mp4_sha256": "31d605f19b278c1069c9ecac96fc6567a4237f20b64a60f472c998b7f11d0568",
+ "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+ "situacao": "não é homologação",
+ "palavras": 248,
+ "iguais": 245,
+ "aviso": null,
+ "com_tempo": 242,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 1,
+ "trocas": [
+  {
+   "aos": 2.3,
+   "esperado": "no",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 12.4,
+   "esperado": "borracha",
+   "ouviu": "do racha",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 55.6,
+   "esperado": "",
+   "ouviu": "quilometros",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 67.1,
+   "esperado": "gastou",
+   "ouviu": "bastou",
+   "numero_ou_unidade": false
+  }
+ ]
+}
