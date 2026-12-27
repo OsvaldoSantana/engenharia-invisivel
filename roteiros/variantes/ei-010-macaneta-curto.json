@@ -1,0 +1,332 @@
+{
+ "id": "ei-010-macaneta-curto",
+ "formula": "F3",
+ "titulo": "Por que a maçaneta fica longe da dobradiça? 🚪",
+ "descricao": "Corte curto (teste E1, 45-60 s) do EI-010. Uma conta de multiplicar explica a porta, a chave comprida e a gangorra. Vale para a mão empurrando em ângulo reto com a porta. Os números são de exemplo.",
+ "tags": [
+  "porta",
+  "maçaneta",
+  "torque",
+  "alavanca",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "forca": {
+    "valor": 2,
+    "unidade": "kgf",
+    "hipotese": "força de exemplo na maçaneta"
+   },
+   "longe": {
+    "valor": 75,
+    "unidade": "cm",
+    "hipotese": "posição de exemplo"
+   },
+   "perto": {
+    "valor": 15,
+    "unidade": "cm",
+    "hipotese": "posição de exemplo"
+   },
+   "no_eixo": {
+    "valor": 0,
+    "unidade": "cm",
+    "hipotese": "mão em cima da dobradiça"
+   }
+  },
+  "resultados": {
+   "torque": {
+    "valor": 150,
+    "unidade": "kgf.cm",
+    "formula": "forca * longe"
+   },
+   "forca_perto": {
+    "valor": 10,
+    "unidade": "kgf",
+    "formula": "torque / perto"
+   },
+   "razao": {
+    "valor": 5,
+    "unidade": "x",
+    "formula": "longe / perto"
+   },
+   "torque_si": {
+    "valor": 14.71,
+    "unidade": "N.m",
+    "formula": "forca * longe"
+   }
+  },
+  "nota": "Força em ângulo reto com a porta (M = F·r·sen θ, θ = 90°), mesmo giro resistente nos dois casos: 2 kgf × 75 cm = 10 kgf × 15 cm = 150 kgf·cm = 14,71 N·m. Dois quilos é um valor de exemplo; 'quilo' aqui é quilograma-força. Trabalho igual para o mesmo ângulo, sem contar mola, atrito, folga nem deformação. A gangorra só equilibra quando os dois torques são iguais.",
+  "fontes": [
+   "NASA Glenn, Torque (Moment): força × distância perpendicular ao eixo; força que passa pelo eixo não gera torque. https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/",
+   "Conservação do trabalho: força × caminho igual nos dois pontos"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "forca",
+    "longe"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "longe"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    1,
+    5
+   ],
+   "diz": [
+    "perto"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "forca_perto",
+    "razao",
+    "perto",
+    "longe",
+    "forca"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7,
+    8
+   ],
+   "diz": [
+    "forca",
+    "longe",
+    "forca_perto",
+    "perto",
+    "torque",
+    "torque_si"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10,
+    12
+   ],
+   "fontes": [
+    0
+   ],
+   "diz": [
+    "no_eixo"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "razao"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a maçaneta fica longe da dobradiça?",
+   "visual": {
+    "tipo": "porta",
+    "modo": "frente",
+    "tela": "POR QUE AÍ?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: pertinho da dobradiça, a porta ia parecer emperrada.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 15,
+    "tam": 150,
+    "_dura": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "De cima: a dobradiça é o ponto fixo; o resto gira em volta.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "cima",
+    "gira": true
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Supõe dois quilos de força na maçaneta, abrindo a porta.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 75,
+    "tam": 70,
+    "valor": "2 kgf"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ela fica a setenta e cinco centímetros da dobradiça.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 75,
+    "tam": 70,
+    "medida": true
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Agora empurra bem pertinho, a quinze centímetros.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 15,
+    "tam": 170,
+    "medida": true
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí precisa de dez quilos de força. Cinco vezes mais.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 15,
+    "tam": 170,
+    "valor": "10 kgf"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: em ângulo reto, torque é força vezes distância.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "conta"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Dois com setenta e cinco dá cento e cinquenta. Dez com quinze, igual.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "conta",
+    "igual": "150 kgf·cm",
+    "si": "14,7 N·m"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Esse número é o torque. Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "TORQUE",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Em cima da dobradiça, distância zero: numa porta ideal, não gira.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 0,
+    "tam": 220,
+    "tela": "GIRO ZERO"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Sem contar o atrito: cinco vezes menos força, cinco vezes mais caminho.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "arco",
+    "tela": "TROCA JUSTA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "É por isso que chave comprida ajuda com parafuso teimoso.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "chave"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E é por isso que a maçaneta fica longe da dobradiça.",
+   "visual": {
+    "tipo": "porta",
+    "modo": "frente",
+    "final": true,
+    "tela": "LONGE DA DOBRADIÇA"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você já empurrou uma porta do lado errado: sim ou não? Fonte: NASA Glenn (torque = força × distância).",
+ "variante": {
+  "de": "ei-010-macaneta-longe-da-dobradica",
+  "tipo": "curto-45-60s",
+  "experimento": "E1",
+  "nota": "Arquivo novo; original intacto (hash/estoque preservados). Fora da fila e do estoque até decisão do titular + homologação própria. CTA novo aplicado (follow após payoff, final em loop, pergunta binária fixada)."
+ }
+}
