@@ -1,8 +1,9 @@
 """Mascote do canal (Carisma, item 1) — personagem-assinatura opt-in.
 
 Decisão, pesquisa e regras de uso em ``docs/CARISMA_1_PERSONAGEM.md``.
-Nome PROVISÓRIO "Zé Prumo" (opções para o titular em ``OPCOES_NOME``);
-o código não depende do nome.
+Nome "Capitão Prancheta", escolhido pelo titular em 27/12/2026 entre as
+opções em ``OPCOES_NOME`` (provisório era "Zé Prumo"); o código não
+depende do nome.
 
 Contrato, no mesmo espírito de ``componentes.py``:
 - opt-in por roteiro/cena: nenhum episódio existente importa este módulo,
@@ -22,7 +23,7 @@ import math
 
 from .desenho import CONTORNO, clamp, cor, pop, preencher, ret_arredondado, set_cor
 
-NOME_PROVISORIO = 'Zé Prumo'
+NOME = 'Capitão Prancheta'
 OPCOES_NOME = ('Zé Prumo', 'Capitão Prancheta', 'Mestre Arco')
 EXPRESSOES = ('neutro', 'espanto', 'ironia', 'veredito', 'aposta')
 

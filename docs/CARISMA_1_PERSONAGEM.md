@@ -8,12 +8,13 @@ episódio é decisão posterior (item seguinte do plano / titular).
 
 ## Decisão
 
-- **Nome PROVISÓRIO: "Zé Prumo"** — prumo é o instrumento de conferir o
-  aprumo (verticalidade), que é o gesto do canal: conferir a conta antes do
-  veredito. Opções para o titular escolher (o código não depende do nome):
-  1. **Zé Prumo** (provisório, usado na prova visual)
-  2. **Capitão Prancheta**
-  3. **Mestre Arco**
+- **Nome: "Capitão Prancheta"** — escolhido pelo titular em 27/12/2026.
+  A prancheta já é o segundo item-assinatura do visual; o nome a promove a
+  identidade do conferente que checa a conta antes do veredito. Registro
+  histórico das opções consideradas (o código não depende do nome):
+  1. Zé Prumo (provisório até 27/12/2026, usado na prova visual)
+  2. **Capitão Prancheta** (escolhido)
+  3. Mestre Arco
 - **Visual:** capacete amarelo grande (item-assinatura, lê em 1 segundo em
   miniatura), prancheta na mão (segundo item-assinatura), camisa azul,
   acentos verde/vermelho mínimos. Paleta da bandeira de Pernambuco:
@@ -55,8 +56,9 @@ Engenharia Invisível) e um veículo para os rituais dos próximos itens
    sobre pessoa, região, sotaque ou profissão.
 4. **Opt-in por roteiro:** episódio novo declara o uso; episódio existente e
    homologado não ganha mascote retroativamente.
-5. Nome e visual só viram definitivos por decisão do titular; até lá,
-   "Zé Prumo" é provisório e não aparece como marca em capa/bio.
+5. Nome definitivo por decisão do titular em 27/12/2026: Capitão
+   Prancheta. Visual segue pendente de aprovação; nada vira marca em
+   capa/bio antes da estreia decidida pelo titular.
 
 ## Implementação
 
@@ -84,8 +86,8 @@ Engenharia Invisível) e um veículo para os rituais dos próximos itens
 
 ## Pendências do titular
 
-1. Escolher o nome definitivo entre Zé Prumo / Capitão Prancheta /
-   Mestre Arco (ou outro) — troca é só texto, código não muda.
+1. ~~Escolher o nome definitivo~~ — feito em 27/12/2026: Capitão
+   Prancheta (opções eram Zé Prumo e Mestre Arco).
 2. Aprovar o visual da prova ou pedir ajuste (capacete, prancheta, cores).
 3. Decidir em qual episódio o mascote estreia (opt-in); nada foi publicado
    nem agendado neste item.

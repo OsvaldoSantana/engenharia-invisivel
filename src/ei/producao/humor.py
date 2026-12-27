@@ -54,7 +54,7 @@ from . import H, W
 from .desenho import clamp, ease_in_out, ease_out_cubic, fundo, largura_texto, pop, preencher, ret_arredondado, texto
 from .fatos import GARANTIA
 from .girias import NUMERO, _sem_acento
-from .mascote import CORES, NOME_PROVISORIO, mascote
+from .mascote import CORES, NOME, mascote
 from .opiniao import JURIDICO, LEGADOS, REGIAO
 from .roteiro import RoteiroInvalido, bloqueios
 
@@ -328,7 +328,7 @@ def cena_callback(r):
 
 def rotulo(r):
     h = r['humor']
-    base = (f"{NOME_PROVISORIO} reage ({h['reacao']}) ao payoff da "
+    base = (f"{NOME} reage ({h['reacao']}) ao payoff da "
             f"cena {h['cena_payoff']}")
     if h.get('callback'):
         base += f"; callback: {h['callback']['referencia']}"
