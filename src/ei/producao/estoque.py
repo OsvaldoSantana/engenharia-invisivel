@@ -25,15 +25,18 @@ def versao(i):
     from .cenas import CENAS
     h = hashlib.sha256(); tipos = {c['visual']['tipo'] for c in P.ler(P.RAIZ / 'roteiros' / f'{i}.json')['cenas']}
     usados = {CENAS[k].__module__.split('.')[-1] for k in tipos}      # cena nova não refaz vídeo que não a usa
-    # componentes.py (Fase 3) só entra no hash de quem o importa: biblioteca nova
-    # não refaz vídeo pronto que não a usa, mas mudar a biblioteca refaz quem usa.
-    usa_componentes = any('componentes' in (P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
-                          for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists())
+    # componentes.py (Fase 3) e mascote.py (Carisma item 1) só entram no hash
+    # de quem os importa: biblioteca/personagem novos não refazem vídeo pronto
+    # que não os usa, mas mudar um deles refaz quem usa.
+    OPCIONAIS = {'componentes', 'mascote'}
+    fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
+                     for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
+    usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}
     arquivos = [P.RAIZ / 'roteiros' / f'{i}.json', P.RAIZ / 'config/pronuncia.json', P.RAIZ / 'config/procedencia.json', P.RAIZ / 'scripts/baixar_voz.py', *sorted((P.RAIZ / 'docs/licencas').glob('*.md')),
                 P.RAIZ / 'src/ei/audiovisual.py',
                 *sorted(p for p in (P.RAIZ / 'src/ei/producao').glob('*.py') if p.name not in FORA
                          and (not p.stem.startswith('cenas_') or p.stem in usados)
-                         and (p.stem != 'componentes' or usa_componentes))]
+                         and (p.stem not in OPCIONAIS or usa_opcional[p.stem]))]
     for a in arquivos:
         h.update(a.name.encode() + b'\0' + a.read_bytes())
     return h.hexdigest()[:16]
