@@ -25,16 +25,18 @@ def versao(i):
     from .cenas import CENAS
     h = hashlib.sha256(); tipos = {c['visual']['tipo'] for c in P.ler(P.RAIZ / 'roteiros' / f'{i}.json')['cenas']}
     usados = {CENAS[k].__module__.split('.')[-1] for k in tipos}      # cena nova não refaz vídeo que não a usa
-    # componentes.py (Fase 3), mascote.py (Carisma item 1) e ritual.py
-    # (Carisma item 2) só entram no hash de quem os importa:
-    # biblioteca/personagem/ritual novos não refazem vídeo pronto que não
-    # os usa, mas mudar um deles refaz quem usa. ritual.py importa
-    # mascote.py, então quem usa o ritual também depende do mascote.
-    OPCIONAIS = {'componentes', 'mascote', 'ritual'}
+    # componentes.py (Fase 3), mascote.py (Carisma item 1), ritual.py
+    # (Carisma item 2) e opiniao.py (Carisma item 3) só entram no hash de
+    # quem os importa: biblioteca/personagem/ritual/opinião novos não
+    # refazem vídeo pronto que não os usa, mas mudar um deles refaz quem
+    # usa. ritual.py e opiniao.py importam mascote.py, então quem usa um
+    # deles também depende do mascote.
+    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao'}
     fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
                      for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
     usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}
-    usa_opcional['mascote'] = usa_opcional['mascote'] or usa_opcional['ritual']
+    usa_opcional['mascote'] = (usa_opcional['mascote'] or usa_opcional['ritual']
+                               or usa_opcional['opiniao'])
     arquivos = [P.RAIZ / 'roteiros' / f'{i}.json', P.RAIZ / 'config/pronuncia.json', P.RAIZ / 'config/procedencia.json', P.RAIZ / 'scripts/baixar_voz.py', *sorted((P.RAIZ / 'docs/licencas').glob('*.md')),
                 P.RAIZ / 'src/ei/audiovisual.py',
                 *sorted(p for p in (P.RAIZ / 'src/ei/producao').glob('*.py') if p.name not in FORA
