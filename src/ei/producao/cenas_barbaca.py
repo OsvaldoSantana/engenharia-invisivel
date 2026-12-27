@@ -1,4 +1,4 @@
-"""Muro de arrimo e barbacã. Modos: frente, corte, carros, dobra, placar, cano, entupido, alerta. Escala do corte: 213 px por metro (muro de 3 m)."""
+"""Muro de arrimo e barbacã. Modos: frente, corte, carros, placar, cano, entupido, alerta. Escala do corte: 213 px por metro (muro de 3 m)."""
 import math
 import random
 
@@ -99,9 +99,13 @@ def barbaca(ctx, t, dur, v):
         for j, y in enumerate((650, 830, 1010)):
             for i in range(4):
                 x = 130 + i * 250 + (60 if j % 2 else 0); h = (60 + 90 * ((i * 7 + j * 3) % 4) / 3) * k
-                ctx.move_to(x, y + 18); ctx.line_to(x, y + 26 + h); preencher(ctx, None, lw=17, stroke=cor(AGUA)); _boca(ctx, x, y, 34, AGUA)
-                f = (t * 1.3 + i * .37 + j * .21) % 1; _gota(ctx, x, y + 40 + h + (1130 - y - 40 - h) * f * f, 11)
-        _chuva(ctx, t, 0, W + 40, -40, 1140, n=30, forca=.7)
+                if j == 2:      # só a fileira de baixo corre; a do meio pinga e a de cima está seca
+                    ctx.move_to(x, y + 18); ctx.line_to(x, y + 26 + h); preencher(ctx, None, lw=17, stroke=cor(AGUA))
+                _boca(ctx, x, y, 34, AGUA if j == 2 else '#241A2E'); f = (t * 1.3 + i * .37 + j * .21) % 1; h = h if j == 2 else 0
+                if j:
+                    _gota(ctx, x, y + 40 + h + (1130 - y - 40 - h) * f * f, 11)
+        if not v.get('_seco'):
+            _chuva(ctx, t, 0, W + 40, -40, 1140, n=30, forca=.7)
         if v.get('final'):
             boneco(ctx, 900, 1210, 330, 'surpreso', None, t)
     elif m == 'corte':
@@ -138,24 +142,6 @@ def barbaca(ctx, t, dur, v):
             if q > 0:
                 _carro(ctx, CX + (8 if i % 2 else -8), y - 700 * (1 - ease_out_cubic(q)), 350, ('vermelho', 'amarelo', 'verde', 'ciano')[i])
         texto(ctx, v.get('valor', ''), CX, 1200, 68, 'ciano', contorno=8)
-    elif m == 'dobra':
-        # triângulo de pressão: com o dobro da altura cabem quatro iguais ao primeiro
-        for x, nn, base in ((250, 1, 1080), (640, 2, 1080)):
-            a = 270; ctx.rectangle(x, base - 2 * a - 30, 44, 2 * a + 30); preencher(ctx, MURO, lw=8); ctx.rectangle(x - 60, base, 440, 26); preencher(ctx, '#6B4527', lw=7)
-            q = 0
-            for j in range(nn):
-                for i in range(2 * j + 1):
-                    b = 165; y0 = base - (nn - j) * a; y1 = y0 + a; x0 = x + 44 + (i // 2) * b
-                    pts = [(x0, y0), (x0, y1), (x0 + b, y1)] if i % 2 == 0 else [(x0, y0), (x0 + b, y0), (x0 + b, y1)]
-                    s = pop(t - .25 - .22 * q, .3) if t > .25 + .22 * q else 0; q += 1
-                    if s > 0:
-                        gx, gy = sum(p[0] for p in pts) / 3, sum(p[1] for p in pts) / 3; ctx.move_to(*[(p - g) * s + g for p, g in zip(pts[0], (gx, gy))])
-                        for px, py in pts[1:]:
-                            ctx.line_to(gx + (px - gx) * s, gy + (py - gy) * s)
-                        ctx.close_path(); preencher(ctx, cor(AGUA) if (i + j) % 2 == 0 else cor('ciano'), lw=8)
-        for x, s_, y in ((370, v['valores'][0], 740), (790, v['valores'][1], 470)):
-            texto(ctx, s_, x, y, 120, 'ciano', contorno=20)
-        texto(ctx, 'cada triângulo é o mesmo empurrão', CX, 1235, 50, 'branco', contorno=12, largura_max=900); texto(ctx, 'ÁGUA BAIXA', 330, 1155, 54, 'branco', contorno=12); texto(ctx, 'DOBRO DA ALTURA', 790, 1155, 54, 'branco', contorno=12, largura_max=440)
     elif m == 'placar':
         for x, h, nome, val, c in ((290, 230, 'ESCORRIDA', v['valores'][0], 'laranja'), (760, 505, 'ENCHARCADA', v['valores'][1], 'vermelho')):
             hh = h * ease_out_cubic(t / .9); ctx.rectangle(x - 130, 1090 - hh, 260, hh)
@@ -179,7 +165,7 @@ def barbaca(ctx, t, dur, v):
             f = (t * .55 + i * .083) % 1; ang = math.pi * (.55 + .9 * ((i * 5) % 12) / 11); R = 330 * (1 - f) + 40; x, y = 340 + R * math.cos(ang), 760 + R * math.sin(ang)
             if x > 14:
                 _gota(ctx, x, y, 15)
-        _jato(ctx, 776, 796, 1180, t, 34); ctx.rectangle(690, 1180, 420, H); preencher(ctx, '#4A4E63', lw=8)
+        _jato(ctx, 776, 796, 1180, t, 34); ctx.rectangle(-20, 1180, W + 40, H); preencher(ctx, '#0A2C40' if rx else '#6B4527', lw=8)
         if v.get('nome'):
             texto(ctx, v['nome'], CX, 560, 128 * pop(t - .2, .35) if t > .2 else 1, 'amarelo', contorno=22)
     elif m == 'entupido':
@@ -197,14 +183,25 @@ def barbaca(ctx, t, dur, v):
                 ctx.restore()
             texto(ctx, nome, x, 960, 66, 'branco', contorno=14, largura_max=300)
     elif m == 'alerta':
-        p = ease_in_out(clamp(t / 1.0)); ctx.rectangle(-20, 1120, W + 40, H); preencher(ctx, '#4A4E63', lw=9); d = 120 * p
-        ctx.move_to(-20, 440); ctx.line_to(330, 440); ctx.curve_to(330 + d * .3, 630, 330 + d * 1.6, 850, 330, 1120); ctx.line_to(-20, 1120); ctx.close_path(); preencher(ctx, TERRA, lw=8); _pedrinhas(ctx, 0, 330, 440, 1120, 34); _grama(ctx, -20, 330, 440)
-        ctx.move_to(330, 410); ctx.curve_to(330 + d * .3, 620, 330 + d * 1.6, 850, 330, 1120); ctx.line_to(440, 1120); ctx.curve_to(440 + d * 1.6, 850, 440 + d * .3, 620, 440, 410); ctx.close_path(); preencher(ctx, MURO, lw=10)
-        if p > .3:
-            x, y = 440 + d * .78, 800; ctx.move_to(x + 4, y)
-            for i, (dx, dy) in enumerate(((-26, 24), (-44, -10), (-72, 20), (-96, 2))):
-                ctx.line_to(x + dx * p, y + dy)
-            preencher(ctx, None, lw=10, stroke=cor('#2A2030'))
-        boneco(ctx, 830, 1120, 440, 'surpreso', 'aponta', t, vira=-1, epi=True); texto(ctx, 'ESTUFOU', 740, 520, 84, 'vermelho', contorno=16); texto(ctx, v.get('aviso', ''), CX, 1210, 58, 'branco', contorno=12, largura_max=940)
+        t0 = dur * .36; u = t - t0; p = ease_in_out(clamp(u / .7)); ctx.rectangle(-20, 1120, W + 40, H); preencher(ctx, '#4A4E63', lw=9); d = 120 * p; x0 = 210      # primeiro o cano entupido, depois o muro estufado
+        ctx.move_to(-20, 440); ctx.line_to(x0, 440); ctx.curve_to(x0 + d * .3, 630, x0 + d * 1.6, 850, x0, 1120); ctx.line_to(-20, 1120); ctx.close_path(); preencher(ctx, TERRA, lw=8); _pedrinhas(ctx, 0, x0, 440, 1120, 24); _grama(ctx, -20, x0, 440)
+        ctx.move_to(x0, 410); ctx.curve_to(x0 + d * .3, 620, x0 + d * 1.6, 850, x0, 1120); ctx.line_to(x0 + 110, 1120); ctx.curve_to(x0 + 110 + d * 1.6, 850, x0 + 110 + d * .3, 620, x0 + 110, 410); ctx.close_path(); preencher(ctx, MURO, lw=10)
+        ctx.save(); ctx.translate(x0 + d * .22, 1000); ctx.rotate(.05 - .12 * p); ctx.rectangle(-24, -24, 190, 48); preencher(ctx, 'laranja', lw=8); ctx.rectangle(-24, -13, 190, 26); preencher(ctx, '#5A3A1E', lw=5); ctx.restore()
+        if u < 0:
+            x, y = 620, 760; q = pop(t - .1); ctx.save(); ctx.translate(x, y); ctx.scale(q, q); _boca(ctx, 0, 0, 150, '#5A3A1E'); ctx.save(); ctx.arc(0, 0, 98, 0, 2 * math.pi); ctx.clip(); _pedrinhas(ctx, -110, 110, -130, 110, 22, .6); ctx.restore(); ctx.restore(); seta(ctx, 480, 850, 392 + 8 * math.sin(t * 7), 985, 'amarelo', lw=16); texto(ctx, 'ENTUPIU', 640, 985, 84, 'laranja', contorno=16)
+        else:
+            if p > .3:
+                x, y = x0 + 110 + d * .78, 800; ctx.move_to(x + 4, y)
+                for dx, dy in ((-26, 24), (-44, -10), (-72, 20), (-96, 2)):
+                    ctx.line_to(x + dx * p, y + dy)
+                preencher(ctx, None, lw=10, stroke=cor('#2A2030'))
+            L = 330 * ease_out_cubic((u - .2) / .7); boneco(ctx, 620 + L, 1120, 300, 'surpreso', None, t)
+            if L > 60:
+                seta(ctx, 470, 1060, 460 + L, 1060, 'verde', lw=24)
+            texto(ctx, 'ESTUFOU', 700, 470, 92, 'vermelho', contorno=17)
+            for i, a in enumerate(v.get('aviso', ())):
+                texto(ctx, a, 690, 610 + 84 * i, 78, 'branco', contorno=15, largura_max=600)
+            texto(ctx, v.get('rotulo', ''), CX, 1200, 84, 'amarelo', contorno=16, largura_max=940)
+        ctx.restore(); return _tela(ctx, {'tela': v.get('antes', '')} if u < 0 else v, t if u < 0 else u, y=290)
     ctx.restore()
     _tela(ctx, v, t, y=290)

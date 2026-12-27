@@ -211,8 +211,7 @@
    "id": "A11",
    "cenas": [
     13,
-    14,
-    15
+    14
    ],
    "diz": [
     "dobro",
@@ -226,7 +225,7 @@
   {
    "id": "A12",
    "cenas": [
-    16
+    15
    ],
    "diz": [
     "estrago_eixo",
@@ -240,7 +239,7 @@
   {
    "id": "A13",
    "cenas": [
-    17
+    16
    ],
    "fontes": [
     4
@@ -251,7 +250,7 @@
   {
    "id": "A14",
    "cenas": [
-    18
+    17
    ],
    "fontes": [
     2,
@@ -307,19 +306,20 @@
    ]
   },
   {
-   "fala": "Vamos supor: vazio, são quatro toneladas em cima da traseira.",
+   "fala": "Vamos supor: vazio, só o peso do próprio caminhão põe quatro toneladas nas rodas de trás.",
    "visual": {
     "tipo": "eixo",
     "modo": "carrega",
     "_vazio": true,
-    "peso": "4 t"
+    "peso": "4 t",
+    "rotulo": "PESO DO CAMINHÃO"
    },
    "som": [
     "tique"
    ]
   },
   {
-   "fala": "Com o eixo no ar, os pneus no chão, ali atrás, são quatro. Uma tonelada em cada.",
+   "fala": "Com o eixo no ar, os pneus no chão ali atrás são quatro. Uma tonelada em cada.",
    "visual": {
     "tipo": "eixo",
     "modo": "planta",
@@ -356,7 +356,7 @@
    ]
   },
   {
-   "fala": "Agora enche. O eixo desce, e os dois juntos podem levar até dezessete toneladas.",
+   "fala": "Agora enche. O eixo desce, e os dois juntos levam até dezessete toneladas.",
    "visual": {
     "tipo": "eixo",
     "modo": "carrega",
@@ -413,7 +413,7 @@
    ]
   },
   {
-   "fala": "E por lei, um eixo sozinho assim só pode levar dez toneladas.",
+   "fala": "E, por lei, um eixo sozinho assim só pode levar dez toneladas.",
    "visual": {
     "tipo": "eixo",
     "modo": "roda",
@@ -437,7 +437,7 @@
    ]
   },
   {
-   "fala": "Bora ver o asfalto por dentro. A regra clássica é dois vezes dois, vezes dois, vezes dois.",
+   "fala": "A regra clássica multiplica: dois vezes dois, vezes dois, vezes dois.",
    "visual": {
     "tipo": "eixo",
     "modo": "asfalto",
@@ -449,32 +449,20 @@
    ]
   },
   {
-   "fala": "Dá dezesseis vezes o estrago, na passada daquele eixo.",
-   "visual": {
-    "tipo": "eixo",
-    "modo": "estrago",
-    "n": 1,
-    "tela": "16×"
-   },
-   "som": [
-    "boom"
-   ]
-  },
-  {
-   "fala": "Como antes eram dois eixos passando, no total dá umas oito vezes.",
+   "fala": "Dá dezesseis. Só que antes eram dois eixos: no total, umas oito vezes o estrago.",
    "visual": {
     "tipo": "eixo",
     "modo": "estrago",
     "n": 2,
-    "_todos": true,
     "tela": "16 ÷ 2 = 8×"
    },
    "som": [
+    "boom",
     "ding"
    ]
   },
   {
-   "fala": "É regra aproximada, tem estudo que acha menos. Mas o estrago cresce bem mais rápido que o peso.",
+   "fala": "É regra aproximada, tem estudo que acha menos. Mas o estrago cresce bem mais que o peso.",
    "visual": {
     "tipo": "boneco",
     "expressao": "falando",

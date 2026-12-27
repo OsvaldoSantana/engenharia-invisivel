@@ -150,8 +150,7 @@
   {
    "id": "A6",
    "cenas": [
-    6,
-    7
+    6
    ],
    "fontes": [
     2
@@ -161,7 +160,7 @@
   {
    "id": "A7",
    "cenas": [
-    8
+    7
    ],
    "diz": [
     "enchimento"
@@ -173,7 +172,7 @@
   {
    "id": "A8",
    "cenas": [
-    9
+    8
    ],
    "compara": "pico",
    "maior_que": 3,
@@ -184,7 +183,7 @@
   {
    "id": "A9",
    "cenas": [
-    10
+    9
    ],
    "diz": [
     "um_vaso"
@@ -199,7 +198,7 @@
   {
    "id": "A10",
    "cenas": [
-    11
+    10
    ],
    "fontes": [
     5
@@ -208,9 +207,9 @@
   {
    "id": "A11",
    "cenas": [
+    13,
     14,
-    15,
-    16
+    15
    ],
    "fontes": [
     6,
@@ -220,8 +219,8 @@
   {
    "id": "A12",
    "cenas": [
-    17,
-    18
+    16,
+    17
    ],
    "fontes": [
     8
@@ -231,8 +230,8 @@
    "id": "A13",
    "cenas": [
     1,
-    12,
-    13
+    11,
+    12
    ],
    "fontes": [
     9
@@ -253,7 +252,7 @@
    ]
   },
   {
-   "fala": "Spoiler: a água que vai embora não é o maior problema.",
+   "fala": "Spoiler: a descarga é só o começo do aperto.",
    "visual": {
     "tipo": "descarga",
     "modo": "coro"
@@ -325,19 +324,7 @@
    ]
   },
   {
-   "fala": "É água demais. Só que o aperto vem logo depois.",
-   "visual": {
-    "tipo": "descarga",
-    "modo": "coro",
-    "vazio": true,
-    "tela": "TODAS VAZIAS"
-   },
-   "som": [
-    "suspense"
-   ]
-  },
-  {
-   "fala": "Bora de raio-x. A caixinha esvazia, a boia desce e abre a entrada de água.",
+   "fala": "Agora vem o aperto. A caixinha esvazia, a boia desce e abre a entrada de água.",
    "visual": {
     "tipo": "descarga",
     "modo": "tanque",
@@ -361,7 +348,7 @@
    ]
   },
   {
-   "fala": "Aí teria que passar mais que o triplo das Cataratas dentro dos canos.",
+   "fala": "Com todas ligadas direto na rua, teria que passar mais que o triplo das Cataratas nos canos.",
    "visual": {
     "tipo": "descarga",
     "modo": "cano",
@@ -373,12 +360,12 @@
    ]
   },
   {
-   "fala": "Tá, e com um vaso só por casa? Ainda passa de uma Cataratas inteira.",
+   "fala": "E com um vaso só por casa? Ainda dá mais água que as Cataratas.",
    "visual": {
     "tipo": "descarga",
     "modo": "cano",
     "n": 1,
-    "tela": "AINDA É UMA CATARATAS",
+    "tela": "MAIS QUE AS CATARATAS",
     "rotulo": "UM VASO POR CASA"
    },
    "som": [
@@ -410,7 +397,7 @@
    ]
   },
   {
-   "fala": "E quem é ligado direto na rua pode ficar com um fiozinho no banho.",
+   "fala": "Quem é ligado direto na rua pode ficar com um fiozinho no banho.",
    "visual": {
     "tipo": "descarga",
     "modo": "chuveiro"
@@ -420,7 +407,7 @@
    ]
   },
   {
-   "fala": "Essa correria existe, em tamanho menor. Em Edmonton, no Canadá, em jogo de hóquei.",
+   "fala": "Essa correria pro banheiro existe, em tamanho menor. Em Edmonton, no Canadá, em jogo de hóquei.",
    "visual": {
     "tipo": "descarga",
     "modo": "jogo",
@@ -436,7 +423,7 @@
     "tipo": "descarga",
     "modo": "grafico",
     "tudo": true,
-    "tela": "CORRERIA!"
+    "tela": "DISPAROU!"
    },
    "som": [
     "suspense",
@@ -444,7 +431,7 @@
    ]
   },
   {
-   "fala": "A equipe da água acelera as bombas já esperando a correria.",
+   "fala": "A equipe da água já espera e acelera as bombas.",
    "visual": {
     "tipo": "descarga",
     "modo": "bombas"

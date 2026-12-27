@@ -70,18 +70,13 @@
     "unidade": "x",
     "formula": "base / contato"
    },
-   "alivio": {
-    "valor": 2301,
-    "unidade": "x",
-    "formula": "p_trilho / p_base"
-   },
    "sobra": {
     "valor": 0.463,
     "unidade": "fração",
     "formula": "p_chao / p_dormente"
    }
   },
-  "nota": "Unidades da fonte convertidas: 36.000 lb = 16,33 t; 0,4 pol² = 2,58 cm²; 460 pol² = 2.968 cm². Pressões médias, trem parado, sem impacto. 't/cm²' e 'kg/cm²' são carga apoiada por área (tf e kgf). O exemplo do manual (UFPR) usa outro trem, de 20 t por eixo e coeficiente de impacto 1,4, por isso só a proporção entre as duas pressões é usada; os 45 cm somam lastro e sublastro. Na cena dos cinco dormentes só a fração do meio (50%) vem da fonte; as setas laterais são ilustrativas. Vias em laje de concreto e trechos com brita colada existem; o vídeo fala da via comum, de lastro solto.",
+  "nota": "Unidades da fonte convertidas: 36.000 lb = 16,33 t; 0,4 pol² = 2,58 cm²; 460 pol² = 2.968 cm². Pressões médias, trem parado, sem impacto. 't/cm²' e 'kg/cm²' são carga apoiada por área (tf e kgf). O exemplo do manual (UFPR) usa outro trem, de 20 t por eixo e coeficiente de impacto 1,4, por isso só a proporção entre as duas pressões é usada; os 45 cm somam 25 cm de lastro e 20 cm de sublastro, as duas camadas do desenho; só com o lastro a queda seria bem menor. Na cena dos cinco dormentes só a fração do meio (50%) vem da fonte; as setas laterais são ilustrativas. Vias em laje de concreto e trechos com brita colada existem; o vídeo fala da via comum, de lastro solto.",
   "fontes": [
    "Gary T. Fry, 'Timeout for Tech: Wheel/Rail Contact and Wheel Load Attenuation', Railway Age: roda de vagão carregado leva 36.000 lb (16,3 t); o contato roda-trilho tem cerca de 0,4 pol² (2,58 cm²), 'do tamanho de uma moeda'; o dormente logo abaixo da roda recebe cerca de 50% e a carga se divide entre os cinco dormentes mais próximos; meia base do dormente de madeira tem cerca de 460 pol² (2.968 cm²); a pressão no trilho é cerca de 2.000 vezes a da base do dormente. https://www.railwayage.com/freight/timeout-for-tech-wheel-rail-contact-and-wheel-load-attenuation/",
    "UFPR, Manual Didático de Ferrovias 2023, item 3.3.2.2: funções do lastro (distribuir a carga na plataforma, impedir deslocamento longitudinal e transversal dos dormentes, facilitar a drenagem) e exemplo com eixo de 20 t: 2,591 kgf/cm² na base do dormente e cerca de 1,2 kgf/cm² no leito, 45 cm abaixo (25 cm de lastro mais 20 cm de sublastro). https://tecnologia.ufpr.br/dtt/wp-content/uploads/sites/12/2023/08/1-MANUAL-DIDATICO-DE-FERROVIAS-2023-p.01-65-PRIMEIRA-PARTE.pdf",
@@ -99,10 +94,10 @@
    "cenas": [
     0,
     1,
-    12,
-    17,
-    20,
-    21
+    11,
+    16,
+    19,
+    20
    ],
    "fontes": [
     1,
@@ -209,20 +204,9 @@
    ]
   },
   {
-   "id": "A11",
-   "cenas": [
-    11
-   ],
-   "compara": "alivio",
-   "maior_que": 2000,
-   "fontes": [
-    0
-   ]
-  },
-  {
    "id": "A12",
    "cenas": [
-    13
+    12
    ],
    "compara": "p_chao / p_dormente",
    "menor_que": 0.5,
@@ -233,9 +217,9 @@
   {
    "id": "A13",
    "cenas": [
+    13,
     14,
-    15,
-    16
+    15
    ],
    "fontes": [
     3,
@@ -245,7 +229,7 @@
   {
    "id": "A14",
    "cenas": [
-    18
+    17
    ],
    "fontes": [
     1,
@@ -256,7 +240,7 @@
   {
    "id": "A15",
    "cenas": [
-    19
+    18
    ],
    "fontes": [
     5
@@ -344,7 +328,7 @@
    ]
   },
   {
-   "fala": "Bora de raio-x. O trilho divide o peso entre vários dormentes, as travessas embaixo dele.",
+   "fala": "Bora de raio-x. O trilho divide o peso entre várias travessas, os dormentes.",
    "visual": {
     "tipo": "brita",
     "modo": "divide",
@@ -366,7 +350,7 @@
    ]
   },
   {
-   "fala": "Só que ele é largo. Embaixo de cada trilho, a base é mais de mil vezes maior que a moedinha.",
+   "fala": "Só que o dormente é largo. Embaixo de cada trilho, a base é mais de mil vezes maior que aquele pedacinho.",
    "visual": {
     "tipo": "brita",
     "modo": "mil",
@@ -389,17 +373,6 @@
    ]
   },
   {
-   "fala": "Mais de duas mil vezes menos. Já melhorou, né?",
-   "visual": {
-    "tipo": "veredito",
-    "texto": "2.000 × MENOS",
-    "cor": "verde"
-   },
-   "som": [
-    "boom"
-   ]
-  },
-  {
    "fala": "E aí entra a pedra. O nome dessa camada é lastro.",
    "visual": {
     "tipo": "brita",
@@ -410,7 +383,7 @@
    ]
   },
   {
-   "fala": "Ela espalha ainda mais. No exemplo de um manual, chega no chão menos da metade da pressão.",
+   "fala": "Ela e a camada de baixo espalham ainda mais. No exemplo de um manual, chega no chão menos da metade da pressão.",
    "visual": {
     "tipo": "brita",
     "modo": "cone",
@@ -464,7 +437,7 @@
    ]
   },
   {
-   "fala": "E entre elas sobra espaço. A chuva desce e vai embora.",
+   "fala": "E entre as pedras sobra espaço. A chuva desce e vai embora.",
    "visual": {
     "tipo": "brita",
     "modo": "chuva",
@@ -475,7 +448,7 @@
    ]
   },
   {
-   "fala": "Se entope de barro, a via perde firmeza. Aí é hora de limpar ou trocar a pedra.",
+   "fala": "Se entope de barro, a via perde firmeza. Aí é limpar ou trocar a pedra.",
    "visual": {
     "tipo": "brita",
     "modo": "barro",
@@ -497,7 +470,7 @@
    ]
   },
   {
-   "fala": "Agora me conta: você já tinha reparado nessas pedras?",
+   "fala": "Agora me conta: já tinha reparado nessas pedras?",
    "visual": {
     "tipo": "brita",
     "modo": "roda",

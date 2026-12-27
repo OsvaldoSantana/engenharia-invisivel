@@ -85,8 +85,8 @@ def _manometro(ctx, x, y, r, k):
 
 
 def _curva(u):
-    """Consumo de água (0..1) ao longo do jogo: cai com o jogo rolando e dispara nos dois intervalos e no fim."""
-    return .42 - .2 * ease_in_out(clamp(u / .08)) + sum(.62 * math.exp(-((u - c) / .038) ** 2) for c in (.33, .63, .93))
+    """Consumo de água (0..1) ao longo do jogo: cai com o jogo rolando e dispara nos dois intervalos."""
+    return .42 - .2 * ease_in_out(clamp(u / .08)) + sum(.62 * math.exp(-((u - c) / .038) ** 2) for c in (.36, .74))
 
 
 def descarga(ctx, t, dur, v):
@@ -156,7 +156,7 @@ def descarga(ctx, t, dur, v):
             x = 130 + i * 205; _casinha(ctx, x, 730, 180, ('amarelo', 'rosa', 'verde', 'laranja', 'branco')[i])
             if cheio or i % 2 == 0:
                 seta(ctx, x, 830, x, 738, 'ciano', lw=22 if cheio else 14)
-        k = 1 - .85 * ease_in_out(clamp((t - .4) / 1.4)) if cheio else .72; _manometro(ctx, CX, 1060, 115, k + .015 * math.sin(t * 14)); texto(ctx, 'PRESSÃO', 250, 1060, 66, 'branco', contorno=12)
+        k = .72 - .57 * ease_in_out(clamp((t - .25) / 1.4)) if cheio else .72; _manometro(ctx, CX, 1060, 115, k + .015 * math.sin(t * 14)); texto(ctx, 'PRESSÃO', 250, 1060, 66, 'branco', contorno=12)
     elif m == 'chuveiro':
         k = ease_in_out(clamp((t - .5) / 1.2)); ctx.rectangle(-20, 1150, W + 40, H); preencher(ctx, '#33406B', lw=9); boneco(ctx, 430, 1160, 600, 'surpreso' if t < 1.1 else 'triste', None, t)
         for i in range(7):      # espuma na cabeça
@@ -181,7 +181,7 @@ def descarga(ctx, t, dur, v):
     elif m == 'grafico':
         x0, x1, y0, y1 = 110, 980, 480, 1060; ate = clamp((t + .15) / max(1.4, dur * .7)) if v.get('tudo') else .24 * clamp((t + .3) / 1.6) + .02
         ctx.rectangle(x0, y0, x1 - x0, y1 - y0); preencher(ctx, '#121A3E', lw=8)
-        for a, b in ((.27, .39), (.57, .69), (.87, .99)):
+        for a, b in ((.3, .42), (.68, .8)):
             ctx.rectangle(x0 + a * (x1 - x0), y0 + 4, (b - a) * (x1 - x0), y1 - y0 - 8); preencher(ctx, cor('laranja', .5), lw=0)
         ctx.move_to(x0, y1); xs = [ate * i / 120 for i in range(121)]
         for u in xs:
@@ -190,7 +190,7 @@ def descarga(ctx, t, dur, v):
         for u in xs:
             ctx.line_to(x0 + u * (x1 - x0), y1 - _curva(u) * 560)
         preencher(ctx, None, lw=16, stroke=cor('ciano')); ctx.arc(x0 + ate * (x1 - x0), y1 - _curva(ate) * 560, 22 + 4 * math.sin(t * 9), 0, 2 * math.pi); preencher(ctx, 'branco', lw=7)
-        texto(ctx, 'ÁGUA NA CIDADE', x0, 435, 54, 'ciano', ancora='esquerda', contorno=12); texto(ctx, 'JOGO', x0 + .11 * (x1 - x0), 1112, 50, 'branco', contorno=10); texto(ctx, 'INTERVALO', x0 + .4 * (x1 - x0), 1112, 50, 'laranja', contorno=10); texto(ctx, 'desenho sem escala', CX, 1195, 40, 'branco', contorno=8)
+        texto(ctx, 'ÁGUA NA CIDADE', x0, 435, 54, 'ciano', ancora='esquerda', contorno=12); texto(ctx, 'JOGO', x0 + .09 * (x1 - x0), 1112, 50, 'branco', contorno=10); [texto(ctx, 'INTERVALO', x0 + c * (x1 - x0), 1112, 50, 'laranja', contorno=10) for c in (.36, .74)]; texto(ctx, 'desenho sem escala', CX, 1195, 40, 'branco', contorno=8)
     elif m == 'bombas':
         ctx.rectangle(-20, 1130, W + 40, H); preencher(ctx, '#33406B', lw=9); g = t * 4 + 5 * max(0, t - .7) ** 1.6
         ctx.rectangle(-20, 830, 330, 90); preencher(ctx, 'ciano', lw=10); ctx.rectangle(330, 420, 100, 300); preencher(ctx, 'ciano', lw=10); ctx.arc(380, 875, 215, 0, 2 * math.pi); preencher(ctx, 'azul', lw=12); ctx.arc(380, 875, 160, 0, 2 * math.pi); preencher(ctx, 'ciano', lw=9)

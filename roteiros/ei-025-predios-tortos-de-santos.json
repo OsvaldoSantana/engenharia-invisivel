@@ -83,6 +83,11 @@
     "valor": 35,
     "unidade": "dia",
     "fonte": 1
+   },
+   "topo_medido": {
+    "valor": 2.1,
+    "unidade": "m",
+    "fonte": 4
    }
   },
   "resultados": {
@@ -97,12 +102,13 @@
     "formula": "inclinacao * altura"
    }
   },
-  "nota": "Desaprumo = inclinação × altura = 4% × 55 m = 2,2 m. Conferência: a fonte 1 mede 2,2 graus no mesmo prédio, tan(2,2°) = 3,8%, que dá 2,1 m. É desaprumo na direção mais inclinada, em relação à vertical. Prazo: levantamento de 2 de janeiro a 6 de fevereiro de 2001 = 35 dias; a obra inteira durou mais (vigas começaram em outubro de 1999). 65 é a contagem da prefeitura para a orla (2012, repetida em 2026); levantamento de 2023 divulgado pela imprensa fala em 319 na cidade toda.",
+  "nota": "Desaprumo = inclinação × altura = 4% × 55 m = 2,2 m. Conferência: a fonte 1 mede 2,2 graus no mesmo prédio, tan(2,2°) = 3,8%, que dá 2,1 m, e a fonte 4 publica 210 cm. Por isso o vídeo diz \"mais de dois metros\" e compara com uma porta de 2,1 m. É desaprumo na direção mais inclinada, em relação à vertical. Prazo: levantamento de 2 de janeiro a 6 de fevereiro de 2001 = 35 dias; a obra inteira durou mais (vigas começaram em outubro de 1999). 65 é a contagem da prefeitura para a orla (2012, repetida em 2026); levantamento de 2023 divulgado pela imprensa fala em 319 na cidade toda.",
   "fontes": [
    "Prefeitura de Santos, Prefeitura divulga levantamento sobre prédios inclinados (2012): 651 edificações da orla mapeadas, 65 com inclinação; número repetido em notícia de 25/03/2026. https://www.santos.sp.gov.br/?q=content%2Fprefeitura-divulga-levantamento-sobre-predios-inclinados",
    "Revista Geotecnia (artigo sobre o reaprumo de um edifício de Santos): areia compacta de 7 a 12 m, argila orgânica mole de 10 a 20 m, solo residual a cerca de 50 m; prédios altos com fundação direta rasa; problema é de conjunto de edifícios cujas cargas se sobrepõem; vizinhos começaram a se inclinar uns em relação aos outros; prédio de 55 m com 2,2 graus; estacões de no mínimo 55 m; 14 macacos hidráulicos; erguido até 80 cm, de 2/1 a 6/2/2001. https://impactum-journals.uc.pt/geotecnia/article/download/10784/7982",
    "Milton Vargas, Revista USP: prédios sobre a areia superficial comprimem a argila mole de baixo, que expulsa água lentamente (adensamento); edifício de 14 andares com recalque de 85 cm de um lado e 60 cm do outro; prédio vizinho mais alto fazia inclinar o menor. https://revistas.usp.br/revusp/article/download/28434/30292/33158",
-   "Pesquisa FAPESP, Prédio de Santos é colocado no prumo (nov. 2000): inclinação de 4%, recalque da camada de argila marinha, estacas de 56 m, macacos transferem o peso para as estacas. https://revistapesquisa.fapesp.br/predio-de-santos-e-colocado-no-prumo/"
+   "Pesquisa FAPESP, Prédio de Santos é colocado no prumo (nov. 2000): inclinação de 4%, recalque da camada de argila marinha, estacas de 56 m, macacos transferem o peso para as estacas. https://revistapesquisa.fapesp.br/predio-de-santos-e-colocado-no-prumo/",
+   "E. G. de Souza, dissertação de mestrado, EESC/USP (2003), introdução: o bloco A do edifício se apresentava com 210 cm de desaprumo antes da recuperação. https://producaocientifica.eesc.usp.br/producao/2003ME_EduardoGimenezdeSouza.pdf"
   ]
  },
  "afirmacoes": [
@@ -112,8 +118,7 @@
     0,
     1,
     10,
-    16,
-    20
+    16
    ],
    "fontes": [
     1,
@@ -221,25 +226,35 @@
   {
    "id": "A10",
    "cenas": [
-    14,
-    15
+    14
    ],
    "diz": [
     "altura",
-    "topo"
+    "topo_medido"
    ],
    "fontes": [
     1,
-    3
-   ]
+    3,
+    4
+   ],
+   "compara": "topo_medido",
+   "maior_que": 2
   },
   {
    "id": "A11",
    "cenas": [
     15
    ],
-   "compara": "topo",
-   "maior_que": "porta"
+   "diz": [
+    "topo_medido",
+    "porta"
+   ],
+   "compara": "topo_medido / porta",
+   "maior_que": 0.95,
+   "menor_que": 1.05,
+   "fontes": [
+    4
+   ]
   },
   {
    "id": "A12",
@@ -329,7 +344,7 @@
    ]
   },
   {
-   "fala": "Muito prédio alto foi apoiado ali mesmo, com fundação rasa.",
+   "fala": "Muito prédio alto foi apoiado ali, com fundação rasa.",
    "visual": {
     "tipo": "santos",
     "modo": "corte",
@@ -342,7 +357,7 @@
    ]
   },
   {
-   "fala": "Bora de raio-x. Embaixo tem argila mole, cheia de água: de dez a vinte metros dela.",
+   "fala": "Bora de raio-x. Embaixo, tem de dez a vinte metros de argila mole, cheia de água.",
    "visual": {
     "tipo": "santos",
     "modo": "corte",
@@ -391,7 +406,7 @@
    ]
   },
   {
-   "fala": "Num prédio de catorze andares: oitenta e cinco centímetros de um lado, sessenta do outro.",
+   "fala": "Um prédio de catorze andares desceu oitenta e cinco centímetros de um lado e sessenta do outro.",
    "visual": {
     "tipo": "santos",
     "modo": "lados",
@@ -416,7 +431,7 @@
    ]
   },
   {
-   "fala": "O peso de cada prédio se espalha pelo chão. No meio, os pesos se somam.",
+   "fala": "O peso de cada prédio se espalha pelo chão. No meio, tudo se soma.",
    "visual": {
     "tipo": "santos",
     "modo": "soma",
@@ -453,13 +468,13 @@
    ]
   },
   {
-   "fala": "Em cinquenta e cinco metros, dá dois metros e vinte pro lado, lá no topo.",
+   "fala": "Em cinquenta e cinco metros, dá mais de dois metros pro lado, no topo.",
    "visual": {
     "tipo": "santos",
     "modo": "conta",
     "a": "55 m",
     "b": "de altura",
-    "desvio": "2,2 m"
+    "desvio": "+ DE 2 m"
    },
    "som": [
     "tique",
@@ -467,11 +482,11 @@
    ]
   },
   {
-   "fala": "Passa da altura de uma porta.",
+   "fala": "É mais ou menos a altura de uma porta.",
    "visual": {
     "tipo": "santos",
     "modo": "porta",
-    "valor": "2,2 m"
+    "valor": "≈ 2,1 m"
    },
    "som": [
     "pop"
@@ -489,7 +504,7 @@
    ]
   },
   {
-   "fala": "Primeiro, estacas novas até o chão firme: cinquenta e cinco metros pra baixo. Outro prédio, só que enterrado.",
+   "fala": "Primeiro, estacas de cinquenta e cinco metros, até o chão firme. É a altura do próprio prédio.",
    "visual": {
     "tipo": "santos",
     "modo": "estacas",
@@ -514,7 +529,7 @@
    ]
   },
   {
-   "fala": "Em trinta e cinco dias, ele voltou pro prumo.",
+   "fala": "Só levantar levou trinta e cinco dias. A obra toda, bem mais. E ele voltou pro prumo.",
    "visual": {
     "tipo": "santos",
     "modo": "prumo",
@@ -523,17 +538,6 @@
    },
    "som": [
     "ding"
-   ]
-  },
-  {
-   "fala": "O torto que você vê em cima começa embaixo da areia.",
-   "visual": {
-    "tipo": "veredito",
-    "texto": "O TORTO COMEÇA EMBAIXO",
-    "cor": "amarelo"
-   },
-   "som": [
-    "boom"
    ]
   },
   {

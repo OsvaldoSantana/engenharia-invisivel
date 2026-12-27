@@ -38,9 +38,10 @@ def _caminhao(ctx, x, y, t, sobe=1.0, carga=0.0, anda=1.0):
     ctx.restore()
 
 
-def _pista(ctx, y, t, anda=1.0, faixa=True):
+def _pista(ctx, y, t, anda=1.0, faixa=True, sol=True):
     fundo(ctx, W, H, '#2C6FD1', '#8FD3FF', t=0, bolinhas=False)
-    ctx.new_path(); ctx.arc(960, 480, 58, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=8)
+    if sol:
+        ctx.new_path(); ctx.arc(960, 480, 58, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=8)
     for i in range(4):
         x = (i * 420 - t * 150 * anda) % 1680 - 260; ctx.new_path(); ctx.arc(x, y + 60, 250, math.pi, 2 * math.pi); ctx.close_path(); preencher(ctx, '#4CC36B', lw=7)
     ctx.rectangle(-60, y, W + 120, H); preencher(ctx, '#4B4F63', lw=9)
@@ -86,18 +87,18 @@ def eixo(ctx, t, dur, v):
     from .cenas import _tela
     m = v.get('modo', 'estrada'); k = ease_out_cubic(clamp(t / .8)); Y = 1080
     if m == 'estrada':
-        _pista(ctx, Y, t); s = ease_in_out(clamp((t - .15) / .8)) if v.get('_ergue') else v.get('_sobe', 1); x = CX - 40 * (1 - k) + 10; _caminhao(ctx, x, Y, t, s, v.get('_carga', 0))
+        _pista(ctx, Y, t, sol=not v.get('_icones')); s = ease_in_out(clamp((t - .15) / .8)) if v.get('_ergue') else v.get('_sobe', 1); x = CX - 40 * (1 - k) + 10; _caminhao(ctx, x, Y, t, s, v.get('_carga', 0))
         if v.get('_aponta'):
             p = 12 * math.sin(t * 7); seta(ctx, x + AUX, 640 + p, x + AUX, 790 + p, 'amarelo', lw=26)
             ctx.new_path(); ctx.arc(x + AUX, Y - RAIO - ERGUE, 88 + 5 * math.sin(t * 7), 0, 2 * math.pi); preencher(ctx, None, lw=10, stroke=cor('amarelo'))
         if v.get('_icones'):
             for i, ix in enumerate((330, 690)):
-                q = pop(t - .15 - .25 * i, .35) if t > .15 + .25 * i else .001; ctx.save(); ctx.translate(ix, 520); ctx.scale(q, q)
+                q = pop(t - .15 - .25 * i, .35) if t > .15 + .25 * i else .001; ctx.save(); ctx.translate(ix, 490); ctx.scale(q, q)
                 if i == 0:
                     _roda(ctx, 0, 0, 92, t)
                 else:
                     ctx.new_path(); ctx.move_to(0, -110); ctx.curve_to(30, -50, 78, -10, 78, 36); ctx.arc(0, 36, 78, 0, math.pi); ctx.curve_to(-78, -10, -30, -50, 0, -110); ctx.close_path(); preencher(ctx, 'laranja', lw=10)
-                ctx.restore(); seta(ctx, ix + 135, 450 + 10 * math.sin(t * 6), ix + 135, 585 + 10 * math.sin(t * 6), 'verde', lw=24)
+                texto(ctx, ('PNEU', 'DIESEL')[i], 0, 152, 62, 'branco', contorno=13); ctx.restore(); seta(ctx, ix + 135, 420 + 10 * math.sin(t * 6), ix + 135, 555 + 10 * math.sin(t * 6), 'verde', lw=24)
     elif m == 'roda':      # de perto: o eixo sobe e desce
         z = 1.72 if v.get('_carga') else 2.15; s = .5 - .5 * math.cos(t * 2.6) if v.get('_vai') else v.get('_sobe', 1); ctx.save(); ctx.translate(CX, 1090); ctx.scale(z, z); ctx.translate(255, 0); ctx.translate(-CX, -Y); _pista(ctx, Y, t, 0, False); _caminhao(ctx, CX, Y, t, s, v.get('_carga', 0), 0); ctx.restore()
         x = CX + (AUX + 255) * z
@@ -106,6 +107,8 @@ def eixo(ctx, t, dur, v):
     elif m == 'bolsa':      # alavanca: a bolsa empurra um lado, o eixo sobe do outro
         raiox_fundo(ctx, W, H, t); L = cor('raiox_linha'); e = ease_in_out(clamp((t - .4) / 1.3)); a = .2 - .4 * e
         ctx.rectangle(-60, 470, W + 120, 70); preencher(ctx, cor('raiox_linha', .18), lw=8, stroke=L); texto(ctx, 'CHASSI', 860, 505, 48, 'branco', contorno=10)
+        for rr, a1 in ((190, .16), (105, 0)):      # a outra roda do par fica no chão, por trás
+            ctx.new_path(); ctx.arc(700, 900, rr, 0, 2 * math.pi); preencher(ctx, cor('cinza', a1) if a1 else None, lw=11, stroke=cor('cinza', .85))
         px, py = 590, 840; ctx.move_to(px - 60, 540); ctx.line_to(px, py); ctx.line_to(px + 60, 540); preencher(ctx, cor('raiox_linha', .18), lw=9, stroke=L)
         ex, ey = px - 300 * math.cos(a), py + 300 * math.sin(a); bx, by = px + 230 * math.cos(a), py - 230 * math.sin(a)
         ctx.rectangle(-60, 1090, W + 120, 40); preencher(ctx, cor('cinza', .5), lw=8, stroke=L)
@@ -120,16 +123,19 @@ def eixo(ctx, t, dur, v):
     elif m == 'planta':
         fundo(ctx, W, H, 'noite1', '#1E5AA8', t=t); _planta(ctx, t, v)
     elif m == 'carrega':
-        _pista(ctx, Y, t, 0); q = ease_in_out(clamp((t - .1) / max(1.2, dur * .42))) if not v.get('_cheio') else 1
+        _pista(ctx, Y, t, 0, sol=not v.get('rotulo')); q = ease_in_out(clamp((t - .1) / max(1.2, dur * .42))) if not v.get('_cheio') else 1
         q = 0 if v.get('_vazio') else q
         s = v.get('_sobe', 1) if not v.get('_desce') else 1 - ease_in_out(clamp((t - v.get('_espera', .3)) / .9)); _caminhao(ctx, CX + 10, Y, t, s, q, 0)
         if v.get('_desce') and .02 < s < .98:
             x = CX + 10 + AUX; seta(ctx, x - 100, 850, x - 100, 850 + 130 * (1 - s) + 40, 'verde', lw=22)
         ini = v.get('_peso_em', 0)
-        if v.get('peso') and t > ini:
-            p = 8 * math.sin(t * 6); x = CX + 10 + (MOTRIZ + AUX) / 2; fim = 830 if v.get('_vazio') else 680; seta(ctx, x, fim - 190 + p, x, fim + p, 'vermelho', lw=30); texto(ctx, v['peso'], x + 40, fim - 275, 120 * pop(t - ini, .35), 'amarelo', contorno=18)
+        if v.get('rotulo'):      # o peso sai do próprio chassi e desce pela roda que ficou no chão
+            x = CX + 10 + MOTRIZ; texto(ctx, v['rotulo'], CX, 440, 84, 'branco', contorno=16, largura_max=920); texto(ctx, v['peso'], x, 640, 150 * pop(t - .2, .35), 'amarelo', contorno=20); f = ease_out_cubic((t - .2) / .7)
+            seta(ctx, x, Y - 118, x, Y - 50 + 130 * f + 7 * math.sin(t * 6), 'vermelho', lw=34)
+        elif v.get('peso') and t > ini:
+            p = 8 * math.sin(t * 6); x = CX + 10 + (MOTRIZ + AUX) / 2; fim = 680; seta(ctx, x, fim - 190 + p, x, fim + p, 'vermelho', lw=30); texto(ctx, v['peso'], x + 40, fim - 275, 120 * pop(t - ini, .35), 'amarelo', contorno=18)
     elif m == 'pedagio':
-        _pista(ctx, Y, t * .4); z = .8; ctx.rectangle(-60, 380, W + 120, 120); preencher(ctx, '#3A6BFF', lw=10); texto(ctx, 'PEDÁGIO', CX, 440, 84, 'branco', contorno=14)
+        _pista(ctx, Y, t * .4, sol=False); z = .8; ctx.rectangle(-60, 380, W + 120, 120); preencher(ctx, '#3A6BFF', lw=10); texto(ctx, 'PEDÁGIO', CX, 440, 84, 'branco', contorno=14)
         for x in (70, 1010):
             ctx.rectangle(x - 26, 500, 52, Y - 500); preencher(ctx, 'cinza', lw=9)
         ctx.save(); x = CX - 260 * (1 - k); ctx.translate(x, Y); ctx.scale(z, z); _caminhao(ctx, 0, 0, t, 1, 0); ctx.restore()
@@ -139,11 +145,11 @@ def eixo(ctx, t, dur, v):
     elif m == 'asfalto':
         raiox_fundo(ctx, W, H, t); y = 860; _camadas(ctx, y); f = v.get('_forca', 1) if not v.get('_dobra') else 1 + ease_in_out(clamp((t - .3) / .9)); p = 6 * math.sin(t * 8)
         for i in range(4, 0, -1):      # a pressão se espalha no pavimento
-            r = (55 + 62 * i) * (f ** .5) * (.55 + .45 * k); ctx.save(); ctx.rectangle(-60, y, W + 120, 900); ctx.clip(); ctx.translate(CX, y); ctx.scale(1.05, 1); ctx.new_path(); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore(); preencher(ctx, cor('vermelho' if f > 1 else 'amarelo', .17 + .05 * math.sin(t * 5 + i)), lw=0)
+            r = (55 + 62 * i) * (f ** .5) * (.55 + .45 * k); ctx.save(); ctx.rectangle(-60, y, W + 120, 900); ctx.clip(); ctx.translate(CX, y); ctx.scale(1.05, 1); ctx.new_path(); ctx.arc(0, 0, r, 0, 2 * math.pi); preencher(ctx, cor('vermelho' if f > 1 else 'amarelo', .2 + .05 * math.sin(t * 5 + i)), lw=0); ctx.restore()
         for dx in (-78, 78):
             ret_arredondado(ctx, CX + dx - 66, y - 262, 132, 262, 34); preencher(ctx, '#2B2A3A', lw=9, stroke=cor('raiox_linha'))
         L = 100 * f; seta(ctx, CX, y - 285 - L + p, CX, y - 285 + p, 'vermelho' if f > 1 else 'amarelo', lw=24 + 10 * (f - 1))
-        texto(ctx, 'esquema, sem escala', CX, 1215, 44, 'branco', contorno=10)
+        texto(ctx, 'esquema, sem escala', CX, 1165, 46, 'branco', contorno=10)
         if f > 1 and not v.get('_dobra'):
             for sx in (-1, 1):
                 ctx.move_to(CX + sx * 40, y + 4)

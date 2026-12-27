@@ -59,7 +59,7 @@ def _vao(ctx, t, amp, y0=640, carros=0.0, sinal=1.0):
     f = lambda x: -amp * sinal * (math.sin(math.pi * (x - 240) / 600) if 240 <= x <= 840 else -.35 * math.sin(math.pi * min(abs(x - 240), abs(x - 840)) / 400))
     h = lambda x: 52 + 46 * max(0, 1 - min(abs(x - 240), abs(x - 840)) / 130) ** 1.5; _mar(ctx, t)
     for x in (240, 840):
-        ctx.rectangle(x - 34, y0 + h(x), 68, 420); preencher(ctx, '#B9BED1', lw=9); ctx.rectangle(x - 70, 1050, 140, 90); preencher(ctx, '#9298AE', lw=9)
+        ctx.rectangle(x - 34, y0 + h(x), 68, 1178 - y0 - h(x)); preencher(ctx, '#B9BED1', lw=9); ctx.rectangle(x - 70, 1050, 140, 90); preencher(ctx, '#9298AE', lw=9)
     xs = list(range(-40, W + 60, 20)); ctx.move_to(xs[0], y0 + f(xs[0]))
     for x in xs[1:]:
         ctx.line_to(x, y0 + f(x))
@@ -114,24 +114,31 @@ def ponte_vento(ctx, t, dur, v):
                 texto(ctx, v['nota'], x + 90, y1 + (tam + 62 if up else -tam - 66), 66, 'vermelho', contorno=14, largura_max=760)
         texto(ctx, 'VENTO', 140, 405, 58, 'branco', contorno=12); _aviso(ctx)
     elif m == 'vao':
-        amp = v.get('amp', 0); _vao(ctx, t, amp, 660, v.get('_carros', 0), math.sin(OM * 1.5 * t + .4))
+        amp = v.get('amp', 0); y0 = 735 if v.get('antes') else 660; _vao(ctx, t, amp, y0, v.get('_carros', 0) if not v.get('antes') else 0, math.sin(OM * 1.5 * t + .4))
+        for i, c in enumerate(('vermelho', 'verde', 'laranja', 'rosa') if v.get('antes') else ()):
+            _carro(ctx, min(80 - i * 130, 80) + 520 * max(0, t - dur * .5 - .25) if t > dur * .5 else 80 - i * 130, y0, 110, c)
         if v.get('medida'):
             seta(ctx, CX, 860, CX - 262 * k, 860, 'amarelo', lw=12); seta(ctx, CX, 860, CX + 262 * k, 860, 'amarelo', lw=12); texto(ctx, v['medida'], CX, 950, 104, 'amarelo', contorno=18)
-        if v.get('antes'):
-            texto(ctx, v['antes'], CX, 290, 92, 'vermelho', contorno=18)
-            if t > dur * .55:
-                texto(ctx, v.get('hoje', ''), CX, 420, 92 * pop(t - dur * .55), 'verde', contorno=18)
+        if v.get('antes'):      # antes: cancela fechada e pista vazia; hoje: os carros passam
+            a = clamp((t - dur * .5) / .35); ctx.save(); ctx.translate(187, y0 - 70); ctx.rotate(-1.4 * ease_in_out(a)); ctx.rectangle(-14, -14, 135, 28); preencher(ctx, 'vermelho', lw=8)
+            for i in range(2):
+                ctx.rectangle(30 + i * 48, -10, 24, 20); preencher(ctx, 'branco', lw=0)
+            ctx.restore(); ctx.rectangle(174, y0 - 90, 26, 88); preencher(ctx, 'cinza', lw=8)
+            texto(ctx, 'ANTES FECHAVA COM', CX, 215, 58, 'branco', contorno=13); texto(ctx, v['antes'], CX, 300, 88, 'vermelho', contorno=18)
+            if a:
+                texto(ctx, 'HOJE, EM GERAL, SÓ COM', CX, 405, 58, 'branco', contorno=13); texto(ctx, v.get('hoje', ''), CX, 490, 88 * pop(t - dur * .5), 'verde', contorno=18)
         if amp:
             _aviso(ctx)
     elif m == 'regua':
         d = 125 * math.sin(OM * 1.5 * t + .2); y = 720 - d; _mar(ctx, t, 1130)
-        ctx.rectangle(-30, y, 650, 230); preencher(ctx, ACO, lw=12); ctx.rectangle(-30, y - 34, 650, 44); preencher(ctx, '#3A3F55', lw=9)
-        for i in range(3):
+        ctx.rectangle(-30, y, W + 60, 230); preencher(ctx, ACO, lw=12); ctx.rectangle(-30, y - 34, W + 60, 44); preencher(ctx, '#3A3F55', lw=9)
+        for i in range(6):
             ctx.rectangle(40 + i * 190, y - 110, 16, 76); preencher(ctx, 'cinza', lw=5)
-        ctx.rectangle(-30, y - 122, 650, 22); preencher(ctx, 'cinza', lw=6)
-        for yy in (595, 845):
-            ctx.move_to(610, yy - 34); ctx.line_to(790, yy - 34); preencher(ctx, None, lw=8, stroke=cor('amarelo'))
-        seta(ctx, 720, 686, 720, 574, 'amarelo', lw=14); seta(ctx, 720, 686, 720, 798, 'amarelo', lw=14); texto(ctx, v.get('valor', ''), 885, 686, 120, 'amarelo', contorno=20, largura_max=250); _aviso(ctx)
+        ctx.rectangle(-30, y - 122, W + 60, 22); preencher(ctx, 'cinza', lw=6)
+        for yy in (561, 811):      # o asfalto no ponto mais alto e no mais baixo
+            for lw, c in ((18, LIN), (9, cor('amarelo'))):
+                ctx.set_dash([46, 26]); ctx.move_to(60, yy); ctx.line_to(1020, yy); preencher(ctx, None, lw=lw, stroke=c); ctx.set_dash([])
+        seta(ctx, 800, 686, 800, 574, 'amarelo', lw=18); seta(ctx, 800, 686, 800, 798, 'amarelo', lw=18); texto(ctx, v.get('valor', ''), CX, 370, 170, 'amarelo', contorno=26); _aviso(ctx)
     elif m == 'painel':      # biruta e mostrador de vento
         ctx.arc(CX, 830, 330, math.pi, 2 * math.pi); ctx.close_path(); preencher(ctx, '#17224A', lw=14)
         for q0, q1, c in ((0, .5, 'verde'), (.5, .6, 'vermelho'), (.6, 1, 'laranja')):
@@ -143,14 +150,15 @@ def ponte_vento(ctx, t, dur, v):
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#3A9A4A', lw=8); px, py = 600, 440; am = .18 + .62 * clamp(t / (dur * .85)); a = am * math.sin(3.2 * t - 1.3)
         for d in (-1, 1):
             ctx.move_to(px, py); ctx.line_to(px + d * 250, 1130); preencher(ctx, None, lw=34); ctx.move_to(px, py); ctx.line_to(px + d * 250, 1130); preencher(ctx, None, lw=20, stroke=cor('laranja'))
-        ctx.save(); ctx.translate(px, py); ctx.rotate(-a); ctx.move_to(-46, 0); ctx.line_to(-46, 560); ctx.move_to(46, 0); ctx.line_to(46, 560); preencher(ctx, None, lw=9); boneco(ctx, 0, 640, 300, 'feliz', 'comemora', t, cor_corpo='rosa')
-        ctx.rectangle(-90, 548, 180, 26); preencher(ctx, '#C98B4E', lw=8); ctx.restore(); boneco(ctx, 130, 1135, 430, 'feliz', 'aponta', t)
+        ctx.save(); ctx.translate(px, py); ctx.rotate(-a); boneco(ctx, 0, 640, 300, 'feliz', 'comemora', t, cor_corpo='rosa'); ctx.rectangle(-115, 548, 230, 26); preencher(ctx, '#C98B4E', lw=8); ctx.restore()
+        for d in (-90, 90):
+            q = lambda y: (px + d * math.cos(a) + y * math.sin(a), py - d * math.sin(a) + y * math.cos(a)); ctx.move_to(px + d, py); ctx.line_to(*q(550)); preencher(ctx, None, lw=11); b = q(388); ctx.new_path(); ctx.arc(*b, 13, 0, 2 * math.pi); preencher(ctx, 'pele', lw=6)
+        ret_arredondado(ctx, px - 135, py - 20, 270, 40, 16); preencher(ctx, 'laranja', lw=9); boneco(ctx, 130, 1135, 430, 'feliz', 'aponta', t)
     elif m == 'conta':
-        texto(ctx, v.get('a', ''), CX, 500, 120, 'ciano', contorno=20); texto(ctx, '÷' if v.get('c') else 'em', CX, 625, 100 if v.get('c') else 76, 'branco', contorno=16)
-        texto(ctx, v.get('b', ''), CX, 750, 120, 'ciano', contorno=20, largura_max=900)
-        if v.get('c') and t > .5:
-            texto(ctx, v['c'], CX, 920, 150 * pop(t - .5), 'amarelo', contorno=22, largura_max=900)
-        yb = 1090 - 50 * math.sin(OM * t); ctx.move_to(170, 1090); ctx.curve_to(400, yb, 680, yb, 910, 1090); preencher(ctx, None, lw=44); ctx.move_to(170, 1090); ctx.curve_to(400, yb, 680, yb, 910, 1090); preencher(ctx, None, lw=28, stroke=cor(ACO))
+        texto(ctx, v.get('a', ''), CX, 480, 104, 'ciano', contorno=20, largura_max=900)
+        if t > .4:
+            texto(ctx, v.get('c', ''), CX, 720, 270 * pop(t - .4), 'amarelo', contorno=30, largura_max=900)
+        yb = 1090 - 110 * math.sin(OM * t); ctx.move_to(170, 1090); ctx.curve_to(400, yb, 680, yb, 910, 1090); preencher(ctx, None, lw=44); ctx.move_to(170, 1090); ctx.curve_to(400, yb, 680, yb, 910, 1090); preencher(ctx, None, lw=28, stroke=cor(ACO))
         for x in (170, 910):
             ctx.rectangle(x - 20, 1090, 40, 110); preencher(ctx, 'cinza', lw=7)
     elif m == 'ritmo':      # duas ondas: a do peso vem um quarto de volta depois

@@ -112,7 +112,7 @@
     "formula": "caixas * peso_marinha"
    }
   },
-  "nota": "Período = 1/frequência: 1/0,32 Hz = 3,1 s. Massa dos atenuadores: a fonte 0 dá 120 mil kg no total; a fonte 1 dá 32 de 2 t (64 t). O vídeo diz 'no máximo 120'. 3.420 t é o peso da viga central de 176 m içada em 1974 (sem asfalto nem o resto do vão), então 3,5% é estimativa por cima da razão em relação ao vão todo; não é a massa modal. O peso atrasa cerca de um quarto de ciclo (90°) em relação à ponte, como em todo atenuador sintonizado na ressonância: quando ela passa pelo meio subindo, ele está no ponto mais baixo e a mola a puxa para baixo. No desenho o movimento é ampliado.",
+  "nota": "Período = 1/frequência: 1/0,32 Hz = 3,1 s. Massa dos atenuadores: a fonte 0 dá 120 mil kg no total; a fonte 1 dá 32 de 2 t (64 t). O vídeo diz 'umas 120, pela maior conta que achamos'. 3.420 t é o peso da viga central de 176 m içada em 1974 (sem asfalto nem o resto do vão), então 3,5% é estimativa por cima da razão em relação ao vão todo; não é a massa modal. O peso atrasa cerca de um quarto de ciclo (90°) em relação à ponte, como em todo atenuador sintonizado na ressonância: quando ela passa pelo meio subindo, ele está no ponto mais baixo e a mola a puxa para baixo. No desenho o movimento é ampliado.",
   "fontes": [
    "Artigo sobre simulação do vento na seção da Ponte Rio-Niterói, Mecánica Computacional (AMCA): vão central de 300 m, frequência natural de 0,32 Hz em flexão vertical, oscilações por desprendimento de vórtices com ventos de 55 a 60 km/h, cerca de 50 cm de amplitude sem veículos em 16/10/1997, fechamento a partir de 50 km/h, e ADS com 32 conjuntos de molas e contrapesos de aço dentro dos caixões metálicos, 120 mil quilos no total. https://amcaonline.org.ar/ojs/index.php/mc/article/download/3236/3159",
    "Revista do Clube Naval, artigo sobre a Ponte Rio-Niterói: ADS instalados em 2004, desenvolvidos pela Coppe/UFRJ, 32 equipamentos de duas toneladas presos por molas; quando o vento empurra a estrutura para cima, o equipamento puxa para baixo; antes o tráfego parava com 50/55 km/h, hoje a interdição pode ocorrer na faixa de 80 km/h. https://www.portaldeperiodicos.marinha.mil.br/index.php/clubenaval/article/download/5608/5384",
@@ -126,8 +126,8 @@
    "cenas": [
     0,
     1,
-    11,
-    19
+    10,
+    18
    ],
    "fontes": [
     0,
@@ -177,7 +177,7 @@
    "cenas": [
     5,
     6,
-    10
+    9
    ],
    "fontes": [
     0
@@ -186,12 +186,9 @@
   {
    "id": "A7",
    "cenas": [
-    8,
-    9
+    8
    ],
    "diz": [
-    "tempo",
-    "idas",
     "periodo"
    ],
    "fontes": [
@@ -201,7 +198,7 @@
   {
    "id": "A8",
    "cenas": [
-    12
+    11
    ],
    "diz": [
     "ano",
@@ -215,9 +212,9 @@
   {
    "id": "A9",
    "cenas": [
+    12,
     13,
-    14,
-    15
+    14
    ],
    "fontes": [
     1,
@@ -227,7 +224,7 @@
   {
    "id": "A10",
    "cenas": [
-    16
+    15
    ],
    "diz": [
     "pesos",
@@ -242,7 +239,7 @@
   {
    "id": "A11",
    "cenas": [
-    16
+    15
    ],
    "compara": "pesos_menor / pesos",
    "menor_que": 1
@@ -250,7 +247,7 @@
   {
    "id": "A12",
    "cenas": [
-    17
+    16
    ],
    "diz": [
     "pessoa",
@@ -264,7 +261,7 @@
   {
    "id": "A13",
    "cenas": [
-    18
+    17
    ],
    "diz": [
     "fechava",
@@ -278,7 +275,7 @@
  ],
  "cenas": [
   {
-   "fala": "Por que tem peso em mola dentro desta ponte?",
+   "fala": "Por que tem peso pendurado em mola dentro desta ponte?",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "caixa",
@@ -313,7 +310,7 @@
    ]
   },
   {
-   "fala": "Numa medição, sem carro em cima, foi perto de meio metro.",
+   "fala": "Numa medição, sem carro em cima, chegou perto de meio metro.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "regua",
@@ -324,12 +321,12 @@
    ]
   },
   {
-   "fala": "E nem era vendaval: vento de cinquenta e cinco a sessenta por hora.",
+   "fala": "E nem precisava de furacão: vento de cinquenta e cinco a sessenta por hora.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "painel",
     "valor": "55 a 60",
-    "tela": "NEM ERA VENDAVAL"
+    "tela": "NEM ERA FURACÃO"
    },
    "som": [
     "whoosh"
@@ -373,25 +370,13 @@
    ]
   },
   {
-   "fala": "A ponte também tem ritmo. Ela vai e volta trinta e duas vezes em cem segundos.",
+   "fala": "A ponte também tem ritmo: um vaivém a cada uns três segundos.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "conta",
-    "a": "32 vezes",
-    "b": "100 s"
-   },
-   "som": [
-    "tique"
-   ]
-  },
-  {
-   "fala": "Divide cem por trinta e dois: um vaivém a cada três segundos.",
-   "visual": {
-    "tipo": "ponte_vento",
-    "modo": "conta",
-    "a": "100 s",
-    "b": "32 vezes",
-    "c": "≈ 3 s"
+    "a": "CADA VAIVÉM",
+    "c": "≈ 3 s",
+    "tela": "TEM RITMO"
    },
    "som": [
     "tique",
@@ -424,12 +409,12 @@
    ]
   },
   {
-   "fala": "Em dois mil e quatro, entraram trinta e duas caixas de aço com mola.",
+   "fala": "Em dois mil e quatro, entraram trinta e duas caixas de peso, com mola.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "caixa",
     "n": 4,
-    "tela": "32 CAIXAS",
+    "tela": "32 CAIXAS DE PESO",
     "nota": "projeto da COPPE/UFRJ"
    },
    "som": [
@@ -472,7 +457,7 @@
    ]
   },
   {
-   "fala": "E nem é tanto peso assim: no máximo cento e vinte toneladas.",
+   "fala": "E nem é tanto peso: umas cento e vinte toneladas, pela maior conta que achamos.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "peso",
@@ -484,7 +469,7 @@
    ]
   },
   {
-   "fala": "Comparando com a ponte, é como três quilos numa pessoa de oitenta.",
+   "fala": "Perto do pedaço do meio da ponte, é como três quilos numa pessoa de oitenta.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "pessoa",
@@ -496,23 +481,23 @@
    ]
   },
   {
-   "fala": "Antes, a ponte fechava com vento de cinquenta por hora. Hoje, só perto de oitenta.",
+   "fala": "A ponte fechava com vento de cinquenta por hora. Hoje, em geral, só perto de oitenta.",
    "visual": {
     "tipo": "ponte_vento",
     "modo": "vao",
     "_carros": 230,
-    "antes": "ANTES: 50 km/h",
-    "hoje": "HOJE: 80 km/h"
+    "antes": "VENTO DE 50 km/h",
+    "hoje": "VENTO DE ≈ 80 km/h"
    },
    "som": [
     "ding"
    ]
   },
   {
-   "fala": "Ninguém parou o vento. Só tiraram o ritmo dele.",
+   "fala": "Ninguém parou o vento. Só botaram um freio no balanço.",
    "visual": {
     "tipo": "veredito",
-    "texto": "FORA DO RITMO",
+    "texto": "FREIO NO BALANÇO",
     "cor": "verde"
    },
    "som": [

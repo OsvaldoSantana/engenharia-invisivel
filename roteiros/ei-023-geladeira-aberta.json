@@ -23,11 +23,6 @@
     "valor": 150,
     "unidade": "W",
     "hipotese": "valor de exemplo, próximo do mesmo compressor (cerca de 154 W de consumo)"
-   },
-   "lampada": {
-    "valor": 60,
-    "unidade": "W",
-    "hipotese": "lâmpada incandescente antiga de 60 W"
    }
   },
   "resultados": {
@@ -40,11 +35,6 @@
     "valor": 150,
     "unidade": "W",
     "formula": "atras - puxa"
-   },
-   "lampadas": {
-    "valor": 2.5,
-    "unidade": "x",
-    "formula": "sobra / lampada"
    }
   },
   "nota": "Conservação de energia: calor que sai = calor retirado + energia elétrica. Vale com o motor ligado, em regime, e com a cozinha fechada (sem troca com a rua). No começo, o frio guardado na comida e nas paredes da geladeira ainda sai e refresca um pouco; isso acaba e o saldo é de aquecimento. Num compressor real, 200 W de frio e 150 W de consumo dão rendimento (COP) de 1,33. O vídeo não promete quantos graus a cozinha sobe, porque isso depende de paredes, móveis e ventilação. Ventilador e luz interna entram no consumo e também viram calor. O ciclo liga e desliga vale para compressor comum; o modelo inverter varia a rotação.",
@@ -140,20 +130,9 @@
    ]
   },
   {
-   "id": "A7",
-   "cenas": [
-    11
-   ],
-   "diz": [
-    "lampada"
-   ],
-   "compara": "lampadas",
-   "maior_que": 2
-  },
-  {
    "id": "A8",
    "cenas": [
-    12
+    11
    ],
    "fontes": [
     1,
@@ -163,8 +142,8 @@
   {
    "id": "A9",
    "cenas": [
-    13,
-    14
+    12,
+    13
    ],
    "fontes": [
     4,
@@ -175,10 +154,10 @@
   {
    "id": "A10",
    "cenas": [
+    14,
     15,
     16,
-    17,
-    18
+    17
    ],
    "fontes": [
     0,
@@ -361,19 +340,7 @@
    ]
   },
   {
-   "fala": "É mais calor que duas lâmpadas antigas de sessenta watts acesas.",
-   "visual": {
-    "tipo": "geladeira",
-    "modo": "lampadas",
-    "cada": "60 W",
-    "rotulo": "E AINDA PASSA DISSO"
-   },
-   "som": [
-    "pop"
-   ]
-  },
-  {
-   "fala": "E fechada, ela não esquenta a cozinha também? Esquenta. Só que o motor liga e desliga.",
+   "fala": "E fechada, ela não esquenta a cozinha também? Esquenta. Só que o motor descansa boa parte do tempo.",
    "visual": {
     "tipo": "geladeira",
     "modo": "ciclo",
@@ -446,7 +413,7 @@
    "fala": "No fundo, refrescar é mandar o calor pra outro lugar.",
    "visual": {
     "tipo": "veredito",
-    "texto": "CALOR SÓ MUDA DE LUGAR",
+    "texto": "JOGUE O CALOR PRA FORA",
     "cor": "verde"
    },
    "som": [

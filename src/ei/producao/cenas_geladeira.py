@@ -1,4 +1,4 @@
-"""Geladeira aberta. Modos: frente, perfil, sol (cozinha esquenta), carrega, lado (raio-x em corte), blocos, saldo (raio-x), lampadas, ciclo, estrago, aparelho, ar (raio-x). Laranja = calor, amarelo = energia da tomada; grossura da seta e altura do bloco proporcionais aos watts."""
+"""Geladeira aberta. Modos: frente, perfil, sol (cozinha esquenta), carrega, lado (raio-x em corte), blocos, saldo (raio-x), ciclo, estrago, aparelho, ar (raio-x). Laranja = calor, amarelo = energia da tomada; grossura da seta e altura do bloco proporcionais aos watts."""
 import math
 
 from . import W, H
@@ -105,10 +105,10 @@ def _ar(ctx, t, dentro):
     ctx.rectangle(-20, 1130, W + 40, 12); preencher(ctx, cor(LINHA), lw=0); ctx.rectangle(-20, 400, 700, 24); preencher(ctx, cor(LINHA), lw=0)
     for a, b in (((400, 610), (790, 1130)) if not dentro else ((400, 1130),)):
         ctx.rectangle(660, a, 36, b - a); preencher(ctx, cor(LINHA, .7), lw=6)
-    x = 520 if not dentro else 140; ret_arredondado(ctx, x, 620, 330, 165, 20); preencher(ctx, '#DDE3EF', lw=10); ctx.rectangle(x + 156, 620, 10, 165); preencher(ctx, '#2A2F45', lw=0)
+    x = 520 if not dentro else 160; ret_arredondado(ctx, x, 620, 330, 165, 20); preencher(ctx, '#DDE3EF', lw=10); ctx.rectangle(x + 156, 620, 10, 165); preencher(ctx, '#2A2F45', lw=0)
     for i in range(4):
         ctx.rectangle(x + 22, 648 + i * 30, 112, 10); preencher(ctx, 'ciano', lw=0); ctx.rectangle(x + 192, 648 + i * 30, 112, 10); preencher(ctx, 'laranja', lw=0)
-    p = 10 * math.sin(t * 7); seta(ctx, x - 150 + p, 702, x - 14 + p, 702, 'laranja', lw=28); seta(ctx, x + 344 - p * .5, 702, x + 540 + p if not dentro else x + 500 + p, 702, 'laranja', lw=49)
+    p = 10 * math.sin(t * 7); seta(ctx, x - (110 if dentro else 150) + p, 702, x - 14 + p, 702, 'laranja', lw=28); seta(ctx, x + 344 - p * .5, 702, x + 540 + p if not dentro else x + 485 + p * .5, 702, 'laranja', lw=49)
     texto(ctx, 'QUARTO', 200, 480, 62, 'branco', contorno=12); texto(ctx, 'RUA', 880, 480, 62, 'branco', contorno=12)
     boneco(ctx, 250, 1130, 300, 'derrota' if dentro else 'feliz', 'derrota' if dentro else 'comemora', t)
     if dentro:
@@ -119,14 +119,14 @@ def _ar(ctx, t, dentro):
 def geladeira(ctx, t, dur, v):
     from .cenas import _tela
     m = v.get('modo', 'frente'); k = ease_out_cubic(t / .7); val, rot = v.get('valor', ''), v.get('rotulo', '')
-    raiox_fundo(ctx, W, H, t) if m in ('lado', 'saldo', 'ar') else fundo(ctx, W, H, *{'frente': ('#2A3F8F', '#7A3A6B'), 'perfil': ('#1E5AA8', '#2A3F8F'), 'aparelho': ('#1E5AA8', '#0E6E7A'), 'sol': ('#8A2A2A', '#E0702A'), 'carrega': ('noite1', '#1E5AA8')}.get(m, ('noite1', 'roxo')), t=t, bolinhas=m not in ('frente', 'sol', 'perfil', 'aparelho'))
+    raiox_fundo(ctx, W, H, t) if m in ('lado', 'saldo', 'ar') else fundo(ctx, W, H, *{'frente': ('#2A3F8F', '#7A3A6B'), 'perfil': ('#1E5AA8', '#2A3F8F'), 'aparelho': ('#1E5AA8', '#0E6E7A'), 'sol': ('#7A3B4A', '#C9743A'), 'carrega': ('noite1', '#1E5AA8')}.get(m, ('noite1', 'roxo')), t=t, bolinhas=m not in ('frente', 'sol', 'perfil', 'aparelho'))
     if m == 'frente':
         ctx.rectangle(-20, 1120, W + 40, H); preencher(ctx, '#4A3560', lw=9); _frente(ctx, 290, 1170, 400, 770, t); _bafo(ctx, 350, 1020, 290, t)
         boneco(ctx, 885, 1185, 500, v.get('cara', 'feliz'), v.get('acao'), t, vira=-1)
     elif m == 'perfil':
         ctx.rectangle(-20, 1120, W + 40, H); preencher(ctx, '#4A3560', lw=9); _perfil(ctx, t)
     elif m == 'sol':
-        ctx.rectangle(-20, 1120, W + 40, H); preencher(ctx, '#4A3560', lw=9); q = .15 + .8 * ease_in_out(clamp((t - .1) / max(1.2, dur * .7))); _termometro(ctx, 230, 1080, 660, q); boneco(ctx, 700, 1180, 640, 'triste', 'derrota', t, cor_corpo='rosa')
+        ctx.rectangle(-20, 1120, W + 40, H); preencher(ctx, '#4A3560', lw=9); q = .3 + .32 * ease_in_out(clamp((t - .1) / max(1.2, dur * .7))); _termometro(ctx, 230, 1080, 660, q); boneco(ctx, 700, 1180, 640, 'triste', 'derrota', t, cor_corpo='rosa')
         for i in range(5):
             f = (t * .8 + i * .21) % 1; ctx.arc(700 + (-1) ** i * (150 + 12 * i), 620 + 230 * f, 15, 0, 2 * math.pi); preencher(ctx, 'ciano', lw=5)
     elif m == 'carrega':
@@ -143,11 +143,11 @@ def geladeira(ctx, t, dur, v):
     elif m == 'lado':
         ab = v.get('aberta'); p = 9 * math.sin(t * 7); zx, zy, z = v.get('_zoom', (CX, 700, 1)); ctx.save(); ctx.translate(CX, 740 if z > 1 else 700); ctx.scale(z, z); ctx.translate(-zx, -zy); _corte(ctx, t, ab, v.get('gas'))
         if v.get('puxa') is not None:
-            x0 = 260 if ab else 425; seta(ctx, x0 + p, 735, x0 + 200 * k + p, 735, 'laranja', lw=28); texto(ctx, v['puxa'], *((190, 650, 84) if ab else (525, 580, 66)), 'laranja', contorno=14)
+            x0, L = (260, 200) if ab else (490, 145); seta(ctx, x0 + p, 735, x0 + L * k + p, 735, 'laranja', lw=28); texto(ctx, v['puxa'], *((190, 650, 84) if ab else (525, 580, 66)), 'laranja', contorno=14)
         if v.get('tomada') is not None:
             _tomada(ctx, 110, 1050); seta(ctx, 175, 1062, 175 + 445 * k, 1062, 'amarelo', lw=21); texto(ctx, v['tomada'], 200, 925, 84, 'amarelo', contorno=14)
         if v.get('atras') is not None:
-            seta(ctx, 845, 720, 845 + 185 * k + p, 720, 'laranja', lw=49); texto(ctx, v['atras'], 948, 850, 62, 'laranja', contorno=14)
+            seta(ctx, 845, 720, 845 + 185 * k + p, 720, 'laranja', lw=49); texto(ctx, v['atras'], 945, 850 if not v.get('puxa') else 925, 76, 'laranja', contorno=15, largura_max=205)
         ctx.restore()
         if rot:
             ctx.rectangle(-20, 1172, W + 40, 66); preencher(ctx, cor('raiox1', .85), lw=0); texto(ctx, rot, CX, 1205, 56, 'branco', contorno=12)
@@ -168,17 +168,6 @@ def geladeira(ctx, t, dur, v):
         ctx.rectangle(180, 850, 720, 12); preencher(ctx, 'branco', lw=6)
         if t > 1.0:
             texto(ctx, val, CX, 960, 170 * pop(t - 1.0, .35), 'vermelho', contorno=24); texto(ctx, rot, CX, 1085, 60, 'branco', contorno=12)
-    elif m == 'lampadas':
-        for i, x in enumerate((300, 780)):
-            y = 760; br = 1 + .05 * math.sin(t * 9 + i)
-            for q, al in ((250, .12), (200, .2), (155, .3)):
-                ctx.arc(x, y, q * br * k + 1, 0, 2 * math.pi); preencher(ctx, cor('amarelo', al), lw=0)
-            ctx.rectangle(x - 8, 380, 16, 190); preencher(ctx, '#2A2F45', lw=5); ctx.rectangle(x - 46, 560, 92, 90); preencher(ctx, 'cinza', lw=9); ctx.arc(x, y, 122, -.36 * math.pi, 1.36 * math.pi); ctx.close_path(); preencher(ctx, '#FFF0A8', lw=10)
-            ctx.move_to(x - 40, 650)
-            for j in range(6):
-                ctx.line_to(x - 40 + j * 16, 780 if j % 2 else 735)
-            ctx.line_to(x + 40, 650); preencher(ctx, None, lw=8, stroke=cor('laranja')); texto(ctx, v.get('cada', ''), x, 985, 96, 'amarelo', contorno=16)
-        texto(ctx, rot, CX, 1130, 64, 'branco', contorno=12)
     elif m == 'ciclo':
         q = clamp((t + .3) / max(1.2, dur * .8)); so = v.get('so')
         for i, (n, c, seg) in enumerate((('FECHADA', 'ciano', [(.0, .22), (.42, .64), (.84, 1.0)]), ('ABERTA', 'vermelho', [(0, .46), (.49, 1.0)]))):
@@ -201,7 +190,7 @@ def geladeira(ctx, t, dur, v):
             if on:
                 texto(ctx, 'VRUM', CX + 260, 1040, 72, 'amarelo', contorno=14)
     elif m == 'estrago':
-        for i, (n, c) in enumerate((('COMIDA ESQUENTA', 'ciano'), ('CONTA SOBE', 'amarelo'), ('COZINHA ESQUENTA', 'laranja'))):
+        for i, (n, c) in enumerate((('COMIDA ESQUENTA', 'laranja'), ('CONTA SOBE', 'amarelo'), ('COZINHA ESQUENTA', 'laranja'))):
             if t < .1 + i * .7:
                 continue
             y = 480 + i * 270; e = pop(t - .1 - i * .7, .3); ctx.save(); ctx.translate(215, y + 20); ctx.scale(e, e)

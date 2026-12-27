@@ -1,4 +1,4 @@
-"""Curva do cano da pia (fecho hídrico). Modos: pia, reto, rua, curva, coluna, moeda, vaso, relogio, banheiro, predio, telhado, ralo, sanfonado. Água = ciano; cheiro = verde. Na curva: tubo de 4 cm e tampa de 5 cm, mesma escala."""
+"""Curva do cano da pia (fecho hídrico). Modos: pia, reto, rua, curva, coluna, moeda, vaso, banheiro, predio, telhado, ralo, sanfonado. Água = ciano; cheiro = verde. Na curva: tubo de 4 cm e tampa de 5 cm, mesma escala."""
 import math
 import random
 
@@ -83,13 +83,13 @@ def sifao(ctx, t, dur, v):
     if m in ('curva', 'predio', 'coluna'):
         raiox_fundo(ctx, W, H, t)
     else:
-        fundo(ctx, W, H, *{'pia': ('#1E5AA8', '#3E8FD8'), 'reto': ('#3B1E6E', '#7B4DFF'), 'rua': ('#1E5AA8', '#5FB4F0'), 'telhado': ('#1E5AA8', '#5FB4F0'), 'banheiro': ('#2C3A4A', '#5B7286'), 'ralo': ('#1C6E7A', '#49B3BE'), 'vaso': ('#1C6E7A', '#49B3BE')}.get(m, ('noite1', 'roxo')), t=t, bolinhas=m in ('moeda', 'relogio', 'sanfonado', 'reto'))
+        fundo(ctx, W, H, *{'pia': ('#1E5AA8', '#3E8FD8'), 'reto': ('#3B1E6E', '#7B4DFF'), 'rua': ('#1E5AA8', '#5FB4F0'), 'telhado': ('#1E5AA8', '#5FB4F0'), 'banheiro': ('#2C3A4A', '#5B7286'), 'ralo': ('#1C6E7A', '#49B3BE'), 'vaso': ('#1C6E7A', '#49B3BE')}.get(m, ('noite1', 'roxo')), t=t, bolinhas=m in ('moeda', 'sanfonado', 'reto'))
     if m in ('pia', 'reto'):
         ctx.save(); ctx.translate(CX, 395); ctx.scale(.93, .93); ctx.translate(-CX, -330); s = 25; xa, yt = 330, 610; reto = m == 'reto'; ctx.rectangle(940, 330, 300, 1890); preencher(ctx, '#B9A78F', lw=10)      # parede
         ctx.rectangle(-100, 1200, W + 200, 1000); preencher(ctx, '#4A3560', lw=8)
         if reto:
-            p = [(xa, yt + i * 8) for i in range(48)] + [(xa + 100 - 100 * math.cos(math.pi / 2 * i / 20), yt + 384 + 100 * math.sin(math.pi / 2 * i / 20)) for i in range(20)] + [(xa + 100 + i * 8, yt + 484) for i in range(98)]
-            _tubo(ctx, p, 4 * s)
+            p = [(xa, yt + i * 8) for i in range(75)]      # desce reto pro chão, sem guardar água
+            _tubo(ctx, p, 4 * s); ret_arredondado(ctx, xa - 92, 1180, 184, 34, 12); preencher(ctx, CANO, lw=9)
         else:
             p = _pontos(xa, yt, 830, s, 1140); _tubo(ctx, p, 4 * s, 830 + 2 * s, xa + 12.1 * s); ctx.rectangle(xa + 12.1 * s, 830 + 1.1 * s, 900, .9 * s); set_cor(ctx, AGUA); ctx.fill(); _agua_desce(ctx, xa, yt, 880, 44, t); _corre(ctx, p, 4 * s, t, .12)
         ctx.move_to(60, 470); ctx.line_to(600, 470); ctx.curve_to(600, 600, 540, 640, 440, 640); ctx.line_to(220, 640); ctx.curve_to(120, 640, 60, 600, 60, 470); ctx.close_path(); preencher(ctx, '#E9ECF5', lw=12)
@@ -102,7 +102,7 @@ def sifao(ctx, t, dur, v):
             _cheiro(ctx, p, t, 1, 0, 36, 5, .4)
             for i in range(5):
                 z = (t * .6 + i / 5) % 1; nuvem(ctx, xa - 60 + 60 * math.sin(i * 2 + t), 430 - 190 * z, 36 + 40 * z, 'verde', t, seed=i, lw=6, alfa=1 - z)
-            boneco(ctx, 780, 1200, 560, 'nojo', 'tapa_nariz', t)
+            boneco(ctx, 740, 1200, 560, 'triste', 'tapa_nariz', t)
         ctx.restore()
     elif m == 'rua':      # a pia, o cano e o esgoto da rua (sem escala)
         ctx.rectangle(-20, 900, W + 40, 1100); preencher(ctx, '#7A5230', lw=10); ctx.rectangle(120, 520, 480, 380); preencher(ctx, '#FFE2B8', lw=11); ctx.move_to(70, 530); ctx.line_to(360, 350); ctx.line_to(650, 530); ctx.close_path(); preencher(ctx, 'vermelho', lw=11)
@@ -149,7 +149,7 @@ def sifao(ctx, t, dur, v):
                 ctx.move_to(x0, yb - i * u); ctx.line_to(x0 + 34, yb - i * u); preencher(ctx, None, lw=6, stroke=cor('branco'))
         seta(ctx, 735, yb - 2.5 * u, 735, yb - 5 * u * max(.55, q), 'amarelo', lw=14); seta(ctx, 735, yb - 2.5 * u, 735, yb - 4, 'amarelo', lw=14); texto(ctx, v.get('alto', ''), 925, yb - 2.5 * u, 100, 'amarelo', contorno=16); texto(ctx, v.get('lado', ''), 210, yb - 40, 72, 'amarelo', contorno=14); texto(ctx, 'ÁGUA', 250, 600, 84, 'ciano', contorno=14)
     elif m == 'moeda':      # balança de dois pratos
-        g = .1 * math.exp(-t * 1.6) * math.cos(t * 7) + .012 * math.sin(t * 2); ctx.rectangle(CX - 14, 480, 28, 640); preencher(ctx, 'cinza', lw=9); ret_arredondado(ctx, CX - 170, 1110, 340, 50, 20); preencher(ctx, 'cinza', lw=10)
+        g = .07 * math.exp(-t * 3) * math.sin(t * 9) + .008 * math.sin(t * 3); ctx.rectangle(CX - 14, 480, 28, 640); preencher(ctx, 'cinza', lw=9); ret_arredondado(ctx, CX - 170, 1110, 340, 50, 20); preencher(ctx, 'cinza', lw=10)
         ctx.save(); ctx.translate(CX, 480); ctx.rotate(g); ctx.rectangle(-340, -16, 680, 32); preencher(ctx, 'laranja', lw=9); ctx.restore(); ctx.arc(CX, 480, 30, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=9)
         for sg in (-1, 1):
             x, y = CX + sg * 330 * math.cos(g), 480 + sg * 330 * math.sin(g)
@@ -171,14 +171,6 @@ def sifao(ctx, t, dur, v):
         w = min(y for _, y in p[31:]) + d / 2; ctx.set_line_cap(0); _linha(ctx, p); set_cor(ctx, CONTORNO); ctx.set_line_width(d + 18); ctx.stroke(); bac(); preencher(ctx, VAZIO, lw=9); _linha(ctx, p); set_cor(ctx, VAZIO); ctx.set_line_width(d); ctx.set_line_cap(0); ctx.stroke()
         ctx.save(); ctx.rectangle(0, w + 3 * math.sin(t * 4), 690, 600); ctx.clip(); bac(); set_cor(ctx, AGUA); ctx.fill(); _linha(ctx, p); set_cor(ctx, AGUA); ctx.set_line_width(d); ctx.stroke(); ctx.restore()
         ret_arredondado(ctx, 130, 618, 590, 34, 16); preencher(ctx, '#E1E5F0', lw=10); _cheiro(ctx, p, t, .86, .68, 30, 3, .6, True, 12); seta(ctx, 210, 1010, 392, 900, 'amarelo', lw=24); texto(ctx, v.get('rotulo', ''), 190, 1080, 84, 'amarelo', contorno=16)
-    elif m == 'relogio':
-        x, y = 320, 640; ctx.arc(x, y, 215, 0, 2 * math.pi); preencher(ctx, '#8A5A3B', lw=13); ctx.arc(x, y, 178, 0, 2 * math.pi); preencher(ctx, '#FFF3D6', lw=9)
-        for i in range(12):
-            b = i * math.pi / 6; ctx.move_to(x + 150 * math.cos(b), y + 150 * math.sin(b)); ctx.line_to(x + 168 * math.cos(b), y + 168 * math.sin(b)); preencher(ctx, None, lw=9)
-        for L, b, w in ((90, t * .5 - 1, 17), (135, t * 3, 12)):
-            ctx.move_to(x, y); ctx.line_to(x + L * math.cos(b), y + L * math.sin(b)); preencher(ctx, None, lw=w)
-        ctx.arc(x, y, 15, 0, 2 * math.pi); preencher(ctx, 'vermelho', lw=6); s = 21; p = _pontos(640, 470, 660, s, 640 + 12.1 * s); r = 3.3 * s; xe = p[-1][0]; p += [(xe + r * math.sin(math.pi / 2 * i / 12), 660 + r - r * math.cos(math.pi / 2 * i / 12)) for i in range(1, 13)] + [(xe + r, 660 + r + i * 8) for i in range(1, 32)]
-        p = p[:max(2, int(len(p) * ease_out_cubic(clamp((t - .1) / 1.1))))]; _tubo(ctx, p, 4 * s, 660 + 2 * s if t > 1.0 else None, 640 + 12.1 * s); texto(ctx, v.get('valor', ''), CX, 1100, 190 * pop(t - .3) if t > .3 else 1, 'amarelo', contorno=22)
     elif m == 'banheiro':
         for i in range(8):
             for j in range(7):
@@ -193,7 +185,7 @@ def sifao(ctx, t, dur, v):
             ctx.save(); ctx.translate(360 + i * 38, 1110); ctx.scale(1, 1.6); ctx.arc(0, 0, 13, 0, 2 * math.pi); ctx.restore(); preencher(ctx, CONTORNO, lw=0)
         for i in range(6):
             z = (t * .5 + i / 6) % 1; nuvem(ctx, 360 + 70 * math.sin(i * 2 + t * 1.5), 1080 - 620 * z, 42 + 62 * z, 'verde', t, seed=i, lw=7, alfa=min(1, 2 * (1 - z)))
-        boneco(ctx, 830, 1190, 620, 'nojo', 'tapa_nariz', t, vira=-1)
+        boneco(ctx, 830, 1190, 620, 'triste', 'tapa_nariz', t, vira=-1)
     elif m == 'predio':      # descida de água no tubo do prédio puxa a tampa do ramal
         z = ((t + .15) % 2.2) / 2.2; k = ease_in_out(clamp((z - .3) / .45)); s = 25; xq, yh = 700, 660; xa = 250; p = _pontos(xa, 470, yh, s, xq); ver, dip = yh + 2 * s, yh + 7 * s; nv = ver + (dip - ver + 12) * k
         for y in (420, 1010):
@@ -206,23 +198,31 @@ def sifao(ctx, t, dur, v):
                 u = (t * 1.3 + i / 5) % 1; x, y = _em(p, .62 + .38 * u); ctx.arc(x, y + 24, 12, 0, 2 * math.pi); preencher(ctx, AGUA, lw=5)
         texto(ctx, 'PUXA', 470, 560, 84, 'rosa', contorno=16); texto(ctx, 'água descendo', xq + 60, 1240, 54, 'ciano', contorno=12); seta(ctx, xq + 215, 760, xq + 215, 960, 'ciano', lw=24)
     elif m == 'telhado':
-        ctx.rectangle(-20, 1150, W + 40, 900); preencher(ctx, '#3A9A4A', lw=9); xq = 780; ctx.rectangle(140, 700, 800, 450); preencher(ctx, '#FFE2B8', lw=12); s = 19; p = _pontos(290, 840, 900, s, xq - 10); tp = [(xq, 330), (xq, 1190)]
-        _tubo(ctx, tp, 84); _tubo(ctx, p, 4 * s, 900 + 2 * s, 290 + 12.1 * s); ctx.rectangle(xq - 60, 900 - 2 * s, 40, 4 * s); set_cor(ctx, VAZIO); ctx.fill(); ctx.save(); ctx.move_to(70, 710); ctx.line_to(540, 450); ctx.line_to(1010, 710); ctx.close_path(); preencher(ctx, 'vermelho', lw=12); ctx.restore(); _tubo(ctx, [(xq, 330), (xq, 720)], 84)
-        ctx.move_to(215, 775); ctx.line_to(365, 775); ctx.line_to(345, 842); ctx.line_to(235, 842); ctx.close_path(); preencher(ctx, '#E9ECF5', lw=9)
+        ctx.rectangle(-20, 1150, W + 40, 900); preencher(ctx, '#3A9A4A', lw=9); xq, ys = 780, 760; ctx.rectangle(140, 560, 800, 590); preencher(ctx, '#FFE2B8', lw=12); s = 19; p = _pontos(290, ys - 60, ys, s, xq - 10)      # prédio de dois andares, com a pia no de cima
+        ctx.rectangle(140, 950, 800, 34); preencher(ctx, '#C9CEDD', lw=9)
+        for x in (190, 340, 490):
+            ctx.rectangle(x, 1078, 96, 50); preencher(ctx, '#8FE0FF', lw=8)
+        _tubo(ctx, [(xq, 290), (xq, 1190)], 84); _tubo(ctx, p, 4 * s, ys + 2 * s, 290 + 12.1 * s); ctx.rectangle(xq - 60, ys - 2 * s, 40, 4 * s); set_cor(ctx, VAZIO); ctx.fill()
+        ctx.move_to(70, 570); ctx.line_to(540, 350); ctx.line_to(1010, 570); ctx.close_path(); preencher(ctx, 'vermelho', lw=12); _tubo(ctx, [(xq, 290), (xq, 580)], 84)
+        ctx.move_to(215, ys - 125); ctx.line_to(365, ys - 125); ctx.line_to(345, ys - 58); ctx.line_to(235, ys - 58); ctx.close_path(); preencher(ctx, '#E9ECF5', lw=9)
         for i in range(4):
-            z = (t * .7 + i / 4) % 1; y = 350 + 520 * z; seta(ctx, xq, y, xq, y + 62, 'amarelo', lw=16)
-        texto(ctx, 'AR', 620, 350, 100, 'amarelo', contorno=16); seta(ctx, 690, 300, 765, 318 + 6 * math.sin(t * 8), 'amarelo', lw=14); texto(ctx, 'a água fica', 420, 1200, 66, 'ciano', contorno=13)
+            z = (t * .7 + i / 4) % 1; y = 310 + 420 * z; seta(ctx, xq, y, xq, y + 62, 'amarelo', lw=16)
+        texto(ctx, 'AR', 950, 330, 100, 'amarelo', contorno=16); seta(ctx, 880, 270, 806, 284 + 6 * math.sin(t * 8), 'amarelo', lw=14); texto(ctx, 'a água fica', 400, 1020, 60, 'ciano', contorno=13)
     elif m == 'ralo':
         k = ease_in_out(clamp((t - .35) / max(1, dur * .5))); x = 400; na, bai = _caixa_ralo(ctx, x, 720, k, t); jo = t > .2 and k < 1
-        if jo:
-            _agua_desce(ctx, x - 90, 560, na + 6, 40, t)
         if k < .12:
             pc = [(1090 - i * 8, 896) for i in range(66)] + [(x + 110, 896 + i * 8) for i in range(28)] + [(x + 110 - i * 8, 1116) for i in range(20)] + [(x - 60, 1116 - i * 8) for i in range(52)]; _cheiro(ctx, pc, t, 0, 1, 30, 7, .5)
         else:
             pc = [(1090 - i * 8, 896) for i in range(60)]; _cheiro(ctx, pc, t, 0, 1, 34, 3, .6, True, 12)
-        ctx.save(); ctx.translate(x + 60, 470); ctx.rotate(-1.15 if jo else -.35); ctx.move_to(-70, -120); ctx.line_to(70, -120); ctx.line_to(56, 120); ctx.line_to(-56, 120); ctx.close_path(); preencher(ctx, cor('#CDEBFF', .75), lw=10); ctx.move_to(70, -80); ctx.curve_to(150, -80, 150, 70, 62, 70); preencher(ctx, None, lw=18)
-        if k < .9:
-            ctx.move_to(-62, -20 - 60 * (1 - k)); ctx.line_to(60, 40); ctx.line_to(54, 112); ctx.line_to(-54, 112); ctx.close_path(); preencher(ctx, AGUA, lw=0)
+        fim = .35 + max(1, dur * .5); inc = -.3 - 1.6 * (ease_out_cubic(t / .35) if t < fim else 1 - ease_in_out((t - fim) / .5)); jx, jy = x + 4, 420      # a boca vira para baixo e o jato sai do bico
+        jarra = lambda: (ctx.new_path(), ctx.move_to(-70, -120), ctx.line_to(70, -120), ctx.line_to(56, 120), ctx.line_to(-56, 120), ctx.close_path())
+        bico = (jx - 60 * math.cos(inc) + 118 * math.sin(inc), jy - 60 * math.sin(inc) - 118 * math.cos(inc))
+        if jo and t > .3:
+            _agua_desce(ctx, bico[0] + 8, bico[1] - 14, na + 6, 40, t)
+        ctx.save(); ctx.translate(jx, jy); ctx.rotate(inc); jarra(); preencher(ctx, cor('#CDEBFF', .55), lw=0)
+        if k < .97:
+            jarra(); ctx.clip(); ctx.rotate(-inc); ctx.rectangle(-300, -45 + 140 * k, 600, 600); set_cor(ctx, AGUA); ctx.fill()
+        ctx.restore(); ctx.save(); ctx.translate(jx, jy); ctx.rotate(inc); jarra(); preencher(ctx, None, lw=10); ctx.move_to(70, -80); ctx.curve_to(150, -80, 150, 70, 62, 70); preencher(ctx, None, lw=18)
         ctx.restore(); texto(ctx, v.get('valor', ''), 830, 480, 110 * pop(t - .3) if t > .3 else 1, 'ciano', contorno=18, largura_max=370)
     elif m == 'sanfonado':
         k = ease_in_out(clamp((t - .4) / max(1, dur * .45))); p0 = _pontos(230, 400, 680, 36, 1100); n = len(p0); fim = [(230 + 870 * q, 400 + 420 * q + 50 * math.sin(q * math.pi)) for q in (i / (n - 1) for i in range(n))]; p = [(a0 + (b0 - a0) * k, a1 + (b1 - a1) * k) for (a0, a1), (b0, b1) in zip(p0, fim)]

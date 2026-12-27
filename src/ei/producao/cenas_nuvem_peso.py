@@ -72,7 +72,24 @@ def nuvem_peso(ctx, t, dur, v):
         s = v.get('visor', '? ? ?'); texto(ctx, s, CX, 1125, 92 * (1 if '?' in s else pop(t - .3, .3)), 'verde', contorno=0, largura_max=400)
         _fofa(ctx, CX - 10, y - 20 - 260 * q, 390, t, cara=v.get('_cara', 'feliz'))
     elif m == 'cubo':
-        _ceu(ctx, t); _fofa(ctx, CX - 10, 1000, 330, t); L = 520; x0, y1 = CX - 330, 1050; d = 130; p = clamp(t / 1.0); am = cor('amarelo')
+        _ceu(ctx, t); L = 520; x0, y1 = CX - 330, 1050; d = 130; p = clamp(t / 1.0); am = cor('amarelo'); f = 6 * math.sin(t * 2.4)
+        vs = ((0, 0), (L, 0), (L + d, -d), (L + d, -L - d), (d, -L - d), (0, -L)); tu = []
+        for (ax, ay), (bx, by) in zip(vs, vs[1:] + vs[:1]):      # tufos em volta: nuvem em forma de cubo
+            n = max(2, round(math.hypot(bx - ax, by - ay) / 88)); tu += [(x0 + ax + (bx - ax) * i / n, y1 + ay + (by - ay) * i / n, 46 + 8 * math.sin(i * 2.3 + ax) + .4 * f) for i in range(n)]
+        for e, c in ((11, '#14122A'), (0, '#FFFFFF')):
+            for px, py, r in tu:
+                ctx.new_path(); ctx.arc(px, py, r + e, 0, 2 * math.pi); preencher(ctx, c, lw=0)
+        for pts, c in ((((0, 0), (L, 0), (L, -L), (0, -L)), '#FFFFFF'), (((0, -L), (L, -L), (L + d, -L - d), (d, -L - d)), '#E9F2FF'), (((L, 0), (L + d, -d), (L + d, -L - d), (L, -L)), '#BFD0E8')):      # a nuvem enche o cubo inteiro
+            ctx.new_path()
+            for px, py in pts:
+                ctx.line_to(x0 + px, y1 + py)
+            ctx.close_path(); preencher(ctx, c, lw=0)
+        for px, py, r in ((90, -70, 70), (210, -60, 62), (330, -72, 74), (440, -62, 60), (80, -430, 62), (200, -452, 54), (430, -440, 60), (60, -250, 52), (465, -245, 50)):      # tufos na face da frente
+            ctx.new_path(); ctx.arc(x0 + px + f * (1 if py > -200 else -1), y1 + py + 20, r, 1.12 * math.pi, 1.88 * math.pi); preencher(ctx, None, lw=12, stroke=cor('#C4D6EF'))
+        if v.get('_cara'):
+            for dx in (-85, 85):
+                ctx.new_path(); ctx.arc(x0 + L / 2 + dx, y1 - 285, 30, 0, 2 * math.pi); preencher(ctx, '#14122A', lw=0); ctx.new_path(); ctx.arc(x0 + L / 2 + dx + 9, y1 - 295, 10, 0, 2 * math.pi); preencher(ctx, 'branco', lw=0)
+            ctx.new_path(); ctx.arc(x0 + L / 2, y1 - 262, 42, .15 * math.pi, .85 * math.pi); preencher(ctx, None, lw=11)
         for x1, y0, x2, y2 in ((x0, y1, x0 + L, y1), (x0, y1 - L, x0 + L, y1 - L), (x0, y1, x0, y1 - L), (x0 + L, y1, x0 + L, y1 - L), (x0 + d, y1 - L - d, x0 + L + d, y1 - L - d), (x0 + L + d, y1 - d, x0 + L + d, y1 - L - d), (x0, y1 - L, x0 + d, y1 - L - d), (x0 + L, y1 - L, x0 + L + d, y1 - L - d), (x0 + L, y1, x0 + L + d, y1 - d)):
             ctx.move_to(x1, y0); ctx.line_to(x1 + (x2 - x1) * p, y0 + (y2 - y0) * p); preencher(ctx, None, lw=18); ctx.move_to(x1, y0); ctx.line_to(x1 + (x2 - x1) * p, y0 + (y2 - y0) * p); preencher(ctx, None, lw=9, stroke=am)
         if v.get('_grade'):
@@ -80,7 +97,7 @@ def nuvem_peso(ctx, t, dur, v):
                 u = i * L / 13; ctx.move_to(x0 + u, y1); ctx.line_to(x0 + u, y1 - L * p); ctx.line_to(x0 + u + d * p, y1 - L - d * p); ctx.move_to(x0, y1 - u); ctx.line_to(x0 + L * p, y1 - u); ctx.line_to(x0 + (L + d) * p, y1 - u - d * p)
                 ctx.move_to(x0 + L + i * d / 13, y1 - i * d / 13); ctx.line_to(x0 + L + i * d / 13, y1 - i * d / 13 - L * p); ctx.move_to(x0 + i * d / 13, y1 - L - i * d / 13); ctx.line_to(x0 + i * d / 13 + L * p, y1 - L - i * d / 13)
             preencher(ctx, None, lw=4, stroke=cor('#8A5A00'))
-        for s, x, y, at in ((v.get('lado', ''), x0 + L / 2, y1 + 72, .3), (v.get('lado', ''), x0 + L + d + 72, y1 - d - L / 2 + 60, .6), (v.get('lado', ''), x0 + L + 170, y1 + 20, .9)):
+        for s, x, y, at in ((v.get('lado', ''), x0 + L / 2, y1 + 100, .3), (v.get('lado', ''), x0 + L + d + 72, y1 - d - L / 2 + 60, .6), (v.get('lado', ''), x0 + L + 172, y1 + 40, .9)):
             if s and t > at:
                 texto(ctx, s, x, y, 76 * pop(t - at, .3), 'amarelo', contorno=15)
     elif m == 'colher':      # um metro cúbico de nuvem e a água que tem nele
@@ -154,7 +171,7 @@ def nuvem_peso(ctx, t, dur, v):
         if v.get('agua'):
             texto(ctx, v['agua'], 250, 440, 84 * pop(t - .1, .3), 'ciano', contorno=16, largura_max=400)
         if v.get('ar'):
-            texto(ctx, v['ar'], 790, 440, 84 * pop(t - .4, .3), 'branco', contorno=16, largura_max=470)
+            texto(ctx, v['ar'], 765, 440, 84 * pop(t - .4, .3), 'branco', contorno=16, largura_max=470)
     elif m == 'junta':      # gotinhas se juntando numa gota grande
         raiox_fundo(ctx, W, H, t); q = ease_in_out(clamp((t - .2) / max(1.2, dur * .55))); rnd = random.Random(9)
         for i in range(60):

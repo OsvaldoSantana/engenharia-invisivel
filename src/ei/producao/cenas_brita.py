@@ -139,12 +139,12 @@ def brita(ctx, t, dur, v):
         ctx.restore()
         p = 1 + .25 * math.sin(t * 8); ctx.save(); ctx.translate(CX, 800); ctx.scale(1, .34); ctx.arc(0, 0, 95 * p, 0, 2 * math.pi); ctx.restore(); preencher(ctx, 'amarelo', lw=9)
         seta(ctx, CX + 260, 1100, CX + 60, 870, 'amarelo', lw=22); texto(ctx, 'SÓ AQUI', 790, 1150, 84, 'amarelo', contorno=16); texto(ctx, 'RODA', 190, 560, 74, 'branco', contorno=14); texto(ctx, 'TRILHO', 210, 930, 74, 'branco', contorno=14)
-    elif m == 'moeda':      # topo do trilho visto de cima (cerca de 7 cm de largura), mancha e moeda na mesma escala
-        ctx.save(); ctx.translate(CX, 730); ctx.scale(1.4, 1.4); ctx.translate(-CX, -730); ctx.rectangle(-20, 470, W + 40, 520); preencher(ctx, '#C9CEDD', lw=12); ctx.rectangle(-20, 560, W + 40, 340); set_cor(ctx, (1, 1, 1, .35)); ctx.fill()
-        ctx.save(); ctx.translate(350, 730); ctx.scale(1, 1.18); ctx.arc(0, 0, 63 * 1.0, 0, 2 * math.pi); ctx.restore(); preencher(ctx, 'vermelho', lw=9)
-        x = 1200 - 470 * k; ctx.arc(x, 730, 67, 0, 2 * math.pi); preencher(ctx, '#D98B3A', lw=9); ctx.arc(x, 730, 52, 0, 2 * math.pi); preencher(ctx, None, lw=5); texto(ctx, '¢', x, 728, 74, '#5A2E0C', contorno=0)
-        ctx.save(); q = 1 + .5 * ((t * 1.4) % 1); ctx.translate(350, 730); ctx.scale(q, q * 1.18); ctx.arc(0, 0, 63, 0, 2 * math.pi); ctx.restore(); preencher(ctx, None, lw=7, stroke=cor('vermelho', 1 - (t * 1.4) % 1))
-        ctx.restore(); texto(ctx, 'CONTATO', 274, 1170, 76, 'vermelho', contorno=14); texto(ctx, 'MOEDINHA', 780, 1170, 76, 'laranja', contorno=14); texto(ctx, 'topo do trilho, visto de cima', CX, 300, 48, 'branco', contorno=10)
+    elif m == 'moeda':      # topo do trilho visto de cima e, fora dele, a moeda na mesma escala
+        ctx.rectangle(-60, 380, 600, 640); preencher(ctx, '#C9CEDD', lw=12); ctx.rectangle(20, 386, 440, 628); set_cor(ctx, (1, 1, 1, .35)); ctx.fill(); e = 1.15; q = (t * 1.4) % 1
+        for z, al in ((1 + .5 * q, 1 - q), (1, 0)):
+            ctx.save(); ctx.translate(240, 700); ctx.scale(z, z * 1.18); ctx.arc(0, 0, 63 * e, 0, 2 * math.pi); ctx.restore(); preencher(ctx, None if al else 'amarelo', lw=7 if al else 9, stroke=cor('laranja', al) if al else CONTORNO)
+        ctx.save(); ctx.translate(800, 700); z = pop(t - .15) if t > .15 else .001; ctx.scale(z, z); ctx.arc(0, 0, 67 * e, 0, 2 * math.pi); preencher(ctx, '#D98B3A', lw=9); ctx.arc(0, 0, 52 * e, 0, 2 * math.pi); preencher(ctx, None, lw=5); texto(ctx, '¢', 0, -2, 84, '#5A2E0C', contorno=0); ctx.restore()
+        texto(ctx, 'O CONTATO', 260, 880, 72, 'amarelo', contorno=14, largura_max=430); texto(ctx, 'topo do trilho', 255, 445, 50, 'branco', contorno=11); texto(ctx, 'UMA MOEDINHA', 800, 880, 72, 'laranja', contorno=14, largura_max=440); texto(ctx, 'TAMANHO PARECIDO', CX, 290, 92, 'branco', contorno=17)
     elif m == 'carros':
         n, cx = v.get('n', 16), 680; ctx.rectangle(0, 1150, W, H); preencher(ctx, '#4A3560', lw=9); ret_arredondado(ctx, cx - 42, 1132, 84, 18, 6); preencher(ctx, '#D98B3A', lw=7)
         ctx.save(); ctx.translate(cx, 1132); ctx.rotate(.018 * math.sin(t * 2.6)); ret_arredondado(ctx, -250, -20, 500, 20, 8); preencher(ctx, 'cinza', lw=7)      # bandeja equilibrada na moeda
@@ -188,12 +188,12 @@ def brita(ctx, t, dur, v):
             texto(ctx, v['foco'], 810, 1120, 110 * pop(t - .3) if t > .3 else 1, 'amarelo', contorno=16)
         else:
             texto(ctx, 'dormentes', 810, 1190, 76, 'laranja', contorno=14)
-    elif m == 'mil':      # meia base de dormente de madeira (130 x 23 cm) e moedas de 1,8 cm, tudo na mesma escala
+    elif m == 'mil':      # meia base de dormente de madeira (130 x 23 cm) e manchas de contato de 1,8 cm, tudo na mesma escala
         e = 7.2; x0, y0 = CX - 65 * e, 690; ctx.rectangle(x0, y0, 130 * e, 23 * e); preencher(ctx, MADEIRA, lw=12); nx, ny = 72, 16; px, py = 130 * e / nx, 23 * e / ny; n = int(nx * ny * ease_in_out(clamp((t - .3) / max(.9, dur * .5))))
         for i in range(n):
             a, b = i // ny, i % ny; ctx.new_sub_path(); ctx.arc(x0 + (a + .5) * px, y0 + (b + .5) * py, 5.2, 0, 2 * math.pi)
-        set_cor(ctx, '#FFB347'); ctx.fill()
-        texto(ctx, 'embaixo do dormente, sob um trilho', CX, y0 - 60, 48, 'branco', contorno=10, largura_max=900); texto(ctx, 'uma moedinha', 420, 1010, 56, 'laranja', ancora='esquerda', contorno=12); ctx.arc(360, 1010, 6.5, 0, 2 * math.pi); preencher(ctx, '#FFB347', lw=3); ctx.arc(360, 1010, 30 + 6 * math.sin(t * 6), 0, 2 * math.pi); preencher(ctx, None, lw=6, stroke=cor('laranja'))
+        set_cor(ctx, 'amarelo'); ctx.fill()
+        texto(ctx, 'embaixo do dormente, sob um trilho', CX, y0 - 60, 48, 'branco', contorno=10, largura_max=900); texto(ctx, 'o contato da roda', 370, 1010, 60, 'amarelo', ancora='esquerda', contorno=12); ctx.arc(310, 1010, 6.5, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=3); ctx.arc(310, 1010, 30 + 6 * math.sin(t * 6), 0, 2 * math.pi); preencher(ctx, None, lw=6, stroke=cor('amarelo'))
     elif m == 'conta':      # mesmo quadradinho de 1 cm² nos dois lados
         if not v.get('lado_b'):      # um centímetro quadrado, bem de perto
             q = ease_out_cubic(t / .5); s = 5 * math.sin(t * 22) * max(0, 1 - t); ctx.rectangle(CX - 150 + s, 830, 300, 300); preencher(ctx, 'cinza', lw=14); texto(ctx, '1 cm²', CX + s, 985, 84, 'noite1', contorno=0)
@@ -212,15 +212,15 @@ def brita(ctx, t, dur, v):
         _leito(ctx, 0, yt + 118, W, 1100, 34, base=None if t < .9 else '#5D6379', pula=cai); _dormentes(ctx, yt + 112, CX - 360, 360); _trilho(ctx, yt); ctx.restore()
         texto(ctx, 'LASTRO', CX, 1195, 110 * pop(t - .8) if t > .8 else 1, 'amarelo', contorno=18); seta(ctx, CX + 290, 1200, CX + 370, 1085, 'amarelo', lw=18)
     elif m == 'cone':
-        y = 480; _leito(ctx, 0, y + 100, W, 1000, 30, c='#1D5A78', base='#0C3A55', lw=3); ctx.rectangle(0, 1000, W, H); preencher(ctx, '#5A3A1E', lw=8, stroke=cor('raiox_linha'))
-        q = ease_in_out(clamp((t - .2) / 1.1)); yb = y + 116 + (1000 - y - 116) * q; ab = 110 + 270 * q; ctx.move_to(CX - 110, y + 116); ctx.line_to(CX + 110, y + 116); ctx.line_to(CX + ab, yb); ctx.line_to(CX - ab, yb); ctx.close_path(); preencher(ctx, cor('amarelo', .38), lw=8, stroke=cor('amarelo'))
+        y = 480; ctx.rectangle(-20, 816, W + 40, 190); preencher(ctx, '#4A5A3C', lw=6, stroke=cor('raiox_linha')); _leito(ctx, 0, y + 30, W, 820, 30, c='#1D5A78', base='#0C3A55', lw=3); ctx.move_to(-20, 820); ctx.line_to(W + 20, 820); preencher(ctx, None, lw=7, stroke=cor('raiox_linha')); ctx.rectangle(0, 1000, W, H); preencher(ctx, '#5A3A1E', lw=8, stroke=cor('raiox_linha'))
+        q = ease_in_out(clamp((t - .2) / 1.1)); yb = y + 116 + (1000 - y - 116) * q; ab = 110 + 180 * q; ctx.move_to(CX - 110, y + 116); ctx.line_to(CX + 110, y + 116); ctx.line_to(CX + ab, yb); ctx.line_to(CX - ab, yb); ctx.close_path(); preencher(ctx, cor('amarelo', .38), lw=8, stroke=cor('amarelo'))
         ctx.rectangle(CX - 110, y, 220, 116); preencher(ctx, MADEIRA, lw=10); seta(ctx, CX, y - 130, CX, y - 6, 'vermelho', lw=46)
         for i in range(3):
             seta(ctx, CX + (i - 1) * 70, y + 130, CX + (i - 1) * 70, y + 218, 'vermelho', lw=22)
         if q > .9:
             for i in range(7):
-                seta(ctx, CX + (i - 3) * 112, 935, CX + (i - 3) * 112, 996 + 4 * math.sin(t * 8), 'verde', lw=10)
-        texto(ctx, 'dormente', 850, y + 56, 54, 'branco', contorno=12); texto(ctx, 'pedra', 130, 720, 60, 'ciano', contorno=12); texto(ctx, 'CHÃO', CX, 1075, 72, 'branco', contorno=14); texto(ctx, v.get('valor', ''), CX, 1185, 76, 'verde', contorno=16, largura_max=940)
+                seta(ctx, CX + (i - 3) * 84, 935, CX + (i - 3) * 84, 996 + 4 * math.sin(t * 8), 'verde', lw=10)
+        texto(ctx, 'dormente', 850, y - 40, 56, 'branco', contorno=12); texto(ctx, 'PEDRA', 150, 720, 64, 'ciano', contorno=13); texto(ctx, 'OUTRA', 124, 854, 50, 'branco', contorno=12); texto(ctx, 'CAMADA', 124, 910, 50, 'branco', contorno=12); texto(ctx, 'CHÃO', CX, 1075, 72, 'branco', contorno=14); texto(ctx, v.get('valor', ''), CX, 1185, 76, 'verde', contorno=16, largura_max=940)
     elif m == 'solta':
         ctx.rectangle(0, 1120, W, H); preencher(ctx, TERRA, lw=0); _leito(ctx, 0, 800, W, 1130, 54, lw=6)
         for i, (x, a, f) in enumerate(((300, 210, 0), (560, 330, .35), (800, 240, .7))):
@@ -243,15 +243,18 @@ def brita(ctx, t, dur, v):
         ctx.save(); ctx.translate(300 + s * 1.25, 762); ctx.rotate(.05 * math.sin(t * 5)); ctx.rectangle(-150, -130, 300, 130); preencher(ctx, MADEIRA, lw=10); ctx.rectangle(-40, -160, 80, 30); preencher(ctx, ACO, lw=7); ctx.rectangle(-12, -225, 24, 68); preencher(ctx, '#6B7188', lw=7); ret_arredondado(ctx, -36, -262, 72, 42, 10); preencher(ctx, '#C9CEDD', lw=8); ctx.restore()
         seta(ctx, 60 + s, 522, 250 + s * 1.25, 522, 'vermelho', lw=30)
     elif m == 'lado':      # planta: a roda empurra o trilho, a pedra devolve no lado e na ponta do dormente
-        _leito(ctx, 0, 330, W, 1130, 30); e = 7 * math.sin(t * 7)
-        for y in (430, 630, 830, 1030):
-            ctx.rectangle(230 + e, y - 48, 600, 96); preencher(ctx, MADEIRA, lw=9)
-        for x in (350, 710):
-            ctx.rectangle(x - 24 + e, 320, 48, 820); preencher(ctx, '#C9CEDD', lw=8)
-        for y in (530, 730, 930):
-            seta(ctx, 500 + e, y, 500 + 170 * k + e, y, 'vermelho', lw=28)
-        for y in (430, 630, 830, 1030):
-            seta(ctx, 1010, y, 1010 - 160 * k + e, y, 'verde', lw=26)
+        _leito(ctx, 0, 330, W, 1130, 30); e = 7 * math.sin(t * 7); R = 1500; ctx.save(); ctx.rectangle(-20, 318, W + 40, 824); ctx.clip(); ctx.translate(530 - R, 730)
+        def no_raio(a, f):      # via em curva: cada peça gira com o raio
+            ctx.save(); ctx.rotate(a / R); f(); ctx.restore()
+        for y in (-288, -96, 96, 288):
+            no_raio(y, lambda: (ctx.rectangle(R - 300 + e, -48, 600, 96), preencher(ctx, MADEIRA, lw=9)))
+        for x in (-180, 180):
+            ctx.new_path(); ctx.arc(e, 0, R + x, -.6, .6); preencher(ctx, None, lw=56); ctx.new_path(); ctx.arc(e, 0, R + x, -.6, .6); preencher(ctx, None, lw=40, stroke=cor('#C9CEDD'))
+        for y in (-192, 0, 192):
+            no_raio(y, lambda: seta(ctx, R - 40 + e, 0, R - 40 + 188 * k + e, 0, 'vermelho', lw=28))
+        for y in (-288, -96, 96, 288):
+            no_raio(y, lambda: seta(ctx, R + 480, 0, R + 480 - 170 * k + e, 0, 'verde', lw=26))
+        ctx.restore()
         texto(ctx, 'O TREM EMPURRA', 330, 260, 58, 'vermelho', contorno=12, largura_max=500); texto(ctx, 'A PEDRA SEGURA', 760, 1190, 58, 'verde', contorno=12)
     elif m in ('chuva', 'barro'):
         b = m == 'barro'; q = ease_out_cubic(t / .9); _corte(ctx, t, base='#5D6379' if not b else '#6B4423')
@@ -268,5 +271,5 @@ def brita(ctx, t, dur, v):
                 rnd = random.Random(i + 60); u = (rnd.random() + t * .55) % 1; x0 = rnd.uniform(170, 910); la = -1 if x0 < CX else 1
                 x, y = (x0 + 22 * math.sin(u * 22), 700 + 520 * u) if u < .7 else (x0 + 22 * math.sin(15.4) + la * (u - .7) / .3 * (560 - abs(x0 - CX)), 1064 + 26 * (u - .7) / .3); ctx.arc(x, y, 13, 0, 2 * math.pi); preencher(ctx, 'ciano', lw=5)
             for s in (-1, 1):
-                seta(ctx, CX + s * 330, 1140, CX + s * (450 + 12 * math.sin(t * 6)), 1140, 'ciano', lw=20)
+                seta(ctx, CX + s * 300, 1052, CX + s * (490 + 14 * math.sin(t * 6)), 1052, 'ciano', lw=26)
     _tela(ctx, v, t, y=290)

@@ -44,10 +44,10 @@
     "unidade": "tf",
     "hipotese": "peso de exemplo de um carro compacto vazio"
    },
-   "dobro": {
-    "valor": 2,
-    "unidade": "x",
-    "hipotese": "altura da água dobrada, dentro da mesma conta"
+   "telefone": {
+    "valor": 199,
+    "unidade": "1",
+    "fonte": 5
    }
   },
   "resultados": {
@@ -59,11 +59,6 @@
    "agua": {
     "valor": 4.5,
     "unidade": "tf/m",
-    "formula": "peso_agua * altura ** 2 / 2"
-   },
-   "agua_kgf": {
-    "valor": 4500,
-    "unidade": "kgf/m",
     "formula": "peso_agua * altura ** 2 / 2"
    },
    "terra_cheia": {
@@ -85,26 +80,16 @@
     "valor": 4.09,
     "unidade": "carros/m",
     "formula": "agua / carro"
-   },
-   "quatro": {
-    "valor": 4,
-    "unidade": "x",
-    "formula": "dobro ** 2"
-   },
-   "um": {
-    "valor": 1,
-    "unidade": "x",
-    "formula": "dobro / dobro"
    }
   },
-  "nota": "Empuxo ativo de Rankine, muro vertical liso de 3 m, terreno horizontal, solo sem coesão, sem carga em cima, sem sismo. Escorrida: ½·Ka·γ·h² = ½·⅓·18·3² = 27 kN/m ≈ 2,75 tf/m. Cheia: água ½·9,81·3² = 44,1 kN/m ≈ 4,5 tf/m, mais a terra submersa ½·⅓·(20−9,81)·3² = 15,3 kN/m ≈ 1,56 tf/m; total ≈ 6,06 tf/m, 2,2 vezes o caso escorrido. A terra dentro d'água empurra menos porque boia, por isso não se soma 2,75 com 4,5. Água parada, sem percolação e sem água do lado de fora. A quadruplicação vale só para o empurrão da água (∝ h²). A barbacã baixa o nível perto do muro; não zera a água. O muro real pode ter dreno, filtro e outros solos: é assunto de projeto.",
+  "nota": "Empuxo ativo de Rankine, muro vertical liso de 3 m, terreno horizontal, solo sem coesão, sem carga em cima, sem sismo. Escorrida: ½·Ka·γ·h² = ½·⅓·18·3² = 27 kN/m ≈ 2,75 tf/m. Cheia: água ½·9,81·3² = 44,1 kN/m ≈ 4,5 tf/m, mais a terra submersa ½·⅓·(20−9,81)·3² = 15,3 kN/m ≈ 1,56 tf/m; total ≈ 6,06 tf/m, 2,2 vezes o caso escorrido. A terra dentro d'água empurra menos porque boia, por isso não se soma 2,75 com 4,5. Água parada, sem percolação e sem água do lado de fora. A barbacã baixa o nível perto do muro; não zera a água. O muro real pode ter dreno, filtro e outros solos: é assunto de projeto.",
   "fontes": [
    "IPT, Manual de Geotecnia: Taludes de Rodovias (1991), itens 4.1.1 e 5.2.3: barbacãs são tubos sub-horizontais curtos instalados em muros; coletam a água, rebaixam o nível do lençol junto ao muro e reduzem as pressões; mostra ruptura de muro por falta de drenagem, com acréscimo de empuxo pela água acumulada. https://soniaa-arq.prof.ufsc.br/arq1206/20113/barbara/06.pdf",
    "Revista de Engenharia Civil IMED/Atitus, Investigação patológica e análise de estabilidade de um muro de arrimo em concreto armado, p. 59: 'O acúmulo de água, por deficiência de drenagem, pode duplicar o empuxo atuante'; barbacã é o orifício para escoamento de águas em muros. https://seer.atitus.edu.br/index.php/revistaec/article/download/4391/3164",
    "J. D. Rogers, Missouri S&T, GE441 aula 5-5: barbacãs na base servem para escoar a umidade que se junta atrás do muro; muros costumam ser projetados supondo aterro drenado; solo fino entope o dreno sem filtro. https://web.mst.edu/rogersda/umrcourses/ge441/online_lectures/subsurface_drainage/GE441-Lecture5-5.pdf",
    "E. Maurer, Santa Clara University, Hydraulics and Water Resources, Hydrostatics: força horizontal em parede vertical F = ½·γ·h²·w, aplicada a h/3 da base; γ = ρ·g. https://www.engr.scu.edu/~emaurer/hydr-watres-book/hydrostatics---forces-exerted-by-water-bodies.html",
-   "UNESP, Projeto de Muro de Flexão de Concreto Armado para um Talude Vertical, item 5.1: solo de exemplo com 18 kN/m³ e atrito de 30°, Ka = tan²(45° − 30°/2) = 0,333. https://repositorio.unesp.br/server/api/core/bitstreams/75514e50-5e6d-4796-8f55-f5113280606a/content",
-   "Prefeitura de Belo Horizonte/Urbel, De olho na chuva (2026): muros e paredes estufados e trincas perto do barranco são sinais de perigo; chamar a Defesa Civil. https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/comunicacao/2026/urbel_olhachuva.pdf",
+   "UNESP, Projeto de Muro de Flexão de Concreto Armado para um Talude Vertical, itens 5.1 e 5.2.1: solo de exemplo com 18 kN/m³ e atrito de 30°, Ka = tan²(45° − 30°/2) = 0,333. https://repositorio.unesp.br/server/api/core/bitstreams/75514e50-5e6d-4796-8f55-f5113280606a/content",
+   "Prefeitura de Belo Horizonte/Urbel, De olho na chuva (2026): muros e paredes estufados e trincas perto do barranco são sinais de perigo; na dúvida, sair do local e pedir vistoria; Defesa Civil: 199. https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/comunicacao/2026/urbel_olhachuva.pdf",
    "UFU, Análise de falhas relacionadas ao processo de concepção e execução de muros de arrimo (2022), item 5.3.1: é preciso limpar periodicamente os drenos para impedir pressões adicionais. https://repositorio.ufu.br/bitstream/123456789/35960/1/An%c3%a1liseFalhasRelacionadas.pdf"
   ]
  },
@@ -176,8 +161,7 @@
     8
    ],
    "diz": [
-    "agua",
-    "agua_kgf"
+    "agua"
    ],
    "fontes": [
     3
@@ -194,23 +178,9 @@
    ]
   },
   {
-   "id": "A9",
-   "cenas": [
-    10
-   ],
-   "diz": [
-    "dobro",
-    "quatro",
-    "um"
-   ],
-   "fontes": [
-    3
-   ]
-  },
-  {
    "id": "A10",
    "cenas": [
-    11
+    10
    ],
    "diz": [
     "terra_seca",
@@ -224,19 +194,20 @@
   {
    "id": "A11",
    "cenas": [
-    11
+    10
    ],
    "compara": "total_cheio / terra_seca",
-   "maior_que": 2
+   "maior_que": 1.8,
+   "menor_que": 2.3
   },
   {
    "id": "A12",
    "cenas": [
+    11,
     12,
     13,
     14,
-    15,
-    18
+    17
    ],
    "fontes": [
     0,
@@ -246,7 +217,7 @@
   {
    "id": "A13",
    "cenas": [
-    16
+    15
    ],
    "fontes": [
     2,
@@ -256,11 +227,14 @@
   {
    "id": "A14",
    "cenas": [
-    17
+    16
    ],
    "fontes": [
     5,
     6
+   ],
+   "diz": [
+    "telefone"
    ]
   }
  ],
@@ -378,7 +352,7 @@
    ]
   },
   {
-   "fala": "Bora de raio-x. Água parada também empurra pro lado, e empurra mais forte no fundo.",
+   "fala": "Bora de raio-x. Água parada também empurra pro lado, e mais forte no fundo.",
    "visual": {
     "tipo": "barbaca",
     "modo": "corte",
@@ -395,7 +369,7 @@
    ]
   },
   {
-   "fala": "Com água até em cima, só ela dá quatro mil e quinhentos quilos de força por metro de muro.",
+   "fala": "Com água até em cima, só ela dá quatro e meia toneladas de força por metro.",
    "visual": {
     "tipo": "barbaca",
     "modo": "corte",
@@ -433,24 +407,7 @@
    ]
   },
   {
-   "fala": "E se a água subir pro dobro da altura? O empurrão dela fica quatro vezes maior.",
-   "visual": {
-    "tipo": "barbaca",
-    "modo": "dobra",
-    "raiox": true,
-    "valores": [
-     "1×",
-     "4×"
-    ],
-    "tela": "SÓ A ÁGUA"
-   },
-   "som": [
-    "suspense",
-    "boom"
-   ]
-  },
-  {
-   "fala": "Com a terra encharcada junto, dá umas seis toneladas de força por metro. Mais que o dobro de antes.",
+   "fala": "Dentro d'água, a terra empurra menos. As duas juntas dão umas seis toneladas de força por metro, mais ou menos o dobro de antes.",
    "visual": {
     "tipo": "barbaca",
     "modo": "placar",
@@ -511,8 +468,9 @@
     "_zoom": [
      1.7,
      500,
-     790
-    ]
+     840
+    ],
+    "_seco": true
    },
    "som": [
     "pop"
@@ -530,12 +488,17 @@
    ]
   },
   {
-   "fala": "Entupiu, estufou ou rachou? Chama um engenheiro ou a Defesa Civil.",
+   "fala": "Entupiu? Pede uma vistoria. Estufou ou rachou? Sai de perto e chama a Defesa Civil.",
    "visual": {
     "tipo": "barbaca",
     "modo": "alerta",
-    "tela": "PEÇA VISTORIA",
-    "aviso": "NÃO FURE NEM TAMPE SOZINHO"
+    "antes": "PEÇA VISTORIA",
+    "tela": "SAIA DE PERTO",
+    "aviso": [
+     "NÃO FURE",
+     "NEM TAMPE"
+    ],
+    "rotulo": "DEFESA CIVIL: 199"
    },
    "som": [
     "suspense"

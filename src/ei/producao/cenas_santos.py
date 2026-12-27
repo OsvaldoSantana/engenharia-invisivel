@@ -109,7 +109,7 @@ def santos(ctx, t, dur, v):
         px = bx + 95; ctx.move_to(px, by); ctx.line_to(px, by - hh); ctx.set_dash([26, 18]); preencher(ctx, None, lw=8, stroke=cor('ciano')); ctx.set_dash([])
         tx, ty = px + hh * math.sin(g), by - hh * math.cos(g) + 15
         if v.get('desvio'):
-            seta(ctx, px, ty - 46, tx + 4, ty - 46, 'amarelo', lw=18); texto(ctx, v['desvio'], tx + 40, ty - 50, 120, 'amarelo', ancora='esquerda', contorno=20)
+            seta(ctx, px, ty - 46, tx + 4, ty - 46, 'amarelo', lw=18); texto(ctx, v['desvio'], tx + 40, ty - 50, 120, 'amarelo', ancora='esquerda', contorno=20, largura_max=950 - tx)
         texto(ctx, v.get('a', ''), 800, 720, 110, 'amarelo' if not v.get('desvio') else 'ciano', contorno=18, largura_max=380); texto(ctx, v.get('b', ''), 800, 830, 58, 'branco', contorno=13, largura_max=400)
     elif m == 'metro':      # de perto: um metro de parede e o fio de prumo
         q = 150 * k; ctx.move_to(-20, 380); ctx.line_to(430 + q * 1.15, 380); ctx.line_to(430 - q * .15, 1110); ctx.line_to(-20, 1110); ctx.close_path(); preencher(ctx, 'rosa', lw=12)
@@ -122,8 +122,8 @@ def santos(ctx, t, dur, v):
     elif m == 'porta':
         ctx.rectangle(0, 1130, W, H); preencher(ctx, '#4A3560', lw=8); e = 270      # 270 px por m
         ctx.rectangle(400, 1130 - 2.1 * e, 270, 2.1 * e); preencher(ctx, '#C98B4E', lw=12); ctx.new_path(); ctx.arc(630, 860, 17, 0, 2 * math.pi); preencher(ctx, 'amarelo', lw=6)
-        q = 1130 - 2.2 * e * k; seta(ctx, 800, 1125, 800, q, 'amarelo', lw=22); ctx.move_to(360, 1130 - 2.2 * e); ctx.line_to(900, 1130 - 2.2 * e); ctx.set_dash([24, 16]); preencher(ctx, None, lw=7, stroke=cor('amarelo')); ctx.set_dash([])
-        texto(ctx, v.get('valor', ''), 860, 460, 100, 'amarelo', contorno=18); boneco(ctx, 220, 1130, 1.7 * e, 'surpreso', 'aponta', t)
+        q = 1130 - 2.1 * e * k; seta(ctx, 800, 1125, 800, q, 'amarelo', lw=22); ctx.move_to(360, 1130 - 2.1 * e); ctx.line_to(900, 1130 - 2.1 * e); ctx.set_dash([24, 16]); preencher(ctx, None, lw=7, stroke=cor('amarelo')); ctx.set_dash([])
+        texto(ctx, v.get('valor', ''), 820, 460, 100, 'amarelo', contorno=18); boneco(ctx, 220, 1130, 1.7 * e, 'surpreso', 'aponta', t)
     elif m == 'estacas':      # escala: 6,4 px por m; prédio 55 m, estaca 55 m
         e = 6.4; c = 770; _solo(ctx, False, fa=c + 10 * e, fb=c + 25 * e, chao=c); ctx.rectangle(-20, c + 50 * e, W + 40, H); preencher(ctx, '#3A2E2A', lw=8); g = ease_in_out(clamp((t - .2) / (dur * .5)))
         _predio(ctx, 400, c, 150, 55 * e, .045, 'rosa', raso=0, and_=14)
@@ -135,7 +135,7 @@ def santos(ctx, t, dur, v):
     elif m == 'prumo':      # macacos entre a viga nova e as estacas
         g = 1 - ease_in_out(clamp((t - .3) / (dur * .65))) if v.get('_sobe') else 0; a = .11 * g; _solo(ctx, False, chao=950, fa=1090, fb=1500); x, w = CX, 420; y = 830 + 270 * math.tan(a)      # o lado esquerdo fica parado, o direito sobe
         for s, xx in ((-1, x - 270), (1, x + 270)):
-            topo = y + 40 + (xx - x) * math.tan(a); ctx.rectangle(xx - 32, 980, 64, H); preencher(ctx, 'verde', lw=9); ctx.rectangle(xx - 42, 965, 84, 26); preencher(ctx, 'verde', lw=8)
+            topo = y + 40 + (xx - x) * math.tan(a); ctx.rectangle(xx - 32, 980, 64, H); preencher(ctx, '#2C7A44', lw=9); ctx.rectangle(xx - 42, 965, 84, 26); preencher(ctx, 'verde', lw=8)
             ctx.rectangle(xx - 15, topo, 30, max(8, 965 - topo)); preencher(ctx, 'branco', lw=7); ret_arredondado(ctx, xx - 36, 965 - 36, 72, 40, 8); preencher(ctx, 'vermelho', lw=8)
         ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.rectangle(-330, 0, 660, 40); preencher(ctx, 'cinza', lw=9); ctx.restore(); _predio(ctx, x, y, w * .8, 430, a, 'rosa', raso=0, and_=8)
         if v.get('_sobe'):
@@ -143,5 +143,5 @@ def santos(ctx, t, dur, v):
         else:      # fio de prumo
             ctx.move_to(800, 400); ctx.line_to(800 + 26 * math.exp(-t * 1.2) * math.sin(t * 5), 740); preencher(ctx, None, lw=8, stroke=cor('branco')); xx = 800 + 26 * math.exp(-t * 1.2) * math.sin(t * 5); ctx.move_to(xx - 34, 730); ctx.line_to(xx + 34, 730); ctx.line_to(xx, 810); ctx.close_path(); preencher(ctx, 'amarelo', lw=8)
     if m in ('rua', 'corte', 'soma', 'lados', 'conta', 'metro', 'prumo') and not v.get('_sem_aviso'):
-        _aviso(ctx, 1205 if m == 'rua' else 165)
+        _aviso(ctx, 145 if m == 'rua' else 165)
     _tela(ctx, v, t, y=290)
