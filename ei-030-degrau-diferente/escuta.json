@@ -1,35 +1,35 @@
 {
  "id": "ei-030-degrau-diferente",
- "mp4_sha256": "a5814fca3ca7648dfa69a094080b847ed3683a54f21301155725ad9c709097a5",
+ "mp4_sha256": "615a31def18b22ec02d947fec1ff91e82d55cf8ca09cd5651a8ad09ee2b3ebb4",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 213,
  "iguais": 203,
  "aviso": null,
  "com_tempo": 200,
- "desvio_mediano_s": 0.064,
+ "desvio_mediano_s": 0.06,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 16.3,
+   "aos": 12.0,
+   "esperado": "bora",
+   "ouviu": "fora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 16.4,
    "esperado": "num",
    "ouviu": "no",
    "numero_ou_unidade": false
   },
   {
-   "aos": 26.8,
+   "aos": 27.0,
    "esperado": "folga",
-   "ouviu": "falbe",
+   "ouviu": "fogo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.2,
-   "esperado": "raio",
-   "ouviu": "rar",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 39.5,
+   "aos": 39.6,
    "esperado": "traicoeira",
    "ouviu": "tracoeira",
    "numero_ou_unidade": false
@@ -41,27 +41,21 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.2,
+   "aos": 56.3,
+   "esperado": "e meio pra",
+   "ouviu": "virgula cinco para",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 57.2,
    "esperado": "e meio",
    "ouviu": "virgula cinco",
    "numero_ou_unidade": true
   },
   {
-   "aos": 57.1,
-   "esperado": "e meio",
-   "ouviu": "virgula cinco",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 61.3,
+   "aos": 61.2,
    "esperado": "",
    "ouviu": "e",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 64.6,
-   "esperado": "a",
-   "ouviu": "",
    "numero_ou_unidade": false
   }
  ]

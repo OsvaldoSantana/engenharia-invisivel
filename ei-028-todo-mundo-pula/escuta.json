@@ -1,44 +1,50 @@
 {
  "id": "ei-028-todo-mundo-pula",
- "mp4_sha256": "a5b0d2e0bc43aa8d17dc10620f65abab4d6532565575ad82a9b24972939306af",
+ "mp4_sha256": "dd55736f4a1603281e1d515538ffd9c817dce636102a14c00ef5636bbb726088",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 242,
- "iguais": 237,
+ "iguais": 236,
  "aviso": null,
  "com_tempo": 232,
- "desvio_mediano_s": 0.067,
+ "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 16.0,
+   "aos": 12.9,
+   "esperado": "num",
+   "ouviu": "no",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 15.9,
    "esperado": "bora",
-   "ouviu": "fora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.6,
-   "esperado": "segue o",
-   "ouviu": "sai do",
+   "aos": 31.4,
+   "esperado": "seu",
+   "ouviu": "se eu",
    "numero_ou_unidade": false
   },
   {
-   "aos": 52.2,
+   "aos": 52.0,
    "esperado": "poe",
-   "ouviu": "ir um virgula",
+   "ouviu": "um e",
    "numero_ou_unidade": true
   },
   {
-   "aos": 55.1,
-   "esperado": "vira",
-   "ouviu": "ir",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 62.6,
+   "aos": 62.5,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
+  },
+  {
+   "aos": 65.7,
+   "esperado": "o metro",
+   "ouviu": "um metros",
+   "numero_ou_unidade": true
   }
  ]
 }

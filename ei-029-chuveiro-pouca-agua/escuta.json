@@ -1,37 +1,49 @@
 {
  "id": "ei-029-chuveiro-pouca-agua",
- "mp4_sha256": "386c371ea082c2cf97b47ab2ea91911d10e4745783dc4d82f2bcd09d0e2ce27c",
+ "mp4_sha256": "33910c9fee059410023ccb487e0dd01a39ee49526d17bfa156222c5e538c4b18",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 235,
- "iguais": 232,
+ "iguais": 228,
  "aviso": null,
- "com_tempo": 224,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 9,
+ "com_tempo": 220,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 8,
  "trocas": [
   {
-   "aos": 48.3,
+   "aos": 44.1,
+   "esperado": "no",
+   "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 48.0,
    "esperado": "ganhou",
-   "ouviu": "banho",
+   "ouviu": "banhou",
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.9,
-   "esperado": "desliga",
-   "ouviu": "desleiga",
+   "aos": 50.7,
+   "esperado": "banho",
+   "ouviu": "banhou",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.5,
-   "esperado": "",
-   "ouviu": "a",
+   "aos": 56.8,
+   "esperado": "banho",
+   "ouviu": "banhou",
    "numero_ou_unidade": false
   },
   {
-   "aos": 74.8,
+   "aos": 66.7,
+   "esperado": "desliga falta",
+   "ouviu": "desleida alta",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 74.7,
    "esperado": "encurta",
-   "ouviu": "encurpe",
+   "ouviu": "encurpa",
    "numero_ou_unidade": false
   }
  ]

@@ -1,41 +1,41 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "a3890e926da228b6124848dcc7492f30ea7d8647542472d938d88a68eecfd521",
+ "mp4_sha256": "3ea021ec8c46ff6c5d212f15bbd4b403521e06ed6e75f95a564e12ab5cf2409d",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 251,
+ "iguais": 252,
  "aviso": null,
- "com_tempo": 250,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 9,
+ "com_tempo": 251,
+ "desvio_mediano_s": 0.066,
+ "fora_de_meio_segundo": 3,
  "trocas": [
   {
-   "aos": 0.6,
+   "aos": 0.2,
+   "esperado": "",
+   "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 0.5,
    "esperado": "alto balanca",
    "ouviu": "autobalanca",
    "numero_ou_unidade": false
   },
   {
-   "aos": 16.8,
-   "esperado": "entorta",
-   "ouviu": "entorna",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.1,
+   "aos": 60.6,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.1,
+   "aos": 62.6,
    "esperado": "seiscentos",
    "ouviu": "sessenta",
    "numero_ou_unidade": true
   },
   {
-   "aos": 80.4,
+   "aos": 80.8,
    "esperado": "chama um",
    "ouviu": "chamam o",
    "numero_ou_unidade": true
