@@ -1,4 +1,4 @@
-# Painel mínimo — Engenharia Invisível (27/12/2026 13:46 BRT)
+# Painel mínimo — Engenharia Invisível (27/12/2026 14:14 BRT)
 
 Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no
 Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.
@@ -6,14 +6,14 @@ Vídeos têm idades diferentes e Views continuam crescendo: comparar taxa, não 
 
 | Vídeo | Fórmula | Dur. | Idade | Views | Likes/1k | Comments/1k | Shares/1k | Saves/1k | Follows/1k | Average watch time | Reels skip rate |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ei-001-pum-mundial | F6 | 85 s | 0.9 h | 193 | 15.5 | 0 | 0 | 0 | 0 | 21 s | 2.2% |
-| ei-003-ciclovia-tim-maia | F1 | 85 s | 17.9 h | 1501 | 28.6 | 0.7 | 0.7 | 0.7 | 0.7 | 32 s | 21.4% |
-| ei-014-elefante-ou-salto-fino | F3 | 82 s | 11.2 h | 1346 | 26.7 | 0 | 0.7 | 0 | 0 | 24 s | 25.3% |
+| ei-001-pum-mundial | F6 | 85 s | 1.4 h | 686 | 23.3 | 0 | 0 | 0 | 0 | 32 s | 13.3% |
+| ei-003-ciclovia-tim-maia | F1 | 85 s | 18.3 h | 1501 | 28.6 | 0.7 | 0.7 | 0.7 | 0.7 | 32 s | 21.4% |
+| ei-014-elefante-ou-salto-fino | F3 | 82 s | 11.6 h | 1346 | 26.7 | 0 | 0.7 | 0 | 0 | 24 s | 25.3% |
 
 ## Agregado
 
-3 vídeo(s), 3040 Views somadas (idades diferentes; Viewers não se soma entre posts).
-Taxas agregadas por 1.000 Views: likes 27, comments 0.3, shares 0.7, saves 0.3, follows 0.3.
+3 vídeo(s), 3533 Views somadas (idades diferentes; Viewers não se soma entre posts).
+Taxas agregadas por 1.000 Views: likes 26.9, comments 0.3, shares 0.6, saves 0.3, follows 0.3.
 
 ## Hooks (primeira fala)
 
