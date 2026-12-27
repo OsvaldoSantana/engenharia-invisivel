@@ -21,26 +21,55 @@ VALIDADE = homologacao.VALIDADE
 FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py'}  # serie.py é invólucro de postagem (Fase 2/E5): não desenha, não refaz vídeo pronto
 
 
+def _sem_hook_entonacao(texto):
+    """Remove o hook opt-in da entonação (item 7) de voz.py/montagem.py:
+    bloco entre marcadores sai, linha com ``# entonacao-opt-in: <legado>``
+    volta a ser a linha legada. Sem cena dirigida o hook é inerte
+    (provado em tests/test_carisma_entonacao.py), então ele não entra
+    no hash de quem não usa — mesmo princípio dos OPCIONAIS abaixo.
+    Quem usa entonação hasheia voz.py/montagem.py inteiros + o módulo."""
+    out, dentro = [], False
+    for linha in texto.splitlines(keepends=True):
+        if 'entonacao-opt-in:inicio' in linha:
+            dentro = True; continue
+        if 'entonacao-opt-in:fim' in linha:
+            dentro = False; continue
+        if dentro:
+            continue
+        if '# entonacao-opt-in: ' in linha:
+            indent = linha[:len(linha) - len(linha.lstrip())]
+            linha = indent + linha.split('# entonacao-opt-in: ', 1)[1]
+        out.append(linha)
+    return ''.join(out)
+
+
 def versao(i):
     from .cenas import CENAS
-    h = hashlib.sha256(); tipos = {c['visual']['tipo'] for c in P.ler(P.RAIZ / 'roteiros' / f'{i}.json')['cenas']}
+    h = hashlib.sha256(); roteiro = P.ler(P.RAIZ / 'roteiros' / f'{i}.json')
+    tipos = {c['visual']['tipo'] for c in roteiro['cenas']}
+    usa_entonacao = any(c.get('entonacao') or c.get('intencao')
+                        or c.get('intent') for c in roteiro['cenas'])
     usados = {CENAS[k].__module__.split('.')[-1] for k in tipos}      # cena nova não refaz vídeo que não a usa
     # componentes.py (Fase 3), mascote.py (Carisma item 1), ritual.py
     # (Carisma item 2), opiniao.py (Carisma item 3) e
-    # vulnerabilidade.py (Carisma item 4), humor.py (Carisma item 5)
-    # e reciprocidade.py (Carisma item 6)
+    # vulnerabilidade.py (Carisma item 4), humor.py (Carisma item 5),
+    # reciprocidade.py (Carisma item 6) e entonacao.py (Carisma item 7)
     # só entram no hash de quem os importa: biblioteca/personagem/
-    # ritual/opinião/vulnerabilidade/humor/reciprocidade novos não refazem vídeo
-    # pronto que não os usa, mas mudar um deles refaz quem usa.
+    # ritual/opinião/vulnerabilidade/humor/reciprocidade/entonação novos
+    # não refazem vídeo pronto que não os usa, mas mudar um deles refaz
+    # quem usa. Entonação é por cena no roteiro (não por import de cena
+    # visual): quem tem cena dirigida depende do módulo e do hook em
+    # voz.py/montagem.py; quem não tem, hasheia os dois sem o hook.
     # ritual.py, opiniao.py, vulnerabilidade.py, humor.py e
     # reciprocidade.py importam
     # mascote.py (e vulnerabilidade.py/humor.py/reciprocidade.py
     # importam opiniao.py),
     # então quem usa um deles também depende do mascote (e da opinião).
-    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade'}
+    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao'}
     fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
                      for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
     usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}
+    usa_opcional['entonacao'] = usa_entonacao
     usa_opcional['opiniao'] = (usa_opcional['opiniao'] or usa_opcional['vulnerabilidade']
                                or usa_opcional['humor'] or usa_opcional['reciprocidade'])
     usa_opcional['mascote'] = (usa_opcional['mascote'] or usa_opcional['ritual']
@@ -51,7 +80,10 @@ def versao(i):
                          and (not p.stem.startswith('cenas_') or p.stem in usados)
                          and (p.stem not in OPCIONAIS or usa_opcional[p.stem]))]
     for a in arquivos:
-        h.update(a.name.encode() + b'\0' + a.read_bytes())
+        dados = a.read_bytes()
+        if not usa_entonacao and a.name in ('voz.py', 'montagem.py'):
+            dados = _sem_hook_entonacao(dados.decode('utf-8')).encode('utf-8')
+        h.update(a.name.encode() + b'\0' + dados)
     return h.hexdigest()[:16]
 
 
