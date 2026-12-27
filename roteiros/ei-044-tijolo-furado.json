@@ -1,0 +1,474 @@
+{
+ "id": "ei-044-tijolo-furado",
+ "formula": "F3",
+ "titulo": "Por que o tijolo é cheio de furo? 🧱",
+ "descricao": "O furo tira peso, poupa barro e fogo e ainda atrapalha o calor. A conta usa um tijolo de exemplo de 9 × 19 × 19 cm e 2,3 kg, comparado com o mesmo tamanho todo de barro queimado (1.600 kg por m³), numa parede de 12 m². Antes de mexer em qualquer parede, consulte um engenheiro.",
+ "tags": [
+  "tijolo",
+  "tijolo furado",
+  "bloco cerâmico",
+  "parede",
+  "construção",
+  "engenharia",
+  "casa"
+ ],
+ "calculos": {
+  "entradas": {
+   "esp": {
+    "valor": 9,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "lado": {
+    "valor": 19,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "furado": {
+    "valor": 2.3,
+    "unidade": "kg",
+    "fonte": 0
+   },
+   "por_m2": {
+    "valor": 25,
+    "unidade": "tijolos/m2",
+    "fonte": 0
+   },
+   "dens": {
+    "valor": 1600,
+    "unidade": "kg/m3",
+    "fonte": 1
+   },
+   "parede": {
+    "valor": 12,
+    "unidade": "m2",
+    "hipotese": "parede de exemplo, 4 m por 3 m, sem porta nem janela"
+   },
+   "pessoa": {
+    "valor": 70,
+    "unidade": "kg/pessoas",
+    "hipotese": "massa de exemplo de um adulto"
+   }
+  },
+  "resultados": {
+   "macico": {
+    "valor": 5.2,
+    "unidade": "kg",
+    "formula": "esp * lado * lado * dens"
+   },
+   "menos": {
+    "valor": 2.9,
+    "unidade": "kg",
+    "formula": "macico - furado"
+   },
+   "vazio": {
+    "valor": 0.557,
+    "unidade": "fração",
+    "formula": "1 - furado / macico"
+   },
+   "tijolos": {
+    "valor": 300,
+    "unidade": "tijolos",
+    "formula": "por_m2 * parede"
+   },
+   "alivio": {
+    "valor": 870,
+    "unidade": "kg",
+    "formula": "menos * tijolos"
+   },
+   "turma": {
+    "valor": 12.4,
+    "unidade": "pessoas",
+    "formula": "alivio / pessoa"
+   }
+  },
+  "nota": "Volume cheio 9 × 19 × 19 cm = 3.249 cm³; a 1.600 kg/m³ dá 5,2 kg. O tijolo da ficha pesa 2,3 kg: sobram 2,9 kg e 56% do volume é vazio (os poros do barro não entram nesses 56%). Com barro de 1.800 ou 2.000 kg/m³ o alívio seria maior; foi usado o valor menor. 25 peças por m² × 12 m² = 300. Argamassa e reboco iguais nos dois casos, por isso fora da conta. A viga curvada, o forno e as setas são esquemáticos. Função: o tijolo de vedação só carrega o peso da própria parede; na alvenaria estrutural a parede é a estrutura. Bloco de vedação também é fabricado com furo vertical, por isso a posição do furo sozinha não identifica a parede.",
+  "fontes": [
+   "AECweb, ficha de blocos cerâmicos de vedação: 9 × 19 × 19 cm, 2,30 kg, 25 peças por m². https://www.aecweb.com.br/produto/blocos-ceramicos-de-vedacao/57497",
+   "LabEEE/UFSC, catálogo de propriedades térmicas (Caixa), tabela A.1: tijolo cerâmico, 1.600 kg/m³; tijolo maciço de 10 cm sem revestimento U = 3,70 W/(m²·K), bloco furado de 9 cm U = 3,12. https://labeee.ufsc.br/sites/default/files/disciplinas/catalogo_caixa_v4.PDF",
+   "Manual for Hollow Fired Brick Production (SWITCH-Asia): os vazios reduzem o peso, encurtam a secagem e a queima, poupam barro e combustível, e o ar dá isolamento. https://www.switch-asia.eu/site/assets/files/4663/manual-for-hollow-fired-brick-production.pdf",
+   "ABNT NBR 15270-1:2005, item 3.5 e notas: bloco de vedação é feito para uso com furos na horizontal, também pode ser produzido com furos na vertical, e não tem função de resistir a outras cargas verticais além do peso da própria alvenaria. https://professor.pucgoias.edu.br/SiteDocente/admin/arquivosUpload/17827/material/NBR_15270_1_2005.PDF",
+   "Fernandes et al., Contecc 2022: bloco estrutural assentado com furos na vertical; as paredes têm função estrutural; proibida alteração sem análise prévia. https://www.confea.org.br/midias/uploads-imce/Contecc%202022/Civil/ALVENARIA%20ESTRUTURAL%20EM%20BLOCOS%20CER%C3%82MICOS%20CARACTER%C3%8DSTICAS%20E%20COMPORTAMENTO.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "compara": "vazio",
+   "maior_que": 0.5,
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "esp",
+    "lado"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3,
+    4
+   ],
+   "diz": [
+    "macico"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "furado"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    4
+   ],
+   "compara": "furado / macico",
+   "menor_que": 0.5
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "menos"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "parede",
+    "tijolos"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    7,
+    8
+   ],
+   "diz": [
+    "alivio",
+    "turma"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9,
+    10,
+    11,
+    12,
+    20
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    14,
+    15,
+    18
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    16,
+    17,
+    19
+   ],
+   "fontes": [
+    4
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "cenas": [
+  {
+   "fala": "Por que o tijolo é cheio de furo?",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "abre",
+    "tela": "PRA QUE FURO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: mais da metade desse tijolo é ar.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "ar",
+    "tela": "MAIS AR QUE BARRO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pega um tijolo de nove por dezenove por dezenove centímetros.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "medidas",
+    "lados": [
+     "9 cm",
+     "19 cm",
+     "19 cm"
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Se ele fosse maciço, pesaria uns cinco quilos.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "pesa",
+    "valor": "5,2 kg"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O furado, que vende na loja, pesa menos da metade disso.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "pesa",
+    "valor": "5,2 kg",
+    "valor2": "2,3 kg"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "São quase três quilos de barro que nem entraram.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "miolo",
+    "valor": "2,9 kg"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Agora junta tudo numa parede de doze metros quadrados. Dá trezentos tijolos.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "parede",
+    "total": 300
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Somando, são quase novecentos quilos a menos em cima da viga.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "viga",
+    "valor": "870 kg A MENOS"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "É o peso de umas doze pessoas.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "turma",
+    "valor": "870 kg",
+    "tela": "DOZE PESSOAS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E não é só o peso. Bora de raio-x no forno.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "forno",
+    "tela": "NO FORNO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com furo, o barro fica fininho. Aí seca e queima mais rápido.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "fino",
+    "tela": "MAIS RÁPIDO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Gasta menos barro e menos fogo.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "barro",
+    "tela": "ECONOMIA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E na parede pronta, o ar parado nos furos atrapalha o calor de passar.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "calor",
+    "tela": "AR PARADO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Agora a pergunta séria. É esse tijolo que carrega a casa?",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "casa"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Em muita casa, não. Quem carrega é a viga e o pilar. A parede só fecha o vão.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "casa",
+    "resposta": true
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Nela, o normal é o furo ficar deitado.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "deitado",
+    "tela": "FURO DEITADO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas existe o bloco estrutural, que faz a parede carregar a casa. Nele, o furo fica em pé.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "empe",
+    "tela": "FURO EM PÉ"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "As paredinhas viram coluninhas, e o peso desce reto por elas.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "desce"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Só que olhar o furo não basta. Tem bloco de só fechar parede com furo em pé também.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "engano",
+    "tela": "PARECEM IGUAIS"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Então, antes de abrir ou tirar parede, chama um engenheiro pra ver qual é a sua.",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "engenheiro",
+    "tela": "CHAMA O ENGENHEIRO"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Resumindo: o furo tira peso, poupa barro e freia o calor.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "FURO NÃO É DEFEITO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: na obra da sua rua, o furo é deitado ou em pé?",
+   "visual": {
+    "tipo": "tijolo",
+    "modo": "abre",
+    "final": true,
+    "tela": "QUAL É O SEU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}

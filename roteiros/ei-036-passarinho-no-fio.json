@@ -1,0 +1,499 @@
+{
+ "id": "ei-036-passarinho-no-fio",
+ "formula": "F3",
+ "titulo": "Por que o passarinho não leva choque no fio? 🐦",
+ "descricao": "O segredo não é a voltagem do fio, é a diferença entre um pé e o outro. A conta usa um cabo de alumínio de catálogo, com 300 ampères de exemplo e os pés a 5 centímetros. Gente fica longe da rede, e pipa enroscada é com a distribuidora.",
+ "tags": [
+  "passarinho",
+  "choque elétrico",
+  "eletricidade",
+  "voltagem",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "corrente": {
+    "valor": 300,
+    "unidade": "A",
+    "hipotese": "corrente de exemplo, abaixo dos 365 A que o catálogo dá para o cabo"
+   },
+   "r_km": {
+    "valor": 0.26888,
+    "unidade": "V/A/km",
+    "fonte": 1
+   },
+   "pes": {
+    "valor": 5,
+    "unidade": "cm",
+    "hipotese": "distância de exemplo entre os pés de um passarinho"
+   },
+   "pilha": {
+    "valor": 1.5,
+    "unidade": "V",
+    "fonte": 3
+   },
+   "asa": {
+    "valor": 1.15,
+    "unidade": "m",
+    "fonte": 4
+   },
+   "vao": {
+    "valor": 70,
+    "unidade": "cm",
+    "fonte": 4
+   },
+   "um_metro": {
+    "valor": 1,
+    "unidade": "m",
+    "hipotese": "limite arredondado para a comparação falada"
+   }
+  },
+  "resultados": {
+   "r_pedaco": {
+    "valor": 1.3444e-05,
+    "unidade": "V/A",
+    "formula": "r_km * pes"
+   },
+   "v_pes": {
+    "valor": 0.0040332,
+    "unidade": "V",
+    "formula": "corrente * r_pedaco"
+   },
+   "razao": {
+    "valor": 371.9,
+    "unidade": "x",
+    "formula": "pilha / v_pes"
+   },
+   "folga": {
+    "valor": 0.45,
+    "unidade": "m",
+    "formula": "asa - vao"
+   }
+  },
+  "nota": "V = R·I no pedaço de cabo entre os pés: 0,26888 ohm/km × 0,05 m = 0,0000134 ohm; × 300 A = 0,0040 V. Resistência em corrente contínua a 20 °C; com o cabo quente (75 °C) sobe cerca de 22% e, em 60 Hz, um pouco mais: continua na casa dos milésimos de volt. O valor é entre os dois pés, não entre o fio e o chão, que são milhares de volts. Em corrente alternada ainda existe uma corrente capacitiva muito pequena entre a ave e o ar, que cresce com a voltagem da linha; por isso o vídeo diz 'quase'. 'Voltagem' é o nome popular de tensão. Analogia da água: altura faz o papel de potencial. No desenho do poste, a escala é 7 px por cm (asa 115 cm, fios a 70 cm); passarinho e isoladores são ilustrativos. A arara é a arara-azul-de-lear; os fios a menos de 70 cm são os dos postes citados no resumo do ICMBio.",
+  "fontes": [
+   "MIT School of Engineering, Ask an Engineer: os dois pés da ave estão no mesmo potencial elétrico, então não há motivo para a corrente passar por ela; o choque vem quando ela encosta num segundo fio com outro potencial. https://engineering.mit.edu/ask-an-engineer/how-do-birds-sit-on-high-voltage-power-lines-without-getting-electrocuted",
+   "Prysmian, catálogo de cabos de alumínio nu CA: cabo Oxlip, 4/0 AWG (107,22 mm²), resistência em corrente contínua a 20 °C de 0,26888 ohm por km e capacidade de 365 A nas condições do catálogo. https://br.prysmian.com/sites/br.prysmian.com/files/media/documents/PD_006_01_PT_Aluminio%20Nu_CA_%28AAC%29%20%281%29.pdf",
+   "Universidade de Illinois, Physics Van: quase nada da corrente desvia pela ave, porque o fio tem resistência desprezível; aves grandes podem encostar em dois fios, e aí há diferença de voltagem no corpo. https://van.physics.illinois.edu/ask/listing/1341",
+   "Energizer, ficha técnica da pilha alcalina AA E91: tensão nominal de 1,5 volt. https://data.energizer.com/pdfs/E91_Max_NA.pdf",
+   "ICMBio/Cemave, resumo expandido sobre a arara-azul-de-lear: a eletrocussão ocorre ao tocar duas estruturas energizadas, ou uma energizada e outra aterrada; fios a menos de 70 cm, envergadura de cerca de 1,15 m; 31 mortes relatadas até junho de 2021 e mais 40 em 2022; recomenda afastar os fios para mais de 1 m e isolar partes energizadas. https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/cemave/arquivos/resumo_expandido_portugues_arara-azul-lear.pdf",
+   "ICMBio, resumo de Biasotto et al. (2025), Journal of Applied Ecology: as espécies de maior envergadura são as mais afetadas; medidas: aumentar a distância entre partes energizadas e cobrir com isolante resistente. https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/aves-silvestres/produtos-e-servicos/downloads/Outros/resumo-expandido-em-portugues-biasotto-et-al-2025.pdf",
+   "Agência Minas / Cemig: nunca tentar retirar pipa presa; abandoná-la e nunca se aproximar da rede elétrica. https://www.agenciaminas.mg.gov.br/news/pdf/130356.pdf",
+   "Jornal Opção, orientação da Equatorial Goiás: jamais tentar recuperar a pipa e comunicar a distribuidora. https://www.jornalopcao.com.br/ultimas-noticias/guia-das-ferias-equatorial-alerta-para-riscos-de-soltar-pipa-perto-da-rede-eletrica-apos-70-mil-consumidores-serem-afetados-em-goias-847659/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    3,
+    4,
+    5,
+    10,
+    19
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "pes"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "corrente"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "corrente",
+    "r_pedaco",
+    "v_pes",
+    "pes"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "pilha",
+    "v_pes"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9
+   ],
+   "compara": "razao",
+   "maior_que": 300
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    2,
+    11
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12,
+    13
+   ],
+   "fontes": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    14
+   ],
+   "fontes": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "asa",
+    "vao"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    15
+   ],
+   "compara": "asa",
+   "maior_que": "um_metro"
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "um_metro"
+   ],
+   "compara": "folga",
+   "maior_que": 0
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    6,
+    7
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o passarinho não leva choque no fio?",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "fio",
+    "tela": "E O CHOQUE?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ele fica quase na mesma voltagem do fio.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "fio",
+    "dentro": true,
+    "tela": "LIGADO NO FIO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E não, ele não usa botinha de borracha.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "bota"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Pensa na voltagem como altura. Água no alto, mas nivelada, não corre.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "agua",
+    "tela": "NIVELADA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Só corre se um lado fica mais alto.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "agua",
+    "inclina": true,
+    "tela": "DESNÍVEL"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Choque é parecido. Precisa de diferença de voltagem entre os dois pontos que encostam.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "niveis",
+    "dif": true,
+    "tela": "DIFERENÇA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x nesses pezinhos. No mesmo fio, a uns cinco centímetros de distância.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "pes",
+    "valor": "5 cm"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Vamos supor trezentos ampères passando num cabo de alumínio.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "cabo",
+    "valor": "300 A"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Corrente vezes a resistência desse pedacinho dá uns milésimos de volt.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "conta",
+    "a": "300 A",
+    "b": "0,0000134",
+    "rot": "ohm, em 5 cm de cabo",
+    "c": "0,004 V"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Uma pilha tem um volt e meio. É mais de trezentas vezes isso.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "pilha",
+    "a": "1,5 V",
+    "b": "0,004 V"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pra ele, os pés estão quase na mesma voltagem.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "niveis",
+    "tela": "QUASE IGUAL"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E a corrente segue pelo metal. Pela ave, quase nada.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "desvio"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Só que tudo muda se a ave encostar em dois fios.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "asas"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Ou no fio e numa peça ligada à terra. Aí a diferença é enorme.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "asas",
+    "terra": true
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Passarinho pequeno, em geral, não alcança.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "tamanho"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Já essa arara da Bahia passa de um metro de asa aberta. E tem poste com fios a menos de setenta centímetros um do outro.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "asas",
+    "medidas": true,
+    "asa": "1,15 m",
+    "vao": "menos de 70 cm"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Dezenas já morreram assim. O estudo pede fios mais afastados e isolados.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "solucao",
+    "tela": "FIOS MAIS LONGE"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E a gente tem o pé no chão. Gente nunca chega perto da rede.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "gente",
+    "tela": "LONGE DA REDE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Pipa enroscada fica lá. Chama a distribuidora.",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "pipa",
+    "tela": "DEIXA LÁ"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Resumindo: ele não é imune. Só tá com os pés no mesmo fio.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "CHOQUE PRECISA DE DIFERENÇA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: quantos passarinhos você já viu num fio só?",
+   "visual": {
+    "tipo": "passarinho",
+    "modo": "fio",
+    "muitos": true,
+    "tela": "QUANTOS?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "Corrente vezes a resistência desse pedacinho dá uns milésimos de volt.": "resistência elétrica do cabo, da conta declarada em v_pes; não é promessa de segurança",
+  "Gente nunca chega perto da rede.": "orientação de segurança da Cemig: nunca se aproximar da rede elétrica (fonte 6); é proibição, não promessa"
+ }
+}

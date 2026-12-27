@@ -1,0 +1,686 @@
+{
+ "id": "ei-038-todo-mundo-no-chuveiro",
+ "formula": "F6",
+ "titulo": "E se o Brasil todo ligasse o chuveiro JUNTO? 🚿",
+ "descricao": "Uma conta de exagero: quase 56 milhões de chuveiros elétricos ligados no mesmo instante, com 5,5 kW cada um, contra o recorde de consumo do país. E o que acontece de verdade no começo da noite, quando muita gente vai para o banho.",
+ "tags": [
+  "chuveiro elétrico",
+  "energia",
+  "hidrelétrica",
+  "Itaipu",
+  "banho",
+  "engenharia",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "casas": {
+    "valor": 79300000,
+    "unidade": "1",
+    "fonte": 0
+   },
+   "posse": {
+    "valor": 0.7,
+    "unidade": "1",
+    "fonte": 1
+   },
+   "dez": {
+    "valor": 10,
+    "unidade": "1",
+    "hipotese": "grupo de dez casas, só para mostrar a média"
+   },
+   "potencia": {
+    "valor": 5500,
+    "unidade": "W",
+    "hipotese": "chuveiro de exemplo, na chave de inverno; 5.400 W é o valor adotado na fonte 2 e 5.460 W a potência representativa da faixa de 4.501 a 6.000 W na fonte 3"
+   },
+   "led": {
+    "valor": 9,
+    "unidade": "W",
+    "hipotese": "lâmpada de led comum de 9 W"
+   },
+   "recorde": {
+    "valor": 112186000,
+    "unidade": "kW",
+    "fonte": 4
+   },
+   "quando": {
+    "valor": 2026,
+    "unidade": "data",
+    "fonte": 4
+   },
+   "usinas": {
+    "valor": 274478000,
+    "unidade": "kW",
+    "fonte": 5
+   },
+   "uso": {
+    "valor": 0.5,
+    "unidade": "h",
+    "hipotese": "cada chuveiro ligado meia hora por dia, valor de exemplo"
+   },
+   "dia": {
+    "valor": 24,
+    "unidade": "h",
+    "hipotese": "um dia"
+   },
+   "comeco": {
+    "valor": 18,
+    "unidade": "h",
+    "fonte": 6
+   },
+   "fim": {
+    "valor": 22,
+    "unidade": "h",
+    "fonte": 6
+   },
+   "comeco12": {
+    "valor": 6,
+    "unidade": "1",
+    "hipotese": "18 horas em relógio de 12 horas"
+   },
+   "fim12": {
+    "valor": 10,
+    "unidade": "1",
+    "hipotese": "22 horas em relógio de 12 horas"
+   },
+   "um": {
+    "valor": 1,
+    "unidade": "1",
+    "hipotese": "um chuveiro ligado"
+   },
+   "rampa": {
+    "valor": 39100000,
+    "unidade": "kW",
+    "fonte": 8
+   },
+   "itaipu": {
+    "valor": 14000000,
+    "unidade": "kW",
+    "fonte": 9
+   },
+   "passo": {
+    "valor": 0.5,
+    "unidade": "h",
+    "fonte": 10
+   }
+  },
+  "resultados": {
+   "sete": {
+    "valor": 7,
+    "unidade": "1",
+    "formula": "posse * dez"
+   },
+   "chuveiros": {
+    "valor": 55510000,
+    "unidade": "1",
+    "formula": "casas * posse"
+   },
+   "potencia_kw": {
+    "valor": 5.5,
+    "unidade": "kW",
+    "formula": "potencia * 1"
+   },
+   "leds": {
+    "valor": 611,
+    "unidade": "1",
+    "formula": "potencia / led"
+   },
+   "total": {
+    "valor": 305305000,
+    "unidade": "kW",
+    "formula": "chuveiros * potencia"
+   },
+   "razao": {
+    "valor": 2.72,
+    "unidade": "x",
+    "formula": "total / recorde"
+   },
+   "sobra": {
+    "valor": 1.112,
+    "unidade": "x",
+    "formula": "total / usinas"
+   },
+   "fatias": {
+    "valor": 48,
+    "unidade": "1",
+    "formula": "dia / uso"
+   },
+   "espalhado": {
+    "valor": 6360000,
+    "unidade": "kW",
+    "formula": "total / fatias"
+   },
+   "itaipus": {
+    "valor": 2.79,
+    "unidade": "x",
+    "formula": "rampa / itaipu"
+   }
+  },
+  "nota": "79,3 milhões de casas × 0,7 chuveiro elétrico por casa = 55,5 milhões; × 5,5 kW = 305 milhões de kW (305 GW), 2,7 vezes o recorde de carga instantânea (112,186 GW) e 11% acima de toda a potência instalada (274,5 GW, com telhado solar). É cenário de exagero: todos na posição de inverno ao mesmo tempo. A média de 0,7 é por casa e esconde a diferença entre regiões; ponderar as médias regionais da fonte 2 pelo peso aproximado de cada região dá cerca de 0,67, ou 292 milhões de kW. Com chuveiros de 4,9 kW ou menos o total já não passa da potência instalada, mas segue acima do dobro do recorde. Banho espalhado: 24 h ÷ 0,5 h = 48, ou 6,4 milhões de kW. A rampa das hidrelétricas é a diferença entre o menor e o maior valor do dia e acompanha sobretudo a saída da geração solar; o banho é uma parte da subida do consumo no começo da noite. O recorde de dezembro foi às 14 horas, em dia de calor. O corte automático e as curvas são desenhos sem escala.",
+  "fontes": [
+   "IBGE, PNAD Contínua 2025, lida na Agência Gov: 'Em 2025, o Brasil tinha 79,3 milhões de domicílios particulares permanentes.' https://agenciagov.ebc.com.br/noticias/202604/ibge-99-8-dos-domicilios-brasileiros-tem-acesso-a-energia-eletrica",
+   "UFPA, trabalho de conclusão, citando a pesquisa de posse e hábitos do Procel: mais de 1,20 chuveiro por domicílio, 'dos quais cerca de 0,7 correspondem a modelos elétricos destinados ao aquecimento de água'. https://www.bdm.ufpa.br/bitstreams/6f1d6b2e-4325-4755-9709-a4b922c0bc7b/download",
+   "Ambiente Construído v. 21 n. 2 (2021), tabelas 2 e 3, com a PPH 2018-2019 da Eletrobras: chuveiros elétricos por domicílio de 0,04 (Norte), 0,10 (Nordeste), 0,93 (Centro-Oeste), 0,92 (Sudeste) e 1,12 (Sul); 5.400 W na chave de inverno. https://scielo.br/pdf/ac/v21n2/1678-8621-ac-21-02-383.pdf",
+   "Teixeira, dissertação, UFSC/LabEEE, tabela 19, com a PPH 2019: potência representativa de 5.460 W para chuveiros de 4.501 a 6.000 W. https://labeee.ufsc.br/sites/default/files/publicacoes/dissertacoes/Dissertacao_CristianoTeixeira.pdf",
+   "ONS, lido no Cenário Energia (16/12/2026): às 14h de 14 de dezembro de 2026 'a carga instantânea alcançou 112.186 megawatts (MW)', recorde histórico. https://cenarioenergia.com.br/2026/12/16/ons-recorde-historico-demanda-instantanea-112186-mw-sin/",
+   "MME, Boletim Mensal de Monitoramento do Sistema Elétrico, agosto de 2026: capacidade instalada total de 274.478 MW, já com 53.967 MW de micro e minigeração distribuída. https://www.gov.br/mme/pt-br/assuntos/secretarias/secretaria-nacional-energia-eletrica/publicacoes/boletim-de-monitoramento-do-sistema-eletrico/2026/boletim-mensal-agosto-2026.pdf",
+   "Ambiente Construído, comparação entre chuveiro elétrico e aquecimento solar: a maioria dos chuveiros elétricos é usada à noite, das 18h às 22h, quando muitos aparelhos também estão ligados. https://scielo.br/j/ac/a/67R74DjphSnwSn3qV7jk6gK/",
+   "Sociedade Brasileira de Automática, SBSE, artigo sobre o ERAC: 'Caso o montante de carga seja maior que a capacidade de geração, a frequência do sistema elétrico tende a diminuir'; o esquema regional de alívio de carga desliga cargas em estágios. https://sba.org.br/open_journal_systems/index.php/sbse/article/download/2402/1751",
+   "Agência iNFRA (4/11/2026), com dados do ONS: a rampa média diária das hidrelétricas foi de 39,1 GW entre 20 e 28 de outubro de 2026; elas compensam em poucas horas a queda da geração solar no fim da tarde. https://agenciainfra.com/blog/hidreletricas-operam-cada-vez-mais-sob-pressao-com-expansao-de-renovaveis/",
+   "Itaipu Binacional, revista de aspectos técnicos: 'Desde 2007, a Usina de Itaipu possui potência instalada de 14.000 MW.' https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+   "MME, CPAMP, relatório técnico 01/2019 sobre o modelo Dessem: a programação do dia é feita no dia anterior, com previsão de carga em intervalos de meia hora. https://www.gov.br/mme/pt-br/arquivos/relat-rio-t-cnico-gt-metodologia-cpamp-n-01-2019-implanta-o-do-dessem-nas-atividades-de-programa-o-da-opera-o-e-forma-o-de-pre-o-hor-rio.pdf/@@download/file",
+   "UTFPR, trabalho sobre regulação de turbinas: as pás do distribuidor 'ajustam a vazão conforme a carga da turbina'; 'A ação de controle consiste na regulação da vazão de água que entra no rotor da turbina.' https://repositorio.utfpr.edu.br/jspui/bitstream/1/8171/3/CT_COEAU_2013_1_06.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "compara": "sobra",
+   "maior_que": 1,
+   "fontes": [
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "potencia_kw"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "leds"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "casas"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "sete",
+    "dez"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "casas",
+    "posse",
+    "potencia_kw",
+    "total"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6b",
+   "cenas": [
+    6
+   ],
+   "compara": "total",
+   "maior_que": 300000000
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "recorde",
+    "quando"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A7b",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "recorde",
+    "total"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "compara": "razao",
+   "maior_que": 2.5
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "usinas",
+    "total"
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A9b",
+   "cenas": [
+    9
+   ],
+   "compara": "total",
+   "maior_que": "usinas"
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    10,
+    11
+   ],
+   "fontes": [
+    7
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    12
+   ],
+   "fontes": [
+    6
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "uso",
+    "fatias",
+    "um"
+   ]
+  },
+  {
+   "id": "A13b",
+   "cenas": [
+    13
+   ],
+   "compara": "espalhado",
+   "menor_que": "recorde"
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "comeco",
+    "fim",
+    "comeco12",
+    "fim12"
+   ],
+   "fontes": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    15
+   ],
+   "fontes": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "A16",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "rampa"
+   ],
+   "fontes": [
+    8
+   ]
+  },
+  {
+   "id": "A17",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "itaipus"
+   ],
+   "fontes": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "A17b",
+   "cenas": [
+    17
+   ],
+   "compara": "itaipus",
+   "menor_que": 3
+  },
+  {
+   "id": "A18",
+   "cenas": [
+    18
+   ],
+   "diz": [
+    "passo"
+   ],
+   "fontes": [
+    10
+   ]
+  },
+  {
+   "id": "A19",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    6,
+    7
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "E se todo chuveiro elétrico do Brasil ligasse junto?",
+   "visual": {
+    "tipo": "banho",
+    "modo": "predio",
+    "tela": "TODO MUNDO JUNTO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: nem todas as usinas juntas davam conta.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "cidade"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Um chuveiro puxa, digamos, cinco quilowatts e meio.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "um",
+    "valor": "5,5 kW"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "De lâmpada de led, dava pra acender umas seiscentas.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "leds",
+    "tela": "UMAS 600"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Casas? São umas setenta e nove milhões.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "casas",
+    "tela": "79 MILHÕES"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Chuveiro elétrico, na média, são uns sete pra cada dez.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "dez"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Multiplica tudo: mais de trezentos milhões de quilowatts. Só de banho!",
+   "visual": {
+    "tipo": "banho",
+    "modo": "conta",
+    "linhas": [
+     "79 MILHÕES",
+     "× 0,7",
+     "× 5,5 kW"
+    ],
+    "total": "305 MILHÕES",
+    "sub": "de kW"
+   },
+   "som": [
+    "suspense",
+    "boom"
+   ]
+  },
+  {
+   "fala": "O recorde de consumo do Brasil é de cento e doze milhões.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "torre",
+    "cols": [
+     "r"
+    ],
+    "recorde": "112 milhões de kW",
+    "mes": "dez/2026"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "O banho coletivo passa de duas vezes e meia esse recorde.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "torre",
+    "cols": [
+     "r",
+     "b"
+    ],
+    "recorde": "112 milhões de kW",
+    "banho": "305 milhões de kW"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E todas as usinas somam duzentos e setenta e quatro milhões. Não chega!",
+   "visual": {
+    "tipo": "banho",
+    "modo": "torre",
+    "cols": [
+     "u",
+     "b"
+    ],
+    "usinas": "274 milhões de kW",
+    "banho": "305 milhões de kW"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Você liga aqui, a turbina trabalha lá, quase na hora.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "rede"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Se ela não acompanha, perde ritmo, e o sistema desliga uma parte pra proteger o resto.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "rede",
+    "perde": true
+   },
+   "som": [
+    "raiox",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Na vida real, o banho é desencontrado: um cedo, outro no almoço.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "relogio"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Com meia hora por dia, bem espalhado, seria só um ligado em cada quarenta e oito.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "grade",
+    "tela": "1 EM CADA 48"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que muita gente vai das seis às dez da noite, já sem sol nos painéis.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "noite",
+    "tela": "18H ÀS 22H"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí entra a hidrelétrica: desce mais água, a turbina gera mais.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "usina"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Em outubro, essa subida foi de uns trinta e nove milhões por dia.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "sobe",
+    "valor": "39 MILHÕES",
+    "sub": "de kW a mais, por dia"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Quase três vezes a potência de Itaipu!",
+   "visual": {
+    "tipo": "banho",
+    "modo": "itaipus",
+    "tela": "QUASE 3×"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E tudo é planejado na véspera, de meia em meia hora.",
+   "visual": {
+    "tipo": "banho",
+    "modo": "agenda",
+    "tela": "É PLANEJADO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A luz fica acesa porque cada um toma banho na sua hora.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "CADA UM NA SUA HORA",
+    "cor": "verde"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me conta: quem demora mais no banho aí em casa?",
+   "visual": {
+    "tipo": "banho",
+    "modo": "predio",
+    "final": true,
+    "tela": "QUEM DEMORA MAIS?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

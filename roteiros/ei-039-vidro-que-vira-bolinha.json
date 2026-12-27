@@ -1,0 +1,485 @@
+{
+ "id": "ei-039-vidro-que-vira-bolinha",
+ "formula": "F3",
+ "titulo": "Por que o vidro do box vira PEDACINHO? 🚿",
+ "descricao": "O vidro temperado guarda uma briga por dentro: casca espremida, miolo esticado. Quando a trinca chega no miolo, a energia solta tudo de uma vez. A conta usa a velocidade medida em laboratório e um box de exemplo, de 2 metros.",
+ "tags": [
+  "vidro temperado",
+  "box de banheiro",
+  "vidro",
+  "física",
+  "engenharia",
+  "como é feito",
+  "curiosidades"
+ ],
+ "calculos": {
+  "entradas": {
+   "forno": {
+    "valor": 620,
+    "unidade": "C",
+    "fonte": 0
+   },
+   "mais_forte": {
+    "valor": 4,
+    "unidade": "x",
+    "fonte": 0
+   },
+   "velocidade": {
+    "valor": 1466,
+    "unidade": "m/s",
+    "fonte": 2
+   },
+   "altura": {
+    "valor": 2,
+    "unidade": "m",
+    "hipotese": "altura de um box de exemplo"
+   },
+   "quadros": {
+    "valor": 30,
+    "unidade": "Hz",
+    "hipotese": "este vídeo é feito com 30 quadros por segundo"
+   },
+   "um": {
+    "valor": 1,
+    "unidade": "1",
+    "hipotese": "uma passada da trinca"
+   }
+  },
+  "resultados": {
+   "tempo": {
+    "valor": 0.001364,
+    "unidade": "s",
+    "formula": "altura / velocidade"
+   },
+   "quadro": {
+    "valor": 0.03333,
+    "unidade": "s",
+    "formula": "um / quadros"
+   },
+   "passadas": {
+    "valor": 24.4,
+    "unidade": "x",
+    "formula": "quadro / tempo"
+   }
+  },
+  "nota": "2 m ÷ 1.466 m/s = 0,00136 s. Um quadro a 30 por segundo dura 0,0333 s, ou 24 travessias. A velocidade é a da frente de fragmentação medida em placas de laboratório; no box real o caminho depende de onde a quebra começa. 'Quatro vezes mais forte' é a ordem de grandeza da resistência à flexão ante o vidro recozido: a fonte 1 fala em 3 a 4 vezes e a fonte 0 em cerca de 4. Resistência não é garantia: borda e canto são os pontos mais frágeis, e um dano pequeno pode romper a peça mais tarde. Camadas, trincas e pedaços estão fora de escala. O vídeo não ensina teste nem reparo: vidro lascado, solto ou desalinhado é serviço de profissional.",
+  "fontes": [
+   "Scientific American, 'How is tempered glass made?': o vidro é cortado no tamanho antes; forno acima de 600 °C (620 °C é o padrão da indústria) e jatos de ar; 'Quenching cools the outer surfaces of the glass much more quickly than the center'; 'the center remains in tension, and the outer surfaces go into compression'; 'about four times stronger than \"ordinary,\" or annealed, glass'. https://www.scientificamerican.com/article/how-is-tempered-glass-mad/",
+   "Guardian Glass, vidro termoendurecido e temperado: compressão na superfície e tração no miolo; de 3 a 4 vezes a resistência mecânica do vidro recozido; quebra em pedaços pequenos, com menos chance de ferimento grave; corte, borda e furo são feitos antes do forno. https://www.guardianglass.com/us/en/why-glass/understand-glass/heat-strengthened-vs-tempered-glass",
+   "DTU (Universidade Técnica da Dinamarca), Tempered Glass, com câmera de alta velocidade (Nielsen e colegas, 2009): velocidade da frente de fragmentação de 1466 m/s, precisão melhor que 1%. https://www.cse.byg.dtu.dk/research/tempered-glass",
+   "Abividro, Guia de segurança nas edificações: o temperado se divide em pequenos pedaços com pouco potencial de corte, em vez de lascas grandes e afiadas; box de banheiro entre as aplicações. https://mkt-smart.s3.us-east-1.amazonaws.com/BIBLIOTECA_TECNICA_SITE/09-ESQUADRIAS_DE_PVC/guia-de-seguranca-nas-edificacoes-abividro.pdf",
+   "arXiv 2602.20443, fragmentação de sólidos com tensão residual: 'tension in the interior promotes catastrophic fragmentation if a crack penetrates through'; a trinca se ramifica várias vezes com a energia elástica guardada. https://arxiv.org/html/2602.20443v1",
+   "ORSE, Governo de Sergipe, especificação ES00119, vidro temperado: 'estes não podem ser recortados ou sofrer perfurações'. https://orse.cehop.se.gov.br/esp/ES00119.pdf",
+   "AGC, Tempered glass breakage: parte dos vidros danificados não quebra na hora e pode levar meses até romper; muita quebra que parece espontânea vem de dano anterior. https://www.agc-yourglass.com/sites/default/files/technical_documents/original/Tempered_glass_breakage.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    8
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "forno"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3b",
+   "cenas": [
+    4
+   ],
+   "compara": "forno",
+   "maior_que": 600
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    5,
+    6,
+    7
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "mais_forte"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "velocidade"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "altura",
+    "tempo"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A8b",
+   "cenas": [
+    14
+   ],
+   "compara": "tempo",
+   "maior_que": 0.001,
+   "menor_que": 0.0015
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "passadas"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    6
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    20
+   ],
+   "fontes": [
+    0,
+    4
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o vidro do box quebra em pedacinhos?",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "box",
+    "quebra": true,
+    "tela": "PEDACINHOS?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ele já nasce com uma briga presa lá dentro.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "briga"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Vidro comum, quando quebra, faz caco comprido e pontudo.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "caco"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O do box é temperado: vira pedacinho, de propósito.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "miudo"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ele entra num forno a mais de seiscentos graus.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "forno",
+    "tela": "MAIS DE 600 °C"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Na saída, leva jato de ar frio dos dois lados.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "jato",
+    "tela": "ESFRIA DE REPENTE"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A casca esfria e endurece primeiro, com o miolo ainda quente.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "esfria"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Depois o miolo quer encolher, mas a casca dura não deixa.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "encolhe"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. A casca fica espremida, e o miolo, esticado.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "forcas"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "É igual segurar uma fileira de livros: apertou dos lados, ela não abre.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "livros"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso ele é umas quatro vezes mais forte que o comum.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "forte",
+    "vezes": "4×"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que tem um preço. Se a trinca chega no miolo esticado, já era.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "trinca"
+   },
+   "som": [
+    "raiox",
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A energia presa sai de uma vez, e a trinca vai se dividindo.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "espalha"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Ela corre a quase mil e quinhentos metros por segundo.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "corre",
+    "valor": "1.500 m/s"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Num box de dois metros, é pouco mais de um milésimo de segundo.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "mede",
+    "alto": "2 m",
+    "valor": "0,0014 s"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Num quadro só deste vídeo, ela cruzaria o box umas vinte e quatro vezes.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "quadro",
+    "tela": "24×"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Depois de pronto, esse vidro não pode ser cortado nem furado.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "naocorta",
+    "tela": "NEM CORTA, NEM FURA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "O furo do puxador é feito antes do forno.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "ordem"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Pedacinho machuca menos que caco comprido, mas ainda corta.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "compara"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Lascou ou está solto? Fica longe e chama um profissional.",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "longe"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Resumindo: a mesma força que deixa ele forte faz ele virar pedacinho.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "FORTE ATÉ A CASCA ROMPER",
+    "cor": "amarelo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me conta: aí em casa, o box é de vidro ou de cortina?",
+   "visual": {
+    "tipo": "vidro",
+    "modo": "box",
+    "tela": "VIDRO OU CORTINA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

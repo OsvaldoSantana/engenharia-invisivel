@@ -1,0 +1,594 @@
+{
+ "id": "ei-043-panela-de-pressao",
+ "formula": "F3",
+ "titulo": "Por que a panela de pressão cozinha tão rápido? 🫘",
+ "descricao": "Com o vapor preso, a água só ferve perto de cento e dezessete graus, e o feijão amolece bem antes. A conta usa oitenta quilopascals, a pressão de trabalho escrita em manuais de fabricante, e uma tampa de exemplo com vinte e dois centímetros. Siga o manual da sua panela e só abra depois que toda a pressão sair.",
+ "tags": [
+  "panela de pressão",
+  "feijão",
+  "cozinha",
+  "pressão",
+  "física do dia a dia",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "ferve_mar": {
+    "valor": 100,
+    "unidade": "C",
+    "fonte": 5
+   },
+   "ferve_pressao": {
+    "valor": 117,
+    "unidade": "C",
+    "fonte": 4
+   },
+   "pressao": {
+    "valor": 80,
+    "unidade": "kPa",
+    "fonte": 0
+   },
+   "atmosfera": {
+    "valor": 101.3,
+    "unidade": "kPa",
+    "hipotese": "pressão do ar no nível do mar"
+   },
+   "comum_min": {
+    "valor": 1,
+    "unidade": "h",
+    "fonte": 6
+   },
+   "comum_max": {
+    "valor": 2,
+    "unidade": "h",
+    "fonte": 6
+   },
+   "manual": {
+    "valor": 25,
+    "unidade": "min",
+    "fonte": 1
+   },
+   "altitude": {
+    "valor": 1500,
+    "unidade": "m",
+    "fonte": 7
+   },
+   "ferve_serra": {
+    "valor": 95,
+    "unidade": "C",
+    "fonte": 7
+   },
+   "diametro": {
+    "valor": 22,
+    "unidade": "cm",
+    "hipotese": "tampa de exemplo"
+   },
+   "bloco": {
+    "valor": 10,
+    "unidade": "cm2",
+    "hipotese": "pedaço da tampa usado na conta"
+   },
+   "pessoa": {
+    "valor": 75,
+    "unidade": "kgf",
+    "hipotese": "peso de exemplo de um adulto"
+   }
+  },
+  "resultados": {
+   "absoluta": {
+    "valor": 181.3,
+    "unidade": "kPa",
+    "formula": "atmosfera + pressao"
+   },
+   "a_mais": {
+    "valor": 17,
+    "unidade": "C",
+    "formula": "ferve_pressao - ferve_mar"
+   },
+   "fracao": {
+    "valor": 0.4167,
+    "unidade": "x",
+    "formula": "manual / comum_min"
+   },
+   "area": {
+    "valor": 380.1,
+    "unidade": "cm2",
+    "formula": "pi * diametro ** 2 / 4"
+   },
+   "blocos": {
+    "valor": 38.01,
+    "unidade": "x",
+    "formula": "area / bloco"
+   },
+   "forca_bloco": {
+    "valor": 8.158,
+    "unidade": "kgf",
+    "formula": "pressao * bloco"
+   },
+   "forca": {
+    "valor": 310.1,
+    "unidade": "kgf",
+    "formula": "pressao * area"
+   },
+   "gente": {
+    "valor": 4.135,
+    "unidade": "pessoas",
+    "formula": "forca / pessoa"
+   }
+  },
+  "nota": "80 kPa é a pressão acima da atmosfera; somada ao ar no nível do mar dá 181 kPa absolutos, em que a água ferve a cerca de 117 °C (tabela de vapor). Força líquida na tampa: 80 kPa × 380 cm² = 3.041 N = 310 kgf; na conta falada, 38 × 8 = 304, arredondado para 300. 'Quilo' aqui é quilograma-força. O tempo do manual começa quando o vapor sai pela válvula, então não inclui o aquecimento; o feijão da panela aberta varia com o grão, a idade e o molho (a revisão fala em 1 a 2 horas). A comparação usa a ponta de 1 hora. A tampa de fechamento externo tem trava; a de fechamento interno entra por baixo da borda e é apertada contra ela pela própria pressão. O corte da trava é esquemático. O vídeo não substitui o manual.",
+  "fontes": [
+   "Tramontina, manual de panela de pressão com cabos que se sobrepõem: pressão de trabalho de 80 kPa; a válvula de trabalho começa a operar ao atingir essa pressão; feijão preto ou branco, 0,5 kg em 2 L de água, 25 a 30 minutos depois que o vapor começa a sair; se os cabos resistirem na hora de abrir, ainda há pressão interna e não se deve forçar. https://assets.tramontina.com.br/upload/tramon/imagens/CUT/20558620MIP001.pdf",
+   "Tramontina, manual da linha Vancouver: 80 kPa; feijão preto ou branco por 25 minutos (3 L) depois que a válvula de trabalho opera; a válvula interna impede abrir a tampa com pressão. https://assets.tramontina.com.br/upload/tramon/imagens/CUT/20591420MIM001.pdf",
+   "Inmetro, Portaria 398/2012 (panelas de pressão): pressão de trabalho entre 70 e 120 kPa; válvula reguladora fácil de limpar e trocada a cada 5 anos. https://www.fiepr.org.br/sindicatos/sindimetalso/aplaluminiosudoeste/uploadAddress/Portaria_n._398,[45988].pdf",
+   "Inmetro, orientação de janeiro de 2026 (Agência Gov): só abrir quando toda a pressão interna tiver saído; não forçar a saída do vapor nem levantar a válvula; válvula limpa e em boas condições; encher no máximo dois terços. https://agenciagov.ebc.com.br/noticias/202601/seguranca-na-cozinha-inmetro-orienta-como-usar-corretamente-a-panela-de-pressao",
+   "Pressbooks, tabela de vapor saturado: a 0,18 MPa absolutos a água ferve a 116,9 °C; a 0,10 MPa, perto de 100 °C. https://pressbooks.pub/thermo/chapter/saturation-properties-pressure-table",
+   "Universidade de Illinois, Physics Van: fervendo na panela comum, a água fica em 100 °C; com pressão maior o ponto de fervura sobe; a comida cozinha mais rápido em temperatura maior. https://van.physics.illinois.edu/ask/listing/1479",
+   "Wainaina e outros (KU Leuven, 2021), revisão sobre cozimento de feijão: em panela aberta, cerca de 1 a 2 horas; sob pressão, 10 a 15 minutos; a temperatura maior acelera o amolecimento do grão. https://lirias.kuleuven.be/retrieve/621641",
+   "Colorado State University Extension: a água ferve a 212 °F no nível do mar e a 203 °F (95 °C) a 5.000 pés (cerca de 1.500 m); alimento cozido em água precisa de mais tempo. https://extension.colostate.edu/resource/high-elevation-food-preparation/",
+   "Casa dos Eletrodomésticos: no fechamento externo a tampa trava por fora; no interno ela entra pela boca e assenta por dentro, encostada na borda; a trava segura a tampa enquanto houver pressão. https://www.casadoseletrodomesticos.com.br/panela-de-pressao-fechamento-externo-ou-interno",
+   "Lumen Learning, Phase Changes: no ponto de fervura, o calor a mais muda o estado da água e a temperatura não sobe. https://courses.lumenlearning.com/ivytech-sci111/chapter/phase-changes-2/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3
+   ],
+   "diz": [
+    "ferve_mar"
+   ],
+   "fontes": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "comum_min",
+    "comum_max"
+   ],
+   "fontes": [
+    6
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    5,
+    6
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "ferve_pressao"
+   ],
+   "fontes": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "a_mais"
+   ],
+   "fontes": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "manual"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "manual",
+    "comum_min"
+   ],
+   "compara": "manual / comum_min",
+   "menor_que": 0.5
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "altitude",
+    "ferve_serra"
+   ],
+   "fontes": [
+    7
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "diametro"
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "forca_bloco",
+    "bloco"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "area",
+    "bloco",
+    "blocos",
+    "forca_bloco",
+    "forca"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "gente"
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    0,
+    1,
+    8
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A16",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A17",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    4,
+    5
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que panela de pressão cozinha tão rápido?",
+   "visual": {
+    "tipo": "panela",
+    "modo": "fogao",
+    "tela": "TÃO RÁPIDO?"
+   },
+   "som": [
+    "boom",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Spoiler: o segredo não é o fogo. É a água.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "segredo",
+    "tela": "NÃO É O FOGO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na panela comum, a água ferve a cem graus, no nível do mar.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "corte",
+    "valor": "100 °C",
+    "tela": "PANELA COMUM"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Pode aumentar o fogo: ela não passa disso. Só seca antes.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "corte",
+    "alto": true,
+    "valor": "100 °C",
+    "tela": "TRAVOU"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí o feijão pode levar de uma a duas horas pra amolecer.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "relogio",
+    "lento": true,
+    "valor": "1 a 2 h",
+    "tela": "E DEMORA..."
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Agora fecha a tampa. O vapor vai se amontoando.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "corte",
+    "fecha": true,
+    "tela": "FECHOU"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. O vapor preso aperta a água e atrasa a fervura.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "aperta",
+    "tela": "PRESSÃO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Ela só ferve bem mais quente: perto de cento e dezessete graus.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "aperta",
+    "temp": true,
+    "valor": "117 °C",
+    "tela": "FERVE MAIS QUENTE"
+   },
+   "som": [
+    "raiox",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Dezessete graus a mais, e o grão amolece bem mais depressa.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "grao",
+    "tela": "+17 °C"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Um manual dá vinte e cinco minutos pro feijão preto, depois que a válvula começa.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "relogio",
+    "valor": "25 min",
+    "tela": "NA PRESSÃO"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Menos da metade do tempo da panela comum.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "barras",
+    "a": "1 h",
+    "b": "25 min",
+    "tela": "MENOS DA METADE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Já na serra, a mil e quinhentos metros, a água ferve a uns noventa e cinco graus, e o feijão demora mais.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "serra",
+    "valor": "95 °C",
+    "alt": "1.500 m",
+    "tela": "LÁ NO ALTO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E a tampa? Vamos supor uma de vinte e dois centímetros.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "tampa",
+    "valor": "22 cm",
+    "tela": "E A TAMPA?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O vapor faz uns oito quilos de força em cada dez centímetros quadrados.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "forca",
+    "valor": "8 kgf",
+    "rotulo": "A CADA 10 cm²",
+    "tela": "EMPURRA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A tampa tem trezentos e oitenta: uns trezentos quilos de força.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "conta",
+    "tela": "QUANTO DÁ?",
+    "linhas": [
+     "380 cm² ÷ 10 = 38",
+     "38 × 8 kgf",
+     "≈ 300 kgf"
+    ]
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "É o peso de quatro pessoas, de dentro pra fora.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "gente",
+    "valor": "4 pessoas",
+    "tela": "TUDO ISSO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso a tampa trava, ou encaixa por dentro. Resistiu? Não force: ainda tem pressão.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "trava",
+    "tela": "RESISTIU? NÃO FORCE"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "E o chiado? É a válvula soltando o vapor que sobra.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "valvula",
+    "tela": "O CHIADO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Desligou? Espera a pressão sair sozinha. E válvula limpa.",
+   "visual": {
+    "tipo": "panela",
+    "modo": "espera",
+    "tela": "SEM PRESSA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Não é mais fogo. É água mais quente.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ÁGUA MAIS QUENTE COZINHA ANTES",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: seu feijão é de caldo grosso ou ralinho?",
+   "visual": {
+    "tipo": "panela",
+    "modo": "fogao",
+    "final": true,
+    "tela": "GROSSO OU RALO?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

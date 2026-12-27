@@ -1,0 +1,433 @@
+{
+ "id": "ei-045-tatuzao",
+ "formula": "F5",
+ "titulo": "Como cavam um túnel embaixo dos prédios? 🚇",
+ "descricao": "O tatuzão corta a terra, segura a frente com pressão, monta anéis de concreto e se empurra neles. A conta usa as medidas divulgadas para a Linha 6 do metrô de São Paulo (10,6 m de diâmetro e anéis de 1,8 m) e caminhões de 10 m³, com a terra medida antes de cavar; solta, ela ocupa mais espaço. É um dos métodos de fazer túnel.",
+ "tags": [
+  "túnel",
+  "tatuzão",
+  "metrô",
+  "tuneladora",
+  "obra",
+  "engenharia",
+  "como é feito"
+ ],
+ "calculos": {
+  "entradas": {
+   "diam": {
+    "valor": 10.61,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "passo": {
+    "valor": 1.8,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "dentro": {
+    "valor": 9.4,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "fora": {
+    "valor": 10.2,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "pecas": {
+    "valor": 9,
+    "unidade": "1",
+    "fonte": 1
+   },
+   "cacamba": {
+    "valor": 10,
+    "unidade": "m3/caminhões",
+    "hipotese": "caçamba de exemplo de 10 m³, tamanho que existe na tabela SINAPI (insumo 37734)"
+   }
+  },
+  "resultados": {
+   "boca": {
+    "valor": 88.4,
+    "unidade": "m2",
+    "formula": "pi * diam * diam / 4"
+   },
+   "terra": {
+    "valor": 159,
+    "unidade": "m3",
+    "formula": "boca * passo"
+   },
+   "caminhoes": {
+    "valor": 15.9,
+    "unidade": "caminhões",
+    "formula": "terra / cacamba"
+   }
+  },
+  "nota": "Área da frente π·10,61²/4 = 88,4 m²; × 1,8 m = 159 m³ por anel, medidos no terreno antes de cavar. Terra solta incha, então o número real de viagens é maior. Máquina do tipo pressão de terra (EPB), usada na Linha 6-Laranja; existe também a de lama. O escudo em corte tem comprimento, dentes, folga e profundidade sem escala; a proporção entre máquina (10,6 m) e anel (10,2 m por fora, 9,4 m por dentro) foi mantida. O corte acontece enquanto a máquina se empurra; os passos foram separados para explicar. 'Não cabe' vale para o escudo dentro do próprio túnel: os vagões de apoio podem voltar (Crossrail puxou os dele). Em parte das obras o escudo não sai: em Londres a casca foi concretada no lugar. A pessoa com o aparelho na rua representa a instrumentação de recalque.",
+  "fontes": [
+   "IstoÉ (04/02/2025), tatuzão da Linha 6-Laranja: diâmetro de escavação de 10,61 m, 109 m de comprimento; concluída a etapa, a máquina será desmontada e retirada. https://istoe.com.br/tatuzao-encerra-escavacao-do-trecho-norte-da-linha-6-laranja-do-metro",
+   "Revista Brasil Engenharia, fábrica de aduelas da Linha 6: anel com 10,2 m por fora e 9,4 m por dentro, 1,8 m de largura, 9 aduelas. https://www.brasilengenharia.com/portal/transportes/15517-fabrica-de-aduelas-da-linha-6-laranja-de-metro-atinge-volume-de-producao-equivalente-a-15-km-de-tunel?format=pdf",
+   "Herrenknecht, EPB Shield: a câmara cheia de terra dá a pressão que apoia a frente; a rosca tira a terra e a velocidade dela regula a pressão; cilindros empurram o escudo a partir do último anel; a folga é preenchida. https://www.herrenknecht.com/en/products/productdetail/epb-shield/",
+   "Sika, Linha 6 do metrô de São Paulo: duas máquinas EPB de 10,6 m de diâmetro e revestimento de aduelas pré-moldadas. https://bra.sika.com/dms/getdocument.get/6e57cdc0-3811-46a4-be9f-66503cc7d686/saw-metro-line-6-sao-paulo-brazil-pt-br.pdf",
+   "Crossrail Learning Legacy, Machine-driven tunnels on the Elizabeth line: movimento do chão controlado por pressão na frente e injeção em volta do anel, com medição; máquinas desmontadas e cascas concretadas no lugar. https://learninglegacy.crossrail.co.uk/wp-content/uploads/2017/04/Machine-driven-tunnels-on-the-Elizabeth-line-London.pdf",
+   "Metrô de São Paulo, tatuzão da Linha 2-Verde (ABC do ABC, 06/2025): desmontagem no canteiro do poço VSE Falchi Gianini, com a roda de corte retirada e cortada em partes. https://www.abcdoabc.com.br/metro-inicia-desmontagem-do-tatuzao/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "diam"
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6,
+    10
+   ],
+   "fontes": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "passo"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "pecas"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "boca",
+    "passo",
+    "terra"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "caminhoes",
+    "cacamba"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "diam",
+    "dentro"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    15
+   ],
+   "compara": "dentro / diam",
+   "menor_que": 1
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    0,
+    4,
+    5
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "cenas": [
+  {
+   "fala": "Como cavam um túnel embaixo dos prédios?",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "cidade",
+    "tela": "LÁ EMBAIXO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a máquina aperta a terra enquanto cava.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "aperta",
+    "tela": "ELA APERTA!"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O apelido dela é tatuzão. Uma do metrô de São Paulo tem dez metros e sessenta de altura.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "frente",
+    "valor": "10,6 m",
+    "tela": "TATUZÃO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Primeiro, a roda gira e raspa a terra da frente.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "corta",
+    "tela": "1. CORTAR"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Essa terra não sai na hora. Fica apertada numa câmara, atrás da roda.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "camara",
+    "tela": "2. APERTAR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. O chão empurra pra dentro, e a terra apertada empurra de volta.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "empate"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Pressão de menos, o chão pode afundar. Por isso tem gente medindo a rua lá em cima.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "medir",
+    "tela": "DE OLHO NA RUA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A terra sai por uma rosca gigante. Se ela gira mais devagar, a pressão sobe.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "rosca",
+    "tela": "3. TIRAR"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Andou um metro e oitenta? Para tudo e monta a parede.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "aneis",
+    "valor": "1,8 m",
+    "tela": "4. MONTAR"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "São pedaços curvos de concreto. Nove, e o anel fecha.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "anel",
+    "pecas": 9,
+    "tela": "O ANEL"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "A folga em volta do anel leva argamassa, pra terra não descer.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "folga",
+    "tela": "SEM VAZIO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Agora o truque: ela apoia os macacos no anel pronto e se empurra pra frente.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "apoio",
+    "tela": "5. EMPURRAR"
+   },
+   "som": [
+    "raiox",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Igual você na piscina, pegando impulso na borda.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "piscina",
+    "tela": "IMPULSO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora ver a conta. Oitenta e oito metros quadrados de boca, vezes um metro e oitenta. Quase cento e sessenta metros cúbicos de terra.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "conta",
+    "partes": [
+     "88 m²",
+     "1,8 m",
+     "159 m³"
+    ],
+    "tela": "A CADA ANEL"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Dá uns dezesseis caminhões. Por anel!",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "caminhoes",
+    "total": 16,
+    "rotulo": "CAÇAMBA DE 10 m³",
+    "tela": "UM ANEL SÓ"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E tem uma pegadinha: ela não cabe no túnel que acabou de fazer.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "preso",
+    "partes": [
+     "10,6 m",
+     "9,4 m"
+    ],
+    "tela": "NÃO CABE!"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Por isso, muitas vezes, ela sai em pedaços, por um poço lá na frente.",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "poco",
+    "tela": "SÓ EM PEDAÇOS"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Resumindo: aperta na frente, monta a parede atrás e se empurra nela.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "APERTA, MONTA, EMPURRA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você moraria em cima de uma obra dessas?",
+   "visual": {
+    "tipo": "tatuzao",
+    "modo": "cidade",
+    "tela": "VOCÊ MORARIA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "id": "ei-037-telha-ondulada",
+ "formula": "F3",
+ "titulo": "Por que a telha de metal é ondulada? 🏠",
+ "descricao": "Uma folha de papel em sanfona explica a telha, a caixa de papelão e o contêiner. A conta compara a mesma chapa de 0,5 milímetro lisa e dobrada em zigue-zague de 40 milímetros, com pouca carga. Telhado não é piso.",
+ "tags": [
+  "telha",
+  "telhado",
+  "telha ondulada",
+  "rigidez",
+  "papelão",
+  "contêiner",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "espessura": {
+    "valor": 0.5,
+    "unidade": "mm",
+    "fonte": 3
+   },
+   "onda": {
+    "valor": 40,
+    "unidade": "mm",
+    "fonte": 4
+   },
+   "largura": {
+    "valor": 100,
+    "unidade": "cm",
+    "hipotese": "largura de chapa de exemplo, a mesma nos dois casos"
+   },
+   "folha": {
+    "valor": 2,
+    "unidade": "copos",
+    "hipotese": "dois copos como apoio no teste do papel"
+   }
+  },
+  "resultados": {
+   "i_lisa": {
+    "valor": 0.0010416666666666669,
+    "unidade": "cm4",
+    "formula": "largura * espessura ** 3 / 12"
+   },
+   "i_dobrada": {
+    "valor": 6.666666666666667,
+    "unidade": "cm4",
+    "formula": "largura * espessura * onda ** 2 / 12"
+   },
+   "vezes_alt": {
+    "valor": 80,
+    "unidade": "x",
+    "formula": "onda / espessura"
+   },
+   "rigidez": {
+    "valor": 6400,
+    "unidade": "x",
+    "formula": "i_dobrada / i_lisa"
+   }
+  },
+  "nota": "Rigidez à flexão E·I, mesma chapa, mesma largura desenvolvida (100 cm) e mesmo aço. Lisa: I = b·t³/12 = 0,00104 cm⁴. Dobrada em zigue-zague fino: a altura dos pontos varia por igual entre −h/2 e +h/2, então I = b·t·h²/12 = 6,67 cm⁴. Razão = (h/t)² = 80² = 6.400. A telha real é trapezoidal, com mais metal no alto e embaixo, então a razão dela é outra (tende a ser maior). A chapa dobrada cobre largura menor que a lisa. A conta vale para flexão ao longo das ondas, com pouca carga, sem flambagem local, sem amassar e sem o efeito de cabo da chapa lisa pendurada. Rigidez não é resistência: o vídeo fala de entortar menos, não de quanto peso aguenta. No outro sentido a chapa ondulada é até um pouco menos rígida que a lisa. Desenhos sem escala, menos a chapa e a onda das cenas 10 e 11.",
+  "fontes": [
+   "Scientific American, Paper Bridges: o papel plano dobra com muita facilidade; enrolado em tubo ou dobrado em sanfona, fica muito mais difícil de dobrar. É o mesmo material: a forma muda a facilidade de dobrar. https://www.scientificamerican.com/article/paper-bridges/",
+   "Science Buddies, Paper Bridge Design: a folha plana cai porque é flexível demais; dobrar muda a seção, e a ponte de papel é testada com cerca de 30 moedas ou mais. https://www.sciencebuddies.org/teacher-resources/lesson-plans/paper-bridge-design",
+   "Texas A&M, notas ARCH 331, momento de inércia: I = ∫y² dA; retângulo I = b·h³/12; a forma com área mais longe do eixo tem I maior. https://faculty-legacy.arch.tamu.edu/anichols/index_files/courses/arch331/NS9-2inertia.pdf",
+   "Eternit, catálogo de telhas metálicas: trapezoidal 40 com espessuras de 0,43, 0,50 e 0,65 mm. https://api.aecweb.com.br/cls/catalogos/eternit/catalogo_telhas_metalicas.pdf",
+   "Regional Telhas, catálogo: perfil RT 40 com cota de 40 mm no quadro de dimensões e espessuras de 0,43, 0,50 e 0,65 mm. https://blog.famsteel.com.br/wp-content/uploads/2016/12/catalogo-regional-telhas.pdf",
+   "Modelos equivalentes de painéis corrugados (artigo hospedado no fórum da COMSOL): painéis corrugados são usados em telhados; são flexíveis no sentido da ondulação e rígidos no sentido transversal a ela; no sentido flexível a rigidez à flexão equivalente é a da chapa lisa vezes c/l, menor que 1. https://www.comsol.com/forum/thread/attachment/347351/equivalent-models-of-corrugated-panels-dfb05a2.pdf",
+   "Homogeneização de placas corrugadas (arXiv 1811.01718), fórmula 71: no sentido que cruza as ondas, a rigidez é E·h³/(12(1−ν²)) vezes P/L, período da onda dividido pelo comprimento desenvolvido. https://pdf.arxiv.org/pdf/1811.01718",
+   "Fibre Box Association, What is corrugated: as ondas mantêm as capas afastadas e maximizam a rigidez à flexão do papelão. https://www.fibrebox.org/what-is-corrugated",
+   "Jurnal Teknologi (UTM), artigo sobre contêiner modificado: a parede corrugada pode responder por até 95% da rigidez total; flambagem local aparece nos painéis corrugados. https://journals.utm.my/jurnalteknologi/article/download/22270/8677/90236",
+   "Sudecap/Prefeitura de Belo Horizonte, caderno de encargos, cap. 8: sobre telha metálica, a movimentação deve ser a menor possível e em passarelas provisórias; em telha de fibrocimento não se pisa direto. https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/sudecap/normas-padroes/VA-CADERNO/Capitulo08/CAP08-25-01-10.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "compara": "rigidez",
+   "maior_que": 2000,
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "folha"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7,
+    8,
+    9
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "espessura"
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "onda",
+    "vezes_alt"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    12,
+    13
+   ],
+   "diz": [
+    "vezes_alt",
+    "rigidez"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14,
+    15
+   ],
+   "fontes": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    7
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    8
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a telha de metal é ondulada?",
+   "visual": {
+    "tipo": "telha",
+    "modo": "telha",
+    "tela": "PRA QUE ONDA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a onda deixa a mesma chapa milhares de vezes mais rígida.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "duas",
+    "tela": "MESMA CHAPA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pega uma folha de papel e deita entre dois copos.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "papel"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Ela entorta e cai. É fina demais.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "papel",
+    "cai": true
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Agora dobra a mesma folha em sanfona.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "dobra"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Olha só: agora ela leva até um copinho em cima.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "copinho",
+    "tela": "MESMA FOLHA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Mesmo papel, mesmo peso. O que mudou?",
+   "visual": {
+    "tipo": "telha",
+    "modo": "balanca",
+    "tela": "O QUE MUDOU?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. Quando algo entorta, um lado é espremido e o outro é esticado.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "flexao"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Bem no meio, quase nada acontece. Quem trabalha é o material longe do meio.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "flexao",
+    "meio": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Na chapa lisa, tá tudo colado no meio. Na dobrada, a maior parte foi pra longe.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "secao"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Vamos supor uma telha com chapa de meio milímetro. É medida de catálogo.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "chapa",
+    "esp": "0,5 mm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E a onda, quarenta milímetros de altura. É oitenta vezes a espessura.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "chapa",
+    "onda": "40 mm",
+    "vezes": "80×"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Essa rigidez cresce com a altura vezes ela mesma. Oitenta vezes oitenta.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "conta",
+    "a": "80 × 80",
+    "b": "6.400"
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Dá seis mil e quatrocentas vezes mais rígida, com a mesma chapa.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "MESMA CHAPA, OUTRA FORMA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que a onda tem lado. No outro sentido, a telha enrola fácil.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "enrola",
+    "tela": "ENROLA!"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Por isso a onda vai de um apoio até o outro.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "apoios",
+    "tela": "DE APOIO A APOIO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O mesmo truque tá na caixa de papelão. Olha a ondinha no meio.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "papelao"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E na parede do contêiner também.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "conteiner"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Mas rígida não quer dizer piso. A chapa é fina, e com peso num ponto só ela amassa.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "amassa",
+    "tela": "TELHADO NÃO É PISO"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Resumindo: a rigidez não veio de mais metal. Veio da dobra.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "A DOBRA DEIXA RÍGIDA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: onde mais você já viu essa onda?",
+   "visual": {
+    "tipo": "telha",
+    "modo": "telha",
+    "tela": "ONDE MAIS?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

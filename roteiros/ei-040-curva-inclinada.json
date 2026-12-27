@@ -1,0 +1,560 @@
+{
+ "id": "ei-040-curva-inclinada",
+ "formula": "F3",
+ "titulo": "Por que a estrada é tombada na curva? 🛣️",
+ "descricao": "O chão inclinado divide o trabalho com o pneu, mas tem limite. Conta de exemplo: carro de 1.000 kg a 80 km/h numa curva de 230 m de raio, com pista plana e com 8% de inclinação. A velocidade certa é a da placa.",
+ "tags": [
+  "estrada",
+  "curva",
+  "superelevação",
+  "rodovia",
+  "física",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "massa": {
+    "valor": 1000,
+    "unidade": "kg",
+    "hipotese": "carro de exemplo"
+   },
+   "veloc": {
+    "valor": 80,
+    "unidade": "km/h",
+    "hipotese": "velocidade de exemplo"
+   },
+   "raio": {
+    "valor": 230,
+    "unidade": "m",
+    "hipotese": "curva de exemplo, perto do menor raio que a fórmula dá para 80 km/h com 8% e atrito 0,14"
+   },
+   "incl": {
+    "valor": 8,
+    "unidade": "%",
+    "fonte": 0
+   },
+   "incl_max": {
+    "valor": 10,
+    "unidade": "%",
+    "fonte": 0
+   },
+   "g": {
+    "valor": 9.81,
+    "unidade": "m/s2",
+    "hipotese": "gravidade"
+   },
+   "faixa": {
+    "valor": 3.6,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "faixas": {
+    "valor": 2,
+    "unidade": "1",
+    "hipotese": "pista simples, uma faixa por sentido"
+   },
+   "adulto": {
+    "valor": 75,
+    "unidade": "kg",
+    "hipotese": "adulto de exemplo"
+   }
+  },
+  "resultados": {
+   "lateral": {
+    "valor": 218.9,
+    "unidade": "kgf",
+    "formula": "massa * veloc ** 2 / raio"
+   },
+   "ajuda": {
+    "valor": 80,
+    "unidade": "kgf",
+    "formula": "massa * g * incl"
+   },
+   "pneu": {
+    "valor": 138.9,
+    "unidade": "kgf",
+    "formula": "lateral - ajuda"
+   },
+   "parte_chao": {
+    "valor": 36.6,
+    "unidade": "%",
+    "formula": "ajuda / lateral"
+   },
+   "atrito_usado": {
+    "valor": 0.139,
+    "unidade": "1",
+    "formula": "pneu / (massa * g)"
+   },
+   "equiv_kg": {
+    "valor": 218.9,
+    "unidade": "kg",
+    "formula": "lateral / g"
+   },
+   "adultos": {
+    "valor": 2.9,
+    "unidade": "pessoas",
+    "formula": "equiv_kg / adulto"
+   },
+   "desnivel": {
+    "valor": 57.6,
+    "unidade": "cm",
+    "formula": "faixa * faixas * incl"
+   }
+  },
+  "nota": "e + f = V²/(127·R), com V em km/h e R em m; 127 é 3,6² × 9,81. Aqui 80²/(127 × 230) = 0,219; com e = 0,08 sobra f = 0,139, dentro do máximo de 0,14 do Quadro 10 do DER/PR para 80 km/h. Na pista plana, f teria de ser 0,219, acima desse valor de projeto. 'Quilo' de força é quilograma-força; a força é a soma dos quatro pneus. Aproximação de ângulo pequeno (erro abaixo de 1%). Em velocidade maior a parcela do chão continua 8% do peso; só cresce a do pneu.",
+  "fontes": [
+   "DER/PR, PSR-E 01 Obras: correção geométrica do traçado (2024). Lido: e = V²/(127R) − f; f máximo 0,14 a 80 km/h (Quadro 10); superelevação máxima de 10% e 8% conforme a classe, 12% só para corrigir situação existente (Quadro 8); faixa de 3,60 m; aumento contraindicado onde há veículos lentos. https://www.der.pr.gov.br/sites/der/arquivos_restritos/files/documento/2024-11/PSR-E_01-Obras_correcao_geometrica_do_tracado.pdf",
+   "Universidade de Idaho, NIATT Lab Manual, Superelevation and Side-Friction. Lido: em curva plana toda a força para dentro vem do atrito dos pneus; com inclinação, parte vem do próprio peso do carro; inclinação forte faz veículo lento escorregar para dentro. https://www.webpages.uidaho.edu/niatt_labmanual/Chapters/geometricdesign/theoryandconcepts/SuperElevationAndSideFriction.htm",
+   "AASHTO 1994, trecho reproduzido pela Universidade de Idaho. Lido: veículo parado ou lento desliza para baixo em pista com gelo; caminhões de centro de gravidade alto carregam os pneus de dentro. https://www.webpages.uidaho.edu/niatt_labmanual/Chapters/geometricdesign/professionalpractice/Superelevation.htm",
+   "CET-SP, Nota Técnica 178. Lido: a superelevação contrapõe a tendência de sair da curva; acima de 12%, caminhão carregado pode tombar para o lado de dentro. https://ssl.cetsp.com.br/media/20695/nt178.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    5
+   ],
+   "diz": [
+    "massa",
+    "veloc",
+    "raio"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6,
+    7
+   ],
+   "diz": [
+    "lateral",
+    "equiv_kg",
+    "adultos"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8,
+    9
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "incl",
+    "ajuda",
+    "lateral",
+    "pneu"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    12
+   ],
+   "compara": "ajuda / lateral",
+   "maior_que": 0.3334,
+   "menor_que": 0.4
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "desnivel"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "fontes": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    18
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    19
+   ],
+   "diz": [
+    "incl",
+    "incl_max"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    20
+   ],
+   "diz": [
+    "veloc"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a estrada é tombada na curva?",
+   "visual": {
+    "tipo": "curva",
+    "modo": "estrada",
+    "_tomba": true,
+    "tela": "TOMBADA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o próprio chão ajuda a virar o carro.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0,
+    "_ate": 0.2,
+    "_normal": 2,
+    "_nota": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Olha só: numa curva, o carro quer seguir reto.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "cima",
+    "_reto": true
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Quem puxa ele pra dentro é o pneu, agarrado no asfalto.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "cima",
+    "_puxa": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vamos supor um carro de mil quilos, a oitenta quilômetros por hora.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "estrada",
+    "linhas": [
+     "1.000 kg",
+     "80 km/h"
+    ]
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "E uma curva de duzentos e trinta metros de raio.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "cima",
+    "raio": "230 m"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com a pista plana, os pneus fazem uns duzentos e vinte quilos de força, de lado.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_pneu": 190,
+    "valor": "220 kgf",
+    "_x": 225,
+    "_y": 800,
+    "tela": "PISTA PLANA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "É o peso de três pessoas adultas.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "pessoas",
+    "valor": "≈ 220 kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: agora a gente tomba a pista.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0,
+    "_ate": 0.2,
+    "_raiox": true,
+    "_normal": 1,
+    "_nota": true,
+    "tela": "O CHÃO EMPURRA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O chão já não empurra só pra cima. Empurra um pouco pra dentro.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0.2,
+    "_ate": 0.2,
+    "_raiox": true,
+    "_normal": 2,
+    "_nota": true,
+    "tela": "PRA DENTRO TAMBÉM"
+   },
+   "som": [
+    "raiox",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Com oito por cento de inclinação, a ajuda é de oitenta quilos de força.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0.2,
+    "_ate": 0.2,
+    "_raiox": true,
+    "_normal": 2,
+    "valor": "80 kgf",
+    "cor": "ciano",
+    "_x": 215,
+    "_y": 610,
+    "_nota": true,
+    "tela": "8% DE INCLINAÇÃO",
+    "_zoom": 1.25
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Duzentos e vinte menos oitenta. Pro pneu, sobram cento e quarenta.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "conta",
+    "linhas": [
+     "220 kgf",
+     "− 80 kgf",
+     "140 kgf"
+    ]
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Mais de um terço do esforço, quem faz é o chão.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "barras",
+    "tela": "O CHÃO DIVIDE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O nome é superelevação. Em duas faixas, um lado fica quase sessenta centímetros mais alto.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "sobe",
+    "valor": "≈ 60 cm",
+    "rotulo": "de um lado ao outro, em duas faixas",
+    "_nota": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então por que não tombar muito mais?",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0.1,
+    "_ate": 0.42,
+    "tela": "E SE FOR DEMAIS?",
+    "_py": 880,
+    "_nota": true
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Porque também passa gente devagar. E, às vezes, o trânsito para.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0.42,
+    "_ate": 0.42,
+    "_parado": true,
+    "tela": "PAROU",
+    "_py": 880,
+    "_nota": true
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Carro parado não faz curva. Mas o chão continua empurrando pra dentro.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0.42,
+    "_ate": 0.42,
+    "_parado": true,
+    "_raiox": true,
+    "_normal": 2,
+    "_py": 880,
+    "_nota": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Com o chão liso demais, ele escorrega pro lado de baixo.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "tras",
+    "_de": 0.42,
+    "_ate": 0.42,
+    "_parado": true,
+    "_liso": true,
+    "_desliza": true,
+    "tela": "ESCORREGA",
+    "_py": 880,
+    "_nota": true
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "E, inclinado demais, caminhão alto e carregado pode até tombar pra dentro.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "caminhao",
+    "tela": "E PODE TOMBAR",
+    "_nota": true
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Por isso tem limite: em geral, oito a dez por cento.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "limite",
+    "valor": "8% A 10%",
+    "tela": "TEM LIMITE",
+    "_nota": true
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Correr não aumenta essa ajuda. Passou da placa, a diferença fica no pneu.",
+   "visual": {
+    "tipo": "curva",
+    "modo": "placa",
+    "valor": "80 km/h"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: qual é a curva mais tombada da sua cidade?",
+   "visual": {
+    "tipo": "curva",
+    "modo": "estrada",
+    "_tomba": true,
+    "tela": "QUAL CURVA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

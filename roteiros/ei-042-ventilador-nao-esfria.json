@@ -1,0 +1,478 @@
+{
+ "id": "ei-042-ventilador-nao-esfria",
+ "formula": "F3",
+ "titulo": "Ventilador não esfria o quarto. Esfria você! 🌀",
+ "descricao": "O vento leva embora o ar quente colado na pele e ajuda o suor a secar, mas o ar do quarto fechado continua o mesmo. A conta usa valores de exemplo: um copinho de cinquenta mililitros de suor que seca todo na pele e um ventilador de cem watts ligado por uma hora. Em calor forte, procure um lugar fresco e beba água.",
+ "tags": [
+  "ventilador",
+  "calor",
+  "suor",
+  "física do dia a dia",
+  "conta de luz",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "parede": {
+    "valor": 30,
+    "unidade": "C",
+    "hipotese": "temperatura de exemplo do quarto"
+   },
+   "suor": {
+    "valor": 50,
+    "unidade": "mL",
+    "hipotese": "um copinho de café de suor, evaporado todo na pele"
+   },
+   "densidade": {
+    "valor": 1,
+    "unidade": "kg/L",
+    "hipotese": "suor tratado como água"
+   },
+   "vaporiza": {
+    "valor": 2427,
+    "unidade": "kJ/kg",
+    "fonte": 3
+   },
+   "cp": {
+    "valor": 4.186,
+    "unidade": "kJ/kg/C",
+    "fonte": 4
+   },
+   "litro": {
+    "valor": 1,
+    "unidade": "L",
+    "hipotese": "água de comparação"
+   },
+   "motor": {
+    "valor": 100,
+    "unidade": "W",
+    "hipotese": "ventilador de exemplo; um modelo de 40 cm da fonte 9 marca 140 W"
+   },
+   "tempo": {
+    "valor": 1,
+    "unidade": "h",
+    "hipotese": "tempo de exemplo"
+   },
+   "limite": {
+    "valor": 35,
+    "unidade": "C",
+    "fonte": 7
+   }
+  },
+  "resultados": {
+   "calor_suor": {
+    "valor": 121.35,
+    "unidade": "kJ",
+    "formula": "suor * densidade * vaporiza"
+   },
+   "aquece": {
+    "valor": 28.99,
+    "unidade": "C",
+    "formula": "calor_suor / (litro * densidade * cp)"
+   },
+   "calor_motor": {
+    "valor": 360,
+    "unidade": "kJ",
+    "formula": "motor * tempo"
+   },
+   "copos": {
+    "valor": 2.967,
+    "unidade": "copos",
+    "formula": "calor_motor / calor_suor"
+   }
+  },
+  "nota": "50 mL de suor × 2.427 kJ/kg = 121 kJ, que esquentariam 1 L de água em 29 °C. Motor: 100 W × 1 h = 360 kJ, o equivalente a 2,97 copinhos. Suor que pinga ou é enxugado não tira esse calor; só o que evapora na pele, e uma pequena parte do calor vem do ar. A camada quente existe quando o ar está mais frio que a pele (cerca de 33 a 35 °C). O quarto do exemplo está fechado, sem troca com a rua; o aumento de temperatura é pequeno porque paredes e móveis absorvem o calor, e o desenho o exagera. O calor e o vapor que saem da pessoa também ficam no quarto. Na janela, o quarto só esfria se o ar de fora estiver mais fresco e houver por onde o ar quente sair. O limite de 35 °C segue o aviso da OMS; a mesma página diz para não usar acima de 40 °C.",
+  "fontes": [
+   "Universidade de Waterloo (Fatima Suleiman, engenharia mecânica), em entrevista à CBC: o ventilador não reduz a temperatura do ar que sai dele; o vento desloca o ar mais quente encostado na pele e faz o suor evaporar mais rápido, o que tira calor do corpo. https://amp.cbc.ca/radio/quirks/nov-21-microbial-mining-in-space-baby-birds-get-the-boot-palm-oil-substitutes-and-more-1.5808499/why-do-fans-make-the-air-feel-cooler-1.5808501",
+   "Universidade da Flórida (IFAS), FY1029: ventiladores refrescam pessoas, não ambientes; não baixam a temperatura do quarto; use só quando houver alguém no cômodo. https://ask.ifas.ufl.edu/publication/FY1029",
+   "LibreTexts, Body Physics 11.8: o vento arranca parte da camada de ar aquecida junto da pele e põe ar mais fresco no lugar. https://phys.libretexts.org/Bookshelves/Conceptual_Physics/Book%3A_Body_Physics_-_Motion_to_Metabolism_(Davis)/11%3A_Body_Heat_and_The_Fight_for_Life/11.08%3A_Wind-Chill_Factor",
+   "HyperPhysics, Georgia State University: calor de vaporização do suor na temperatura da pele, 580 cal/g (2.427 kJ/kg). https://hyperphysics.gsu.edu/hbase/thermo/sweat.html",
+   "HyperPhysics, Georgia State University: calor específico da água, 4,186 J por grama e grau. https://hyperphysics.gsu.edu/hbase/thermo/spht.html",
+   "Energy Vanguard, What Happens to Your Used Electricity: no ventilador, parte da energia vira calor no motor e o movimento do ar também acaba virando calor. https://energyvanguard.com/blog/what-happens-to-your-used-electricity",
+   "EPA, Excessive Heat Events Guidebook, 4.2.2: o ventilador serve para jogar para fora o ar quente do cômodo ou puxar ar mais fresco por uma janela aberta; com calor extremo, soprar ar quente aumenta o estresse térmico. https://www.epa.gov/sites/default/files/2016-03/documents/eheguide_final.pdf",
+   "OMS, Heatwaves: how to stay cool: abrir as janelas depois de escurecer para refrescar a casa; acima de 35 °C o ventilador pode não evitar mal causado pelo calor; acima de 40 °C ele esquenta o corpo; procurar lugar fresco e beber água. https://www.who.int/news-room/q-a-detail/heatwaves-how-to-stay-cool",
+   "Kabum, ficha de ventilador de mesa de 40 cm: potência de 140 W (referência de que 100 W é um exemplo plausível). https://www.kabum.com.br/produto/902898/ventilador-de-mesa-elgin-breeze-air-40cm-7p-127v-140w"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "diz": [
+    "parede"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3,
+    18
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "suor"
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "aquece",
+    "litro"
+   ],
+   "fontes": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "motor"
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12,
+    13
+   ],
+   "diz": [
+    "tempo",
+    "copos"
+   ],
+   "fontes": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    14
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    15,
+    16
+   ],
+   "fontes": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "limite"
+   ],
+   "fontes": [
+    6,
+    7
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Ventilador esfria mesmo o quarto?",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "quarto",
+    "tela": "ESFRIA O QUARTO?"
+   },
+   "som": [
+    "boom",
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Spoiler: com tudo fechado, ele não baixa o termômetro da parede.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "termo",
+    "valor": "30 °C",
+    "tela": "NEM SE MEXE"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas é só ligar que vem o alívio. Quem é que esfriou, então?",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "perto",
+    "tela": "QUEM ESFRIOU?"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Foi você! Ele refresca gente, não refresca parede.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "dupla",
+    "tela": "FOI VOCÊ"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. A sua pele vive esquentando o ar que encosta nela.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "pele",
+    "fase": "quente",
+    "tela": "PELE QUENTINHA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Sem vento, esse ar vira um cobertor invisível, quente e úmido.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "pele",
+    "fase": "cobertor",
+    "tela": "COBERTOR INVISÍVEL"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "O vento arranca esse cobertor e põe ar novo no lugar.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "pele",
+    "fase": "vento",
+    "tela": "LÁ VAI ELE"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E ainda seca o suor. Pra virar vapor, ele puxa calor da sua pele.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "gota",
+    "puxa": true,
+    "tela": "SUOR PUXA CALOR"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Vamos supor um copinho de café de suor: cinquenta mililitros.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "copinho",
+    "valor": "50 mL",
+    "tela": "UM COPINHO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Secando, ele leva um calor que esquentaria um litro de água em quase trinta graus.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "litro",
+    "valor": "+29 °C"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E o quarto? O mesmo ar quente só fica dando voltas.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "planta",
+    "tela": "SÓ DÁ VOLTAS"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Pior: o motor ainda solta calor. Vamos supor cem watts.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "motor",
+    "valor": "100 W",
+    "tela": "TEM MAIS CALOR"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Em uma hora, ele põe no quarto o calor que três copos daqueles tiram da pele.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "hora",
+    "valor": "1 h",
+    "tela": "FAZ A CONTA"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É um tiquinho. Mas é pra mais, não pra menos.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "termo",
+    "sobe": true,
+    "tela": "+ UM TIQUINHO"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Por isso, ventilador em quarto vazio não refresca ninguém. Só gasta luz.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "vazio",
+    "tela": "CADÊ A GENTE?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "De boa mesmo é de noite, na janela, quando lá fora tá mais fresco.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "noite",
+    "tela": "AGORA SIM"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Entra ar fresco, o quente sai pela porta, e o quarto esfria de verdade.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "planta",
+    "troca": true,
+    "tela": "TROCA O AR"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Cuidado: passou de trinta e cinco graus, o vento pode não bastar. Procure lugar fresco e beba água.",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "forte",
+    "valor": "+ de 35 °C",
+    "tela": "CALOR FORTE"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Ventilador esfria você. O quarto, quem esfria é o ar fresco.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ESFRIA VOCÊ, NÃO O QUARTO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você dorme com ventilador ligado até no frio?",
+   "visual": {
+    "tipo": "ventilador",
+    "modo": "quarto",
+    "final": true,
+    "tela": "ATÉ NO FRIO?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {
+  "De boa mesmo é de noite, na janela, quando lá fora tá mais fresco.": "indica o uso em que o ventilador troca o ar do quarto: puxar ar mais fresco pela janela (EPA) e abrir as janelas depois de escurecer (OMS). Não é garantia de segurança; o aviso de calor forte vem na cena 17."
+ }
+}

@@ -1,0 +1,468 @@
+{
+ "id": "ei-041-caminhao-de-concreto",
+ "formula": "F3",
+ "titulo": "Por que o caminhão de concreto não para de girar? 🚛",
+ "descricao": "O tambor gira para a pedra e a água não se separarem, e a viagem tem hora para acabar. Conta de exemplo: 90 minutos de viagem a 2 voltas por minuto, com 8 m³ de concreto comum. O prazo de cada concreto é o do projeto e do fornecedor.",
+ "tags": [
+  "concreto",
+  "caminhão betoneira",
+  "obra",
+  "construção civil",
+  "curiosidades",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "viagem": {
+    "valor": 90,
+    "unidade": "min",
+    "fonte": 2
+   },
+   "ritmo": {
+    "valor": 2,
+    "unidade": "voltas/min",
+    "fonte": 0
+   },
+   "ritmo_max": {
+    "valor": 6,
+    "unidade": "voltas/min",
+    "fonte": 0
+   },
+   "prazo": {
+    "valor": 150,
+    "unidade": "min",
+    "fonte": 3
+   },
+   "volume": {
+    "valor": 8,
+    "unidade": "m3",
+    "fonte": 6
+   },
+   "massa_esp": {
+    "valor": 2400,
+    "unidade": "kg/m3",
+    "fonte": 5
+   },
+   "carro": {
+    "valor": 1,
+    "unidade": "t",
+    "hipotese": "carro pequeno de exemplo"
+   }
+  },
+  "resultados": {
+   "viagem_h": {
+    "valor": 1.5,
+    "unidade": "h",
+    "formula": "viagem * 1"
+   },
+   "prazo_h": {
+    "valor": 2.5,
+    "unidade": "h",
+    "formula": "prazo * 1"
+   },
+   "voltas": {
+    "valor": 180,
+    "unidade": "voltas",
+    "formula": "viagem * ritmo"
+   },
+   "massa": {
+    "valor": 19.2,
+    "unidade": "t",
+    "formula": "volume * massa_esp"
+   },
+   "carros": {
+    "valor": 19.2,
+    "unidade": "carros",
+    "formula": "massa / carro"
+   }
+  },
+  "nota": "180 voltas é o mínimo da faixa de agitação (2 a 6 voltas por minuto) em 90 minutos; a mistura inicial, mais rápida, não entra. Práticas americanas limitam o total a cerca de 300 voltas. 2.400 kg/m³ é o valor da NBR 6118 para concreto simples; o caminhão vazio não entra nas 19 toneladas. O prazo da NBR 7212 foi lido em trabalhos que citam a norma, não na norma.",
+  "fontes": [
+   "Manual de construção da Marinha dos EUA (tpub 14045), Mixing Concrete. Lido: agitação de 2 a 6 rotações por minuto; mistura de 6 a 18; descarga em 1 h 30 ou antes de 300 voltas. https://constructionmanuals.tpub.com/14045/css/Mixing-Concrete-129.htm",
+   "Pavement Interactive, PCC Truck Mixer. Lido: rotação baixa mantém o concreto homogêneo na viagem; lâminas helicoidais empurram para o fundo num sentido e levam até a descarga no outro. https://pavementinteractive.org/reference-desk/construction/transportation/pcc-truck-mixer/",
+   "RIEM/SciELO, Time for concrete casting. Lido: a NBR 7212 pede transporte abaixo de 90 min e fim da descarga em até 150 min, da primeira água, com caminhão agitador. https://www.scielo.br/j/riem/a/WQMPy7CXSq9CjwShhFJHRtG/?lang=en",
+   "Sienge, compra de concreto, e trabalho da UNESP que cita a NBR 7212:2024. Lido: lançamento e adensamento concluídos em menos de 150 min da primeira adição de água. https://sienge.com.br/blog/compra-de-concreto/ e https://repositorio.unesp.br/server/api/core/bitstreams/3a3c6887-b634-4e6d-8f4c-d6f661a3f86e/content",
+   "UFPR, TC 031, Propriedades do concreto fresco. Lido: a água tende a subir por ser menos densa; o agregado graúdo tende a se separar da argamassa; o caminhão betoneira transporta sem problema de segregação; a perda de mobilidade vem também da hidratação do cimento. https://dcc.ufpr.br/wp-content/uploads/2020/09/TC-031-Propriedades-Fresco-2020.pdf",
+   "UNESP Bauru, Fundamentos do concreto armado. Lido: NBR 6118, item 8.2.2, 2.400 kg/m³ para concreto simples. https://wwwp.feb.unesp.br/pbastos/concreto1/Fundamentos%20CA.pdf",
+   "Aperam, Betoneira Ultraleve. Lido: 8 m³ de concreto por viagem. https://www.aperam.com/sites/default/files/documents/Aperam%20-%20Betoneira%20Ultraleve.pdf",
+   "NIOSH/CDC, Control Technology for Ready-Mix Truck Drum Cleaning. Lido: trabalhadores entram no tambor, que é espaço confinado, e quebram o concreto endurecido com martelete. https://stacks.cdc.gov/view/cdc/174903"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    5
+   ],
+   "fontes": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "ritmo",
+    "ritmo_max"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7,
+    8
+   ],
+   "diz": [
+    "viagem",
+    "viagem_h",
+    "ritmo",
+    "voltas"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "volume",
+    "massa"
+   ],
+   "fontes": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "carros"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    11
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "prazo",
+    "prazo_h"
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    19
+   ],
+   "fontes": [
+    7
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que o caminhão de concreto não para de girar?",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "estrada",
+    "tela": "NÃO PARA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ali dentro vai uma carga que quer se separar e virar pedra.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "dentro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Concreto é pedra, areia, cimento e água, tudo junto.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "ingredientes"
+   },
+   "som": [
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que a pedra é pesada e tende a descer. E a água tende a subir.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "separa",
+    "tela": "SE PARAR"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Tipo suco natural esquecido no copo: o grosso vai pro fundo.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "suco"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: girando, o tambor levanta a massa e mistura de novo.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "dentro",
+    "_zoom": 1.15,
+    "tela": "MISTURA DE NOVO",
+    "_volta": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Na estrada, gira devagar: de duas a seis voltas por minuto.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "estrada",
+    "tela": "2 A 6 VOLTAS POR MINUTO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Vamos supor uma hora e meia de viagem, no ritmo mais lento.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "relogio",
+    "_min": 90,
+    "valor": "90 MINUTOS"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Noventa minutos vezes duas voltas: cento e oitenta voltas até a obra.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "conta",
+    "linhas": [
+     "90 minutos",
+     "× 2 voltas",
+     "180 voltas"
+    ],
+    "rotulos": [
+     "DE VIAGEM",
+     "POR MINUTO",
+     "ATÉ A OBRA"
+    ]
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E pesa. Oito metros cúbicos de concreto dão umas dezenove toneladas.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "dentro",
+    "_zoom": 0.95,
+    "tela": "≈ 19 TONELADAS",
+    "valor": "8 m³ DE CONCRETO"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "É o peso de dezenove carros pequenos, girando ali dentro.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "carros",
+    "valor": "PESO DE 19 CARROS"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que girar não faz milagre. Desde que a água tocou no cimento, a massa começou a virar pedra.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "reage",
+    "tela": "VIRANDO PEDRA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A norma brasileira dá duas horas e meia, da primeira água até o concreto estar no lugar.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "relogio",
+    "_min": 150,
+    "valor": "150 MINUTOS"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Imagina esse caminhão num engarrafamento.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "estrada",
+    "_parado": true,
+    "tela": "E O RELÓGIO?"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Chegou na obra. Como tira tudo de lá, se ele nem levanta a caçamba?",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "obra",
+    "expressao": "surpreso",
+    "tela": "COMO SAI?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "É só girar pro outro lado.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "boca",
+    "_sai": 1,
+    "_sentido": -1,
+    "tela": "PRO OUTRO LADO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora ver por dentro: tem lâminas em espiral, igual uma rosca.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "dentro",
+    "_lamina": true
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Pra um lado, a rosca empurra pro fundo, e mistura.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "dentro",
+    "_rumo": true,
+    "rotulo": "PRO FUNDO: MISTURA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Pro outro, ela traz o concreto até a boca.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "dentro",
+    "_rumo": true,
+    "_sentido": -1,
+    "rotulo": "PRA BOCA: DESPEJA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E se endurecer lá dentro? Aí é martelete, na mão de equipe treinada.",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "martelete",
+    "tela": "SÓ QUEBRANDO"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: já ficou preso atrás de um desses?",
+   "visual": {
+    "tipo": "betoneira",
+    "modo": "estrada",
+    "tela": "JÁ PEGOU UM?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}
