@@ -1,67 +1,49 @@
 {
  "id": "ei-033-concreto-nao-seca",
- "mp4_sha256": "5e635506f0b9058bb3cbbbb6a559f5a67879edadede84398fc00ad2cd40569f8",
+ "mp4_sha256": "3f4e77e980d79eec7603a45e5d48803b59d60867c590bc465a92febc5c4b5d81",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 240,
- "iguais": 224,
+ "iguais": 231,
  "aviso": null,
- "com_tempo": 218,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 225,
+ "desvio_mediano_s": 0.065,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "por que molham o",
-   "ouviu": "porque mora um",
+   "ouviu": "porque molhou um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 7.4,
+   "aos": 7.2,
    "esperado": "roupa",
    "ouviu": "opa",
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.8,
+   "aos": 15.7,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 30.6,
+   "aos": 25.5,
+   "esperado": "quanta",
+   "ouviu": "quanto a",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 30.3,
    "esperado": "reagindo",
-   "ouviu": "e agente",
+   "ouviu": "e agindo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 34.7,
-   "esperado": "",
-   "ouviu": "virgula cinco",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 35.0,
-   "esperado": "e meio",
+   "aos": 49.5,
+   "esperado": "a",
    "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 40.5,
-   "esperado": "raio",
-   "ouviu": "rar",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 48.8,
-   "esperado": "sol e vento roubam a",
-   "ouviu": "so o evento rouba uma",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 54.0,
-   "esperado": "casca",
-   "ouviu": "casta e",
    "numero_ou_unidade": false
   }
  ]
