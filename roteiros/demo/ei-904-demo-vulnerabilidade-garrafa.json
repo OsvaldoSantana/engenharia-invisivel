@@ -1,0 +1,269 @@
+{
+ "id": "ei-904-demo-vulnerabilidade-garrafa",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que a garrafa estala e entorta no congelador? 🧊",
+ "descricao": "Demonstração do campo vulnerabilidade (carisma item 4, padrão aposta_errada), fora da fila. A conta usa uma garrafa de exemplo e a expansão da água ao congelar; o resultado real depende do espaço livre, do material e da tampa.",
+ "tags": [
+  "congelador",
+  "gelo",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Eu desconfio de garrafa cheia até a boca, porque o gelo cobra o espaço dele no fim.",
+  "alvo": "intuicao"
+ },
+ "vulnerabilidade": {
+  "padrao": "aposta_errada",
+  "texto": "Eu apostei que frio encolhia tudo, então a garrafa só ia murchar quietinha.",
+  "correcao": "A conta me corrigiu: frio encolhe quase tudo, menos a água virando gelo."
+ },
+ "calculos": {
+  "entradas": {
+   "volume": {
+    "valor": 500,
+    "unidade": "mL",
+    "hipotese": "volume de água de exemplo numa garrafa comum"
+   },
+   "expansao": {
+    "valor": 9,
+    "unidade": "%",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "gelo": {
+    "valor": 545,
+    "unidade": "mL",
+    "formula": "volume * (1 + expansao)"
+   },
+   "diferenca": {
+    "valor": 45,
+    "unidade": "mL",
+    "formula": "volume * expansao"
+   }
+  },
+  "nota": "Exemplo: 500 mL de água expandindo cerca de 9% ao congelar viram 545 mL de gelo, 45 mL a mais procurando lugar. Garrafa, tampa e espaço livre reais mudam o desfecho.",
+  "fontes": [
+   "Água expande cerca de 9% em volume ao congelar (densidade do gelo menor que a da água líquida), valor usual de referência física",
+   "Volume da garrafa é hipótese de exemplo declarada nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "volume"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "expansao"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "gelo"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "diferenca"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a garrafa estala e entorta no congelador?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "GARRAFA NO CONGELADOR"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Eu apostei que frio encolhia tudo, então a garrafa só ia murchar quietinha.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "MINHA APOSTA:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A intuição parece boa, porque quase tudo encolhe quando esfria.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe uma garrafa com quinhentos mililitros de água dentro.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "500 mL"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que a água virando gelo ocupa mais espaço do que ocupava líquida.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Esse crescimento é de cerca de nove por cento no volume.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "+9% NO VOLUME"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Na conta, a água da garrafa vira quinhentos e quarenta e cinco mililitros de gelo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "545 mL"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "São quarenta e cinco mililitros a mais procurando lugar dentro da garrafa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "+45 mL"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Sem espaço livre, quem cede é o plástico: estala, entorta e empurra a tampa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso deixar um espaço livre no topo dá lugar pro gelo crescer.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: a garrafa não encolheu, ela foi empurrada de dentro pra fora.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "EMPURRADA POR DENTRO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "A conta me corrigiu: frio encolhe quase tudo, menos a água virando gelo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "APOSTEI ERRADO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Eu desconfio de garrafa cheia até a boca, porque o gelo cobra o espaço dele no fim.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Me conta: você já apostou igual a mim? Segue o Engenharia Invisível pra próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você também apostaria que a garrafa encolhia: sim ou não? Fonte: água expande cerca de 9% ao congelar, valores de exemplo.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 4 do carisma (campo vulnerabilidade, aposta_errada). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ }
+}

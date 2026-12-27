@@ -8,18 +8,34 @@ from ei.contracts import validate, validate_slice, load
 from ei.policy import authorize_effect
 
 def validar_roteiros():
-    # Portão do campo opiniao (Carisma item 3, docs/CARISMA_3_OPINIAO.md):
+    # Portões dos campos opiniao (Carisma item 3, docs/CARISMA_3_OPINIAO.md)
+    # e vulnerabilidade (item 4, docs/CARISMA_4_VULNERABILIDADE.md):
     # obrigatório em roteiro novo, aviso em legado. Mora aqui e não em
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
-    from ei.producao import opiniao
+    from ei.producao import opiniao, vulnerabilidade
     from ei.producao.roteiro import carregar
-    avisos, total = [], 0
+    avisos, total, com_vuln, episodios = [], 0, 0, []
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
-            avisos += opiniao.validar(carregar(arq)); total += 1
+            r = carregar(arq)
+            avisos += opiniao.validar(r)
+            # Vulnerabilidade (Carisma item 4): opt-in, validada quando
+            # presente; frequência ~1 em 3 é meta de pauta (aviso).
+            vulnerabilidade.validar(r)
+            if pasta == 'roteiros' and not opiniao.legado(r):
+                # frequência conta só roteiro novo: legado grandfathered
+                # não entra na meta de pauta
+                episodios.append(r)
+                com_vuln += bool(r.get('vulnerabilidade'))
+            total += 1
     print(f'Roteiros validados: {total} ({len(avisos)} legados sem opiniao, '
           'grandfathered com aviso).', flush=True)
+    print(f'Vulnerabilidade (opt-in): {com_vuln} de {len(episodios)} '
+          'episódios novos (meta ~1 em 3; legados e demos fora da conta).',
+          flush=True)
+    for aviso in vulnerabilidade.avaliar_frequencia(episodios):
+        print(f'  aviso de pauta: {aviso}', flush=True)
 
 def main():
     validar_roteiros()
