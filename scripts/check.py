@@ -9,13 +9,17 @@ from ei.policy import authorize_effect
 
 def validar_roteiros():
     # Portões dos campos opiniao (Carisma item 3, docs/CARISMA_3_OPINIAO.md)
-    # e vulnerabilidade (item 4, docs/CARISMA_4_VULNERABILIDADE.md):
+    # vulnerabilidade (item 4, docs/CARISMA_4_VULNERABILIDADE.md) e
+    # humor (item 5, docs/CARISMA_5_HUMOR.md):
     # obrigatório em roteiro novo, aviso em legado. Mora aqui e não em
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
-    from ei.producao import opiniao, vulnerabilidade
+    from ei.producao import humor, opiniao, vulnerabilidade
     from ei.producao.roteiro import carregar
-    avisos, total, com_vuln, episodios = [], 0, 0, []
+    avisos, total, com_vuln, com_humor, episodios, ids = [], 0, 0, 0, [], set()
+    for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
+        for arq in sorted((ROOT / pasta).glob('*.json')):
+            ids.add(carregar(arq)['id'])  # callback do humor referencia id existente
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
             r = carregar(arq)
@@ -23,11 +27,16 @@ def validar_roteiros():
             # Vulnerabilidade (Carisma item 4): opt-in, validada quando
             # presente; frequência ~1 em 3 é meta de pauta (aviso).
             vulnerabilidade.validar(r)
+            # Humor (Carisma item 5): opt-in, validado quando presente
+            # (callback conferido contra todos os ids do repo);
+            # frequência ~1 em 2 / callback ~1 em 4 é meta de pauta.
+            humor.validar(r, ids_conhecidos=ids)
             if pasta == 'roteiros' and not opiniao.legado(r):
                 # frequência conta só roteiro novo: legado grandfathered
                 # não entra na meta de pauta
                 episodios.append(r)
                 com_vuln += bool(r.get('vulnerabilidade'))
+                com_humor += bool(r.get('humor'))
             total += 1
     print(f'Roteiros validados: {total} ({len(avisos)} legados sem opiniao, '
           'grandfathered com aviso).', flush=True)
@@ -35,6 +44,11 @@ def validar_roteiros():
           'episódios novos (meta ~1 em 3; legados e demos fora da conta).',
           flush=True)
     for aviso in vulnerabilidade.avaliar_frequencia(episodios):
+        print(f'  aviso de pauta: {aviso}', flush=True)
+    print(f'Humor (opt-in): {com_humor} de {len(episodios)} '
+          'episódios novos (meta ~1 em 2, callback ~1 em 4; legados e '
+          'demos fora da conta).', flush=True)
+    for aviso in humor.avaliar_frequencia(episodios):
         print(f'  aviso de pauta: {aviso}', flush=True)
 
 def main():

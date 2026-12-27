@@ -1,0 +1,270 @@
+{
+ "id": "ei-907-demo-humor-bicicleta",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que a bicicleta tomba parada, mas anda equilibrada? 🚲",
+ "descricao": "Demonstração do campo humor (carisma item 5, reação prancheta_voa com pausa cômica), fora da fila. A conta usa uma roda e um ritmo de pedalada de exemplo; bicicleta, piloto e rua reais mudam o equilíbrio.",
+ "tags": [
+  "bicicleta",
+  "equilibrio",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Eu desconfio de bicicleta parada sem apoio, porque o equilíbrio mora no movimento.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "prancheta_voa",
+  "cena_payoff": 7,
+  "pausa_antes_ms": 500,
+  "pausa_depois_ms": 700
+ },
+ "calculos": {
+  "entradas": {
+   "diametro": {
+    "valor": 70,
+    "unidade": "cm",
+    "hipotese": "diâmetro de exemplo de uma roda comum de bicicleta de passeio"
+   },
+   "voltas": {
+    "valor": 3,
+    "unidade": "1/s",
+    "hipotese": "ritmo de exemplo de pedalada firme, voltas da roda por segundo"
+   }
+  },
+  "resultados": {
+   "circunferencia": {
+    "valor": 2.2,
+    "unidade": "m",
+    "formula": "pi * diametro"
+   },
+   "velocidade": {
+    "valor": 6.6,
+    "unidade": "m/s",
+    "formula": "circunferencia * voltas"
+   },
+   "velocidade_kmh": {
+    "valor": 23.8,
+    "unidade": "km/h",
+    "formula": "velocidade"
+   }
+  },
+  "nota": "Exemplo: roda de 70 cm tem circunferência de cerca de 2,2 m; a 3 voltas por segundo são 6,6 m/s, cerca de 23,8 km/h. Roda, marcha e pedalada reais mudam o valor.",
+  "fontes": [
+   "Circunferência do círculo igual a pi vezes o diâmetro, geometria elementar",
+   "Diâmetro da roda e ritmo de pedalada são hipóteses de exemplo declaradas nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "diametro"
+   ]
+  },
+  {
+   "id": "A1b",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "diametro"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "circunferencia"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "velocidade_kmh"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a bicicleta tomba parada, mas anda equilibrada na rua?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "BICICLETA PARADA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Parada, qualquer empurrãozinho vira o guidão e ela deita no chão.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe uma roda comum de bicicleta de passeio, bem redondinha.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O diâmetro dessa roda é de setenta centímetros, mais ou menos.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "RODA DE 70 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Girando, cada volta completa empurra a bicicleta pra frente no asfalto.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A volta inteira da roda mede cerca de dois metros e vinte.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "VOLTA DE 2,2 m"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Pedalando firme, a roda gira volta atrás de volta, rapidinho.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "VOLTA ATRÁS DE VOLTA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na conta, isso dá quase vinte e quatro quilômetros por hora.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "QUASE 24 km/h"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Nessa velocidade, virar o guidão um pouquinho já corrige a queda.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "É o equilíbrio dinâmico: a bicicleta se ajeita enquanto anda.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Parada, esse truque some, e sobra só o pezinho de apoio.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: bicicleta equilibrada é bicicleta andando, não bicicleta parada.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "EQUILÍBRIO ANDANDO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Eu desconfio de bicicleta parada sem apoio, porque o equilíbrio mora no movimento.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Me conta: você já caiu com a bicicleta parada? Segue o Engenharia Invisível pra próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você já caiu com a bicicleta parada: sim ou não? Fonte: circunferência igual a pi vezes o diâmetro, valores de exemplo.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 5 do carisma (campo humor, prancheta_voa e pausa cômica). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ }
+}
