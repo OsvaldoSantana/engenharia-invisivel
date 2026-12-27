@@ -1,0 +1,245 @@
+{
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4,
+    7
+   ],
+   "diz": [
+    "massa"
+   ]
+  }
+ ],
+ "calculos": {
+  "entradas": {
+   "massa": {
+    "valor": 5,
+    "unidade": "kg",
+    "hipotese": "sacola de feira cheia de pacotes, massa de exemplo"
+   }
+  },
+  "resultados": {
+   "repartida": {
+    "valor": 2.5,
+    "unidade": "kg",
+    "formula": "massa * 0.5"
+   }
+  },
+  "nota": "Exemplo: sacola de cinco quilos; repartida igualmente entre as mãos, são dois quilos e meio de cada lado. A pressão na pele depende da largura da alça.",
+  "fontes": [
+   "Massa da sacola é hipótese de exemplo declarada nas entradas; reparto igual é aritmética elementar"
+  ]
+ },
+ "cenas": [
+  {
+   "entonacao": {
+    "intencao": "gancho"
+   },
+   "fala": "Por que a sacola da feira corta a mão no caminho?",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "surpreso",
+    "tela": "SACOLA QUE CORTA",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "pergunta"
+   },
+   "fala": "Será que o problema é o peso ou a alça fina?",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "surpreso",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Supõe a sacola cheia de pacotes de arroz da feira.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tela": "SACOLA CHEIA",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "fala": "Cada pacote parece leve sozinho, mas a sacola junta todos.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Na conta, a sacola carrega cinco quilos no total.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tela": "5 kg",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "fala": "Pouco peso, né? A mão discorda em dois quarteirões.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "surpreso",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "suspense"
+   },
+   "fala": "Só que o peso não é o vilão dessa história.",
+   "som": [
+    "suspense"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "surpreso",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "payoff",
+    "pausa_antes_ms": 450,
+    "texto_tts": "São cinco quilos, pendurados numa alça fina só."
+   },
+   "fala": "São cinco quilos pendurados numa alça fina só.",
+   "som": [
+    "raiox"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "surpreso",
+    "tela": "5 kg NA ALÇA FINA",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "A alça fina concentra a força num ponto só da mão.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Mesma massa, área menor: a pressão na pele dispara.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "veredito"
+   },
+   "fala": "O veredito: alça larga reparte, alça fina corta.",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "cor": "amarelo",
+    "texto": "CINCO QUILOS NA ALÇA FINA",
+    "tipo": "veredito"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "neutro"
+   },
+   "fala": "Eu prefiro sacola leve repartida, porque a mão cobra juros.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tipo": "boneco"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "fala": "E a sua sacola, corta ou reparte? Conta nos comentários.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "acao": "aponta",
+    "expressao": "feliz",
+    "tela": "CORTA OU REPARTE?",
+    "tipo": "boneco"
+   }
+  }
+ ],
+ "comentario_fixado": "E a sua sacola, corta ou reparte? Comenta: corta ou reparte. Conta de exemplo: sacola com cinco quilos pendurados na alça fina.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 7 do carisma (interface de entonação por cena, intenções variadas, um texto_tts e um override de pausa). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ },
+ "descricao": "Demonstração da interface de entonação por cena (carisma item 7), fora da fila: cada cena declara intencao (gancho, pergunta, conta, ironia, suspense, payoff, veredito, cta) e a síntese Piper aplica length_scale, pausa antes e ganho do mapa conservador. A massa da sacola é valor de exemplo.",
+ "formula": "F3",
+ "frases_sensiveis": {},
+ "id": "ei-910-demo-entonacao-sacola",
+ "opiniao": {
+  "texto": "Eu prefiro sacola leve repartida, porque a mão cobra juros.",
+  "alvo": "habito"
+ },
+ "tags": [
+  "sacola",
+  "pressao",
+  "entonacao",
+  "demo"
+ ],
+ "titulo": "Por que a sacola da feira corta a mão? 🛍️",
+ "versao_schema": 2
+}

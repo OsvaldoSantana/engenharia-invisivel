@@ -26,9 +26,12 @@ def planejar(roteiro, voz):
     """Sintetiza a voz de cada cena e calcula a linha do tempo."""
     from ..audiovisual import RATE
     from . import legenda, som
+    # entonacao-opt-in:inicio (item 7; fora do hash de quem não usa)
+    from . import entonacao
+    # entonacao-opt-in:fim
     cenas, t = [], 0.0
     for i, c in enumerate(roteiro['cenas']):
-        pcm, (palavras, aprox) = voz.falar(c['fala'])
+        pcm, (palavras, aprox) = voz.falar(c['fala'], entonacao.cena_efetiva(roteiro, i, c))  # entonacao-opt-in: pcm, (palavras, aprox) = voz.falar(c['fala'])
         dur = max(CENA_MIN, len(pcm) / 2 / RATE + FOLGA_CENA)
         cenas.append({'i': i, 'inicio': t, 'dur': dur, 'pcm': pcm, 'palavras': palavras, 'alinhamento_aproximado': aprox,
                       'grupos': legenda.blocos(palavras), 'visual': c['visual'], 'som': c.get('som', [])})

@@ -67,8 +67,15 @@ class Voz:
         self.voice = PiperVoice.load(path, config_path=cfg, include_alignments=True)
         self.lex = carregar_pronuncia(pronuncia)
 
-    def falar(self, texto):
+    def falar(self, texto, cena=None):  # entonacao-opt-in: def falar(self, texto):
         """Retorna (pcm int16 mono 22050 Hz, ([(palavra, t0, t1)], aproximado: bool))."""
+        # entonacao-opt-in:inicio (item 7; fora do hash de quem não usa)
+        if cena is not None and (cena.get('entonacao')
+                                 or cena.get('intencao')
+                                 or cena.get('intent')):
+            from . import entonacao
+            return entonacao.sintetizar(self, cena)
+        # entonacao-opt-in:fim
         lista = frases(texto)
         pecas, inicios, pos, aprox_total = [], [], 0, False
         palavras_out = []
