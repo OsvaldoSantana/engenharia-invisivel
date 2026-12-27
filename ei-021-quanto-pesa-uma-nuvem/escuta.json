@@ -1,23 +1,35 @@
 {
  "id": "ei-021-quanto-pesa-uma-nuvem",
- "mp4_sha256": "866a407f1598f496a1bf5cc0f703f517fcf8dd812fe46f238b3d0e5daabd6ec8",
+ "mp4_sha256": "10b9297e6150988f6d97defedd492c1b5fd17f2d1fe1f6c5eef48513bf7ef846",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 251,
- "iguais": 250,
+ "iguais": 248,
  "aviso": null,
- "com_tempo": 247,
- "desvio_mediano_s": 0.066,
+ "com_tempo": 245,
+ "desvio_mediano_s": 0.068,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 32.5,
+   "aos": 18.6,
+   "esperado": "grama",
+   "ouviu": "brama",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 27.9,
+   "esperado": "grama",
+   "ouviu": "brama",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 32.2,
    "esperado": "",
    "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 80.7,
+   "aos": 80.4,
    "esperado": "juntou",
    "ouviu": "juntam",
    "numero_ou_unidade": false
