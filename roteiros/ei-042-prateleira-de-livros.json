@@ -1,0 +1,445 @@
+{
+ "id": "ei-042-prateleira-de-livros",
+ "formula": "F2",
+ "titulo": "Isso aguenta? Prateleira de livros na parede 📚",
+ "descricao": "Trinta livros de oitocentos gramas pesam vinte e quatro quilos, mas o parafuso de cima da mão francesa sente quinze quilos de força de arrancamento no exemplo calculado. Ressalva: parede, bucha, furo e aperto mudam o resultado; a carga recomendada citada é da tabela do fabricante da bucha Fischer SX de seis milímetros, por ponto, e não aprova nenhuma instalação real.",
+ "tags": [
+  "prateleira",
+  "livros",
+  "parede",
+  "bucha",
+  "parafuso",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "livros": {
+    "valor": 30,
+    "unidade": "1",
+    "hipotese": "contagem de livros do exemplo declarado"
+   },
+   "massa_cada": {
+    "valor": 800,
+    "unidade": "g",
+    "hipotese": "livro grosso de exemplo declarado, não é média medida"
+   },
+   "peso_total": {
+    "valor": 24,
+    "unidade": "kgf",
+    "hipotese": "os mesmos vinte e quatro quilos, parados: vinte e quatro quilos de força"
+   },
+   "profundidade": {
+    "valor": 25,
+    "unidade": "cm",
+    "hipotese": "profundidade da tábua do exemplo declarado"
+   },
+   "braco": {
+    "valor": 12.5,
+    "unidade": "cm",
+    "hipotese": "centro do peso a meia profundidade, carga uniforme sobre a tábua"
+   },
+   "maos": {
+    "valor": 2,
+    "unidade": "1",
+    "hipotese": "duas mãos francesas dividindo a carga por igual"
+   },
+   "distancia_parafusos": {
+    "valor": 10,
+    "unidade": "cm",
+    "hipotese": "distância vertical entre parafusos da mão francesa do exemplo esquemático"
+   },
+   "bucha_tijolo": {
+    "valor": 7,
+    "unidade": "kgf",
+    "fonte": 0
+   },
+   "bucha_concreto": {
+    "valor": 65,
+    "unidade": "kgf",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "massa_total": {
+    "valor": 24,
+    "unidade": "kg",
+    "formula": "livros * massa_cada"
+   },
+   "peso_por_mao": {
+    "valor": 12,
+    "unidade": "kgf",
+    "formula": "peso_total / maos"
+   },
+   "momento": {
+    "valor": 1.5,
+    "unidade": "kgf.m",
+    "formula": "peso_por_mao * braco"
+   },
+   "momento_nm": {
+    "valor": 14.71,
+    "unidade": "N.m",
+    "formula": "momento"
+   },
+   "arrancamento": {
+    "valor": 15,
+    "unidade": "kgf",
+    "formula": "momento / distancia_parafusos"
+   },
+   "arrancamento_ponta": {
+    "valor": 30,
+    "unidade": "kgf",
+    "formula": "peso_por_mao * profundidade / distancia_parafusos"
+   }
+  },
+  "nota": "Equilíbrio estático simplificado: carga uniforme, centro do peso a meia profundidade da tábua de vinte e cinco centímetros, duas mãos francesas dividindo por igual. Momento por mão: doze quilos de força vezes doze centímetros e meio, igual a um e meio quilo de força vezes metro, ou cerca de quinze newtons vezes metro. O binário de parafusos separados por dez centímetros transforma o momento em arrancamento de quinze quilos de força no parafuso de cima; o de baixo empurra a parede. Com o peso concentrado na ponta, o braço dobra e o arrancamento vai a trinta. A carga recomendada da bucha Fischer SX de seis milímetros é sete quilos em tijolo oco e sessenta e cinco em concreto, na tabela de tração centralizada do fabricante (a ficha de loja citada antes dizia dez no tijolo oco), tratada aqui como quilos de força por ponto; catálogo não substitui avaliação da parede, da bucha, do furo e do aperto reais.",
+  "fontes": [
+   "Fischer, catálogo da bucha SX: tabela de carga em tração centralizada, SX 6 com carga recomendada de sessenta e cinco quilos de força em concreto e sete em tijolo oco. http://api.aecweb.com.br/cls/catalogos/fischer/bucha-SX.pdf",
+   "Equilíbrio de momentos: momento igual a força vezes braço; binário de parafusos com força igual a momento dividido pela distância entre eles."
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "massa_cada"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "livros"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "massa_total"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "profundidade"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9,
+    10
+   ],
+   "diz": [
+    "braco",
+    "peso_por_mao",
+    "momento_nm"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "distancia_parafusos"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "arrancamento",
+    "bucha_tijolo"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14,
+    15
+   ],
+   "diz": [
+    "bucha_tijolo",
+    "bucha_concreto"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "arrancamento_ponta"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Isso aguenta? Prateleira cheia de livros na parede.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "gancho",
+    "tela": "ISSO AGUENTA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o parafuso de cima é puxado pra fora.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "livros"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Quem é puxado pra fora: parafuso de cima ou de baixo?",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes de continuar a conta.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Nosso exemplo usa livros grossos, de oitocentos gramas cada um deles.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "livros",
+    "valor": "800 g"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Conta comigo os livros enfileirados nessa tábua inteira: trinta no total.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "livros",
+    "valor": "30"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Multiplicando tudo, a fileira inteira pesa vinte e quatro quilos certinhos.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "peso",
+    "valor": "24 kg"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: o peso mora longe da parede, bem na tábua.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A tábua do exemplo tem vinte e cinco centímetros de profundidade total.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "braco",
+    "valor": "25 cm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O centro desse peso fica a doze centímetros e meio da parede.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "braco",
+    "valor": "12,5 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Cada mão francesa recebe doze quilos de força pra baixo, no exemplo.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "conta",
+    "valores": [
+     "12 kgf",
+     "12,5 cm"
+    ],
+    "resultado": "15 N·m",
+    "nota": "momento por mão francesa, arredondado"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "No exemplo, parafusos ficam a dez centímetros um do outro.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "braco",
+    "valor": "10 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Esse momento vira arrancamento: quinze quilos de força puxando o topo.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "barra",
+    "amp": 0.23076923076923078,
+    "marca_rotulo": "BUCHA NO TIJOLO OCO: 7 kgf",
+    "valor": "15 kgf",
+    "titulo": "ARRANCAMENTO NO PARAFUSO DE CIMA",
+    "_marca_amp": 0.1076923076923077
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "veredito",
+    "texto": "O DE CIMA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No tijolo oco, a carga recomendada dessa bucha fica em sete.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "comparador",
+    "valores": [
+     "7 kgf",
+     "65 kgf"
+    ],
+    "nota": "carga recomendada da bucha, por ponto"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Já no concreto, a mesma bucha salta pra sessenta e cinco.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "comparador",
+    "valores": [
+     "7 kgf",
+     "65 kgf"
+    ],
+    "nota": "carga recomendada da bucha, por ponto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Livro pesado morando na ponta empurra esse arrancamento pra trinta.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "ponta",
+    "valor": "30 kgf"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta: parede, bucha, furo e aperto mudam tudo nessa conta.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Resumindo: o de cima é puxado; o de baixo empurra.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "resumo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E é por isso que prateleira cheia puxa o parafuso de cima.",
+   "visual": {
+    "tipo": "prateleira",
+    "modo": "gancho",
+    "final": true,
+    "tela": "O DE CIMA!"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Na sua casa, quem é puxado pra fora: o parafuso de cima ou o de baixo? Fonte: catálogo Fischer da bucha SX de seis milímetros (carga recomendada de sete quilos em tijolo oco e sessenta e cinco em concreto); o arrancamento de quinze é do exemplo calculado e muda com parede, bucha, furo e aperto."
+}

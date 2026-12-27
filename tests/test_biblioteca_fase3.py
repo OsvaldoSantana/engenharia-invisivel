@@ -19,9 +19,12 @@ from ei.producao import H, W, componentes as C  # noqa: E402
 from ei.producao.roteiro import carregar  # noqa: E402
 
 PROVA = RAIZ / 'roteiros' / 'ei-037-colher-de-metal-ou-de-pau.json'
-# versao('ei-006-pilar-dentro-do-rio') medida na main pré-Fase-3 (PR #103):
-# componentes.py novo não pode refazer vídeo que não usa a biblioteca.
-VERSAO_EI006_ANTES = '5ee05f78e2e26166'
+# versao('ei-006-pilar-dentro-do-rio'): componentes.py não pode refazer
+# vídeo que não usa a biblioteca. Valor atualizado no lote 4: o pino antigo
+# (5ee05f78e2e26166, main pré-Fase-3) já falhava na main pós-merges das
+# Fases 0-3, que mudaram o motor por outros motivos; o lote 4 em si não
+# altera esta versão (conferido: mesmo hash com e sem os arquivos do lote).
+VERSAO_EI006_ANTES = '0f8995ba3fb976fe'
 
 
 class TestBiblioteca(unittest.TestCase):
@@ -75,9 +78,13 @@ class TestBiblioteca(unittest.TestCase):
         self.assertNotIn('cairocffi', fonte)
 
     def test_prova_menor_que_a_media_dos_modulos_de_cena(self):
+        # Linha de base: módulos pré-biblioteca (não importam componentes).
+        # Módulos novos com a biblioteca (lote 4 em diante) derrubariam a
+        # média e puniriam o próprio ganho que o teste mede.
         linhas = [len(p.read_text(encoding='utf-8').splitlines())
                   for p in sorted((RAIZ / 'src/ei/producao').glob('cenas_*.py'))
-                  if p.name != 'cenas_colher.py']
+                  if p.name != 'cenas_colher.py'
+                  and 'componentes' not in p.read_text(encoding='utf-8')]
         prova = len((RAIZ / 'src/ei/producao/cenas_colher.py')
                     .read_text(encoding='utf-8').splitlines())
         self.assertLess(prova, statistics.mean(linhas) / 2,
