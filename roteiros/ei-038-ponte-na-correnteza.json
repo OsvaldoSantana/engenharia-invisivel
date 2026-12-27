@@ -1,0 +1,426 @@
+{
+ "id": "ei-038-ponte-na-correnteza",
+ "formula": "F1",
+ "trilha": "sobria",
+ "titulo": "O que a correnteza faz com uma ponte? 🌊",
+ "descricao": "Ponta Porã acumulou 266,4 mm de chuva em 72 horas (Cemtec, via g1 MS) e uma ponte da MS-384, entre Ponta Porã e Antônio João, cedeu em 20/12/2026. A conta: 266,4 mm são 266,4 litros por metro quadrado; num pilar de exemplo (área submersa de 2 m², correnteza de 3 m/s, Cd = 1), o arrasto F = ½ρv²CdA dá 9.000 N. Ressalvas: velocidade, área e Cd são exemplo declarado, não medição daquele rio; o vídeo explica o mecanismo (arrasto e erosão do apoio), não a causa daquele caso, que depende de laudo.",
+ "tags": [
+  "ponte",
+  "correnteza",
+  "chuva",
+  "erosão",
+  "cheia",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "chuva": {
+    "valor": 266.4,
+    "unidade": "mm",
+    "fonte": 0
+   },
+   "tempo": {
+    "valor": 72,
+    "unidade": "h",
+    "fonte": 0
+   },
+   "area_ref": {
+    "valor": 1,
+    "unidade": "m2",
+    "hipotese": "metro quadrado de referência da lâmina de chuva"
+   },
+   "rho": {
+    "valor": 1000,
+    "unidade": "kg/m3",
+    "hipotese": "densidade da água, valor usual"
+   },
+   "vel": {
+    "valor": 3,
+    "unidade": "m/s",
+    "hipotese": "exemplo declarado de velocidade da correnteza, não medição do caso"
+   },
+   "vel_ref": {
+    "valor": 1,
+    "unidade": "m/s",
+    "hipotese": "velocidade de referência da comparação"
+   },
+   "cd": {
+    "valor": 1,
+    "unidade": "x",
+    "hipotese": "coeficiente de arrasto de exemplo, ordem de grandeza de corpo rombudo"
+   },
+   "area_pilar": {
+    "valor": 2,
+    "unidade": "m2",
+    "hipotese": "exemplo declarado: pilar de 1 m de largura com 2 m submersos"
+   }
+  },
+  "resultados": {
+   "dias": {
+    "valor": 3,
+    "unidade": "dia",
+    "formula": "tempo"
+   },
+   "volume": {
+    "valor": 266.4,
+    "unidade": "L",
+    "formula": "chuva * area_ref"
+   },
+   "massa": {
+    "valor": 266.4,
+    "unidade": "kg",
+    "formula": "volume * rho"
+   },
+   "razao_vel": {
+    "valor": 9,
+    "unidade": "x",
+    "formula": "(vel / vel_ref) ** 2"
+   },
+   "arrasto": {
+    "valor": 9000,
+    "unidade": "N",
+    "formula": "0.5 * rho * vel ** 2 * cd * area_pilar"
+   },
+   "arrasto_kgf": {
+    "valor": 917.7,
+    "unidade": "kgf",
+    "formula": "arrasto"
+   }
+  },
+  "nota": "266,4 mm em 72 h em Ponta Porã (Cemtec, atualizado às 20h10 de 20/12/2026, via g1 MS); ponte do km 8 da MS-384 cedeu, sem rota alternativa (boletim BPMRv/Agesul via g1 MS). Lâmina: 1 mm sobre 1 m² = 1 L, logo 266,4 L/m² e 266,4 kg/m². Arrasto do exemplo: F = ½·1000·3²·1·2 = 9.000 N ≈ 918 kgf; triplicar a velocidade multiplica a força por 9. Velocidade, área e Cd são exemplo: a força real depende do rio, do pilar, de detritos e da erosão localizada, e a causa do caso é do laudo, não desta conta.",
+  "fontes": [
+   "g1 Mato Grosso do Sul, \"Com ponte que cedeu e pistas alagadas, MS chega a 34 interdições em rodovias; veja rotas\", 20/12/2026 (ponte do km 8 da MS-384 entre Ponta Porã e Antônio João; boletim BPMRv/Agesul) e cobertura do mesmo dia com o acumulado do Cemtec: Ponta Porã 266,4 mm em 72 horas. URL original do g1 não retornou na busca (domínio bloqueado na ferramenta); texto republicado acessado em https://diariopantanal.com.br/noticia/com-ponte-que-cedeu-e-pistas-alagadas-ms-chega-a-34-interdicoes-em-rodovias-veja-rotas",
+   "Cemaden, Pluviômetros: 1 mm de chuva equivale a 1 litro por metro quadrado. http://www2.cemaden.gov.br/o-que-sao-pluviometros/",
+   "NASA Glenn Research Center, Drag Equation: D = Cd·ρ·V²·A/2. https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "chuva",
+    "dias"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "chuva",
+    "area_ref",
+    "volume"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "volume",
+    "area_ref",
+    "massa"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "cd",
+    "razao_vel"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "vel",
+    "area_pilar",
+    "arrasto"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "arrasto_kgf"
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "O que a correnteza faz com uma ponte?",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "gancho",
+    "tela": "PONTE NA CHEIA!"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Entre Ponta Porã e Antônio João, uma ponte cedeu na cheia.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Quem empurra mais o pilar: água parada ou correnteza?",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "pausa",
+    "tela": "COMENTA AÍ"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Choveu duzentos e sessenta e seis milímetros em três dias seguidos.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "chuva",
+    "texto": "266,4 mm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: chuva vira volume, volume vira correnteza forte.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Cada metro quadrado recebeu duzentos e sessenta e seis litros de chuva.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "conta",
+    "valores": [
+     "266,4 mm",
+     "1 m²"
+    ],
+    "operador": "→",
+    "resultado": "266 L",
+    "nota": "por metro quadrado de chuva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Isso pesa duzentos e sessenta e seis quilos por metro quadrado.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "conta",
+    "valores": [
+     "266 L",
+     "1 m²"
+    ],
+    "operador": "→",
+    "resultado": "266 kg",
+    "nota": "peso da lâmina de chuva"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas água correndo empurra com o quadrado da velocidade dela.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "comparador",
+    "valores": [
+     "1×",
+     "9×"
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Num pilar de exemplo, com correnteza a três metros por segundo.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "conta",
+    "valores": [
+     "3 m/s",
+     "2 m²"
+    ],
+    "operador": "×",
+    "resultado": "9.000",
+    "nota": "newtons de arrasto no exemplo"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O empurrão no pilar chega a novecentos e dezoito quilos de força.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "barra",
+    "valor": "918 kgf"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "veredito",
+    "texto": "CORRENTEZA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Correnteza também cava o solo ao redor do apoio da ponte.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "erosao"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Apoio cavado perde contato com o fundo, e a ponte perde chão.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "erosao"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Defesa é fundação funda, proteção contra erosão e inspeção depois da cheia.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "defesa"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E fechar a estrada antes da água subir sobre a pista.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Detrito preso no pilar também aumenta a área empurrada.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "erosao"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Água sobre a pista já é sinal pra não atravessar.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "defesa"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ressalva: sem laudo daquele caso, nada de veredito aqui.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A conta mostra o mecanismo da cheia, não aponta culpado nenhum.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E é isso que a correnteza faz com uma ponte na cheia.",
+   "visual": {
+    "tipo": "correnteza",
+    "modo": "gancho",
+    "tela": "É A CORRENTEZA!",
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Quem empurra mais o pilar: água parada ou correnteza? Fonte: g1 MS (20/12/2026, acumulado do Cemtec de 266,4 mm em 72 h em Ponta Porã); arrasto do exemplo com F = ½ρv²CdA (NASA Glenn), velocidade e área declaradas como exemplo, sem veredito sobre o caso."
+}
