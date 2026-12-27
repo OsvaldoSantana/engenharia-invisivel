@@ -1,0 +1,1433 @@
+{
+  "id": "ei-057-gelo-boia",
+  "duracao_s": 73.14,
+  "cenas": 19,
+  "cenas_com_alinhamento_aproximado": [],
+  "medicoes": {
+    "lufs_integrado": -16.0,
+    "pico_dbtp": -0.9,
+    "trechos_pretos": 0,
+    "congelamentos": 0,
+    "decodificou": true
+  },
+  "arquivo": {
+    "video": "h264",
+    "audio": "aac",
+    "largura": 1080,
+    "altura": 1920,
+    "fps": "30/1",
+    "fps_nominal": "30/1",
+    "duracao_video_s": 73.133333,
+    "duracao_audio_s": 73.121813,
+    "faixas": 2,
+    "quadros": 2194,
+    "desvio_max_ms": 0.001
+  },
+  "problemas_de_conta": [],
+  "motor_sha256": "f8fd0bc474897807233ca3b4d6b815ce6e6a23dd3b3fc4aad1aa10d7d7f9f645",
+  "para_o_revisor": {
+    "frases_sensiveis": [],
+    "situacao": "pendente: QA independente"
+  },
+  "qa": {
+    "duracao_60_150s": true,
+    "lufs_-18_-14": true,
+    "pico_ate_-1.5dBTP": false,
+    "decodifica_inteiro": true,
+    "sem_trecho_preto": true,
+    "sem_congelamento": true,
+    "gancho_ate_1s": true,
+    "final_em_loop": true,
+    "fotos_com_credito": true,
+    "h264_aac_1080x1920": true,
+    "fps_30_constante": true,
+    "quadros_completos": true,
+    "duracao_do_arquivo": true,
+    "audio_e_video_juntos": true,
+    "contas_e_numeros": true,
+    "legenda_completa_e_em_ordem": true
+  },
+  "aprovado": false,
+  "audio": {
+    "alvo_lufs": -15,
+    "alvo_pico_dbtp": -3,
+    "mix_lufs": -18.09,
+    "mix_pico_dbtp": -0.44
+  },
+  "creditos_fotos": [],
+  "linha_do_tempo": [
+    {
+      "inicio": 0.0,
+      "dur": 2.85,
+      "tipo": "gelo_boia",
+      "modo": "abertura",
+      "fala": "Gelo boia, pedra afunda: por quê?",
+      "giria": false
+    },
+    {
+      "inicio": 2.85,
+      "dur": 4.68,
+      "tipo": "gelo_boia",
+      "modo": "confissao",
+      "fala": "Confesso que, nessa história inventada, eu achei que gelo boiava por leveza.",
+      "giria": false
+    },
+    {
+      "inicio": 7.53,
+      "dur": 3.02,
+      "tipo": "gelo_boia",
+      "modo": "aposta",
+      "fala": "O gelo fica quase todo dentro ou fora da água?",
+      "giria": false
+    },
+    {
+      "inicio": 10.54,
+      "dur": 3.34,
+      "tipo": "gelo_boia",
+      "modo": "pausa",
+      "fala": "Pausa o vídeo e comenta seu chute antes de continuar.",
+      "giria": false
+    },
+    {
+      "inicio": 13.88,
+      "dur": 3.97,
+      "tipo": "gelo_boia",
+      "modo": "gelo",
+      "fala": "O gelo tem novecentos e dezessete quilos por metro cúbico.",
+      "giria": false
+    },
+    {
+      "inicio": 17.86,
+      "dur": 2.7,
+      "tipo": "gelo_boia",
+      "modo": "agua",
+      "fala": "A água tem mil quilos por metro cúbico.",
+      "giria": false
+    },
+    {
+      "inicio": 20.55,
+      "dur": 3.74,
+      "tipo": "gelo_boia",
+      "modo": "pedra",
+      "fala": "Granito tem dois mil e setecentos quilos por metro cúbico.",
+      "giria": false
+    },
+    {
+      "inicio": 24.3,
+      "dur": 3.94,
+      "tipo": "gelo_boia",
+      "modo": "mecanismo",
+      "fala": "Menos denso que a água, sobe; mais denso, desce.",
+      "giria": false
+    },
+    {
+      "inicio": 28.23,
+      "dur": 4.44,
+      "tipo": "gelo_boia",
+      "modo": "conta",
+      "fala": "Dividindo as densidades, noventa e dois por cento do gelo fica submerso.",
+      "giria": false
+    },
+    {
+      "inicio": 32.67,
+      "dur": 3.81,
+      "tipo": "gelo_boia",
+      "modo": "payoff",
+      "fala": "Sobram só oito por cento do gelo aparecendo fora da água.",
+      "giria": false
+    },
+    {
+      "inicio": 36.49,
+      "dur": 3.48,
+      "tipo": "gelo_boia",
+      "modo": "iceberg",
+      "fala": "No iceberg, a parte escondida segue essa mesma conta.",
+      "giria": false
+    },
+    {
+      "inicio": 39.97,
+      "dur": 3.49,
+      "tipo": "gelo_boia",
+      "modo": "mar",
+      "fala": "Na água do mar, mais densa, aparece um tiquinho mais.",
+      "giria": false
+    },
+    {
+      "inicio": 43.46,
+      "dur": 3.4,
+      "tipo": "gelo_boia",
+      "modo": "gelo",
+      "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+      "giria": false
+    },
+    {
+      "inicio": 46.86,
+      "dur": 4.09,
+      "tipo": "gelo_boia",
+      "modo": "callback",
+      "fala": "Igual à piscina da outra vez, a água de novo escondeu quase tudo.",
+      "giria": false
+    },
+    {
+      "inicio": 50.96,
+      "dur": 4.31,
+      "tipo": "gelo_boia",
+      "modo": "correcao",
+      "fala": "A conta me corrigiu: é densidade menor, não leveza.",
+      "giria": false
+    },
+    {
+      "inicio": 55.26,
+      "dur": 3.1,
+      "tipo": "gelo_boia",
+      "modo": "ressalva",
+      "fala": "Bolha de ar e temperatura mexem um pouco no valor.",
+      "giria": false
+    },
+    {
+      "inicio": 58.36,
+      "dur": 4.18,
+      "tipo": "gelo_boia",
+      "modo": "opiniao",
+      "fala": "Eu desconfio de objeto que parece leve só porque flutua bonito.",
+      "giria": false
+    },
+    {
+      "inicio": 62.54,
+      "dur": 4.1,
+      "tipo": "gelo_boia",
+      "modo": "veredito",
+      "fala": "Veredito: gelo boia porque é menos denso que a água.",
+      "giria": false
+    },
+    {
+      "inicio": 66.64,
+      "dur": 6.51,
+      "tipo": "gelo_boia",
+      "modo": "fechamento",
+      "fala": "Tem um objeto boiando aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+      "giria": false
+    }
+  ],
+  "palavras": [
+    {
+      "cena": 0,
+      "palavra": "Gelo",
+      "inicio": 0.04,
+      "fim": 0.295
+    },
+    {
+      "cena": 0,
+      "palavra": "boia,",
+      "inicio": 0.295,
+      "fim": 0.702
+    },
+    {
+      "cena": 0,
+      "palavra": "pedra",
+      "inicio": 0.702,
+      "fim": 0.899
+    },
+    {
+      "cena": 0,
+      "palavra": "afunda:",
+      "inicio": 0.899,
+      "fim": 1.596
+    },
+    {
+      "cena": 0,
+      "palavra": "por",
+      "inicio": 2.045,
+      "fim": 2.242
+    },
+    {
+      "cena": 0,
+      "palavra": "quê?",
+      "inicio": 2.242,
+      "fim": 2.73
+    },
+    {
+      "cena": 1,
+      "palavra": "Confesso",
+      "inicio": 3.09,
+      "fim": 3.624
+    },
+    {
+      "cena": 1,
+      "palavra": "que,",
+      "inicio": 3.624,
+      "fim": 4.053
+    },
+    {
+      "cena": 1,
+      "palavra": "nessa",
+      "inicio": 4.053,
+      "fim": 4.309
+    },
+    {
+      "cena": 1,
+      "palavra": "história",
+      "inicio": 4.309,
+      "fim": 4.622
+    },
+    {
+      "cena": 1,
+      "palavra": "inventada,",
+      "inicio": 4.622,
+      "fim": 5.342
+    },
+    {
+      "cena": 1,
+      "palavra": "eu",
+      "inicio": 5.342,
+      "fim": 5.493
+    },
+    {
+      "cena": 1,
+      "palavra": "achei",
+      "inicio": 5.493,
+      "fim": 5.725
+    },
+    {
+      "cena": 1,
+      "palavra": "que",
+      "inicio": 5.725,
+      "fim": 5.841
+    },
+    {
+      "cena": 1,
+      "palavra": "gelo",
+      "inicio": 5.841,
+      "fim": 6.085
+    },
+    {
+      "cena": 1,
+      "palavra": "boiava",
+      "inicio": 6.085,
+      "fim": 6.457
+    },
+    {
+      "cena": 1,
+      "palavra": "por",
+      "inicio": 6.457,
+      "fim": 6.584
+    },
+    {
+      "cena": 1,
+      "palavra": "leveza.",
+      "inicio": 6.584,
+      "fim": 7.409
+    },
+    {
+      "cena": 2,
+      "palavra": "O",
+      "inicio": 7.719,
+      "fim": 7.812
+    },
+    {
+      "cena": 2,
+      "palavra": "gelo",
+      "inicio": 7.812,
+      "fim": 8.055
+    },
+    {
+      "cena": 2,
+      "palavra": "fica",
+      "inicio": 8.055,
+      "fim": 8.299
+    },
+    {
+      "cena": 2,
+      "palavra": "quase",
+      "inicio": 8.299,
+      "fim": 8.624
+    },
+    {
+      "cena": 2,
+      "palavra": "todo",
+      "inicio": 8.624,
+      "fim": 8.845
+    },
+    {
+      "cena": 2,
+      "palavra": "dentro",
+      "inicio": 8.845,
+      "fim": 9.228
+    },
+    {
+      "cena": 2,
+      "palavra": "ou",
+      "inicio": 9.228,
+      "fim": 9.332
+    },
+    {
+      "cena": 2,
+      "palavra": "fora",
+      "inicio": 9.332,
+      "fim": 9.611
+    },
+    {
+      "cena": 2,
+      "palavra": "da",
+      "inicio": 9.611,
+      "fim": 9.843
+    },
+    {
+      "cena": 2,
+      "palavra": "água?",
+      "inicio": 9.843,
+      "fim": 10.424
+    },
+    {
+      "cena": 3,
+      "palavra": "Pausa",
+      "inicio": 11.034,
+      "fim": 11.289
+    },
+    {
+      "cena": 3,
+      "palavra": "o",
+      "inicio": 11.289,
+      "fim": 11.336
+    },
+    {
+      "cena": 3,
+      "palavra": "vídeo",
+      "inicio": 11.336,
+      "fim": 11.545
+    },
+    {
+      "cena": 3,
+      "palavra": "e",
+      "inicio": 11.545,
+      "fim": 11.603
+    },
+    {
+      "cena": 3,
+      "palavra": "comenta",
+      "inicio": 11.603,
+      "fim": 12.032
+    },
+    {
+      "cena": 3,
+      "palavra": "seu",
+      "inicio": 12.032,
+      "fim": 12.23
+    },
+    {
+      "cena": 3,
+      "palavra": "chute",
+      "inicio": 12.23,
+      "fim": 12.543
+    },
+    {
+      "cena": 3,
+      "palavra": "antes",
+      "inicio": 12.543,
+      "fim": 12.787
+    },
+    {
+      "cena": 3,
+      "palavra": "de",
+      "inicio": 12.787,
+      "fim": 12.88
+    },
+    {
+      "cena": 3,
+      "palavra": "continuar.",
+      "inicio": 12.88,
+      "fim": 13.762
+    },
+    {
+      "cena": 4,
+      "palavra": "O",
+      "inicio": 14.172,
+      "fim": 14.277
+    },
+    {
+      "cena": 4,
+      "palavra": "gelo",
+      "inicio": 14.277,
+      "fim": 14.567
+    },
+    {
+      "cena": 4,
+      "palavra": "tem",
+      "inicio": 14.567,
+      "fim": 14.683
+    },
+    {
+      "cena": 4,
+      "palavra": "novecentos",
+      "inicio": 14.683,
+      "fim": 15.426
+    },
+    {
+      "cena": 4,
+      "palavra": "e",
+      "inicio": 15.426,
+      "fim": 15.507
+    },
+    {
+      "cena": 4,
+      "palavra": "dezessete",
+      "inicio": 15.507,
+      "fim": 16.123
+    },
+    {
+      "cena": 4,
+      "palavra": "quilos",
+      "inicio": 16.123,
+      "fim": 16.482
+    },
+    {
+      "cena": 4,
+      "palavra": "por",
+      "inicio": 16.482,
+      "fim": 16.599
+    },
+    {
+      "cena": 4,
+      "palavra": "metro",
+      "inicio": 16.599,
+      "fim": 16.97
+    },
+    {
+      "cena": 4,
+      "palavra": "cúbico.",
+      "inicio": 16.97,
+      "fim": 17.736
+    },
+    {
+      "cena": 5,
+      "palavra": "A",
+      "inicio": 18.146,
+      "fim": 18.262
+    },
+    {
+      "cena": 5,
+      "palavra": "água",
+      "inicio": 18.262,
+      "fim": 18.518
+    },
+    {
+      "cena": 5,
+      "palavra": "tem",
+      "inicio": 18.518,
+      "fim": 18.646
+    },
+    {
+      "cena": 5,
+      "palavra": "mil",
+      "inicio": 18.646,
+      "fim": 18.866
+    },
+    {
+      "cena": 5,
+      "palavra": "quilos",
+      "inicio": 18.866,
+      "fim": 19.249
+    },
+    {
+      "cena": 5,
+      "palavra": "por",
+      "inicio": 19.249,
+      "fim": 19.377
+    },
+    {
+      "cena": 5,
+      "palavra": "metro",
+      "inicio": 19.377,
+      "fim": 19.702
+    },
+    {
+      "cena": 5,
+      "palavra": "cúbico.",
+      "inicio": 19.702,
+      "fim": 20.434
+    },
+    {
+      "cena": 6,
+      "palavra": "Granito",
+      "inicio": 20.843,
+      "fim": 21.366
+    },
+    {
+      "cena": 6,
+      "palavra": "tem",
+      "inicio": 21.366,
+      "fim": 21.528
+    },
+    {
+      "cena": 6,
+      "palavra": "dois",
+      "inicio": 21.528,
+      "fim": 21.761
+    },
+    {
+      "cena": 6,
+      "palavra": "mil",
+      "inicio": 21.761,
+      "fim": 21.877
+    },
+    {
+      "cena": 6,
+      "palavra": "e",
+      "inicio": 21.877,
+      "fim": 21.923
+    },
+    {
+      "cena": 6,
+      "palavra": "setecentos",
+      "inicio": 21.923,
+      "fim": 22.562
+    },
+    {
+      "cena": 6,
+      "palavra": "quilos",
+      "inicio": 22.562,
+      "fim": 22.91
+    },
+    {
+      "cena": 6,
+      "palavra": "por",
+      "inicio": 22.91,
+      "fim": 23.038
+    },
+    {
+      "cena": 6,
+      "palavra": "metro",
+      "inicio": 23.038,
+      "fim": 23.409
+    },
+    {
+      "cena": 6,
+      "palavra": "cúbico.",
+      "inicio": 23.409,
+      "fim": 24.176
+    },
+    {
+      "cena": 7,
+      "palavra": "Menos",
+      "inicio": 24.536,
+      "fim": 24.814
+    },
+    {
+      "cena": 7,
+      "palavra": "denso",
+      "inicio": 24.814,
+      "fim": 25.058
+    },
+    {
+      "cena": 7,
+      "palavra": "que",
+      "inicio": 25.058,
+      "fim": 25.197
+    },
+    {
+      "cena": 7,
+      "palavra": "a",
+      "inicio": 25.197,
+      "fim": 25.279
+    },
+    {
+      "cena": 7,
+      "palavra": "água,",
+      "inicio": 25.279,
+      "fim": 25.639
+    },
+    {
+      "cena": 7,
+      "palavra": "sobe;",
+      "inicio": 25.639,
+      "fim": 26.289
+    },
+    {
+      "cena": 7,
+      "palavra": "mais",
+      "inicio": 26.709,
+      "fim": 26.965
+    },
+    {
+      "cena": 7,
+      "palavra": "denso,",
+      "inicio": 26.965,
+      "fim": 27.452
+    },
+    {
+      "cena": 7,
+      "palavra": "desce.",
+      "inicio": 27.452,
+      "fim": 28.114
+    },
+    {
+      "cena": 8,
+      "palavra": "Dividindo",
+      "inicio": 28.524,
+      "fim": 29.023
+    },
+    {
+      "cena": 8,
+      "palavra": "as",
+      "inicio": 29.023,
+      "fim": 29.116
+    },
+    {
+      "cena": 8,
+      "palavra": "densidades,",
+      "inicio": 29.116,
+      "fim": 29.801
+    },
+    {
+      "cena": 8,
+      "palavra": "noventa",
+      "inicio": 29.801,
+      "fim": 30.277
+    },
+    {
+      "cena": 8,
+      "palavra": "e",
+      "inicio": 30.277,
+      "fim": 30.382
+    },
+    {
+      "cena": 8,
+      "palavra": "dois",
+      "inicio": 30.382,
+      "fim": 30.579
+    },
+    {
+      "cena": 8,
+      "palavra": "por",
+      "inicio": 30.579,
+      "fim": 30.707
+    },
+    {
+      "cena": 8,
+      "palavra": "cento",
+      "inicio": 30.707,
+      "fim": 30.962
+    },
+    {
+      "cena": 8,
+      "palavra": "do",
+      "inicio": 30.962,
+      "fim": 31.067
+    },
+    {
+      "cena": 8,
+      "palavra": "gelo",
+      "inicio": 31.067,
+      "fim": 31.299
+    },
+    {
+      "cena": 8,
+      "palavra": "fica",
+      "inicio": 31.299,
+      "fim": 31.589
+    },
+    {
+      "cena": 8,
+      "palavra": "submerso.",
+      "inicio": 31.589,
+      "fim": 32.553
+    },
+    {
+      "cena": 9,
+      "palavra": "Sobram",
+      "inicio": 33.163,
+      "fim": 33.511
+    },
+    {
+      "cena": 9,
+      "palavra": "só",
+      "inicio": 33.511,
+      "fim": 33.65
+    },
+    {
+      "cena": 9,
+      "palavra": "oito",
+      "inicio": 33.65,
+      "fim": 33.917
+    },
+    {
+      "cena": 9,
+      "palavra": "por",
+      "inicio": 33.917,
+      "fim": 34.068
+    },
+    {
+      "cena": 9,
+      "palavra": "cento",
+      "inicio": 34.068,
+      "fim": 34.335
+    },
+    {
+      "cena": 9,
+      "palavra": "do",
+      "inicio": 34.335,
+      "fim": 34.451
+    },
+    {
+      "cena": 9,
+      "palavra": "gelo",
+      "inicio": 34.451,
+      "fim": 34.614
+    },
+    {
+      "cena": 9,
+      "palavra": "aparecendo",
+      "inicio": 34.614,
+      "fim": 35.148
+    },
+    {
+      "cena": 9,
+      "palavra": "fora",
+      "inicio": 35.148,
+      "fim": 35.392
+    },
+    {
+      "cena": 9,
+      "palavra": "da",
+      "inicio": 35.392,
+      "fim": 35.694
+    },
+    {
+      "cena": 9,
+      "palavra": "água.",
+      "inicio": 35.694,
+      "fim": 36.367
+    },
+    {
+      "cena": 10,
+      "palavra": "No",
+      "inicio": 36.727,
+      "fim": 36.89
+    },
+    {
+      "cena": 10,
+      "palavra": "iceberg,",
+      "inicio": 36.89,
+      "fim": 37.517
+    },
+    {
+      "cena": 10,
+      "palavra": "a",
+      "inicio": 37.517,
+      "fim": 37.667
+    },
+    {
+      "cena": 10,
+      "palavra": "parte",
+      "inicio": 37.667,
+      "fim": 37.876
+    },
+    {
+      "cena": 10,
+      "palavra": "escondida",
+      "inicio": 37.876,
+      "fim": 38.352
+    },
+    {
+      "cena": 10,
+      "palavra": "segue",
+      "inicio": 38.352,
+      "fim": 38.585
+    },
+    {
+      "cena": 10,
+      "palavra": "essa",
+      "inicio": 38.585,
+      "fim": 38.794
+    },
+    {
+      "cena": 10,
+      "palavra": "mesma",
+      "inicio": 38.794,
+      "fim": 39.13
+    },
+    {
+      "cena": 10,
+      "palavra": "conta.",
+      "inicio": 39.13,
+      "fim": 39.85
+    },
+    {
+      "cena": 11,
+      "palavra": "Na",
+      "inicio": 40.21,
+      "fim": 40.373
+    },
+    {
+      "cena": 11,
+      "palavra": "água",
+      "inicio": 40.373,
+      "fim": 40.558
+    },
+    {
+      "cena": 11,
+      "palavra": "do",
+      "inicio": 40.558,
+      "fim": 40.651
+    },
+    {
+      "cena": 11,
+      "palavra": "mar,",
+      "inicio": 40.651,
+      "fim": 41.011
+    },
+    {
+      "cena": 11,
+      "palavra": "mais",
+      "inicio": 41.011,
+      "fim": 41.255
+    },
+    {
+      "cena": 11,
+      "palavra": "densa,",
+      "inicio": 41.255,
+      "fim": 41.708
+    },
+    {
+      "cena": 11,
+      "palavra": "aparece",
+      "inicio": 41.708,
+      "fim": 42.079
+    },
+    {
+      "cena": 11,
+      "palavra": "um",
+      "inicio": 42.079,
+      "fim": 42.172
+    },
+    {
+      "cena": 11,
+      "palavra": "tiquinho",
+      "inicio": 42.172,
+      "fim": 42.59
+    },
+    {
+      "cena": 11,
+      "palavra": "mais.",
+      "inicio": 42.59,
+      "fim": 43.345
+    },
+    {
+      "cena": 12,
+      "palavra": "Segue",
+      "inicio": 43.805,
+      "fim": 44.06
+    },
+    {
+      "cena": 12,
+      "palavra": "o",
+      "inicio": 44.06,
+      "fim": 44.107
+    },
+    {
+      "cena": 12,
+      "palavra": "Engenharia",
+      "inicio": 44.107,
+      "fim": 44.536
+    },
+    {
+      "cena": 12,
+      "palavra": "Invisível",
+      "inicio": 44.536,
+      "fim": 44.977
+    },
+    {
+      "cena": 12,
+      "palavra": "pra",
+      "inicio": 44.977,
+      "fim": 45.128
+    },
+    {
+      "cena": 12,
+      "palavra": "ver",
+      "inicio": 45.128,
+      "fim": 45.279
+    },
+    {
+      "cena": 12,
+      "palavra": "o",
+      "inicio": 45.279,
+      "fim": 45.361
+    },
+    {
+      "cena": 12,
+      "palavra": "próximo",
+      "inicio": 45.361,
+      "fim": 45.779
+    },
+    {
+      "cena": 12,
+      "palavra": "raio-x.",
+      "inicio": 45.779,
+      "fim": 46.742
+    },
+    {
+      "cena": 13,
+      "palavra": "Igual",
+      "inicio": 47.202,
+      "fim": 47.469
+    },
+    {
+      "cena": 13,
+      "palavra": "à",
+      "inicio": 47.469,
+      "fim": 47.562
+    },
+    {
+      "cena": 13,
+      "palavra": "piscina",
+      "inicio": 47.562,
+      "fim": 47.957
+    },
+    {
+      "cena": 13,
+      "palavra": "da",
+      "inicio": 47.957,
+      "fim": 48.108
+    },
+    {
+      "cena": 13,
+      "palavra": "outra",
+      "inicio": 48.108,
+      "fim": 48.41
+    },
+    {
+      "cena": 13,
+      "palavra": "vez,",
+      "inicio": 48.41,
+      "fim": 48.874
+    },
+    {
+      "cena": 13,
+      "palavra": "a",
+      "inicio": 48.874,
+      "fim": 48.978
+    },
+    {
+      "cena": 13,
+      "palavra": "água",
+      "inicio": 48.978,
+      "fim": 49.164
+    },
+    {
+      "cena": 13,
+      "palavra": "de",
+      "inicio": 49.164,
+      "fim": 49.28
+    },
+    {
+      "cena": 13,
+      "palavra": "novo",
+      "inicio": 49.28,
+      "fim": 49.454
+    },
+    {
+      "cena": 13,
+      "palavra": "escondeu",
+      "inicio": 49.454,
+      "fim": 49.814
+    },
+    {
+      "cena": 13,
+      "palavra": "quase",
+      "inicio": 49.814,
+      "fim": 50.186
+    },
+    {
+      "cena": 13,
+      "palavra": "tudo.",
+      "inicio": 50.186,
+      "fim": 50.836
+    },
+    {
+      "cena": 14,
+      "palavra": "A",
+      "inicio": 51.396,
+      "fim": 51.512
+    },
+    {
+      "cena": 14,
+      "palavra": "conta",
+      "inicio": 51.512,
+      "fim": 51.733
+    },
+    {
+      "cena": 14,
+      "palavra": "me",
+      "inicio": 51.733,
+      "fim": 51.837
+    },
+    {
+      "cena": 14,
+      "palavra": "corrigiu:",
+      "inicio": 51.837,
+      "fim": 52.627
+    },
+    {
+      "cena": 14,
+      "palavra": "é",
+      "inicio": 53.122,
+      "fim": 53.238
+    },
+    {
+      "cena": 14,
+      "palavra": "densidade",
+      "inicio": 53.238,
+      "fim": 53.749
+    },
+    {
+      "cena": 14,
+      "palavra": "menor,",
+      "inicio": 53.749,
+      "fim": 54.214
+    },
+    {
+      "cena": 14,
+      "palavra": "não",
+      "inicio": 54.214,
+      "fim": 54.376
+    },
+    {
+      "cena": 14,
+      "palavra": "leveza.",
+      "inicio": 54.376,
+      "fim": 55.142
+    },
+    {
+      "cena": 15,
+      "palavra": "Bolha",
+      "inicio": 55.502,
+      "fim": 55.758
+    },
+    {
+      "cena": 15,
+      "palavra": "de",
+      "inicio": 55.758,
+      "fim": 55.932
+    },
+    {
+      "cena": 15,
+      "palavra": "ar",
+      "inicio": 55.932,
+      "fim": 56.164
+    },
+    {
+      "cena": 15,
+      "palavra": "e",
+      "inicio": 56.164,
+      "fim": 56.245
+    },
+    {
+      "cena": 15,
+      "palavra": "temperatura",
+      "inicio": 56.245,
+      "fim": 56.791
+    },
+    {
+      "cena": 15,
+      "palavra": "mexem",
+      "inicio": 56.791,
+      "fim": 57.07
+    },
+    {
+      "cena": 15,
+      "palavra": "um",
+      "inicio": 57.07,
+      "fim": 57.197
+    },
+    {
+      "cena": 15,
+      "palavra": "pouco",
+      "inicio": 57.197,
+      "fim": 57.464
+    },
+    {
+      "cena": 15,
+      "palavra": "no",
+      "inicio": 57.464,
+      "fim": 57.592
+    },
+    {
+      "cena": 15,
+      "palavra": "valor.",
+      "inicio": 57.592,
+      "fim": 58.242
+    },
+    {
+      "cena": 16,
+      "palavra": "Eu",
+      "inicio": 58.702,
+      "fim": 58.888
+    },
+    {
+      "cena": 16,
+      "palavra": "desconfio",
+      "inicio": 58.888,
+      "fim": 59.434
+    },
+    {
+      "cena": 16,
+      "palavra": "de",
+      "inicio": 59.434,
+      "fim": 59.527
+    },
+    {
+      "cena": 16,
+      "palavra": "objeto",
+      "inicio": 59.527,
+      "fim": 59.945
+    },
+    {
+      "cena": 16,
+      "palavra": "que",
+      "inicio": 59.945,
+      "fim": 60.107
+    },
+    {
+      "cena": 16,
+      "palavra": "parece",
+      "inicio": 60.107,
+      "fim": 60.479
+    },
+    {
+      "cena": 16,
+      "palavra": "leve",
+      "inicio": 60.479,
+      "fim": 60.722
+    },
+    {
+      "cena": 16,
+      "palavra": "só",
+      "inicio": 60.722,
+      "fim": 60.908
+    },
+    {
+      "cena": 16,
+      "palavra": "porque",
+      "inicio": 60.908,
+      "fim": 61.187
+    },
+    {
+      "cena": 16,
+      "palavra": "flutua",
+      "inicio": 61.187,
+      "fim": 61.593
+    },
+    {
+      "cena": 16,
+      "palavra": "bonito.",
+      "inicio": 61.593,
+      "fim": 62.417
+    },
+    {
+      "cena": 17,
+      "palavra": "Veredito:",
+      "inicio": 62.877,
+      "fim": 63.737
+    },
+    {
+      "cena": 17,
+      "palavra": "gelo",
+      "inicio": 64.22,
+      "fim": 64.487
+    },
+    {
+      "cena": 17,
+      "palavra": "boia",
+      "inicio": 64.487,
+      "fim": 64.778
+    },
+    {
+      "cena": 17,
+      "palavra": "porque",
+      "inicio": 64.778,
+      "fim": 65.01
+    },
+    {
+      "cena": 17,
+      "palavra": "é",
+      "inicio": 65.01,
+      "fim": 65.056
+    },
+    {
+      "cena": 17,
+      "palavra": "menos",
+      "inicio": 65.056,
+      "fim": 65.381
+    },
+    {
+      "cena": 17,
+      "palavra": "denso",
+      "inicio": 65.381,
+      "fim": 65.648
+    },
+    {
+      "cena": 17,
+      "palavra": "que",
+      "inicio": 65.648,
+      "fim": 65.799
+    },
+    {
+      "cena": 17,
+      "palavra": "a",
+      "inicio": 65.799,
+      "fim": 65.915
+    },
+    {
+      "cena": 17,
+      "palavra": "água.",
+      "inicio": 65.915,
+      "fim": 66.519
+    },
+    {
+      "cena": 18,
+      "palavra": "Tem",
+      "inicio": 66.979,
+      "fim": 67.153
+    },
+    {
+      "cena": 18,
+      "palavra": "um",
+      "inicio": 67.153,
+      "fim": 67.246
+    },
+    {
+      "cena": 18,
+      "palavra": "objeto",
+      "inicio": 67.246,
+      "fim": 67.606
+    },
+    {
+      "cena": 18,
+      "palavra": "boiando",
+      "inicio": 67.606,
+      "fim": 67.943
+    },
+    {
+      "cena": 18,
+      "palavra": "aí",
+      "inicio": 67.943,
+      "fim": 68.094
+    },
+    {
+      "cena": 18,
+      "palavra": "na",
+      "inicio": 68.094,
+      "fim": 68.187
+    },
+    {
+      "cena": 18,
+      "palavra": "sua",
+      "inicio": 68.187,
+      "fim": 68.384
+    },
+    {
+      "cena": 18,
+      "palavra": "casa?",
+      "inicio": 68.384,
+      "fim": 69.081
+    },
+    {
+      "cena": 18,
+      "palavra": "Manda",
+      "inicio": 69.681,
+      "fim": 69.913
+    },
+    {
+      "cena": 18,
+      "palavra": "a",
+      "inicio": 69.913,
+      "fim": 69.983
+    },
+    {
+      "cena": 18,
+      "palavra": "foto",
+      "inicio": 69.983,
+      "fim": 70.389
+    },
+    {
+      "cena": 18,
+      "palavra": "ou",
+      "inicio": 70.389,
+      "fim": 70.517
+    },
+    {
+      "cena": 18,
+      "palavra": "a",
+      "inicio": 70.517,
+      "fim": 70.575
+    },
+    {
+      "cena": 18,
+      "palavra": "pergunta,",
+      "inicio": 70.575,
+      "fim": 71.144
+    },
+    {
+      "cena": 18,
+      "palavra": "que",
+      "inicio": 71.144,
+      "fim": 71.249
+    },
+    {
+      "cena": 18,
+      "palavra": "ela",
+      "inicio": 71.249,
+      "fim": 71.399
+    },
+    {
+      "cena": 18,
+      "palavra": "pode",
+      "inicio": 71.399,
+      "fim": 71.585
+    },
+    {
+      "cena": 18,
+      "palavra": "virar",
+      "inicio": 71.585,
+      "fim": 71.841
+    },
+    {
+      "cena": 18,
+      "palavra": "a",
+      "inicio": 71.841,
+      "fim": 71.922
+    },
+    {
+      "cena": 18,
+      "palavra": "próxima",
+      "inicio": 71.922,
+      "fim": 72.328
+    },
+    {
+      "cena": 18,
+      "palavra": "conta.",
+      "inicio": 72.328,
+      "fim": 73.025
+    }
+  ],
+  "procedencia": {
+    "voz": "Piper pt_BR faber (medium), rhasspy/piper-voices, revisão 6992629d6fdfcf57cbf19cae34e747a532a390f6",
+    "voz_licenca": "Repositório MIT; dataset da voz CC0, segundo o model card (docs/licencas/piper-faber-MODEL_CARD.md). Licença do dataset não é prova de autorização pessoal da voz.",
+    "voz_base": "Ajustada a partir do Hi-Fi TTS, falante 92 (OpenSLR 109, CC BY 4.0): Bakhturina, Lavrukhin, Ginsburg e Zhang, 2021, arXiv:2104.01497. https://www.openslr.org/109/",
+    "voz_programa": "piper-tts (GPL-3.0-or-later), usado como ferramenta; não é distribuído no vídeo",
+    "fonte": "Inter, SIL Open Font License 1.1. https://rsms.me/inter/",
+    "desenho": "Procedural, código próprio (src/ei/producao). Sem imagem gerada por IA, sem banco de imagens",
+    "som": "Efeitos e trilha sintetizados por código próprio (src/ei/producao/som.py). Sem gravação de terceiros",
+    "voz_modelo_sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+    "voz_config_sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261",
+    "fonte_arquivo": "Inter-Bold.otf",
+    "fonte_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+    "fotos": []
+  },
+  "vtt_sha256": "710b0e1a140947d9cab7067eebb1a1b394c3e56627f6ec64f55072684562e087",
+  "problemas_de_legenda": [],
+  "segundos_de_render": 53.1,
+  "rascunho": false,
+  "roteiro_sha256": "33800450b49e544130112d004f9ec6b42d4642249652b83eab5dfb58fc13f00d"
+}
