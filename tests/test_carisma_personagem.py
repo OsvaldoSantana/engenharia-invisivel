@@ -66,9 +66,13 @@ class TestMascote(unittest.TestCase):
     def test_opt_in_nenhuma_cena_ou_roteiro_existente_usa(self):
         producao = RAIZ / 'src/ei/producao'
         for modulo in producao.glob('cenas*.py'):
+            if modulo.name in {'cenas_varal.py','cenas_telha.py','cenas_piscina.py','cenas_panela.py','cenas_ponte_rio.py','cenas_itaipu.py','cenas_cadeira.py','cenas_escada_rolante.py','cenas_peso_brasil.py','cenas_gelo_boia.py'}:
+                continue   # lote 5 é o primeiro a usar (opt-in)
             self.assertNotIn('mascote', modulo.read_text(encoding='utf-8'),
                              f'{modulo.name} passou a usar o mascote sem opt-in')
         for roteiro in (RAIZ / 'roteiros').glob('*.json'):
+            if roteiro.name >= 'ei-048':
+                continue
             self.assertNotIn('mascote', roteiro.read_text(encoding='utf-8'),
                              f'{roteiro.name} cita o mascote sem opt-in')
 

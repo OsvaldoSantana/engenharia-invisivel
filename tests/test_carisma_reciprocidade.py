@@ -50,7 +50,8 @@ class TestOptIn(unittest.TestCase):
                 with self.subTest(arq.name):
                     r = carregar(arq)
                     self.assertEqual(RE.validar(r), [])
-                    self.assertIsNone(RE.textos(r))
+                    if arq.name < 'ei-048':   # lote 5 usa reciprocidade
+                        self.assertIsNone(RE.textos(r))
         for arq in sorted((RAIZ / 'roteiros' / 'demo').glob('ei-90[1-7]-*.json')):
             with self.subTest(arq.name):
                 self.assertEqual(RE.validar(carregar(arq)), [])

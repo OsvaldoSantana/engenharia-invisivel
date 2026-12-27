@@ -53,8 +53,12 @@ class TestTransicao(unittest.TestCase):
     def test_legados_congelados_batem_com_o_disco(self):
         ids = {json.loads(p.read_text(encoding='utf-8'))['id']
                for p in (RAIZ / 'roteiros').glob('*.json')}
-        self.assertEqual(ids, set(O.LEGADOS))
+        # lote 5 (ei-048+) é o primeiro lote "novo": fora dos legados,
+        # com opiniao obrigatória já validada em check.py
+        self.assertTrue(set(O.LEGADOS) <= ids)
         self.assertEqual(len(O.LEGADOS), 47)
+        self.assertTrue(all(i not in O.LEGADOS for i in ids
+                            if i >= 'ei-048'))
         var = {json.loads(p.read_text(encoding='utf-8'))['id']
                for p in (RAIZ / 'roteiros' / 'variantes').glob('*.json')}
         self.assertEqual(var, set(O.LEGADOS_VARIANTES))
@@ -62,10 +66,14 @@ class TestTransicao(unittest.TestCase):
     def test_legado_sem_opiniao_eh_aviso_nao_erro(self):
         for pasta in ('roteiros', 'roteiros/variantes'):
             for arq in sorted((RAIZ / pasta).glob('*.json')):
+                r = carregar(arq)
                 with self.subTest(arq.name):
-                    avisos = O.validar(carregar(arq))
-                    self.assertEqual(len(avisos), 1)
-                    self.assertIn('grandfathered', avisos[0])
+                    avisos = O.validar(r)
+                    if O.legado(r):
+                        self.assertEqual(len(avisos), 1)
+                        self.assertIn('grandfathered', avisos[0])
+                    else:   # lote 5: opiniao presente e válida, sem aviso
+                        self.assertEqual(avisos, [])
 
     def test_novo_sem_opiniao_reprova(self):
         r = demo(); del r['opiniao']
@@ -191,11 +199,20 @@ class TestDemosEIntegracao(unittest.TestCase):
         from ei.producao import estoque
         self.assertEqual(estoque.versao('ei-006-pilar-dentro-do-rio'),
                          VERSAO_EI006_ANTES)
-        # nenhum roteiro/cena existente importa o módulo (opt-in de verdade)
+        # nenhum roteiro legado usa o módulo (opt-in de verdade); o
+        # lote 5 (ei-048+) é o primeiro a usar, sem tocar nos legados
         for arq in (RAIZ / 'roteiros').glob('*.json'):
-            self.assertNotIn('opiniao', arq.read_text(encoding='utf-8'), arq.name)
-        for arq in (RAIZ / 'src' / 'ei' / 'producao').glob('cenas*.py'):
-            self.assertNotIn('opiniao', arq.read_text(encoding='utf-8'), arq.name)
+            if json.loads(arq.read_text(encoding='utf-8'))['id'] in O.LEGADOS:
+                self.assertNotIn('"opiniao"', arq.read_text(encoding='utf-8'),
+                                 arq.name)
+
+    def test_selo_do_capitao_sem_ze(self):
+        # nome definitivo (27/12/2026): selo antigo "OPINIÃO DO ZÉ" fora
+        for mod in ('opiniao.py', 'vulnerabilidade.py'):
+            fonte = (RAIZ / 'src' / 'ei' / 'producao' / mod).read_text(
+                encoding='utf-8')
+            self.assertNotIn('DO ZÉ', fonte, mod)
+            self.assertIn('DO CAPITÃO', fonte, mod)
 
 
 if __name__ == '__main__':

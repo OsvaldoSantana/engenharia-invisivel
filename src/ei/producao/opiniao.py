@@ -240,7 +240,7 @@ def desenhar(ctx, t, r, fundo_cena=True):
     ctx.save(); ctx.translate(CX, 330); ctx.scale(k, k); ctx.translate(-CX, -330)
     ret_arredondado(ctx, CX - 330, 262, 660, 136, 68)
     preencher(ctx, CORES['capacete'], lw=10)
-    texto(ctx, 'OPINIÃO DO ZÉ', CX, 330, 76, '#14102A', contorno=0,
+    texto(ctx, 'OPINIÃO DO CAPITÃO', CX, 330, 76, '#14102A', contorno=0,
           largura_max=600)
     ctx.restore()
     # frase da opinião em balão, entrada com pop depois do selo

@@ -1,0 +1,449 @@
+{
+ "id": "ei-056-peso-dos-brasileiros",
+ "formula": "F6",
+ "versao_schema": 2,
+ "titulo": "Quanto pesam todos os brasileiros juntos? 🇧🇷",
+ "descricao": "Conta de escala: a população estimada pelo IBGE em dois mil e vinte e seis, com setenta quilos de exemplo por pessoa, soma perto de quinze milhões de toneladas, quase metade da massa do concreto de Itaipu convertida com densidade declarada. Ressalva: setenta quilos é hipótese de exemplo, não média medida, e a conversão do concreto usa o valor convencional de cálculo, não pesagem da barragem.",
+ "tags": [
+  "Brasil",
+  "população",
+  "IBGE",
+  "Itaipu",
+  "massa",
+  "engenharia"
+ ],
+ "opiniao": {
+  "texto": "Eu acho bonito um país inteiro caber numa conta de multiplicação.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "capacete_cai",
+  "cena_payoff": 8,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-053-itaipu-vertedouro",
+   "texto": "Igual à Itaipu da outra vez, o concreto de novo virou régua."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "pergunta",
+   "texto": "Tem uma conta absurda aí na sua cabeça? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio."
+  },
+  "comentario_fixado": {
+   "pergunta": "Todos juntos pesam mais ou menos que metade do concreto de Itaipu?",
+   "opcoes": [
+    "Mais que metade",
+    "Menos que metade"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "populacao": {
+    "valor": 214211951,
+    "unidade": "pessoas",
+    "fonte": 0
+   },
+   "massa_pessoa": {
+    "valor": 70,
+    "unidade": "kg/pessoa",
+    "hipotese": "setenta quilos por pessoa, massa de exemplo declarada para a conta de escala; não é média medida pelo IBGE nem por outra fonte"
+   },
+   "volume_concreto": {
+    "valor": 12700000,
+    "unidade": "m3",
+    "fonte": 1
+   },
+   "densidade_concreto": {
+    "valor": 2400,
+    "unidade": "kg/m3",
+    "fonte": 2,
+    "hipotese": "valor convencional de cálculo do concreto simples adotado só para converter o volume de Itaipu em massa de comparação; a barragem não foi pesada e o concreto-massa real varia"
+   }
+  },
+  "resultados": {
+   "massa_total": {
+    "valor": 14994836.57,
+    "unidade": "t",
+    "formula": "populacao * massa_pessoa"
+   },
+   "massa_concreto": {
+    "valor": 30480000,
+    "unidade": "t",
+    "formula": "volume_concreto * densidade_concreto"
+   },
+   "razao": {
+    "valor": 49.2,
+    "unidade": "%",
+    "formula": "massa_total / massa_concreto"
+   },
+   "razao_fracao": {
+    "valor": 0.492,
+    "unidade": "fração",
+    "formula": "massa_total / massa_concreto"
+   }
+  },
+  "nota": "População estimada pelo IBGE com data de referência em primeiro de julho de dois mil e vinte e seis: duzentos e quatorze milhões, duzentas e onze mil, novecentas e cinquenta e uma pessoas. Com setenta quilos de exemplo por pessoa, são quatorze milhões, novecentas e noventa e quatro mil, oitocentas e trinta e seis toneladas e cinquenta e sete centésimos, perto de quinze milhões de toneladas. Itaipu consumiu doze milhões e setecentos mil metros cúbicos de concreto segundo a Itaipu Binacional; convertendo com dois mil e quatrocentos quilos por metro cúbico, valor convencional do concreto simples citado da ABNT NBR 6118, são trinta milhões, quatrocentas e oitenta mil toneladas. A razão fica em quarenta e nove vírgula dois por cento, quase metade. Ressalvas: a massa por pessoa é hipótese de exemplo e o total muda proporcionalmente com ela; a densidade do concreto é valor de cálculo para comparação, não medição do concreto-massa da barragem; população é estimativa, não contagem do dia.",
+  "fontes": [
+   "IBGE, Estimativas da População 2026, divulgadas em 28/08/2026, referência em 01/07/2026: 214.211.951 habitantes. https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47878-populacao-estimada-do-pais-chega-a-214-2-milhoes-de-pessoas-em-2026",
+   "Itaipu Binacional, página da barragem: a construção consumiu 12,7 milhões de m³ de concreto. https://www.itaipu.gov.br/energia/barragem",
+   "ABNT NBR 6118, item 8.2.2, citado em material da UFPR: sem a massa específica real, adota-se 2.400 kg/m³ para o concreto simples e 2.500 kg/m³ para o armado; aqui usa-se o valor do concreto simples como hipótese de conversão declarada. http://www.estruturas.ufpr.br/wp-content/uploads/2016/03/Capitulo11.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4,
+    7
+   ],
+   "diz": [
+    "populacao"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5,
+    7
+   ],
+   "diz": [
+    "massa_pessoa"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7,
+    8,
+    11
+   ],
+   "diz": [
+    "massa_total"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "volume_concreto"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "densidade_concreto"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "massa_concreto"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    2,
+    13,
+    17
+   ],
+   "diz": [
+    "razao",
+    "razao_fracao"
+   ],
+   "fontes": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Quanto pesam todos os brasileiros juntos?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "abertura",
+    "tela": "QUANTO PESAM TODOS JUNTOS?",
+    "expressao": "aposta"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O resultado rivaliza com o concreto de Itaipu inteiro, olha só.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "multidao",
+    "expressao": "espanto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Todos juntos pesam mais ou menos que metade desse concreto?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "aposta",
+    "expressao": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes de continuar.",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Na estimativa oficial, somos duzentos e quatorze milhões e duzentas mil pessoas.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "populacao",
+    "valor": "214,2 MILHÕES",
+    "nota": "estimativa do IBGE",
+    "expressao": "neutro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na conta, cada pessoa entra com setenta quilos de exemplo.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "exemplo",
+    "valor": "70 kg",
+    "nota": "massa de exemplo declarada",
+    "expressao": "neutro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Isso é hipótese declarada, não média medida de ninguém.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "ressalva",
+    "texto": "HIPÓTESE DE EXEMPLO",
+    "expressao": "ironia"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Multiplicando, dá perto de quinze milhões de toneladas de gente.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "conta",
+    "valores": [
+     "214,2 MILHÕES",
+     "70 kg"
+    ],
+    "resultado": "15 MILHÕES DE t",
+    "nota": "fonte: IBGE; setenta quilos por pessoa, de exemplo"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Quinze milhões de toneladas: é gente que não acaba mais.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "payoff",
+    "valor": "15 MILHÕES DE t",
+    "reacao": "capacete_cai"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Itaipu consumiu doze milhões e setecentos mil metros cúbicos de concreto.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "itaipu",
+    "valor": "12,7 MILHÕES DE m³",
+    "nota": "fonte: Itaipu Binacional",
+    "expressao": "neutro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Convertendo com dois mil e quatrocentos quilos por metro cúbico de exemplo.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "densidade",
+    "valor": "2.400 kg/m³",
+    "nota": "valor convencional de cálculo",
+    "expressao": "neutro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Esse concreto soma perto de trinta milhões de toneladas.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "comparador",
+    "valores": [
+     "15 MILHÕES DE t",
+     "30,5 MILHÕES DE t"
+    ],
+    "nota": "gente de exemplo contra concreto convertido"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "multidao",
+    "expressao": "neutro",
+    "tela": "SEGUE AÍ"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ou seja: a gente soma quarenta e nove por cento desse concreto.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "barra",
+    "amp": 0.492,
+    "_marca_amp": 0.5,
+    "marca_rotulo": "METADE",
+    "valor": "49%",
+    "titulo": "GENTE CONTRA CONCRETO DE ITAIPU"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Igual à Itaipu da outra vez, o concreto de novo virou régua.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "callback",
+    "expressao": "ironia",
+    "tela": "DE NOVO?!"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Se a massa de exemplo mudar, o total muda junto, proporcional.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "ressalva",
+    "texto": "MUDA PROPORCIONAL",
+    "expressao": "neutro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Eu acho bonito um país inteiro caber numa conta de multiplicação.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "opiniao",
+    "expressao": "ironia",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Veredito: quase metade do concreto de Itaipu, em gente.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "veredito",
+    "texto": "QUASE METADE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Tem uma conta absurda aí na sua cabeça? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "peso_brasil",
+    "modo": "fechamento",
+    "texto": "QUASE METADE DO CONCRETO",
+    "cta": "MANDA A PAUTA"
+   },
+   "som": [
+    "ding"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Todos juntos pesam mais ou menos que metade do concreto de Itaipu? Comenta: mais que metade ou menos que metade. Fonte: IBGE, Estimativas da População 2026, com 214.211.951 habitantes; Itaipu Binacional, com 12,7 milhões de m³ de concreto convertidos a 2.400 kg/m³ de exemplo; setenta quilos por pessoa é hipótese declarada, não média medida."
+}

@@ -1,0 +1,476 @@
+{
+ "afirmacoes": [
+  {
+   "cenas": [
+    4
+   ],
+   "fontes": [
+    2
+   ],
+   "id": "A1"
+  },
+  {
+   "cenas": [
+    5,
+    9
+   ],
+   "diz": [
+    "vazao_max"
+   ],
+   "fontes": [
+    0
+   ],
+   "id": "A2"
+  },
+  {
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "razao_cataratas"
+   ],
+   "fontes": [
+    0
+   ],
+   "id": "A3"
+  },
+  {
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "comprimento_piscina",
+    "largura_piscina"
+   ],
+   "fontes": [
+    1
+   ],
+   "id": "A4"
+  },
+  {
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "profundidade_min"
+   ],
+   "fontes": [
+    1
+   ],
+   "id": "A5"
+  },
+  {
+   "cenas": [
+    8,
+    9
+   ],
+   "diz": [
+    "volume_piscina"
+   ],
+   "fontes": [
+    1
+   ],
+   "id": "A6"
+  },
+  {
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "piscinas_por_segundo"
+   ],
+   "fontes": [
+    0,
+    1
+   ],
+   "hipotese": "capacidade máxima do vertedouro dividida pelo volume mínimo da piscina olímpica",
+   "id": "A7"
+  },
+  {
+   "cenas": [
+    13
+   ],
+   "fontes": [
+    2
+   ],
+   "id": "A8"
+  }
+ ],
+ "calculos": {
+  "entradas": {
+   "comprimento_piscina": {
+    "fonte": 1,
+    "unidade": "m",
+    "valor": 50
+   },
+   "largura_piscina": {
+    "fonte": 1,
+    "unidade": "m",
+    "valor": 25
+   },
+   "profundidade_min": {
+    "fonte": 1,
+    "unidade": "m",
+    "valor": 2
+   },
+   "razao_cataratas": {
+    "fonte": 0,
+    "unidade": "x",
+    "valor": 40
+   },
+   "vazao_max": {
+    "fonte": 0,
+    "unidade": "m3/s",
+    "valor": 62200
+   }
+  },
+  "fontes": [
+   "Itaipu Binacional, página do vertedouro: capacidade máxima de 62.200 m³/s, 40 vezes a vazão média das Cataratas do Iguaçu. https://www.itaipu.gov.br/energia/vertedouro",
+   "Diário Oficial da União, resolução de infraestrutura de esporte: piscina olímpica com 50 m de comprimento, 25 m de largura, profundidade mínima de 2 m e volume mínimo de 2.500 m³. https://www.gov.br/mds/pt-br/composicao/backup/esporte/infraestrutura-de-esporte/arquivos/biblioteca-de-projetos-de-referencia/2019_11_27_resolucao_1.pdf",
+   "Itaipu Binacional, notícia sobre operação do vertedouro: ele descarrega a água não utilizada para geração e que não pode ser armazenada; capacidade máxima de descarga de 62,2 mil m³/s. https://www.itaipu.gov.br/noticias/sala-de-imprensa/com-reducao-do-vertimento-itaipu-passa-a-operar-vertedouro-na-calha-de-menor-capacidade"
+  ],
+  "nota": "62.200 m³/s (capacidade máxima do vertedouro, Itaipu Binacional) ÷ 2.500 m³ (volume mínimo da piscina olímpica: 50 m × 25 m × 2 m de fundura mínima, Diário Oficial) = 24,88 ≈ 25 piscinas olímpicas por segundo. Ressalvas: é capacidade máxima, não o despejo de todo dia — o vertedouro escoa a água não usada na geração e abre conforme o rio (fonte 2); piscina mais funda que o mínimo guarda mais água e a razão diminui. Desenho esquemático, sem escala.",
+  "resultados": {
+   "piscinas_por_segundo": {
+    "formula": "vazao_max / volume_piscina",
+    "unidade": "piscinas/s",
+    "valor": 24.88
+   },
+   "volume_piscina": {
+    "formula": "comprimento_piscina * largura_piscina * profundidade_min",
+    "unidade": "m3",
+    "valor": 2500
+   }
+  }
+ },
+ "cenas": [
+  {
+   "entonacao": {
+    "intencao": "gancho"
+   },
+   "fala": "Itaipu despeja quantas piscinas por segundo?",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "modo": "abertura",
+    "tela": "ITAIPU DESPEJA QUANTAS PISCINAS POR SEGUNDO?",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Spoiler, a piscina olímpica vira régua nessa conta.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "barragem",
+    "tela": "PISCINA DE RÉGUA",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "pergunta"
+   },
+   "fala": "Itaipu despeja piscina atrás de piscina ou só um fiozinho?",
+   "som": [
+    "suspense"
+   ],
+   "visual": {
+    "modo": "aposta",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "O vertedouro escoa a água que não vira energia.",
+   "som": [
+    "whoosh"
+   ],
+   "visual": {
+    "modo": "vertedouro",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Na capacidade máxima, são sessenta e dois mil e duzentos metros cúbicos por segundo.",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "modo": "vazao",
+    "rodape": "Fonte: Itaipu Binacional",
+    "tela": "62.200 m³/s",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "fala": "É quarenta vezes a vazão média das Cataratas do Iguaçu.",
+   "som": [
+    "ding"
+   ],
+   "visual": {
+    "modo": "cataratas",
+    "tela": "40× AS CATARATAS",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "A piscina olímpica tem cinquenta metros de comprimento e vinte e cinco de largura.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "piscina",
+    "rodape": "Fonte: Diário Oficial",
+    "tela": "50 m × 25 m",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Com dois metros de fundura mínima, guarda dois mil e quinhentos metros cúbicos.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "piscina_volume",
+    "rodape": "Volume mínimo · Diário Oficial",
+    "tela": "2.500 m³",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Bora dividir a vazão pelo volume dessa piscina de régua.",
+   "som": [
+    "raiox"
+   ],
+   "visual": {
+    "modo": "conta",
+    "nota": "fonte: Itaipu e Diário Oficial",
+    "resultado": "?",
+    "tipo": "itaipu",
+    "valores": [
+     "62.200 m³/s",
+     "2.500 m³"
+    ],
+    "rodape": "Capacidade máxima, volume mínimo"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "payoff",
+    "pausa_antes_ms": 450,
+    "texto_tts": "Dá quase, vinte e cinco piscinas olímpicas despejadas por segundo."
+   },
+   "fala": "Dá quase vinte e cinco piscinas olímpicas despejadas por segundo.",
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "visual": {
+    "modo": "payoff",
+    "tela": "≈ 25 PISCINAS/S",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "cta",
+    "tela": "SEGUE PRA PRÓXIMA CONTA",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "fala": "Capacidade máxima não é despejo de todo dia, viu?",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "calma",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "A comporta abre conforme o rio pede passagem.",
+   "som": [
+    "whoosh"
+   ],
+   "visual": {
+    "modo": "comportas",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "neutro"
+   },
+   "fala": "Piscina mais funda guarda mais água, e essa conta diminui.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "piscina_funda",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "fala": "Igual aos baldes da piscina de antes, a água de novo venceu na soma.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "callback",
+    "tela": "DE NOVO?!",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "neutro"
+   },
+   "fala": "Ressalva honesta, capacidade máxima e piscina de volume mínimo.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "ressalva",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "fala": "Eu acho piscina olímpica uma régua honesta pra medir rio teimoso.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "opiniao",
+    "tela": "OPINIÃO DO CAPITÃO",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "veredito"
+   },
+   "fala": "O veredito: Itaipu despeja piscina atrás de piscina, sem dó.",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "modo": "veredito",
+    "texto": "PISCINA ATRÁS DE PISCINA",
+    "tipo": "itaipu"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "fala": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "fechamento",
+    "texto": "piscina atrás de piscina",
+    "tipo": "itaipu"
+   }
+  }
+ ],
+ "comentario_fixado": "Itaipu despeja piscina atrás de piscina ou só um fiozinho? Comenta: piscina atrás de piscina ou só um fiozinho. Fonte: Itaipu Binacional (capacidade máxima do vertedouro de 62.200 m³/s) e Diário Oficial (piscina olímpica de volume mínimo de 2.500 m³). Conta de capacidade máxima, não do despejo de todo dia.",
+ "descricao": "Caso real brasileiro com conta: segundo a Itaipu Binacional, a capacidade máxima do vertedouro é de 62.200 m³/s, 40 vezes a vazão média das Cataratas do Iguaçu. Dividindo pelo volume mínimo da piscina olímpica (50 m × 25 m × 2 m de fundura mínima = 2.500 m³, Diário Oficial), dá 24,88, quase 25 piscinas olímpicas por segundo. É conta de capacidade máxima com piscina de volume mínimo: o vertedouro não despeja isso todo dia, e piscina mais funda guarda mais água. Desenho esquemático, sem escala.",
+ "formula": "F1",
+ "frases_sensiveis": {},
+ "humor": {
+  "callback": {
+   "referencia": "ei-050-baldes-piscina-olimpica",
+   "texto": "Igual aos baldes da piscina de antes, a água de novo venceu na soma."
+  },
+  "cena_payoff": 10,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "reacao": "olho_arregalado"
+ },
+ "id": "ei-053-itaipu-vertedouro",
+ "opiniao": {
+  "alvo": "intuicao",
+  "texto": "Eu acho piscina olímpica uma régua honesta pra medir rio teimoso."
+ },
+ "reciprocidade": {
+  "comentario_fixado": {
+   "opcoes": [
+    "Piscina atrás de piscina",
+    "Só um fiozinho"
+   ],
+   "pergunta": "Itaipu despeja piscina atrás de piscina ou só um fiozinho?"
+  },
+  "fechamento_pauta": {
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo.",
+   "texto": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "tipo": "foto_ou_pergunta"
+  }
+ },
+ "tags": [
+  "itaipu",
+  "vertedouro",
+  "piscina olímpica",
+  "vazão",
+  "engenharia"
+ ],
+ "titulo": "Itaipu despeja quantas piscinas por segundo? 🏊",
+ "versao_schema": 2
+}

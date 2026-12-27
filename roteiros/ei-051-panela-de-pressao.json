@@ -1,0 +1,536 @@
+{
+  "id": "ei-051-panela-de-pressao",
+  "formula": "F3",
+  "versao_schema": 2,
+  "titulo": "Por que a panela de pressão apita? 🍲",
+  "descricao": "A válvula de trabalho segura a pressão e solta o excesso chiando: no exemplo de oitenta quilopascais acima do ar, a água ferve a cento e dezessete graus e a tampa de vinte e dois centímetros sente uns três mil newtons, perto de trezentos e dez quilos de força. Ressalva: modelos variam, a pressão nominal vem gravada na panela e válvula ou borracha vencida pede manutenção, sem improviso.",
+  "tags": [
+    "panela de pressao",
+    "valvula",
+    "vapor",
+    "cozinha",
+    "engenharia"
+  ],
+  "opiniao": {
+    "texto": "Eu prefiro válvula conferida: apito bom é apito explicado.",
+    "alvo": "habito"
+  },
+  "vulnerabilidade": {
+    "padrao": "confissao",
+    "ficcional": true,
+    "texto": "Confesso, história inventada: achei que o apito era defeito.",
+    "correcao": "A conta me corrigiu: o apito é a válvula trabalhando."
+  },
+  "humor": {
+    "reacao": "prancheta_voa",
+    "cena_payoff": 11,
+    "pausa_antes_ms": 500,
+    "pausa_depois_ms": 550,
+    "callback": {
+      "referencia": "ei-050-baldes-piscina-olimpica",
+      "texto": "Igual aos baldes da piscina, a água aprontou quietinha."
+    }
+  },
+  "reciprocidade": {
+    "fechamento_pauta": {
+      "tipo": "pergunta",
+      "texto": "Ficou alguma dúvida? Deixa a pergunta nos comentários, que ela pode virar episódio."
+    },
+    "comentario_fixado": {
+      "pergunta": "Na sua casa, o apito assusta ou tranquiliza?",
+      "opcoes": [
+        "Assusta",
+        "Tranquiliza"
+      ]
+    }
+  },
+  "calculos": {
+    "entradas": {
+      "pressao_min": {
+        "valor": 70,
+        "unidade": "kPa",
+        "fonte": 2
+      },
+      "pressao": {
+        "valor": 80,
+        "unidade": "kPa",
+        "fonte": 0
+      },
+      "pressao_max": {
+        "valor": 90,
+        "unidade": "kPa",
+        "fonte": 3
+      },
+      "pressao_alta": {
+        "valor": 100,
+        "unidade": "kPa",
+        "hipotese": "cenário de sensibilidade acima da faixa típica citada, só para comparar a força"
+      },
+      "temp_aberta": {
+        "valor": 100,
+        "unidade": "C",
+        "fonte": 4
+      },
+      "temp_pressao": {
+        "valor": 117,
+        "unidade": "C",
+        "fonte": 4,
+        "hipotese": "interpolação da tabela de saturação do NIST para a pressão absoluta do exemplo, ao nível do mar, arredondada"
+      },
+      "diametro": {
+        "valor": 22,
+        "unidade": "cm",
+        "hipotese": "diâmetro da tampa do exemplo declarado"
+      }
+    },
+    "resultados": {
+      "area": {
+        "valor": 0.038,
+        "unidade": "m2",
+        "formula": "pi * (diametro / 2) ** 2"
+      },
+      "area_cm2": {
+        "valor": 380.13,
+        "unidade": "cm2",
+        "formula": "pi * (diametro / 2) ** 2"
+      },
+      "forca": {
+        "valor": 3041,
+        "unidade": "N",
+        "formula": "pressao * area"
+      },
+      "forca_kgf": {
+        "valor": 310.1,
+        "unidade": "kgf",
+        "formula": "forca"
+      },
+      "forca_alta": {
+        "valor": 3801,
+        "unidade": "N",
+        "formula": "pressao_alta * area"
+      },
+      "forca_alta_kgf": {
+        "valor": 387.6,
+        "unidade": "kgf",
+        "formula": "forca_alta"
+      }
+    },
+    "nota": "Pressão de trabalho é acima da pressão do ar: a válvula solta o excesso e segura o patamar, e é esse escape ritmado que chia. Nos modelos brasileiros citados a pressão nominal fica entre setenta e noventa quilopascais; o exemplo usa oitenta, do manual e do registro citados. Somando o ar ao nível do mar, a tabela de saturação põe a fervura perto de cento e dezessete graus. Força na tampa é pressão vezes área: tampa de vinte e dois centímetros tem área perto de trezentos e oitenta centímetros quadrados, e oitenta quilopascais sobre ela dão perto de três mil newtons, uns trezentos e dez quilos de força. No cenário de cem quilopascais seriam perto de trezentos e noventa. Altitude, modelo, borracha e válvula mudam o patamar real; a pressão nominal vem gravada na panela e manutenção é com peça e orientação do fabricante, sem improviso.",
+    "fontes": [
+      "Tramontina, manual da panela de pressão Arizona: válvula de trabalho entra em operação na pressão de trabalho de oitenta quilopascais; produto certificado conforme as portarias do INMETRO citadas no manual. https://assets.tramontina.com.br/upload/tramon/imagens/CUT/20559420MIM001.pdf",
+      "INMETRO, registro de família de panela de pressão (Portaria 499/2021): diâmetro interno de duzentos milímetros e pressão de trabalho de oitenta quilopascais. https://registro.inmetro.gov.br/consulta/detalhe.aspx?pag=1&NumeroRegistro=003497/2020",
+      "Panela de pressão Panelux Classic, ficha do produto: pressão de trabalho de setenta quilopascais, registro INMETRO. https://www.magazineluiza.com.br/panela-de-pressao-panelux-45-litros-aluminio-polido-dia-a-dia-inmetro-a-mais-vendida-do-brasil/p/bajf6jg8g2/ud/udpp/",
+      "Panela de pressão Tramontina Valência, ficha do produto: pressão de trabalho de noventa quilopascais, certificação NBR 11823 (INMETRO). https://www.carrefour.com.br/panela-de-pressao-valencia-aluminio-polida-10l-com-seguranca-lateral-tramontina-mp958384141/p",
+      "NIST Chemistry WebBook, propriedades de saturação da água: fervura perto de cem graus na pressão atmosférica e perto de cento e vinte graus a duzentos quilopascais absolutos; o exemplo interpola a tabela. https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=SatT&Digits=5&PLow=100&PHigh=250&PInc=50&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=mol%2Fl&HUnit=kJ%2Fmol&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm",
+      "Força igual a pressão vezes área; área do círculo igual a pi vezes o raio ao quadrado."
+    ]
+  },
+  "afirmacoes": [
+    {
+      "id": "A1",
+      "cenas": [
+        6
+      ],
+      "diz": [
+        "pressao_min",
+        "pressao_max",
+        "pressao"
+      ],
+      "fontes": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "A2",
+      "cenas": [
+        7
+      ],
+      "diz": [
+        "temp_aberta",
+        "temp_pressao"
+      ],
+      "fontes": [
+        4
+      ]
+    },
+    {
+      "id": "A3",
+      "cenas": [
+        8
+      ],
+      "diz": [
+        "diametro"
+      ],
+      "fontes": []
+    },
+    {
+      "id": "A4",
+      "cenas": [
+        9
+      ],
+      "diz": [
+        "area_cm2"
+      ],
+      "fontes": [
+        5
+      ]
+    },
+    {
+      "id": "A5",
+      "cenas": [
+        10
+      ],
+      "diz": [
+        "pressao",
+        "area_cm2"
+      ],
+      "fontes": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "A6",
+      "cenas": [
+        11
+      ],
+      "diz": [
+        "forca"
+      ],
+      "fontes": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "A7",
+      "cenas": [
+        13
+      ],
+      "diz": [
+        "forca_kgf"
+      ],
+      "fontes": [
+        5
+      ]
+    },
+    {
+      "id": "A8",
+      "cenas": [
+        14
+      ],
+      "diz": [
+        "pressao_alta",
+        "forca_alta_kgf"
+      ],
+      "fontes": [
+        5
+      ]
+    }
+  ],
+  "cenas": [
+    {
+      "fala": "Por que a panela de pressão apita sem parar?",
+      "intencao": "gancho",
+      "visual": {
+        "tipo": "panela",
+        "modo": "abertura",
+        "tela": "POR QUE APITA?"
+      },
+      "som": [
+        "boom"
+      ]
+    },
+    {
+      "fala": "Confesso, história inventada: achei que o apito era defeito.",
+      "intencao": "contexto",
+      "visual": {
+        "tipo": "panela",
+        "modo": "confissao",
+        "tela": "CONFISSÃO:",
+        "mascote": "ironia"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "Apito é defeito ou válvula trabalhando?",
+      "intencao": "pergunta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "aposta",
+        "mascote": "aposta",
+        "pergunta": "DEFEITO OU TRABALHANDO?",
+        "opcoes": [
+          [
+            "DEFEITO",
+            "vermelho"
+          ],
+          [
+            "TRABALHANDO",
+            "verde"
+          ]
+        ]
+      },
+      "som": [
+        "suspense"
+      ]
+    },
+    {
+      "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+      "intencao": "suspense",
+      "visual": {
+        "tipo": "panela",
+        "modo": "pausa",
+        "tela": "PAUSA E COMENTA",
+        "opcoes": [
+          [
+            "DEFEITO",
+            "vermelho"
+          ],
+          [
+            "TRABALHANDO",
+            "verde"
+          ]
+        ]
+      },
+      "som": [
+        "tique"
+      ]
+    },
+    {
+      "fala": "Na panela fechada, a água vira vapor.",
+      "intencao": "contexto",
+      "visual": {
+        "tipo": "panela",
+        "modo": "vapor",
+        "mascote": "neutro"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "A válvula mantém a pressão e solta o excesso.",
+      "intencao": "contexto",
+      "visual": {
+        "tipo": "panela",
+        "modo": "valvula",
+        "tela": "É O EXCESSO SAINDO",
+        "mascote": "neutro"
+      },
+      "som": [
+        "tique"
+      ]
+    },
+    {
+      "fala": "Nos modelos citados, fica entre setenta quilopascais e noventa quilopascais; o exemplo usa oitenta.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "faixa",
+        "valores": [
+          "70 kPa",
+          "80 kPa",
+          "90 kPa"
+        ],
+        "rotulos": [
+          "CITADO",
+          "EXEMPLO",
+          "CITADO"
+        ],
+        "nota": "pressão de trabalho acima do ar"
+      },
+      "som": [
+        "tique"
+      ]
+    },
+    {
+      "fala": "Aberta, ferve a cem graus; fechada no exemplo, a cento e dezessete.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "fervura",
+        "valores": [
+          "100 °C",
+          "117 °C"
+        ],
+        "rotulos": [
+          "ABERTA",
+          "EXEMPLO"
+        ],
+        "nota": "fervura ao nível do mar, arredondada"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "A tampa do exemplo tem vinte e dois centímetros de diâmetro.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "diametro",
+        "valor": "22 cm"
+      },
+      "som": [
+        "tique"
+      ]
+    },
+    {
+      "fala": "A área da tampa soma uns trezentos e oitenta centímetros quadrados.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "area",
+        "valor": "380 cm²",
+        "nota": "área da tampa do exemplo"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "Força é pressão vezes área, empurrando a tampa.",
+      "intencao": "tensao",
+      "visual": {
+        "tipo": "panela",
+        "modo": "conta",
+        "valores": [
+          "80 kPa",
+          "380 cm²"
+        ],
+        "resultado": "",
+        "nota": "pressão vezes área da tampa"
+      },
+      "som": [
+        "suspense"
+      ]
+    },
+    {
+      "fala": "Na conta, o empurrão passa de três mil, só na tampa fechada.",
+      "intencao": "payoff",
+      "visual": {
+        "tipo": "panela",
+        "modo": "payoff",
+        "valor": "3.041",
+        "nota": "newtons na tampa do exemplo",
+        "mascote": "espanto"
+      },
+      "som": [
+        "boom",
+        "ding"
+      ]
+    },
+    {
+      "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+      "intencao": "cta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "cta",
+        "texto": "SEGUE PRA PRÓXIMA CONTA",
+        "mascote": "aposta"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "Equivale a uns trezentos e dez quilos de força na tampa.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "forca_kgf",
+        "valor": "310 kgf",
+        "nota": "equivalência arredondada",
+        "mascote": "espanto"
+      },
+      "som": [
+        "boom"
+      ]
+    },
+    {
+      "fala": "A cem quilopascais, subiria pra trezentos e noventa quilos de força.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "sensibilidade",
+        "valor": "390 kgf",
+        "nota": "cenário de sensibilidade, arredondado"
+      },
+      "som": [
+        "whoosh"
+      ]
+    },
+    {
+      "fala": "Ressalva honesta da conta: válvula entupida pede manutenção, não improviso.",
+      "intencao": "contexto",
+      "visual": {
+        "tipo": "panela",
+        "modo": "ressalva",
+        "tela": "MANUTENÇÃO, NÃO IMPROVISO",
+        "mascote": "neutro"
+      },
+      "som": [
+        "tique"
+      ]
+    },
+    {
+      "fala": "Igual aos baldes da piscina, a água aprontou quietinha.",
+      "intencao": "ironia",
+      "visual": {
+        "tipo": "panela",
+        "modo": "callback",
+        "tela": "DE NOVO?!",
+        "mascote": "ironia"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "A conta me corrigiu: o apito é a válvula trabalhando.",
+      "intencao": "veredito",
+      "visual": {
+        "tipo": "panela",
+        "modo": "correcao",
+        "tela": "A CONTA VENCEU",
+        "mascote": "espanto"
+      },
+      "som": [
+        "ding"
+      ]
+    },
+    {
+      "fala": "Eu prefiro válvula conferida: apito bom é apito explicado.",
+      "intencao": "ironia",
+      "visual": {
+        "tipo": "panela",
+        "modo": "opiniao",
+        "tela": "EU ACHO:",
+        "mascote": "ironia"
+      },
+      "som": [
+        "pop"
+      ]
+    },
+    {
+      "fala": "Ficou alguma dúvida? Deixa a pergunta nos comentários, que ela pode virar episódio.",
+      "intencao": "cta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "fechamento",
+        "texto": "O APITO É A VÁLVULA",
+        "tela": "MANDA A PAUTA"
+      },
+      "som": [
+        "pop"
+      ]
+    }
+  ],
+  "frases_sensiveis": {},
+  "comentario_fixado": "Na sua casa, o apito assusta ou tranquiliza? Comenta: assusta ou tranquiliza. Fonte: manual Tramontina e registro INMETRO com pressão de trabalho de oitenta quilopascais no exemplo; modelos variam e válvula ou borracha vencida pede manutenção."
+}

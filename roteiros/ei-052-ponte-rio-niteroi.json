@@ -1,0 +1,495 @@
+{
+ "afirmacoes": [
+  {
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "ano"
+   ],
+   "fontes": [
+    0
+   ],
+   "id": "A1"
+  },
+  {
+   "cenas": [
+    5,
+    10
+   ],
+   "diz": [
+    "extensao"
+   ],
+   "fontes": [
+    0
+   ],
+   "id": "A2"
+  },
+  {
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "sobre_agua"
+   ],
+   "fontes": [
+    0
+   ],
+   "id": "A3"
+  },
+  {
+   "cenas": [
+    6
+   ],
+   "fontes": [
+    1
+   ],
+   "id": "A4"
+  },
+  {
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "alfa"
+   ],
+   "fontes": [
+    2
+   ],
+   "id": "A5"
+  },
+  {
+   "cenas": [
+    9,
+    10
+   ],
+   "diz": [
+    "deltaT"
+   ],
+   "hipotese": "ΔT de 20 °C é exemplo declarado, não medição",
+   "id": "A6"
+  },
+  {
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "crescimento"
+   ],
+   "fontes": [
+    0,
+    2
+   ],
+   "hipotese": "peça única hipotética com a extensão total, no exemplo de ΔT declarado",
+   "id": "A7"
+  },
+  {
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "trecho"
+   ],
+   "hipotese": "trecho de exemplo entre juntas, não o espaçamento real da ponte",
+   "id": "A8"
+  },
+  {
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "trecho_crescimento"
+   ],
+   "fontes": [
+    2
+   ],
+   "hipotese": "mesmo exemplo de ΔT aplicado ao trecho de exemplo",
+   "id": "A9"
+  }
+ ],
+ "calculos": {
+  "entradas": {
+   "alfa": {
+    "fonte": 2,
+    "unidade": "1/C",
+    "valor": 12
+   },
+   "ano": {
+    "fonte": 0,
+    "unidade": "data",
+    "valor": 1974
+   },
+   "deltaT": {
+    "hipotese": "exemplo declarado: diferença de temperatura da estrutura entre um período frio e um período quente; não é medição da ponte",
+    "unidade": "C",
+    "valor": 20
+   },
+   "extensao": {
+    "fonte": 0,
+    "unidade": "km",
+    "valor": 13.29
+   },
+   "sobre_agua": {
+    "fonte": 0,
+    "unidade": "km",
+    "valor": 8.83
+   },
+   "trecho": {
+    "hipotese": "trecho de exemplo entre juntas, escolhido para a conta fechar redonda; não é o espaçamento real das juntas da ponte",
+    "unidade": "m",
+    "valor": 125
+   }
+  },
+  "fontes": [
+   "ANTT (gov.br), notícia sobre a Ponte Rio–Niterói: inaugurada em 4 de março de 1974, 13,29 km de extensão, 8,83 km sobre a Baía de Guanabara, integra a BR-101. https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/muito-alem-da-corrida-por-dentro-da-ponte-rio-niteroi-a-engenharia-que-mantem-uma-das-principais-ligacoes-rodoviarias-do-brasil-2",
+   "Relatório de monitoração das estruturas em concreto da Concessionária Ecoponte para a ANTT (2024): extensão total de 13,29 km, 8,83 km sobre o mar, estruturas em concreto armado/protendido e trecho central metálico tipo caixão. https://www.gov.br/antt/pt-br/assuntos/rodovias/concessionarias/lista-de-concessoes/ecoponte/relatorios/relatorios-de-monitoracao/2024/rt-brd321101-321-6-334-3-5c7-c01-097_removed.pdf",
+   "Tabela de coeficientes de dilatação linear: aço e concreto α = 12×10⁻⁶/°C; pontes têm juntas de dilatação, folgas que deixam o material crescer sem entortar ou rachar. https://reforcoescolar.profluisteixeira.com.br/topicos/fisica/termologia-calorimetria"
+  ],
+  "nota": "ΔL = α·L·ΔT com α de aço e concreto = 12×10⁻⁶/°C (alfa entra em milionésimos, por isso o /1000000), L = 13,29 km de extensão total e ΔT = 20 °C como exemplo declarado: se fosse uma peça só, ΔL = 3,1896 m ≈ 3,19 m. Num trecho de exemplo de 125 m, o mesmo ΔT dá 3 cm, que é a ordem do que uma junta precisa absorver. Ressalvas: a ponte é estrutura mista (concreto protendido e trecho central metálico em caixão, fonte 1), cada trecho esquenta conforme sol, vento e sombra, e as juntas de dilatação segmentam a estrutura justamente para esse movimento não virar esforço; o número é conta de exemplo, não medição da ponte. Desenho esquemático, sem escala.",
+  "resultados": {
+   "crescimento": {
+    "formula": "alfa * extensao * deltaT / 1000000",
+    "unidade": "m",
+    "valor": 3.1896
+   },
+   "trecho_crescimento": {
+    "formula": "alfa * trecho * deltaT / 1000000",
+    "unidade": "cm",
+    "valor": 3
+   }
+  }
+ },
+ "cenas": [
+  {
+   "entonacao": {
+    "intencao": "gancho"
+   },
+   "fala": "A ponte Rio–Niterói cresce no calor?",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "modo": "abertura",
+    "tela": "A PONTE RIO–NITERÓI CRESCE NO CALOR?",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Spoiler, o truque mora nas juntas escondidas no asfalto.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "ponte",
+    "tela": "JUNTAS NO ASFALTO",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "pergunta"
+   },
+   "fala": "No calor forte, a ponte cresce ou encolhe mesmo?",
+   "som": [
+    "suspense"
+   ],
+   "visual": {
+    "modo": "aposta",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Nasceu em mil novecentos e setenta e quatro, ligando Rio e Niterói.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "historia",
+    "tela": "1974",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Mais de treze quilômetros de ponte, quase nove quilômetros sobre a água.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "extensao",
+    "rodape": "Fonte: ANTT",
+    "tela": "13,29 km",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Concreto protendido e trecho central de aço: estrutura mista de verdade.",
+   "som": [
+    "ding"
+   ],
+   "visual": {
+    "modo": "mista",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "fala": "Bora de raio-x: calor faz aço e concreto esticarem um pouquinho.",
+   "som": [
+    "raiox"
+   ],
+   "visual": {
+    "modo": "corte",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "O coeficiente é doze, em milionésimos por grau, pros dois materiais.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "alfa",
+    "tipo": "ponte_rio",
+    "valores": [
+     "12",
+     "12"
+    ]
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Num exemplo de vinte graus de diferença, a conta fica honesta.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "termometro",
+    "rodape": "Exemplo declarado, não é medição",
+    "tela": "20 °C",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "payoff",
+    "pausa_antes_ms": 450,
+    "texto_tts": "Se fosse uma peça só, esticaria, três metros e dezenove."
+   },
+   "fala": "Se fosse uma peça só, esticaria três metros e dezenove.",
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "visual": {
+    "modo": "conta",
+    "nota": "fonte: ANTT e tabela",
+    "resultado": "3,19 m",
+    "tipo": "ponte_rio",
+    "valores": [
+     "13,29 km",
+     "20 °C"
+    ],
+    "rodape": "Peça única, no exemplo declarado"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "cta",
+    "tela": "SEGUE PRA PRÓXIMA CONTA",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "fala": "Por isso as juntas cortam a ponte em trechos que respiram.",
+   "som": [
+    "whoosh"
+   ],
+   "visual": {
+    "modo": "juntas",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Supõe um trecho de cento e vinte e cinco metros.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "trecho",
+    "rodape": "Trecho de exemplo entre juntas",
+    "tela": "125 m",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "fala": "Nesse exemplo, ele cresce três centímetros e a junta absorve.",
+   "som": [
+    "ding"
+   ],
+   "visual": {
+    "modo": "junta_zoom",
+    "tipo": "ponte_rio",
+    "valor": "3 cm"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "fala": "Igual à panela esquentando no fogão, o calor de novo esticou tudo quietinho.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "callback",
+    "tela": "DE NOVO?!",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "neutro"
+   },
+   "fala": "Ressalva honesta, estrutura mista esquenta desigual e exemplo não é medição.",
+   "som": [
+    "tique"
+   ],
+   "visual": {
+    "modo": "ressalva",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "fala": "Eu prefiro junta bem cuidada a ponte fingindo que calor não existe.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "opiniao",
+    "tela": "OPINIÃO DO CAPITÃO",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "veredito"
+   },
+   "fala": "O veredito: ela cresce, e a junta paga o pato.",
+   "som": [
+    "boom"
+   ],
+   "visual": {
+    "modo": "veredito",
+    "texto": "CRESCE, COM JUNTA",
+    "tipo": "ponte_rio"
+   }
+  },
+  {
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "fala": "Ficou alguma dúvida dessa conta? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio.",
+   "som": [
+    "pop"
+   ],
+   "visual": {
+    "modo": "fechamento",
+    "texto": "cresce, com junta",
+    "tipo": "ponte_rio"
+   }
+  }
+ ],
+ "comentario_fixado": "No calor forte, a ponte cresce ou encolhe? Comenta: cresce ou encolhe. Fonte: ANTT/Ecoponte (13,29 km de extensão total) e tabela de dilatação (aço e concreto, 12 milionésimos por grau). Os 3,19 m são conta de exemplo com 20 °C de diferença e peça única hipotética, não medição da ponte; as juntas segmentam os trechos.",
+ "descricao": "História com conta: a Ponte Presidente Costa e Silva, inaugurada em 1974, tem 13,29 km de extensão total, 8,83 km sobre a água. Num exemplo declarado de 20 °C de diferença, se fosse uma peça só de aço/concreto (coeficiente 12 milionésimos por grau), a dilatação daria 3,19 m. Não é medição da ponte: a estrutura é mista (concreto protendido e trecho central metálico), esquenta desigual e as juntas de dilatação segmentam os trechos, como no trecho de exemplo de 125 m, que cresceria 3 cm no mesmo exemplo. Desenho esquemático, sem escala.",
+ "formula": "F4",
+ "frases_sensiveis": {},
+ "humor": {
+  "callback": {
+   "referencia": "ei-051-panela-de-pressao",
+   "texto": "Igual à panela esquentando no fogão, o calor de novo esticou tudo quietinho."
+  },
+  "cena_payoff": 10,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "reacao": "prancheta_voa"
+ },
+ "id": "ei-052-ponte-rio-niteroi",
+ "opiniao": {
+  "alvo": "solucao",
+  "texto": "Eu prefiro junta bem cuidada a ponte fingindo que calor não existe."
+ },
+ "reciprocidade": {
+  "comentario_fixado": {
+   "opcoes": [
+    "Cresce",
+    "Encolhe"
+   ],
+   "pergunta": "No calor forte, a ponte cresce ou encolhe?"
+  },
+  "fechamento_pauta": {
+   "texto": "Ficou alguma dúvida dessa conta? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio.",
+   "tipo": "pergunta"
+  }
+ },
+ "tags": [
+  "ponte rio-niterói",
+  "dilatação térmica",
+  "junta de dilatação",
+  "história",
+  "engenharia"
+ ],
+ "titulo": "A ponte Rio–Niterói cresce no calor? 🌉",
+ "versao_schema": 2
+}

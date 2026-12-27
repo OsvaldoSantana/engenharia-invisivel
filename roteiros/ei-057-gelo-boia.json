@@ -1,0 +1,413 @@
+{
+ "id": "ei-057-gelo-boia",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que o gelo boia e a pedra afunda? 🧊",
+ "descricao": "Densidade manda: o gelo, com cerca de novecentos e dezessete quilos por metro cúbico, é menos denso que a água e boia com perto de noventa e dois por cento submerso; o granito, bem mais denso, afunda. Ressalva: os valores são de tabela, água doce perto da densidade máxima; na água do mar o gelo aparece um pouco mais, e bolha de ar e temperatura mexem no valor.",
+ "tags": [
+  "gelo",
+  "densidade",
+  "água",
+  "iceberg",
+  "física",
+  "engenharia"
+ ],
+ "opiniao": {
+  "texto": "Eu desconfio de objeto que parece leve só porque flutua bonito.",
+  "alvo": "intuicao"
+ },
+ "vulnerabilidade": {
+  "padrao": "confissao",
+  "texto": "Confesso que, nessa história inventada, eu achei que gelo boiava por leveza.",
+  "correcao": "A conta me corrigiu: é densidade menor, não leveza.",
+  "ficcional": true
+ },
+ "humor": {
+  "reacao": "freeze",
+  "cena_payoff": 9,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-050-baldes-piscina-olimpica",
+   "texto": "Igual à piscina da outra vez, a água de novo escondeu quase tudo."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "foto_ou_pergunta",
+   "texto": "Tem um objeto boiando aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "O gelo fica quase todo dentro ou fora da água?",
+   "opcoes": [
+    "Dentro",
+    "Fora"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "densidade_gelo": {
+    "valor": 917,
+    "unidade": "kg/m3",
+    "fonte": 0
+   },
+   "densidade_agua": {
+    "valor": 1000,
+    "unidade": "kg/m3",
+    "fonte": 0
+   },
+   "densidade_granito": {
+    "valor": 2700,
+    "unidade": "kg/m3",
+    "fonte": 0
+   },
+   "densidade_mar": {
+    "valor": 1025,
+    "unidade": "kg/m3",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "fracao_submersa": {
+    "valor": 91.7,
+    "unidade": "%",
+    "formula": "densidade_gelo / densidade_agua"
+   },
+   "fracao_fora": {
+    "valor": 8.3,
+    "unidade": "%",
+    "formula": "(densidade_agua - densidade_gelo) / densidade_agua"
+   },
+   "fracao_fora_mar": {
+    "valor": 10.5,
+    "unidade": "%",
+    "formula": "(densidade_mar - densidade_gelo) / densidade_mar"
+   }
+  },
+  "nota": "Valores de tabela do OpenStax College Physics: gelo a zero grau com novecentos e dezessete quilos por metro cúbico, água a quatro graus com mil, granito com dois mil e setecentos e água do mar com mil e vinte e cinco. Pelo princípio de Arquimedes, a fração submersa de um corpo flutuando é a razão entre a densidade dele e a do líquido: novecentos e dezessete divididos por mil dão noventa e um vírgula sete por cento submerso e oito vírgula três por cento fora, em água doce. Na água do mar, mais densa, a parte fora sobe para perto de dez vírgula cinco por cento, por isso o iceberg aparece um pouco mais que o gelo no copo. Ressalvas: pedra varia conforme o material, e o granito aqui é o exemplo de tabela; bolha de ar no gelo e temperatura da água mexem um pouco nos valores.",
+  "fontes": [
+   "OpenStax, College Physics, seção 11.2, Tabela 11.1 de densidades: gelo a 0 °C com 0,917, água a 4 °C com 1,000, granito com 2,7 e água do mar com 1,025, em milhares de kg/m³. https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/11:_Fluid_Statics/11.02:_Density",
+   "OpenStax, University Physics, volume 1, seção 14.4, princípio de Arquimedes: a fração submersa de um corpo flutuando é a razão entre a densidade do corpo e a do fluido."
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4,
+    8
+   ],
+   "diz": [
+    "densidade_gelo"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    5,
+    8
+   ],
+   "diz": [
+    "densidade_agua"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "densidade_granito"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "fracao_submersa"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "fracao_fora"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Gelo boia, pedra afunda: por quê?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "abertura",
+    "tela": "GELO BOIA, PEDRA AFUNDA?",
+    "expressao": "aposta"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Confesso que, nessa história inventada, eu achei que gelo boiava por leveza.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "confissao",
+    "expressao": "aposta",
+    "tela": "CONFESSO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O gelo fica quase todo dentro ou fora da água?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "aposta",
+    "expressao": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes de continuar.",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O gelo tem novecentos e dezessete quilos por metro cúbico.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "gelo",
+    "valor": "917 kg/m³",
+    "nota": "fonte: tabela do OpenStax",
+    "expressao": "neutro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A água tem mil quilos por metro cúbico.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "agua",
+    "valor": "1.000 kg/m³",
+    "nota": "água doce, valor de tabela",
+    "expressao": "neutro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Granito tem dois mil e setecentos quilos por metro cúbico.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "pedra",
+    "valor": "2.700 kg/m³",
+    "nota": "pedra de exemplo da tabela",
+    "expressao": "espanto"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Menos denso que a água, sobe; mais denso, desce.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "mecanismo",
+    "expressao": "neutro"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Dividindo as densidades, noventa e dois por cento do gelo fica submerso.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "conta",
+    "valores": [
+     "917 kg/m³",
+     "1.000 kg/m³"
+    ],
+    "resultado": "92% SUBMERSO",
+    "nota": "densidade do gelo dividida pela da água"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Sobram só oito por cento do gelo aparecendo fora da água.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "payoff",
+    "valor": "8,3% FORA",
+    "reacao": "freeze"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "No iceberg, a parte escondida segue essa mesma conta.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "iceberg",
+    "expressao": "espanto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na água do mar, mais densa, aparece um tiquinho mais.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "mar",
+    "expressao": "ironia"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "gelo",
+    "expressao": "neutro",
+    "tela": "SEGUE AÍ"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Igual à piscina da outra vez, a água de novo escondeu quase tudo.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "callback",
+    "expressao": "ironia",
+    "tela": "DE NOVO?!"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A conta me corrigiu: é densidade menor, não leveza.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "correcao",
+    "expressao": "espanto",
+    "tela": "A CONTA VENCEU"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Bolha de ar e temperatura mexem um pouco no valor.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "ressalva",
+    "texto": "VALOR DE TABELA",
+    "expressao": "neutro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Eu desconfio de objeto que parece leve só porque flutua bonito.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "opiniao",
+    "expressao": "ironia",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Veredito: gelo boia porque é menos denso que a água.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "veredito",
+    "texto": "MENOS DENSO, BOIA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Tem um objeto boiando aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "gelo_boia",
+    "modo": "fechamento",
+    "texto": "MENOS DENSO, BOIA",
+    "cta": "MANDA A PAUTA"
+   },
+   "som": [
+    "ding"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "O gelo fica quase todo dentro ou fora da água? Comenta: dentro ou fora. Fonte: OpenStax College Physics, Tabela 11.1 de densidades, com gelo a 917 kg/m³ e água a 1.000 kg/m³; na água do mar o gelo aparece um pouco mais."
+}

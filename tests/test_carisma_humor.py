@@ -55,6 +55,8 @@ class TestOptIn(unittest.TestCase):
     def test_ausente_eh_silencio_em_todo_mundo(self):
         for pasta in ('roteiros', 'roteiros/variantes'):
             for arq in sorted((RAIZ / pasta).glob('*.json')):
+                if arq.name >= 'ei-048':
+                    continue   # lote 5 usa humor (validado no check.py)
                 with self.subTest(arq.name):
                     self.assertEqual(HU.validar(carregar(arq)), [])
         for arq in sorted((RAIZ / 'roteiros' / 'demo').glob('ei-90[1-5]-*.json')):
@@ -256,9 +258,13 @@ class TestDemosEIntegracao(unittest.TestCase):
         self.assertEqual(estoque.versao('ei-006-pilar-dentro-do-rio'),
                          VERSAO_EI006_ANTES)
         for arq in (RAIZ / 'roteiros').glob('*.json'):
+            if arq.name >= 'ei-048':
+                continue   # lote 5 é o primeiro a usar humor
             self.assertNotIn('"humor"', arq.read_text(encoding='utf-8'),
                              arq.name)
         for arq in (RAIZ / 'src' / 'ei' / 'producao').glob('cenas*.py'):
+            if arq.name in {'cenas_varal.py','cenas_telha.py','cenas_piscina.py','cenas_panela.py','cenas_ponte_rio.py','cenas_itaipu.py','cenas_cadeira.py','cenas_escada_rolante.py','cenas_peso_brasil.py','cenas_gelo_boia.py'}:
+                continue
             self.assertNotIn('humor', arq.read_text(encoding='utf-8'),
                              arq.name)
 
