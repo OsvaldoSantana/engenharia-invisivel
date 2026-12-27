@@ -1,53 +1,71 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "56f42f21577a0e328386dd22505016bad6b44aef38ca7df48104fa5edda1b5cd",
+ "mp4_sha256": "ec74ea9a873408f46ccf24bd0183d574438bbbd848baea04b29ecc299f98b23e",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 252,
+ "iguais": 249,
  "aviso": null,
- "com_tempo": 248,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 243,
+ "desvio_mediano_s": 0.062,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 12.3,
+   "aos": 0.2,
+   "esperado": "pra",
+   "ouviu": "pai",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 2.3,
+   "esperado": "no",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 12.2,
    "esperado": "borracha",
    "ouviu": "do racha",
    "numero_ou_unidade": false
   },
   {
-   "aos": 27.2,
+   "aos": 21.5,
+   "esperado": "",
+   "ouviu": "virgula cinco",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 22.2,
+   "esperado": "e meio",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 27.1,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.2,
+   "aos": 41.9,
+   "esperado": "segue o",
+   "ouviu": "sai do",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 43.1,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.0,
+   "esperado": "",
+   "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
    "aos": 49.4,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.0,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 68.3,
-   "esperado": "calombinho",
-   "ouviu": "calumbinho",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 80.1,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false

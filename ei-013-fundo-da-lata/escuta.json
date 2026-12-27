@@ -1,25 +1,43 @@
 {
  "id": "ei-013-fundo-da-lata",
- "mp4_sha256": "98bac7603ed155cc919ab815153399c7849a962294f27c4b62165b0d6f6396e4",
+ "mp4_sha256": "c7c93e0c55d330b14c9f870ff71b212f72911ced6594d13e59f425830f6c51ca",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 261,
- "iguais": 259,
+ "iguais": 256,
  "aviso": null,
- "com_tempo": 258,
- "desvio_mediano_s": 0.066,
+ "com_tempo": 253,
+ "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 23.4,
-   "esperado": "bora",
-   "ouviu": "cora",
+   "aos": 0.2,
+   "esperado": "por que",
+   "ouviu": "porque",
    "numero_ou_unidade": false
   },
   {
-   "aos": 40.0,
-   "esperado": "chapa",
-   "ouviu": "japa",
+   "aos": 23.1,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 46.3,
+   "esperado": "",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 56.9,
+   "esperado": "pro",
+   "ouviu": "para o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 63.6,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   }
  ]

@@ -1,23 +1,23 @@
 {
  "id": "ei-033-concreto-nao-seca",
- "mp4_sha256": "2d9b9ef86a5e43b54a8c143ed798e02d3efb048114630a75bc0b575040ac88f2",
+ "mp4_sha256": "6374db9a92884b6bc5d4f5e5d0dea933c2c557faa38658126b111ee4ca5b1e8a",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 240,
- "iguais": 230,
+ "iguais": 228,
  "aviso": null,
- "com_tempo": 224,
- "desvio_mediano_s": 0.062,
+ "com_tempo": 222,
+ "desvio_mediano_s": 0.063,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "por que molham o",
-   "ouviu": "porque molha um",
+   "aos": 0.4,
+   "esperado": "molham o",
+   "ouviu": "molhou um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 7.4,
+   "aos": 7.3,
    "esperado": "roupa",
    "ouviu": "opa",
    "numero_ou_unidade": false
@@ -29,27 +29,27 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 30.5,
-   "esperado": "reagindo",
-   "ouviu": "e agindo",
+   "aos": 48.7,
+   "esperado": "sol e vento roubam a",
+   "ouviu": "so o evento rouba uma",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 58.6,
+   "esperado": "largado",
+   "ouviu": "nargado",
    "numero_ou_unidade": false
   },
   {
-   "aos": 63.4,
-   "esperado": "molham",
-   "ouviu": "moram",
+   "aos": 64.4,
+   "esperado": "pra",
+   "ouviu": "para a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 72.9,
-   "esperado": "quer",
-   "ouviu": "que era",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 84.0,
-   "esperado": "molham",
-   "ouviu": "moram",
+   "aos": 80.7,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   }
  ]

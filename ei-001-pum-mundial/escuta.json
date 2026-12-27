@@ -1,13 +1,13 @@
 {
  "id": "ei-001-pum-mundial",
- "mp4_sha256": "d7dc92633fbac57926f518551c02a558a0ad7061c1b28c42e42911b8b33929e0",
+ "mp4_sha256": "9f6862b9d4f58a8803e9cba842f7fdd8a649ef1850ae48cbc92a56ef71d17204",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 241,
- "iguais": 235,
+ "iguais": 231,
  "aviso": null,
- "com_tempo": 227,
- "desvio_mediano_s": 0.06,
+ "com_tempo": 223,
+ "desvio_mediano_s": 0.066,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
@@ -17,27 +17,45 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 34.4,
+   "aos": 34.5,
    "esperado": "bora",
    "ouviu": "fora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.2,
+   "aos": 53.9,
+   "esperado": "pinguinho",
+   "ouviu": "pindinho",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 55.9,
+   "esperado": "cada um",
+   "ouviu": "adam",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 58.5,
    "esperado": "e",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 63.9,
+   "aos": 64.1,
    "esperado": "vacas soltam",
    "ouviu": "vaca soltou",
    "numero_ou_unidade": false
   },
   {
-   "aos": 75.8,
+   "aos": 76.1,
    "esperado": "arrota",
    "ouviu": "vota",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 82.5,
+   "esperado": "via",
+   "ouviu": "viu",
    "numero_ou_unidade": false
   }
  ]
