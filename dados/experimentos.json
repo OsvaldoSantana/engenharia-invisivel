@@ -1,190 +1,240 @@
 {
- "atualizado_em": "2026-12-27",
- "experimentos": [
-  {
-   "amostra_minima": 12,
-   "criterio_decisao": "Adotar o corte com maior mediana de share+save/1.000 sem piorar a mediana de skip; se as medianas de share+save empatarem, adotar 50s (mais barato de produzir). Decisão só com 6+6 posts e D+7 do último.",
-   "desenho": "Alternar roteiros equivalentes nos dois cortes (menos cenas de contexto, mesma revelação), 6 posts por corte, etiquetando cada post ao registrar. Não recortar vídeo já homologado nem o EI-006; os cortes de 50s nascem em roteiro novo. Atenção: <60s perde a recompensa do TikTok Creator Rewards (secundário) e >90s sai do limite documentado de Reel no Facebook.",
-   "hipotese": "Corte de ~50s mantém os segundos assistidos e dobra o % assistido em relação ao corte atual de ~86s, sem piorar skip nem share+save.",
-   "id": "E1",
-   "janela": "D+1 leitura operacional; D+7 decisão",
-   "metrica_primaria": "share+save/1.000 Views (mediana por post), com Reels skip rate como trava",
-   "metricas_secundarias": [
-    "Average watch time (s e % da duração)",
-    "follows/1.000 Views"
-   ],
-   "nome": "Duração 50s vs. 86s",
-   "posts": [],
-   "status": "planejado",
-   "variantes": [
+  "atualizado_em": "2026-12-28",
+  "experimentos": [
     {
-     "amostra_minima": 6,
-     "id": "50s",
-     "nome": "corte de ~50s"
+      "amostra_minima": 12,
+      "criterio_decisao": "Adotar o corte com maior mediana de share+save/1.000 sem piorar a mediana de skip; se as medianas de share+save empatarem, adotar 50s (mais barato de produzir). Decisão só com 6+6 posts e D+7 do último.",
+      "desenho": "Alternar roteiros equivalentes nos dois cortes (menos cenas de contexto, mesma revelação), 6 posts por corte, etiquetando cada post ao registrar. Não recortar vídeo já homologado nem o EI-006; os cortes de 50s nascem em roteiro novo. Atenção: <60s perde a recompensa do TikTok Creator Rewards (secundário) e >90s sai do limite documentado de Reel no Facebook.",
+      "hipotese": "Corte de ~50s mantém os segundos assistidos e dobra o % assistido em relação ao corte atual de ~86s, sem piorar skip nem share+save.",
+      "id": "E1",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "share+save/1.000 Views (mediana por post), com Reels skip rate como trava",
+      "metricas_secundarias": [
+        "Average watch time (s e % da duração)",
+        "follows/1.000 Views"
+      ],
+      "nome": "Duração 50s vs. 86s",
+      "posts": [],
+      "status": "planejado",
+      "variantes": [
+        {
+          "amostra_minima": 6,
+          "id": "50s",
+          "nome": "corte de ~50s"
+        },
+        {
+          "amostra_minima": 6,
+          "id": "86s",
+          "nome": "corte atual de ~86s"
+        }
+      ]
     },
     {
-     "amostra_minima": 6,
-     "id": "86s",
-     "nome": "corte atual de ~86s"
+      "amostra_minima": 12,
+      "criterio_decisao": "Adotar o hook novo se a mediana de skip dele ficar abaixo da do controle e pelo menos 4 dos 6 posts novos ficarem abaixo da mediana do controle. Sem isso, manter a abertura atual. Decisão só com 6+6 posts e D+7 do último.",
+      "desenho": "Mesmo formato e duração aproximada, abertura nova vs. abertura atual (título repetido), 6 posts por variante, alternando na fila para não concentrar uma variante num período só. Não rodar junto com o E1: duração e hook mexem os dois no skip.",
+      "hipotese": "Pergunta/contradição visual + texto na tela no frame 1 reduz o Reels skip rate em relação à abertura atual.",
+      "id": "E2",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "Reels skip rate % (mediana por post)",
+      "metricas_secundarias": [
+        "Average watch time (s)",
+        "share+save/1.000 Views"
+      ],
+      "nome": "Hook de 3s",
+      "posts": [],
+      "status": "planejado",
+      "variantes": [
+        {
+          "amostra_minima": 6,
+          "id": "hook-contradicao",
+          "nome": "contradição visual + texto no frame 1"
+        },
+        {
+          "amostra_minima": 6,
+          "id": "abertura-atual",
+          "nome": "abertura atual (controle)"
+        }
+      ]
+    },
+    {
+      "amostra_minima": 8,
+      "criterio_decisao": "Manter o CTA novo se a mediana de follows/1.000 dos 8 posts sair do ~zero da base (mediana > 0 e acima do agregado atual de 0,3/1.000). Comentário não decide. Decisão só com 8 posts e D+7 do último.",
+      "desenho": "8 posts com CTA novo etiquetados, comparados à base atual (EI-001/EI-003/EI-014, follows/1.000 agregado de 0,3 no painel de 27/12/2026). O CTA novo já está nos roteiros EI-005, EI-021 e EI-026..EI-035 (Fase 0); entra quando eles postarem, sem re-render dos homologados e sem tocar no EI-006. Final em loop ecoando a abertura quando couber.",
+      "hipotese": "Follow de série no meio, após o primeiro payoff, converte mais que o \"Agora me conta?\" no fim; pergunta binária vai no comentário fixado, junto da fonte.",
+      "id": "E3",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "follows/1.000 Views (mediana por post)",
+      "metricas_secundarias": [
+        "comments/1.000 Views (não decide)",
+        "profile activity"
+      ],
+      "nome": "CTA/loop",
+      "posts": [],
+      "status": "preparado",
+      "variantes": [
+        {
+          "amostra_minima": 8,
+          "id": "cta-serie-meio",
+          "nome": "follow de série no meio + loop + pergunta binária fixada"
+        },
+        {
+          "amostra_minima": null,
+          "id": "base-atual",
+          "nome": "base atual pré-experimento (EI-001/EI-003/EI-014, não conta para a amostra)"
+        }
+      ]
+    },
+    {
+      "amostra_minima": 12,
+      "criterio_decisao": "Com pelo menos 3 posts em cada fórmula-alvo (F1/F2/F5/F6) e D+7 do último, priorizar as 2 melhores fórmulas no lote seguinte. Nenhuma conclusão de fórmula com menos de 3 posts.",
+      "desenho": "Fila já intercalada na Fase 0 (config/canal.json), EI-006 primeiro e intocado. Etiquetar cada post com a fórmula como variante. A comparação primária é entre F1/F2/F5/F6, com pelo menos 3 posts de cada uma; F3/F4 entram como observação e não fecham a amostra. Na fila atual isso leva mais que 12 posts (nos 12 primeiros: F2 3, F3/F4/F5/F6 2 cada, F1 1).",
+      "hipotese": "A fila concentrada em F3 não ensina nada; intercalar fórmulas revela quais geram share+save e follows por 1.000 Views.",
+      "id": "E4",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "share+save/1.000 Views e follows/1.000 Views por fórmula (mediana por post)",
+      "metricas_secundarias": [
+        "Reels skip rate %",
+        "Average watch time (s)"
+      ],
+      "nome": "Fórmulas intercaladas",
+      "posts": [
+        {
+          "episodio": "ei-006-pilar-dentro-do-rio",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-27T14:28:18-03:00",
+          "url": "https://www.instagram.com/reel/DhddoqspUFf/",
+          "variante": "F5"
+        },
+        {
+          "episodio": "ei-025-predios-tortos-de-santos",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-27T19:34:50-03:00",
+          "url": "https://www.instagram.com/reel/DheAubZpXQ8/",
+          "variante": "F1"
+        },
+        {
+          "episodio": "ei-007-tabua-deitada-ou-em-pe",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-28T00:19:22-03:00",
+          "url": "https://www.instagram.com/reel/DhehS-GuMM9/",
+          "variante": "F2"
+        },
+        {
+          "episodio": "ei-022-descarga-ao-mesmo-tempo",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-28T03:29:42-03:00",
+          "url": "https://www.instagram.com/reel/Dhe3EKiTwva/",
+          "variante": "F6"
+        },
+        {
+          "episodio": "ei-008-tampa-de-bueiro-redonda",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-28T05:47:42-03:00",
+          "url": "https://www.instagram.com/reel/DhfG3Jbvq2U/",
+          "variante": "F3"
+        },
+        {
+          "episodio": "ei-024-ponte-que-balancava",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-28T09:11:00-03:00",
+          "url": "https://www.instagram.com/reel/DhfeKTruk5a/",
+          "variante": "F4"
+        },
+        {
+          "episodio": "ei-002-caixa-dagua-laje",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-28T12:30:05-03:00",
+          "url": "https://www.instagram.com/reel/Dhf05k2T69f/",
+          "variante": "F2"
+        }
+      ],
+      "status": "em_coleta",
+      "variantes": [
+        {
+          "amostra_minima": 3,
+          "id": "F1",
+          "nome": "F1 notícia/caso real"
+        },
+        {
+          "amostra_minima": 3,
+          "id": "F2",
+          "nome": "F2 isso aguenta?"
+        },
+        {
+          "amostra_minima": 3,
+          "id": "F5",
+          "nome": "F5 montagem"
+        },
+        {
+          "amostra_minima": 3,
+          "id": "F6",
+          "nome": "F6 e se… absurdo"
+        },
+        {
+          "amostra_minima": null,
+          "id": "F3",
+          "nome": "F3 mistério cotidiano (observação)"
+        },
+        {
+          "amostra_minima": null,
+          "id": "F4",
+          "nome": "F4 história/reviravolta (observação)"
+        }
+      ]
+    },
+    {
+      "amostra_minima": 6,
+      "criterio_decisao": "Manter o invólucro se a mediana de follows/1.000 dos 6 posts de série ficar acima da dos posts fora de série do mesmo período. Decisão só com 6 posts de série e D+7 do último.",
+      "desenho": "Invólucro visual/capa/título padronizado em 6 posts de temas domésticos já na fila, comparados aos posts fora de série do mesmo período. Não renomear nem recapar vídeo já homologado para forçar a série; o invólucro entra em post ainda não preparado.",
+      "hipotese": "Série numerada e reconhecível (\"Raio-X da sua casa #01…\") cria motivo para seguir: o seguidor sabe o que ganha ao seguir.",
+      "id": "E5",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "follows/1.000 Views (mediana por post)",
+      "metricas_secundarias": [
+        "profile activity",
+        "share+save/1.000 Views"
+      ],
+      "nome": "Série nomeada",
+      "posts": [],
+      "status": "planejado",
+      "variantes": [
+        {
+          "amostra_minima": 6,
+          "id": "serie-nomeada",
+          "nome": "série numerada com invólucro padronizado"
+        },
+        {
+          "amostra_minima": null,
+          "id": "fora-de-serie",
+          "nome": "posts fora de série no mesmo período (controle)"
+        }
+      ]
+    },
+    {
+      "amostra_minima": 4,
+      "criterio_decisao": "Virar formato recorrente se a mediana de comments/1.000 dos 4 posts superar 0,7/1.000 (maior taxa atual) sem piorar a mediana de skip em relação aos posts F2 comuns do período. Decisão só com 4 posts e D+7 do último.",
+      "desenho": "Formato F2 com barra de carga até o veredito + pergunta binária fixada, em 4 posts produzidos para o formato. Post F2 comum da fila (EI-007/EI-002) não conta automaticamente: só entra se tiver a pausa e a barra do quiz. Base atual de comentários: 0,3/1.000 agregado e 0,7/1.000 no melhor post (EI-003), painel de 27/12/2026.",
+      "hipotese": "Quiz com pausa antes do cálculo gera comentário de posição e send: o espectador aposta antes do veredito.",
+      "id": "E6",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "comments/1.000 Views (mediana por post), com Reels skip rate como trava",
+      "metricas_secundarias": [
+        "shares/1.000 Views",
+        "follows/1.000 Views"
+      ],
+      "nome": "\"Isso aguenta?\"",
+      "posts": [],
+      "status": "planejado",
+      "variantes": [
+        {
+          "amostra_minima": 4,
+          "id": "quiz-pausa",
+          "nome": "quiz com pausa + barra de carga + pergunta binária fixada"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "amostra_minima": 12,
-   "criterio_decisao": "Adotar o hook novo se a mediana de skip dele ficar abaixo da do controle e pelo menos 4 dos 6 posts novos ficarem abaixo da mediana do controle. Sem isso, manter a abertura atual. Decisão só com 6+6 posts e D+7 do último.",
-   "desenho": "Mesmo formato e duração aproximada, abertura nova vs. abertura atual (título repetido), 6 posts por variante, alternando na fila para não concentrar uma variante num período só. Não rodar junto com o E1: duração e hook mexem os dois no skip.",
-   "hipotese": "Pergunta/contradição visual + texto na tela no frame 1 reduz o Reels skip rate em relação à abertura atual.",
-   "id": "E2",
-   "janela": "D+1 leitura operacional; D+7 decisão",
-   "metrica_primaria": "Reels skip rate % (mediana por post)",
-   "metricas_secundarias": [
-    "Average watch time (s)",
-    "share+save/1.000 Views"
-   ],
-   "nome": "Hook de 3s",
-   "posts": [],
-   "status": "planejado",
-   "variantes": [
-    {
-     "amostra_minima": 6,
-     "id": "hook-contradicao",
-     "nome": "contradição visual + texto no frame 1"
-    },
-    {
-     "amostra_minima": 6,
-     "id": "abertura-atual",
-     "nome": "abertura atual (controle)"
-    }
-   ]
-  },
-  {
-   "amostra_minima": 8,
-   "criterio_decisao": "Manter o CTA novo se a mediana de follows/1.000 dos 8 posts sair do ~zero da base (mediana > 0 e acima do agregado atual de 0,3/1.000). Comentário não decide. Decisão só com 8 posts e D+7 do último.",
-   "desenho": "8 posts com CTA novo etiquetados, comparados à base atual (EI-001/EI-003/EI-014, follows/1.000 agregado de 0,3 no painel de 27/12/2026). O CTA novo já está nos roteiros EI-005, EI-021 e EI-026..EI-035 (Fase 0); entra quando eles postarem, sem re-render dos homologados e sem tocar no EI-006. Final em loop ecoando a abertura quando couber.",
-   "hipotese": "Follow de série no meio, após o primeiro payoff, converte mais que o \"Agora me conta?\" no fim; pergunta binária vai no comentário fixado, junto da fonte.",
-   "id": "E3",
-   "janela": "D+1 leitura operacional; D+7 decisão",
-   "metrica_primaria": "follows/1.000 Views (mediana por post)",
-   "metricas_secundarias": [
-    "comments/1.000 Views (não decide)",
-    "profile activity"
-   ],
-   "nome": "CTA/loop",
-   "posts": [],
-   "status": "preparado",
-   "variantes": [
-    {
-     "amostra_minima": 8,
-     "id": "cta-serie-meio",
-     "nome": "follow de série no meio + loop + pergunta binária fixada"
-    },
-    {
-     "amostra_minima": null,
-     "id": "base-atual",
-     "nome": "base atual pré-experimento (EI-001/EI-003/EI-014, não conta para a amostra)"
-    }
-   ]
-  },
-  {
-   "amostra_minima": 12,
-   "criterio_decisao": "Com pelo menos 3 posts em cada fórmula-alvo (F1/F2/F5/F6) e D+7 do último, priorizar as 2 melhores fórmulas no lote seguinte. Nenhuma conclusão de fórmula com menos de 3 posts.",
-   "desenho": "Fila já intercalada na Fase 0 (config/canal.json), EI-006 primeiro e intocado. Etiquetar cada post com a fórmula como variante. A comparação primária é entre F1/F2/F5/F6, com pelo menos 3 posts de cada uma; F3/F4 entram como observação e não fecham a amostra. Na fila atual isso leva mais que 12 posts (nos 12 primeiros: F2 3, F3/F4/F5/F6 2 cada, F1 1).",
-   "hipotese": "A fila concentrada em F3 não ensina nada; intercalar fórmulas revela quais geram share+save e follows por 1.000 Views.",
-   "id": "E4",
-   "janela": "D+1 leitura operacional; D+7 decisão",
-   "metrica_primaria": "share+save/1.000 Views e follows/1.000 Views por fórmula (mediana por post)",
-   "metricas_secundarias": [
-    "Reels skip rate %",
-    "Average watch time (s)"
-   ],
-   "nome": "Fórmulas intercaladas",
-   "posts": [],
-   "status": "em_coleta",
-   "variantes": [
-    {
-     "amostra_minima": 3,
-     "id": "F1",
-     "nome": "F1 notícia/caso real"
-    },
-    {
-     "amostra_minima": 3,
-     "id": "F2",
-     "nome": "F2 isso aguenta?"
-    },
-    {
-     "amostra_minima": 3,
-     "id": "F5",
-     "nome": "F5 montagem"
-    },
-    {
-     "amostra_minima": 3,
-     "id": "F6",
-     "nome": "F6 e se… absurdo"
-    },
-    {
-     "amostra_minima": null,
-     "id": "F3",
-     "nome": "F3 mistério cotidiano (observação)"
-    },
-    {
-     "amostra_minima": null,
-     "id": "F4",
-     "nome": "F4 história/reviravolta (observação)"
-    }
-   ]
-  },
-  {
-   "amostra_minima": 6,
-   "criterio_decisao": "Manter o invólucro se a mediana de follows/1.000 dos 6 posts de série ficar acima da dos posts fora de série do mesmo período. Decisão só com 6 posts de série e D+7 do último.",
-   "desenho": "Invólucro visual/capa/título padronizado em 6 posts de temas domésticos já na fila, comparados aos posts fora de série do mesmo período. Não renomear nem recapar vídeo já homologado para forçar a série; o invólucro entra em post ainda não preparado.",
-   "hipotese": "Série numerada e reconhecível (\"Raio-X da sua casa #01…\") cria motivo para seguir: o seguidor sabe o que ganha ao seguir.",
-   "id": "E5",
-   "janela": "D+1 leitura operacional; D+7 decisão",
-   "metrica_primaria": "follows/1.000 Views (mediana por post)",
-   "metricas_secundarias": [
-    "profile activity",
-    "share+save/1.000 Views"
-   ],
-   "nome": "Série nomeada",
-   "posts": [],
-   "status": "planejado",
-   "variantes": [
-    {
-     "amostra_minima": 6,
-     "id": "serie-nomeada",
-     "nome": "série numerada com invólucro padronizado"
-    },
-    {
-     "amostra_minima": null,
-     "id": "fora-de-serie",
-     "nome": "posts fora de série no mesmo período (controle)"
-    }
-   ]
-  },
-  {
-   "amostra_minima": 4,
-   "criterio_decisao": "Virar formato recorrente se a mediana de comments/1.000 dos 4 posts superar 0,7/1.000 (maior taxa atual) sem piorar a mediana de skip em relação aos posts F2 comuns do período. Decisão só com 4 posts e D+7 do último.",
-   "desenho": "Formato F2 com barra de carga até o veredito + pergunta binária fixada, em 4 posts produzidos para o formato. Post F2 comum da fila (EI-007/EI-002) não conta automaticamente: só entra se tiver a pausa e a barra do quiz. Base atual de comentários: 0,3/1.000 agregado e 0,7/1.000 no melhor post (EI-003), painel de 27/12/2026.",
-   "hipotese": "Quiz com pausa antes do cálculo gera comentário de posição e send: o espectador aposta antes do veredito.",
-   "id": "E6",
-   "janela": "D+1 leitura operacional; D+7 decisão",
-   "metrica_primaria": "comments/1.000 Views (mediana por post), com Reels skip rate como trava",
-   "metricas_secundarias": [
-    "shares/1.000 Views",
-    "follows/1.000 Views"
-   ],
-   "nome": "\"Isso aguenta?\"",
-   "posts": [],
-   "status": "planejado",
-   "variantes": [
-    {
-     "amostra_minima": 4,
-     "id": "quiz-pausa",
-     "nome": "quiz com pausa + barra de carga + pergunta binária fixada"
-    }
-   ]
-  }
- ],
- "nota": "Protocolo em docs/FASE2_EXPERIMENTOS.md. O painel (dados/PAINEL.md) agrupa a partir das etiquetas experimento/variante em dados/publicacoes.json; posts[] aqui é espelho de conferência, não fonte de métrica. amostra_minima é o total de posts etiquetados para poder decidir; variante com amostra_minima null é base/controle/observação e não conta para o total.",
- "versao": 1
+  ],
+  "nota": "Protocolo em docs/FASE2_EXPERIMENTOS.md. O painel (dados/PAINEL.md) agrupa a partir das etiquetas experimento/variante em dados/publicacoes.json; posts[] aqui é espelho de conferência, não fonte de métrica. amostra_minima é o total de posts etiquetados para poder decidir; variante com amostra_minima null é base/controle/observação e não conta para o total.",
+  "versao": 1
 }
