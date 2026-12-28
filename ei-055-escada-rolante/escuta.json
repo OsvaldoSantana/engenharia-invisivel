@@ -1,14 +1,14 @@
 {
  "id": "ei-055-escada-rolante",
- "mp4_sha256": "466a642e4503a7656c54db52b2578796bfb50f540ef2e5f5a30c2f0f641b44e5",
+ "mp4_sha256": "58f5293da67de3b0f44b37c7569c23dca00a976ffe9be2e71faafacc0a46c918",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 193,
+ "iguais": 192,
  "aviso": null,
- "com_tempo": 190,
- "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 189,
+ "desvio_mediano_s": 0.066,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
    "aos": 1.1,
@@ -17,43 +17,55 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 28.0,
+   "aos": 10.1,
+   "esperado": "seu chute",
+   "ouviu": "seus chutes",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 28.2,
    "esperado": "",
    "ouviu": "o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.7,
+   "aos": 38.0,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.0,
+   "aos": 38.8,
+   "esperado": "raio",
+   "ouviu": "rar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.2,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 59.5,
-   "esperado": "rolante",
-   "ouviu": "a volante",
+   "aos": 49.8,
+   "esperado": "",
+   "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.1,
+   "aos": 60.4,
    "esperado": "achata",
    "ouviu": "chata",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.5,
-   "esperado": "ressalva honesta",
-   "ouviu": "resalvo ou nesta",
+   "aos": 62.8,
+   "esperado": "ressalva",
+   "ouviu": "e salvo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.5,
+   "aos": 69.7,
    "esperado": "deixa",
    "ouviu": "deixe",
    "numero_ou_unidade": false

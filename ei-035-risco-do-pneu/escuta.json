@@ -1,15 +1,21 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "0012d295aa52a3decd248c11d559e4636d5ca9ac6febeb72b594b0eb88b20551",
+ "mp4_sha256": "3396ce011f7cc1c32fd61a12b4765d696018d9dda1e17c46b420810e3b590885",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
  "iguais": 251,
  "aviso": null,
  "com_tempo": 247,
- "desvio_mediano_s": 0.063,
+ "desvio_mediano_s": 0.062,
  "fora_de_meio_segundo": 2,
  "trocas": [
+  {
+   "aos": 0.2,
+   "esperado": "pra",
+   "ouviu": "a",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 2.3,
    "esperado": "no",
@@ -23,39 +29,27 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 27.1,
-   "esperado": "",
-   "ouviu": "e",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 33.3,
-   "esperado": "bora",
-   "ouviu": "hora",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 41.9,
-   "esperado": "segue",
-   "ouviu": "sede",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 43.1,
+   "aos": 43.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.3,
+   "aos": 49.6,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 52.0,
-   "esperado": "aquaplanagem",
-   "ouviu": "aqua planagem",
+   "aos": 60.2,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 80.1,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   }
  ]

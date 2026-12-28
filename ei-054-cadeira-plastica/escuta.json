@@ -1,55 +1,61 @@
 {
  "id": "ei-054-cadeira-plastica",
- "mp4_sha256": "2c0998977e484446ff146690ea1209d1c04c8cd980a569e65dd6ef4df0b2dab8",
+ "mp4_sha256": "3fbc96f432dfed8ba89387b11fb3a970080652b7cc2a1ba95049f51d63017cd3",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 200,
- "iguais": 192,
+ "iguais": 191,
  "aviso": null,
- "com_tempo": 179,
- "desvio_mediano_s": 0.069,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 178,
+ "desvio_mediano_s": 0.066,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 10.1,
+   "aos": 7.2,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 10.0,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 26.5,
+   "aos": 26.4,
    "esperado": "e meio",
    "ouviu": "virgula cinco",
    "numero_ou_unidade": true
   },
   {
-   "aos": 36.5,
+   "aos": 36.3,
    "esperado": "segue o",
    "ouviu": "serio",
    "numero_ou_unidade": false
   },
   {
-   "aos": 44.3,
-   "esperado": "irrestrito",
-   "ouviu": "restrito",
+   "aos": 47.5,
+   "esperado": "e",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 48.0,
+   "aos": 47.8,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.8,
-   "esperado": "ressalva",
-   "ouviu": "e salvo",
+   "aos": 62.6,
+   "esperado": "ressalva honesta",
+   "ouviu": "pessoal vou nesta",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.4,
-   "esperado": "manda",
-   "ouviu": "nada",
+   "aos": 66.1,
+   "esperado": "",
+   "ouviu": "a",
    "numero_ou_unidade": false
   }
  ]
