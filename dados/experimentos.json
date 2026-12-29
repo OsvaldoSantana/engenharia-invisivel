@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29",
+  "atualizado_em": "2026-12-29T20:10:27-03:00",
   "experimentos": [
     {
       "amostra_minima": 12,
@@ -273,6 +273,44 @@
           "amostra_minima": 4,
           "id": "quiz-pausa",
           "nome": "quiz com pausa + barra de carga + pergunta binária fixada"
+        }
+      ]
+    },
+    {
+      "amostra_minima": 6,
+      "criterio_decisao": "Com pelo menos 6 posts do lote 5 e 6 da fila normal intercalados e D+7 do último, manter personagem se a mediana de follows/1.000 do lote 5 superar a da fila normal; um vídeo só é sinal inicial, não prova.",
+      "desenho": "Decisão do Osvaldo em 29/dez/2026 20h09 BRT: postar intercalado 1 do lote 5 e 1 da fila normal, começando imediatamente pelo EI-048. Sequência: EI-048 (lote5) → EI-028 (normal) → EI-049 (lote5) → EI-010 (normal) → EI-050 → EI-032... até esgotar um dos lados. Cadência 1.000 Views ou 3h mantida. Fila reordenada em config/canal.json.",
+      "hipotese": "Personagem com identidade (Capitão Prancheta, lote 5) converte melhor que vídeo sem personagem: follows/1.000 Views acima da base de 0,2.",
+      "id": "E7",
+      "janela": "D+1 leitura operacional; D+7 decisão",
+      "metrica_primaria": "follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)",
+      "metricas_secundarias": [
+        "Views D+1",
+        "likes/1.000",
+        "shares/1.000",
+        "comments/1.000"
+      ],
+      "nome": "Intercalação lote 5 / Capitão Prancheta",
+      "status": "em_coleta",
+      "variantes": [
+        {
+          "amostra_minima": 6,
+          "id": "lote5",
+          "nome": "Lote 5 com Capitão Prancheta"
+        },
+        {
+          "amostra_minima": 6,
+          "id": "normal",
+          "nome": "Fila normal sem personagem"
+        }
+      ],
+      "posts": [
+        {
+          "episodio": "ei-048-varal-roupa-molhada",
+          "plataforma": "instagram",
+          "publicado_em": "2026-12-29T20:10:27-03:00",
+          "url": "https://www.instagram.com/reel/DhjOZtQu8wC/",
+          "variante": "lote5"
         }
       ]
     }
