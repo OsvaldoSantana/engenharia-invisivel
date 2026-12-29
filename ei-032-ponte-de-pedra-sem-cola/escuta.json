@@ -1,13 +1,13 @@
 {
  "id": "ei-032-ponte-de-pedra-sem-cola",
- "mp4_sha256": "0d61070d6c58d69a16843a3294829fcabfc0f42908155c70b9d512604389a8a7",
+ "mp4_sha256": "5307296b626c6521702c7ca35756153825fa126f427a23aa4208d493d0923e6b",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 252,
- "iguais": 245,
+ "iguais": 237,
  "aviso": null,
- "com_tempo": 236,
- "desvio_mediano_s": 0.063,
+ "com_tempo": 224,
+ "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 7,
  "trocas": [
   {
@@ -17,33 +17,63 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 5.3,
-   "esperado": "esse",
-   "ouviu": "isso",
-   "numero_ou_unidade": false
-  },
-  {
    "aos": 6.1,
    "esperado": "segovia",
    "ouviu": "sigovia",
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.1,
+   "aos": 8.1,
+   "esperado": "levava",
+   "ouviu": "devava",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 29.3,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.5,
+   "aos": 32.8,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.0,
-   "esperado": "pra",
-   "ouviu": "para",
+   "aos": 34.8,
+   "esperado": "e",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 42.0,
+   "esperado": "os",
+   "ouviu": "uns",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 50.8,
+   "esperado": "centimetro quadrado",
+   "ouviu": "c metros quadrados",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 55.8,
+   "esperado": "segue o",
+   "ouviu": "serio",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 60.5,
+   "esperado": "faltar",
+   "ouviu": "rotar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 85.1,
+   "esperado": "sem cola",
+   "ouviu": "se encola",
    "numero_ou_unidade": false
   }
  ]

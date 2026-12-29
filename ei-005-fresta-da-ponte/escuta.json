@@ -1,15 +1,21 @@
 {
  "id": "ei-005-fresta-da-ponte",
- "mp4_sha256": "33bec4c87ec119cfd9700a2d8fd681f63b88d1783bff6e67815ea834b79c6071",
+ "mp4_sha256": "0104619b7a63c0cd9c81477b5c56d13dd404e4f258007e9b9b45a3f55e4eed54",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 270,
- "iguais": 266,
+ "iguais": 261,
  "aviso": null,
- "com_tempo": 263,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 258,
+ "desvio_mediano_s": 0.07,
+ "fora_de_meio_segundo": 0,
  "trocas": [
+  {
+   "aos": 0.2,
+   "esperado": "por que",
+   "ouviu": "porque",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 29.8,
    "esperado": "bora",
@@ -17,19 +23,37 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.4,
+   "aos": 43.5,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 48.7,
+   "aos": 49.0,
    "esperado": "trinca",
-   "ouviu": "brinca",
+   "ouviu": "enca",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.0,
+   "aos": 51.9,
+   "esperado": "esfria",
+   "ouviu": "fria",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 57.9,
+   "esperado": "encolhe",
+   "ouviu": "quem colhe que",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 58.8,
+   "esperado": "encolhe",
+   "ouviu": "quem colhe",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 68.3,
    "esperado": "e",
    "ouviu": "",
    "numero_ou_unidade": false

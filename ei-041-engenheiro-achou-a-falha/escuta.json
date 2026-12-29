@@ -1,19 +1,25 @@
 {
  "id": "ei-041-engenheiro-achou-a-falha",
- "mp4_sha256": "ee3489e6717d82758c0dd72354d3333fd08482fb2b579d91fdc6569d0158e108",
+ "mp4_sha256": "93323cfc5d57ad6817cfb62623e390f8d6ac065b12b9b53c5417cd56770cedb7",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 216,
- "iguais": 210,
+ "iguais": 209,
  "aviso": null,
- "com_tempo": 197,
- "desvio_mediano_s": 0.062,
+ "com_tempo": 196,
+ "desvio_mediano_s": 0.061,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 10.1,
+   "aos": 2.6,
+   "esperado": "york",
+   "ouviu": "iot",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 10.0,
    "esperado": "ou",
-   "ouviu": "chegou",
+   "ouviu": "com",
    "numero_ou_unidade": false
   },
   {
@@ -29,31 +35,25 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 42.6,
-   "esperado": "raio",
-   "ouviu": "raios",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 55.9,
+   "aos": 55.8,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.3,
-   "esperado": "protegeu",
-   "ouviu": "protege o",
+   "aos": 58.0,
+   "esperado": "erro",
+   "ouviu": "evo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.0,
-   "esperado": "reavaliacao",
-   "ouviu": "e a avaliacao",
+   "aos": 60.7,
+   "esperado": "ressalva reavaliacao",
+   "ouviu": "e salvo e a avaliacao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 63.2,
+   "aos": 63.1,
    "esperado": "",
    "ouviu": "o",
    "numero_ou_unidade": false
