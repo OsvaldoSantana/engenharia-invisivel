@@ -1,31 +1,37 @@
 {
  "id": "ei-039-caixa-dagua-na-rajada",
- "mp4_sha256": "abdac263947a83b950486fa5f12225f40441777d861f8da5ed0c4cc6b1889906",
+ "mp4_sha256": "da2889a931d884fac483f242dda56095582d916d0944456d121fb672149d35d2",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 215,
- "iguais": 202,
+ "iguais": 205,
  "aviso": null,
- "com_tempo": 193,
- "desvio_mediano_s": 0.061,
+ "com_tempo": 198,
+ "desvio_mediano_s": 0.063,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 9.5,
+   "aos": 9.3,
    "esperado": "vento",
-   "ouviu": "dentro",
-   "numero_ou_unidade": false
+   "ouviu": "tenta",
+   "numero_ou_unidade": true
   },
   {
-   "aos": 10.2,
+   "aos": 10.0,
    "esperado": "ou",
    "ouviu": "o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 11.5,
+   "aos": 11.4,
    "esperado": "pausa",
    "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 19.1,
+   "esperado": "bora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
@@ -35,43 +41,31 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.3,
+   "aos": 37.4,
    "esperado": "vento",
-   "ouviu": "benton",
+   "ouviu": "dentro",
    "numero_ou_unidade": false
   },
   {
-   "aos": 40.4,
-   "esperado": "segue o",
-   "ouviu": "serio",
+   "aos": 38.3,
+   "esperado": "",
+   "ouviu": "por cento",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 41.6,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 42.3,
-   "esperado": "raio",
-   "ouviu": "rar",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 57.2,
-   "esperado": "ferrugem",
-   "ouviu": "fevugem",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 62.8,
-   "esperado": "ressalva",
-   "ouviu": "ressalvo",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 74.1,
+   "aos": 74.2,
    "esperado": "setenta",
    "ouviu": "se tenta",
    "numero_ou_unidade": true
   },
   {
-   "aos": 74.9,
+   "aos": 75.0,
    "esperado": "fazem numa",
    "ouviu": "fazendo uma",
    "numero_ou_unidade": true

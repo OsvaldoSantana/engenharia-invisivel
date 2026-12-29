@@ -1,21 +1,15 @@
 {
  "id": "ei-057-gelo-boia",
- "mp4_sha256": "a15f7a904ecf1adc6edadb657059e121cdd4deb337fc41ed17849421ce3589c3",
+ "mp4_sha256": "2d6cbd5fafbcd17de6c41fea3c4747445b7515a6c824a2e36b7e3ee02a55317c",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 195,
+ "iguais": 196,
  "aviso": null,
- "com_tempo": 185,
- "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 188,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 1,
  "trocas": [
-  {
-   "aos": 0.9,
-   "esperado": "afunda",
-   "ouviu": "funda",
-   "numero_ou_unidade": false
-  },
   {
    "aos": 11.0,
    "esperado": "pausa",
@@ -23,33 +17,27 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.7,
+   "aos": 30.1,
    "esperado": "",
-   "ouviu": "o",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 33.1,
-   "esperado": "sobram",
-   "ouviu": "sobe um",
+   "ouviu": "por cento",
    "numero_ou_unidade": true
   },
   {
-   "aos": 44.7,
+   "aos": 44.8,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 65.5,
+   "aos": 65.4,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.4,
-   "esperado": "manda",
-   "ouviu": "nanda",
+   "aos": 69.3,
+   "esperado": "manda a",
+   "ouviu": "nada",
    "numero_ou_unidade": false
   }
  ]
