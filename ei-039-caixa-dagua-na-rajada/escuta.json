@@ -1,20 +1,26 @@
 {
  "id": "ei-039-caixa-dagua-na-rajada",
- "mp4_sha256": "2fedb7029e860579698422d3d683db7badd484673a1d6f46d45c204e2b3211dc",
+ "mp4_sha256": "aa63cffc67a939e2bb5bb297c2281db871e06efb94db844fde7ece1ba7606ffc",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 215,
- "iguais": 204,
+ "iguais": 202,
  "aviso": null,
- "com_tempo": 195,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 193,
+ "desvio_mediano_s": 0.067,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 8.1,
-   "esperado": "tombamento vento",
-   "ouviu": "tumbamento tenta",
-   "numero_ou_unidade": true
+   "aos": 1.4,
+   "esperado": "derrubam",
+   "ouviu": "devolvam",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 9.3,
+   "esperado": "vento",
+   "ouviu": "dentro",
+   "numero_ou_unidade": false
   },
   {
    "aos": 10.0,
@@ -23,7 +29,7 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 11.3,
+   "aos": 11.4,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
@@ -35,31 +41,43 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.2,
-   "esperado": "vento",
-   "ouviu": "dentro",
+   "aos": 31.1,
+   "esperado": "empurrao",
+   "ouviu": "empuvao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 41.4,
+   "aos": 36.9,
+   "esperado": "vento",
+   "ouviu": "pento",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 41.2,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.1,
-   "esperado": "ferrugem",
-   "ouviu": "ferrugim",
+   "aos": 62.5,
+   "esperado": "ressalva",
+   "ouviu": "e salvo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 74.1,
+   "aos": 69.4,
+   "esperado": "vento",
+   "ouviu": "tenta",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 73.7,
    "esperado": "setenta",
    "ouviu": "se tenta",
    "numero_ou_unidade": true
   },
   {
-   "aos": 74.8,
+   "aos": 74.5,
    "esperado": "fazem numa",
    "ouviu": "fazendo uma",
    "numero_ou_unidade": true

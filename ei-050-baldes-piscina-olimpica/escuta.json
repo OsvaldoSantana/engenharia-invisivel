@@ -1,19 +1,25 @@
 {
  "id": "ei-050-baldes-piscina-olimpica",
- "mp4_sha256": "98a3845fa546fafc395265b6b6dca8def21b5beb1f729405334bfff81f60dfcd",
+ "mp4_sha256": "51c0525002188724078fbbb570824a42b04c3f28a7f0791653e597ccca59cba3",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 212,
- "iguais": 204,
+ "palavras": 211,
+ "iguais": 202,
  "aviso": null,
- "com_tempo": 187,
- "desvio_mediano_s": 0.075,
- "fora_de_meio_segundo": 3,
+ "com_tempo": 185,
+ "desvio_mediano_s": 0.076,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
    "aos": 9.3,
    "esperado": "pausa",
    "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 10.3,
+   "esperado": "seu chute",
+   "ouviu": "seus chutes",
    "numero_ou_unidade": false
   },
   {
@@ -29,27 +35,21 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 52.5,
-   "esperado": "quietinha ressalva",
-   "ouviu": "o que tinha ressalvou",
+   "aos": 53.8,
+   "esperado": "ressalva honesta",
+   "ouviu": "ressalvou nesta",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.4,
-   "esperado": "mangueira",
-   "ouviu": "bandeira",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 72.8,
+   "aos": 74.5,
    "esperado": "gambiarra",
-   "ouviu": "dambia",
+   "ouviu": "gambia",
    "numero_ou_unidade": false
   },
   {
-   "aos": 75.2,
-   "esperado": "a",
-   "ouviu": "",
+   "aos": 76.0,
+   "esperado": "manda",
+   "ouviu": "nada",
    "numero_ou_unidade": false
   }
  ]

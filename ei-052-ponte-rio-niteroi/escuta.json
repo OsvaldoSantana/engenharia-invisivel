@@ -1,25 +1,37 @@
 {
  "id": "ei-052-ponte-rio-niteroi",
- "mp4_sha256": "0f84e5dc0cb785bdda9770884db858ef55bd4ffbd7ef7b8ab071b44765cbe2a7",
+ "mp4_sha256": "371d899fcc23add45092692372675aa07c2003a25751f899658306d6549f04c9",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 218,
- "iguais": 210,
+ "palavras": 213,
+ "iguais": 203,
  "aviso": null,
- "com_tempo": 198,
+ "com_tempo": 191,
  "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 2,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 8.7,
+   "aos": 8.9,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 14.6,
+   "aos": 9.8,
+   "esperado": "seu chute",
+   "ouviu": "seus chutes",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 14.7,
    "esperado": "",
    "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 21.6,
+   "esperado": "e",
+   "ouviu": "em",
    "numero_ou_unidade": false
   },
   {
@@ -29,31 +41,31 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 44.1,
+   "aos": 42.8,
+   "esperado": "segue",
+   "ouviu": "sete",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 44.0,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.6,
+   "aos": 49.4,
    "esperado": "supoe",
    "ouviu": "suponha",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.8,
+   "aos": 60.6,
    "esperado": "ressalva",
    "ouviu": "ressalvo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.6,
-   "esperado": "cuidada a",
-   "ouviu": "cuidar da",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 76.1,
+   "aos": 75.5,
    "esperado": "deixa",
    "ouviu": "deixe",
    "numero_ou_unidade": false
