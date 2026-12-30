@@ -16,11 +16,11 @@ def validar_roteiros():
     # obrigatório em roteiro novo, aviso em legado. Mora aqui e não em
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
-    from ei.producao import (entonacao, humor, opiniao, planos,
+    from ei.producao import (direcao_arte, entonacao, humor, opiniao, planos,
                              reciprocidade, vulnerabilidade)
     from ei.producao.roteiro import carregar
     avisos, total, com_vuln, com_humor, com_rec, episodios, ids = [], 0, 0, 0, 0, [], set()
-    cenas_dirigidas, avisos_entonacao = 0, []
+    cenas_dirigidas, avisos_entonacao, com_direcao = 0, [], 0
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
             ids.add(carregar(arq)['id'])  # callback do humor referencia id existente
@@ -51,6 +51,13 @@ def validar_roteiros():
             # do EI-049 em diante; legado sem declaração é silêncio,
             # declaração parcial ou inválida é erro.
             planos.validar(r)
+            # Direção de arte com rigor (regra de 30/12/2026,
+            # docs/DIRECAO_ARTE_RIGOR.md): declaração objeto_central/
+            # assinatura_marca obrigatória do EI-050 em diante;
+            # EI-049 (prova aprovada) e legados sem declaração são
+            # silêncio, declaração parcial ou inválida é erro.
+            direcao_arte.validar(r)
+            com_direcao += bool(r.get('direcao_arte'))
             if pasta == 'roteiros' and not opiniao.legado(r):
                 # frequência conta só roteiro novo: legado grandfathered
                 # não entra na meta de pauta
@@ -61,6 +68,8 @@ def validar_roteiros():
             total += 1
     print(f'Roteiros validados: {total} ({len(avisos)} legados sem opiniao, '
           'grandfathered com aviso).', flush=True)
+    print(f'Direção de arte (EI-050+ obrigatório): {com_direcao} '
+          'roteiros com declaração direcao_arte.', flush=True)
     print(f'Vulnerabilidade (opt-in): {com_vuln} de {len(episodios)} '
           'episódios novos (meta ~1 em 3; legados e demos fora da conta).',
           flush=True)
