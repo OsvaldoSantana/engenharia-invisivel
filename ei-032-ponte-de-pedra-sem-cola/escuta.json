@@ -1,14 +1,14 @@
 {
  "id": "ei-032-ponte-de-pedra-sem-cola",
- "mp4_sha256": "5241b3b662a45e674bb94993783acc03e914a0c1a06b0303e61ffa5ddc50ce0a",
+ "mp4_sha256": "6b2c5dd2b0107c8bbe98577cbc62c804036834eb70dae037d351295625a4a395",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 252,
- "iguais": 244,
+ "iguais": 243,
  "aviso": null,
- "com_tempo": 231,
- "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 7,
+ "com_tempo": 230,
+ "desvio_mediano_s": 0.062,
+ "fora_de_meio_segundo": 6,
  "trocas": [
   {
    "aos": 0.2,
@@ -17,33 +17,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.2,
+   "aos": 6.1,
+   "esperado": "segovia",
+   "ouviu": "sigovia",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 29.3,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.6,
+   "aos": 32.8,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 50.7,
+   "aos": 47.2,
+   "esperado": "baixo",
+   "ouviu": "paix",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 50.8,
    "esperado": "centimetro quadrado",
    "ouviu": "c metros quadrados",
    "numero_ou_unidade": true
   },
   {
-   "aos": 56.9,
+   "aos": 57.0,
    "esperado": "pra",
    "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.4,
-   "esperado": "faltar",
-   "ouviu": "altar",
    "numero_ou_unidade": false
   }
  ]

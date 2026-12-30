@@ -1,73 +1,67 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "7e9571a80364c9f7331f31ffb96d6d6a25453b777dc1d6d2327bc7832c493f14",
+ "mp4_sha256": "d87012508637eeb1aa37e94fd9eec082e3aa14489b2ca4e734527b5cf33e29b7",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 246,
+ "iguais": 251,
  "aviso": null,
- "com_tempo": 240,
- "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 247,
+ "desvio_mediano_s": 0.06,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 6.0,
-   "esperado": "pra",
-   "ouviu": "para a",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 12.2,
-   "esperado": "borracha",
-   "ouviu": "do racha",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 21.6,
-   "esperado": "",
-   "ouviu": "virgula cinco",
+   "aos": 2.3,
+   "esperado": "no",
+   "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 22.2,
-   "esperado": "e meio",
-   "ouviu": "",
+   "aos": 26.6,
+   "esperado": "",
+   "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.5,
+   "aos": 33.4,
    "esperado": "bora",
-   "ouviu": "hora",
+   "ouviu": "fora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 42.1,
-   "esperado": "segue o",
-   "ouviu": "sai do",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 43.3,
+   "aos": 43.1,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.6,
+   "aos": 49.1,
+   "esperado": "",
+   "ouviu": "e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.5,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 70.9,
-   "esperado": "ate ele",
-   "ouviu": "a tele",
+   "aos": 60.0,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 68.3,
+   "esperado": "calombinho",
+   "ouviu": "calumbinho",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 80.1,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   }
  ]
