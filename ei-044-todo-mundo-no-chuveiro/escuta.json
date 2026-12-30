@@ -1,15 +1,21 @@
 {
  "id": "ei-044-todo-mundo-no-chuveiro",
- "mp4_sha256": "1f9c6dfa72bbf20105df848165c3b770c4b0515125ee0d972d0600940a1586dd",
+ "mp4_sha256": "668ba7bd57cba608eb425b310b4c59e3416adeab2a9ef1bb0440ec27fae5467a",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 220,
- "iguais": 214,
+ "iguais": 209,
  "aviso": null,
- "com_tempo": 199,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 194,
+ "desvio_mediano_s": 0.071,
+ "fora_de_meio_segundo": 3,
  "trocas": [
+  {
+   "aos": 5.0,
+   "esperado": "consome",
+   "ouviu": "consomem",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 10.3,
    "esperado": "pausa",
@@ -17,31 +23,55 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 48.0,
+   "aos": 16.1,
+   "esperado": "watts",
+   "ouviu": "volts",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 35.9,
+   "esperado": "quilowatts",
+   "ouviu": "kilowatts",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 41.2,
+   "esperado": "quilowatts",
+   "ouviu": "kilowatts",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 48.2,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 50.2,
+   "aos": 50.4,
    "esperado": "fossem",
    "ouviu": "fosse em",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.6,
+   "aos": 56.9,
+   "esperado": "olha",
+   "ouviu": "olhe",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 57.3,
+   "esperado": "barras",
+   "ouviu": "darras",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 61.0,
    "esperado": "ressalva",
-   "ouviu": "e salvo",
+   "ouviu": "e salvo ou",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.9,
-   "esperado": "desliga",
-   "ouviu": "deslida",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 70.7,
+   "aos": 71.1,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false

@@ -1,14 +1,14 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "70079fa05b0287c32a04bad31f75b915fb23a04abdc2d82079bb69ba1a61a0e1",
+ "mp4_sha256": "a179221fd921ed2a207afed8b8a2ca0ed66d0414a649b8a4f3a2bbd7c1385cab",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 249,
+ "iguais": 250,
  "aviso": null,
- "com_tempo": 243,
- "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 246,
+ "desvio_mediano_s": 0.061,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 0.2,
@@ -17,57 +17,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 6.2,
+   "aos": 2.2,
+   "esperado": "no",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 6.0,
    "esperado": "pra",
    "ouviu": "para a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 12.3,
-   "esperado": "borracha",
-   "ouviu": "dorraxa",
+   "aos": 42.2,
+   "esperado": "segue",
+   "ouviu": "sede",
    "numero_ou_unidade": false
   },
   {
-   "aos": 21.5,
-   "esperado": "",
-   "ouviu": "virgula cinco",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 22.2,
-   "esperado": "e meio",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 33.5,
-   "esperado": "bora",
-   "ouviu": "hora",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 43.1,
+   "aos": 43.4,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.1,
-   "esperado": "",
-   "ouviu": "e",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 49.6,
+   "aos": 49.7,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 52.3,
-   "esperado": "aquaplanagem",
-   "ouviu": "aguaplanagem",
+   "aos": 71.1,
+   "esperado": "ate ele",
+   "ouviu": "a tele",
    "numero_ou_unidade": false
   }
  ]

@@ -1,23 +1,35 @@
 {
  "id": "ei-005-fresta-da-ponte",
- "mp4_sha256": "88fd70a804883372d3d79b6f92b72ab56a3cf664f244358001c48cc73c9680e6",
+ "mp4_sha256": "4da8be697301925b97092bd069c74a4e0586470fc2f875bd15cac352d1ef6796",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 270,
- "iguais": 264,
+ "iguais": 262,
  "aviso": null,
- "com_tempo": 261,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 259,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 29.9,
-   "esperado": "bora",
-   "ouviu": "hora",
+   "aos": 0.2,
+   "esperado": "por que",
+   "ouviu": "porque",
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.6,
+   "aos": 30.0,
+   "esperado": "bora",
+   "ouviu": "olha",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 42.6,
+   "esperado": "segue",
+   "ouviu": "sede",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 43.7,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
@@ -25,23 +37,17 @@
   {
    "aos": 49.0,
    "esperado": "trinca",
-   "ouviu": "penca",
+   "ouviu": "tenka",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.9,
-   "esperado": "encolhe",
-   "ouviu": "quem colhe que",
+   "aos": 68.4,
+   "esperado": "e",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.8,
-   "esperado": "encolhe",
-   "ouviu": "quem colhe",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 68.3,
+   "aos": 72.1,
    "esperado": "e",
    "ouviu": "",
    "numero_ou_unidade": false

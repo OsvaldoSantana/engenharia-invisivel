@@ -1,21 +1,15 @@
 {
  "id": "ei-042-prateleira-de-livros",
- "mp4_sha256": "88acd655261f0dc898a8a05b8b3ea8aa084cb843a846272c251035f577ce3494",
+ "mp4_sha256": "9d7398738d9b48d195b27c101b40e50fe76c99d1e8f6aeb2785e03fb53b21d3c",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 218,
- "iguais": 211,
+ "iguais": 214,
  "aviso": null,
- "com_tempo": 205,
- "desvio_mediano_s": 0.069,
+ "com_tempo": 208,
+ "desvio_mediano_s": 0.07,
  "fora_de_meio_segundo": 1,
  "trocas": [
-  {
-   "aos": 11.9,
-   "esperado": "pausa",
-   "ouviu": "pause",
-   "numero_ou_unidade": false
-  },
   {
    "aos": 22.5,
    "esperado": "trinta",
@@ -23,33 +17,21 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 43.0,
-   "esperado": "pra",
-   "ouviu": "para",
+   "aos": 64.8,
+   "esperado": "",
+   "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 53.8,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 67.2,
+   "aos": 66.9,
    "esperado": "ressalva",
-   "ouviu": "e salvou a",
+   "ouviu": "ressalvo a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.4,
-   "esperado": "bucha",
-   "ouviu": "puxa",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 77.7,
-   "esperado": "prateleira",
-   "ouviu": "pra telera",
+   "aos": 68.5,
+   "esperado": "parede bucha",
+   "ouviu": "parei de puxa",
    "numero_ou_unidade": false
   }
  ]
