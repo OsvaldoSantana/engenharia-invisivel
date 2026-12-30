@@ -1,0 +1,967 @@
+{
+ "id": "ei-058-predio-pesa-quantos-carros",
+ "formula": "F6",
+ "versao_schema": 2,
+ "titulo": "Seu prédio pesa quantos carros? 🏢 Parte 1/4",
+ "descricao": "Mini-série do prédio de 20 andares, parte 1: só a estrutura de concreto pesa 3.000 toneladas, o peso de 2.000 carros de 1,5 tonelada. O Seu Achismo chutou 200. Ressalva: é o prédio do exemplo (pavimento de 20 m × 15 m, espessura equivalente de 20 cm); parede, piso e móvel ficam fora e pesam ainda mais.",
+ "tags": [
+  "predio",
+  "peso",
+  "concreto",
+  "carro",
+  "engenharia",
+  "serie"
+ ],
+ "opiniao": {
+  "texto": "Eu acho prédio bonito, mas quem me convence é a conta.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "capacete_gira",
+  "cena_payoff": 13,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "pergunta",
+   "texto": "Deixa nos comentários quantos pilares você chuta: pode virar a próxima conta.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "O prédio pesa mais ou menos de mil carros?",
+   "opcoes": [
+    "Mais de mil",
+    "Menos de mil"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "andares": {
+    "valor": 20,
+    "unidade": "andares",
+    "hipotese": "prédio do exemplo da série: 20 andares, pavimento de 20 m × 15 m, pé-direito de 3 m"
+   },
+   "comprimento": {
+    "valor": 20,
+    "unidade": "m",
+    "hipotese": "prédio do exemplo da série: 20 andares, pavimento de 20 m × 15 m, pé-direito de 3 m"
+   },
+   "largura": {
+    "valor": 15,
+    "unidade": "m",
+    "hipotese": "prédio do exemplo da série: 20 andares, pavimento de 20 m × 15 m, pé-direito de 3 m"
+   },
+   "pe_direito": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "prédio do exemplo da série: 20 andares, pavimento de 20 m × 15 m, pé-direito de 3 m"
+   },
+   "espessura_equivalente": {
+    "valor": 0.2,
+    "unidade": "m",
+    "hipotese": "laje, vigas e pilares rateados por pavimento, espessura equivalente do exemplo"
+   },
+   "peso_concreto": {
+    "valor": 2500,
+    "unidade": "kg/m3",
+    "fonte": 0
+   },
+   "carro": {
+    "valor": 1500,
+    "unidade": "kg",
+    "hipotese": "carro de passeio de exemplo, com tanque cheio"
+   },
+   "chute_achismo": {
+    "valor": 200,
+    "unidade": "carros",
+    "hipotese": "aposta do Seu Achismo, intuição declarada, não é resultado"
+   },
+   "limiar": {
+    "valor": 1000,
+    "unidade": "carros",
+    "hipotese": "limiar redondo da pergunta de decisão"
+   }
+  },
+  "resultados": {
+   "area_pavimento": {
+    "valor": 300,
+    "unidade": "m2",
+    "formula": "comprimento * largura"
+   },
+   "volume_andar": {
+    "valor": 60,
+    "unidade": "m3",
+    "formula": "area_pavimento * espessura_equivalente"
+   },
+   "peso_andar": {
+    "valor": 150,
+    "unidade": "t",
+    "formula": "volume_andar * peso_concreto"
+   },
+   "espessura_cm": {
+    "valor": 20,
+    "unidade": "cm",
+    "formula": "espessura_equivalente"
+   },
+   "peso_concreto_t": {
+    "valor": 2.5,
+    "unidade": "t/m3",
+    "formula": "peso_concreto"
+   },
+   "carro_t": {
+    "valor": 1.5,
+    "unidade": "t",
+    "formula": "carro"
+   },
+   "carros_andar": {
+    "valor": 100,
+    "unidade": "carros",
+    "formula": "peso_andar / carro"
+   },
+   "peso_total": {
+    "valor": 3000,
+    "unidade": "t",
+    "formula": "peso_andar * andares"
+   },
+   "carros_total": {
+    "valor": 2000,
+    "unidade": "carros",
+    "formula": "carros_andar * andares"
+   },
+   "altura": {
+    "valor": 60,
+    "unidade": "m",
+    "formula": "andares * pe_direito"
+   },
+   "razao_chute": {
+    "valor": 10,
+    "unidade": "x",
+    "formula": "carros_total / chute_achismo"
+   }
+  },
+  "nota": "Peso da estrutura do exemplo: pavimento de 300 m² vezes espessura equivalente de 0,20 m são 60 m³ de concreto por andar; a 2.500 kg/m³ (NBR 6120), 150 toneladas por andar, 100 carros de 1,5 tonelada; em 20 andares, 3.000 toneladas, 2.000 carros. Ressalvas: espessura equivalente e dimensões são hipóteses declaradas do prédio do exemplo; paredes, revestimentos, móveis, pessoas e caixa-d’água ficam fora, então o prédio real pesa mais. Desenho sem escala.",
+  "fontes": [
+   "ABNT NBR 6120:2019, Ações para o cálculo de estruturas de edificações: concreto armado com peso específico de 25 kN/m³ (cerca de 2.500 kg/m³) e carga de uso residencial de 1,5 kN/m² em dormitórios, salas, cozinhas e banheiros (cerca de 153 kgf/m²). Resumo consultado: https://engbrunomartins.com/blog/nbr-6120-cargas-para-o-calculo-de-estruturas/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    13,
+    20
+   ],
+   "diz": [
+    "carros_total"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "chute_achismo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "limiar"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4,
+    10
+   ],
+   "diz": [
+    "peso_andar"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "comprimento",
+    "largura"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "comprimento",
+    "largura",
+    "area_pavimento"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "espessura_cm"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "area_pavimento",
+    "espessura_cm",
+    "volume_andar"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "peso_concreto_t"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "carros_andar",
+    "carro_t"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "andares"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "altura",
+    "andares",
+    "pe_direito"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "razao_chute"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "peso_total"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Seu prédio pesa quantos carros inteiros?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "predio",
+    "modo": "abertura",
+    "rotulo": "a pergunta",
+    "palavra": "QUANTOS CARROS?",
+    "tela": "Bora fazer a conta!",
+    "mascote": "aposta",
+    "cetico": "duvida",
+    "_n": "01",
+    "_parte": 1
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Spoiler da conta: são dois mil carros só de estrutura.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "spoiler",
+    "rotulo": "o spoiler",
+    "palavra": "2.000 CARROS",
+    "valor": "2.000 CARROS",
+    "nota": "só a estrutura",
+    "cetico": "duvida",
+    "_n": "02",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo chutou duzentos carros, no máximo.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "a aposta",
+    "palavra": "O CHUTE DELE",
+    "valor": "200 CARROS",
+    "cetico": "aposta",
+    "_n": "03",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Você chuta mais ou menos de mil carros?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pergunta",
+    "rotulo": "a decisão",
+    "palavra": "MAIS OU MENOS?",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "azul"
+     ]
+    ],
+    "_n": "04",
+    "_parte": 1
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Só um andar: cento e cinquenta toneladas de estrutura.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "o micro-payoff",
+    "palavra": "150 TONELADAS",
+    "valor": "150 t por andar",
+    "nota": "só laje, viga e pilar",
+    "_n": "05",
+    "_parte": 1
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "O pavimento do exemplo tem vinte por quinze metros.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "planta",
+    "rotulo": "a planta",
+    "palavra": "O PAVIMENTO",
+    "valor": "20 m × 15 m",
+    "nota": "pavimento do exemplo",
+    "_n": "06",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Vinte por quinze: trezentos metros quadrados por andar.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "a área",
+    "palavra": "300 m²",
+    "valores": [
+     "20 m",
+     "15 m"
+    ],
+    "resultado": "300 m²",
+    "_n": "07",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Laje, viga e pilar rateados: vinte centímetros de concreto.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "a espessura",
+    "palavra": "20 CENTÍMETROS",
+    "valor": "20 cm",
+    "nota": "espessura equivalente",
+    "_destaque": "pilar",
+    "_n": "08",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Trezentos por vinte centímetros: sessenta metros cúbicos.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "o volume",
+    "palavra": "60 m³",
+    "valores": [
+     "300 m²",
+     "20 cm"
+    ],
+    "resultado": "60 m³",
+    "_n": "09",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Concreto armado pesa duas toneladas e meia por metro cúbico.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "o material",
+    "palavra": "CONCRETO PESADO",
+    "valor": "2,5 t/m³",
+    "nota": "peso do concreto armado",
+    "_n": "10",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Um andar vira cem carros de uma tonelada e meia.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "comparacao",
+    "rotulo": "um andar em carros",
+    "palavra": "100 CARROS",
+    "valor": "100 CARROS",
+    "nota": "em um andar só",
+    "_carros": 6,
+    "_n": "11",
+    "_parte": 1
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Agora empilha vinte andares iguais um sobre o outro.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "medida",
+    "rotulo": "o empilhamento",
+    "palavra": "20 ANDARES",
+    "valor": "20 ANDARES",
+    "_eixo": "altura",
+    "_n": "12",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Vinte andares de três metros: sessenta metros de prédio.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "medida",
+    "rotulo": "a altura",
+    "palavra": "60 METROS",
+    "valor": "60 m",
+    "nota": "altura do exemplo",
+    "_eixo": "altura",
+    "_n": "13",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Empilhando tudo: dois mil carros de estrutura.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "payoff",
+    "rotulo": "o payoff",
+    "palavra": "O PAYOFF",
+    "valor": "2.000 CARROS",
+    "mascote": "espanto",
+    "cetico": "espanto",
+    "_n": "14",
+    "_parte": 1
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "papel_amassa_no_susto",
+    "expressao": "espanto"
+   }
+  },
+  {
+   "fala": "Dez vezes o chute do Seu Achismo, sem dó.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "o tombo do chute",
+    "palavra": "DEZ VEZES",
+    "valor": "10× o chute",
+    "cetico": "espanto",
+    "_n": "15",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "O Seu Achismo travou: e as paredes, os móveis, a gente?",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "trava",
+    "rotulo": "a trava",
+    "palavra": "PERAÍ...",
+    "tela": "E o resto?",
+    "cetico": "trava",
+    "_n": "16",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Ressalva honesta da conta: parede piso e móvel pesam ainda mais.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "a ressalva",
+    "palavra": "RESSALVA",
+    "valor": "SÓ A ESTRUTURA",
+    "nota": "o resto fica fora da conta",
+    "_n": "17",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O veredito: três mil toneladas descendo pro térreo.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "predio",
+    "modo": "veredito",
+    "rotulo": "o veredito",
+    "palavra": "VEREDITO",
+    "texto": "3.000 TONELADAS",
+    "mascote": "veredito",
+    "cetico": "convertido",
+    "_n": "18",
+    "_parte": 1
+   },
+   "som": [
+    "ding"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Eu acho prédio bonito, mas quem me convence é a conta.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "opiniao",
+    "rotulo": "a opinião",
+    "palavra": "EU ACHO:",
+    "tela": "EU ACHO:",
+    "mascote": "ironia",
+    "cetico": "convertido",
+    "_n": "19",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Tudo isso desce por quantos pilares no térreo?",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "predio",
+    "modo": "cliffhanger",
+    "rotulo": "o gancho da parte dois",
+    "palavra": "E OS PILARES?",
+    "valor": "QUANTOS PILARES?",
+    "nota": "na parte dois",
+    "tela": "Quantos, hein?",
+    "_destaque": "terreo",
+    "_n": "20",
+    "_parte": 1
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Deixa nos comentários quantos pilares você chuta: pode virar a próxima conta.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "fechamento",
+    "rotulo": "o fechamento",
+    "palavra": "MANDA O CHUTE",
+    "texto": "2.000 CARROS",
+    "mascote": "vitoria",
+    "cetico": "convertido",
+    "_n": "21",
+    "_parte": 1
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Parte 1 de 4 · O prédio pesa mais ou menos de mil carros? Comenta: mais de mil ou menos de mil. Fonte: ABNT NBR 6120:2019, concreto armado a 2.500 kg/m³; prédio do exemplo com pavimento de 20 m × 15 m e espessura equivalente de 20 cm, só a estrutura.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "prédio residencial de concreto de 20 andares (o mesmo nas 4 partes)",
+   "geometria_real": [
+    "fachada com grade de janelas e varandas com guarda-corpo, faixa de laje a cada andar",
+    "platibanda de tijolo e caixa-d’água cilíndrica com tampa cônica no topo",
+    "térreo com pilotis, portaria envidraçada e marquise",
+    "no corte: lajes empilhadas, pilares alinhados, coluna de água e estacas na fundação",
+    "carro hatch como comparador de escala (cabine envidraçada, rodas, farol)"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se prédio residencial brasileiro pela grade de janelas/varandas, pela caixa cilíndrica no topo e pelo térreo com pilotis — sem ler placa nenhuma."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino)."
+ },
+ "roteiro_qa": {
+  "gancho": {
+   "tipo": "numero",
+   "texto": "quantos carros",
+   "em_s": 0.5
+  },
+  "veredito_parcial": {
+   "texto": "Spoiler da conta",
+   "em_s": 3.0
+  },
+  "micro_payoffs": [
+   {
+    "cena": 4,
+    "em_s": 11.6,
+    "entrega": "Só um andar: cento e cinquenta toneladas de estrutura."
+   },
+   {
+    "cena": 7,
+    "em_s": 21.1,
+    "entrega": "Laje, viga e pilar rateados: vinte centímetros de concreto."
+   },
+   {
+    "cena": 10,
+    "em_s": 30.5,
+    "entrega": "Um andar vira cem carros de uma tonelada e meia."
+   },
+   {
+    "cena": 13,
+    "em_s": 40.7,
+    "entrega": "Empilhando tudo: dois mil carros de estrutura."
+   },
+   {
+    "cena": 16,
+    "em_s": 51.6,
+    "entrega": "Ressalva honesta da conta: parede piso e móvel pesam ainda mais."
+   },
+   {
+    "cena": 19,
+    "em_s": 62.5,
+    "entrega": "Tudo isso desce por quantos pilares no térreo?"
+   }
+  ],
+  "sem_meta_conversa_inicial": true,
+  "conclusao": "três mil toneladas descendo pro térreo",
+  "fechamento_sem_cauda_eco": true,
+  "objeto_documento": {
+   "objeto": "prédio de 20 andares",
+   "conta_no_objeto": "150 t/andar × 20 = 3.000 t = 2.000 carros",
+   "cena": 13,
+   "legivel_ao_pausar": true
+  },
+  "fonte": {
+   "bibliografica": "ABNT NBR 6120:2019",
+   "na_legenda": true
+  }
+ }
+}

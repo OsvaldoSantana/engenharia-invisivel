@@ -1,0 +1,984 @@
+{
+ "id": "ei-060-pressao-da-caixa",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que o chuveiro do último andar é fraco? 🚿 Parte 3/4",
+ "descricao": "Mini-série do prédio de 20 andares, parte 3: a caixa guarda 60 mil litros (60 toneladas, 40 carros) e a coluna de 60 metros vira quase 600 kPa no térreo, acima do limite de 400 kPa da NBR 5626; no último andar são só 30 kPa. Ressalva: pressão estática do exemplo, sem perda de carga.",
+ "tags": [
+  "predio",
+  "caixa-dagua",
+  "pressao",
+  "chuveiro",
+  "engenharia",
+  "serie"
+ ],
+ "opiniao": {
+  "texto": "Eu acho chuveiro fraco injusto, mas a coluna explica tudo.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "capacete_cai",
+  "cena_payoff": 13,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-059-pilar-do-terreo",
+   "texto": "Igual na parte passada, o achismo errou de novo."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "pergunta",
+   "texto": "Deixa nos comentários seu chute pro vento: pode virar a próxima conta.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "No térreo passa ou não passa de trezentos quilopascal?",
+   "opcoes": [
+    "Passa de trezentos",
+    "Não passa"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "volume_caixa": {
+    "valor": 60,
+    "unidade": "m3",
+    "hipotese": "caixa-d’água do exemplo, cheia"
+   },
+   "densidade_agua": {
+    "valor": 1000,
+    "unidade": "kg/m3",
+    "hipotese": "água a temperatura ambiente, valor usual"
+   },
+   "carro": {
+    "valor": 1500,
+    "unidade": "kg",
+    "hipotese": "carro de passeio de exemplo"
+   },
+   "coluna_terreo": {
+    "valor": 60,
+    "unidade": "m",
+    "hipotese": "altura do prédio do exemplo, da caixa ao térreo"
+   },
+   "coluna_topo": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "caixa logo acima do último andar do exemplo"
+   },
+   "gravidade": {
+    "valor": 9.81,
+    "unidade": "m/s2",
+    "hipotese": "aceleração da gravidade usual"
+   },
+   "limite_norma": {
+    "valor": 400,
+    "unidade": "kPa",
+    "fonte": 0
+   },
+   "minimo_norma": {
+    "valor": 10,
+    "unidade": "kPa",
+    "fonte": 0
+   },
+   "limiar": {
+    "valor": 300,
+    "unidade": "kPa",
+    "hipotese": "limiar redondo da pergunta de decisão"
+   }
+  },
+  "resultados": {
+   "litros_caixa": {
+    "valor": 60000,
+    "unidade": "L",
+    "formula": "volume_caixa"
+   },
+   "massa_agua": {
+    "valor": 60,
+    "unidade": "t",
+    "formula": "volume_caixa * densidade_agua"
+   },
+   "carros_agua": {
+    "valor": 40,
+    "unidade": "carros",
+    "formula": "massa_agua / carro"
+   },
+   "pressao_terreo": {
+    "valor": 588.6,
+    "unidade": "kPa",
+    "formula": "densidade_agua * gravidade * coluna_terreo"
+   },
+   "pressao_topo": {
+    "valor": 29.4,
+    "unidade": "kPa",
+    "formula": "densidade_agua * gravidade * coluna_topo"
+   },
+   "excesso": {
+    "valor": 188.6,
+    "unidade": "kPa",
+    "formula": "pressao_terreo - limite_norma"
+   },
+   "razao_pressao": {
+    "valor": 20,
+    "unidade": "x",
+    "formula": "pressao_terreo / pressao_topo"
+   }
+  },
+  "nota": "Pressão estática da coluna: densidade vezes gravidade vezes altura. Com 60 m de coluna são 588,6 kPa no térreo, acima do limite de 400 kPa da NBR 5626:2020, por isso prédio alto usa válvula redutora; com 3 m no último andar são 29,4 kPa, vinte vezes menos. A caixa do exemplo guarda 60 m³, 60 mil litros, 60 toneladas, 40 carros. Ressalvas: nível da caixa, perda de carga com água correndo e altura real mudam o valor no ponto de uso; é a conta estática do exemplo. Desenho sem escala.",
+  "fontes": [
+   "ABNT NBR 5626:2020, Sistemas prediais de água fria e água quente: pressão estática máxima de 400 kPa (40 mca) e pressão dinâmica mínima de 10 kPa (1 mca) nos pontos de utilização. Resumo consultado: https://tedsustentavel.com.br/valvula-redutora-de-pressao-predios/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "limiar"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "litros_caixa"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "massa_agua"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "carros_agua"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7,
+    9
+   ],
+   "diz": [
+    "coluna_terreo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9,
+    11
+   ],
+   "diz": [
+    "pressao_terreo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "limite_norma"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "excesso"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "coluna_topo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    13,
+    22
+   ],
+   "diz": [
+    "pressao_topo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "razao_pressao"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "minimo_norma"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Chuveiro fraco no último andar e forte no térreo?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "predio",
+    "modo": "abertura",
+    "rotulo": "a dor",
+    "palavra": "CHUVEIRO FRACO?",
+    "tela": "Bora fazer a conta!",
+    "mascote": "aposta",
+    "cetico": "duvida",
+    "_destaque": "caixa",
+    "_n": "01",
+    "_parte": 3
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Spoiler da conta: no térreo a pressão passa do limite da norma.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "spoiler",
+    "rotulo": "o spoiler",
+    "palavra": "PASSA DO LIMITE",
+    "valor": "PASSA DO LIMITE",
+    "nota": "pressão estática",
+    "cetico": "duvida",
+    "_destaque": "caixa",
+    "_n": "02",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo jura que a pressão é igual em tudo.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "a aposta",
+    "palavra": "IGUAL EM TUDO?",
+    "valor": "IGUAL EM TUDO",
+    "cetico": "aposta",
+    "_n": "03",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Você chuta mais ou menos de trezentos quilopascal no térreo?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pergunta",
+    "rotulo": "a decisão",
+    "palavra": "MAIS OU MENOS?",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "azul"
+     ]
+    ],
+    "_n": "04",
+    "_parte": 3
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "A caixa do topo guarda sessenta mil litros de água.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "o micro-payoff",
+    "palavra": "60 MIL LITROS",
+    "valor": "60.000 L",
+    "nota": "caixa cheia do exemplo",
+    "_destaque": "coluna",
+    "_n": "05",
+    "_parte": 3
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Isso pesa sessenta toneladas só de água parada.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "comparacao",
+    "rotulo": "o peso da água",
+    "palavra": "60 TONELADAS",
+    "valor": "60 t",
+    "nota": "só de água",
+    "_carros": 6,
+    "_n": "06",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "São quarenta carros estacionados no telhado do prédio.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "comparacao",
+    "rotulo": "em carros",
+    "palavra": "40 CARROS",
+    "valor": "40 CARROS",
+    "nota": "no telhado",
+    "_carros": 6,
+    "_n": "07",
+    "_parte": 3
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "A água desce por uma coluna de sessenta metros.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pressao",
+    "rotulo": "a coluna",
+    "palavra": "COLUNA DE 60 m",
+    "valor": "60 m",
+    "nota": "da caixa ao térreo",
+    "cetico": "trava",
+    "_n": "08",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "raio_x",
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Cada metro de coluna empurra a água do cano.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "o mecanismo",
+    "palavra": "O MECANISMO",
+    "valor": "COLUNA EMPURRA",
+    "nota": "altura vira pressão",
+    "_destaque": "coluna",
+    "_n": "09",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "raio_x",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Sessenta metros viram quase seiscentos quilopascal no térreo.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pressao",
+    "rotulo": "a pressão do térreo",
+    "palavra": "600 kPa",
+    "valor": "600 kPa",
+    "nota": "pressão estática",
+    "cetico": "espanto",
+    "_n": "10",
+    "_parte": 3
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "seta_proporcional",
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "A norma limita a pressão estática a quatrocentos quilopascal.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "o limite da norma",
+    "palavra": "O LIMITE",
+    "valor": "400 kPa",
+    "nota": "limite da norma",
+    "_n": "11",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Passa quase cento e noventa quilopascal do limite.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "o excesso",
+    "palavra": "PASSOU",
+    "valores": [
+     "600 kPa",
+     "400 kPa"
+    ],
+    "resultado": "+190 kPa",
+    "_operador": "−",
+    "_n": "12",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "No último andar a coluna tem só três metros.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pressao",
+    "rotulo": "a coluna curta",
+    "palavra": "SÓ 3 m",
+    "valor": "3 m",
+    "nota": "caixa logo acima",
+    "cetico": "duvida",
+    "_n": "13",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Lá em cima são só trinta quilopascal de pressão.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "payoff",
+    "rotulo": "o payoff",
+    "palavra": "O PAYOFF",
+    "valor": "30 kPa NO TOPO",
+    "mascote": "espanto",
+    "cetico": "espanto",
+    "_destaque": "caixa",
+    "_n": "14",
+    "_parte": 3
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "papel_amassa_no_susto",
+    "expressao": "espanto"
+   }
+  },
+  {
+   "fala": "Vinte vezes menos pressão que no térreo do prédio.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "comparacao",
+    "rotulo": "a razão",
+    "palavra": "20× MENOS",
+    "valor": "20× MENOS",
+    "nota": "topo contra térreo",
+    "_carros": 3,
+    "_n": "15",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Por isso prédio alto usa válvula redutora de pressão.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "a solução",
+    "palavra": "A VÁLVULA",
+    "valor": "VÁLVULA REDUTORA",
+    "nota": "segura os andares baixos",
+    "_n": "16",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Igual na parte passada, o achismo errou de novo.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "o retorno",
+    "palavra": "DE NOVO",
+    "valor": "ACHISMO ERRADO",
+    "cetico": "espanto",
+    "_n": "17",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "A norma pede pelo menos dez quilopascal no ponto de uso.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "o mínimo da norma",
+    "palavra": "O MÍNIMO",
+    "valor": "10 kPa",
+    "nota": "mínimo no ponto de uso",
+    "_n": "18",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo travou: então o último andar sofre?",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "trava",
+    "rotulo": "a trava",
+    "palavra": "PERAÍ...",
+    "tela": "Sofre mesmo?",
+    "cetico": "trava",
+    "_n": "19",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Ressalva honesta da conta: perda de carga e nível da caixa mudam o valor.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "a ressalva",
+    "palavra": "RESSALVA",
+    "valor": "CONTA ESTÁTICA",
+    "nota": "sem perda de carga",
+    "_n": "20",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0,
+    4.5
+   ]
+  },
+  {
+   "fala": "Eu acho chuveiro fraco injusto, mas a coluna explica tudo.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "opiniao",
+    "rotulo": "a opinião",
+    "palavra": "EU ACHO:",
+    "tela": "EU ACHO:",
+    "mascote": "ironia",
+    "cetico": "convertido",
+    "_n": "21",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "E o vento empurrando a fachada inteira pesa quanto?",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "predio",
+    "modo": "cliffhanger",
+    "rotulo": "o gancho da parte quatro",
+    "palavra": "E O VENTO?",
+    "valor": "PESA QUANTO?",
+    "nota": "na parte quatro",
+    "tela": "Pesa quanto?",
+    "_destaque": "terreo",
+    "_n": "22",
+    "_parte": 3
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Deixa nos comentários seu chute pro vento: pode virar a próxima conta.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "fechamento",
+    "rotulo": "o fechamento",
+    "palavra": "MANDA O CHUTE",
+    "texto": "30 kPa NO TOPO",
+    "mascote": "vitoria",
+    "cetico": "convertido",
+    "_n": "23",
+    "_parte": 3
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Parte 3 de 4 · No térreo passa ou não passa de trezentos quilopascal? Comenta: passa de trezentos ou não passa. Fonte: ABNT NBR 5626:2020, limite de 400 kPa e mínimo de 10 kPa; coluna de 60 m do prédio do exemplo.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "prédio residencial de concreto de 20 andares (o mesmo nas 4 partes)",
+   "geometria_real": [
+    "fachada com grade de janelas e varandas com guarda-corpo, faixa de laje a cada andar",
+    "platibanda de tijolo e caixa-d’água cilíndrica com tampa cônica no topo",
+    "térreo com pilotis, portaria envidraçada e marquise",
+    "no corte: lajes empilhadas, pilares alinhados, coluna de água e estacas na fundação",
+    "carro hatch como comparador de escala (cabine envidraçada, rodas, farol)"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se prédio residencial brasileiro pela grade de janelas/varandas, pela caixa cilíndrica no topo e pelo térreo com pilotis — sem ler placa nenhuma."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino)."
+ },
+ "roteiro_qa": {
+  "gancho": {
+   "tipo": "dor",
+   "texto": "Chuveiro fraco",
+   "em_s": 0.5
+  },
+  "veredito_parcial": {
+   "texto": "Spoiler da conta",
+   "em_s": 3.0
+  },
+  "micro_payoffs": [
+   {
+    "cena": 3,
+    "em_s": 11.6,
+    "entrega": "Você chuta mais ou menos de trezentos quilopascal no térreo?"
+   },
+   {
+    "cena": 6,
+    "em_s": 21.8,
+    "entrega": "São quarenta carros estacionados no telhado do prédio."
+   },
+   {
+    "cena": 9,
+    "em_s": 31.3,
+    "entrega": "Sessenta metros viram quase seiscentos quilopascal no térreo."
+   },
+   {
+    "cena": 12,
+    "em_s": 40.4,
+    "entrega": "No último andar a coluna tem só três metros."
+   },
+   {
+    "cena": 15,
+    "em_s": 51.2,
+    "entrega": "Por isso prédio alto usa válvula redutora de pressão."
+   },
+   {
+    "cena": 18,
+    "em_s": 61.8,
+    "entrega": "O Seu Achismo travou: então o último andar sofre?"
+   },
+   {
+    "cena": 20,
+    "em_s": 70.1,
+    "entrega": "Eu acho chuveiro fraco injusto, mas a coluna explica tudo."
+   }
+  ],
+  "sem_meta_conversa_inicial": true,
+  "conclusao": "prédio alto usa válvula redutora de pressão",
+  "fechamento_sem_cauda_eco": true,
+  "objeto_documento": {
+   "objeto": "coluna de água de 60 m",
+   "conta_no_objeto": "60 m → 588,6 kPa > 400 kPa (NBR 5626)",
+   "cena": 9,
+   "legivel_ao_pausar": true
+  },
+  "fonte": {
+   "bibliografica": "ABNT NBR 5626:2020",
+   "na_legenda": true
+  }
+ }
+}
