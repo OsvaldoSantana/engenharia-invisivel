@@ -53,8 +53,10 @@ def cabecalho(ctx, num, rotulo, palavra, cor_palavra):
     """Cena numerada + palavra gigante + sublinhado de prancheta."""
     texto(ctx, f'// {num:02d} — {rotulo}', 64, 92, 42, MARROM,
           ancora='esquerda', contorno=0)
+    # teto de 880 (mesmo do EI-050, 598a112): com o zoom de câmera da
+    # montagem, palavra mais larga sai da margem de 5% do QA de texto
     texto(ctx, palavra, 60, 232, 116, cor_palavra, ancora='esquerda',
-          contorno=0, largura_max=W - 110)
+          contorno=0, largura_max=880)
     ctx.save()
     ctx.translate(66, 298)
     ctx.rotate(-.012)
