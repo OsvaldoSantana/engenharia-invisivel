@@ -39,8 +39,11 @@ class TestVariantes(unittest.TestCase):
         for arq in self.arquivos:
             r = carregar(arq)
             self.assertNotIn(r['id'], self.fila)          # não entra no estoque nem desloca a fila
-            self.assertIn(r['variante']['de'], self.fila)  # original segue na fila, intacto
-            self.assertNotIn(r['variante']['de'], HOMOLOGADOS | POSTADOS)
+            # original intacto: na fila (corte curto E1) ou já postado
+            # (variante de vencedor E9, republicação com gancho novo)
+            self.assertTrue(r['variante']['de'] in self.fila
+                            or r['variante']['de'] in POSTADOS, r['id'])
+            self.assertNotIn(r['variante']['de'], HOMOLOGADOS)
 
     def test_calculo_fonte_e_ressalvas_do_original(self):
         for arq in self.arquivos:
@@ -49,6 +52,19 @@ class TestVariantes(unittest.TestCase):
                                   .read_text(encoding='utf-8'))
             self.assertEqual(r['calculos'], original['calculos'])  # entradas, fórmulas, fontes, nota
             self.assertEqual(r['formula'], original['formula'])
+
+    def test_variante_vencedor_ei001_direcao_e_planos(self):
+        # E9: gancho novo do campeão EI-001 já nasce na direção rigor
+        # e no QA de planos, payoff antes de 60% e sem cauda de eco.
+        from ei.producao import direcao_arte, planos
+        r = carregar(RAIZ / 'roteiros' / 'variantes' / 'ei-001-pum-variante.json')
+        self.assertEqual(r['variante']['de'], 'ei-001-pum-mundial')
+        self.assertEqual(r['variante']['experimento'], 'E9')
+        self.assertEqual(direcao_arte.validar(r), [])
+        self.assertEqual(planos.validar(r), [])
+        falas = [c['fala'] for c in r['cenas']]
+        self.assertEqual(len(falas), len(set(falas)))  # sem fala repetida
+        self.assertIn('spoiler', falas[1].lower())  # veredito parcial cedo
 
     def test_qa_curto_so_muda_a_duracao(self):
         medicoes = {'lufs_integrado': -16.0, 'pico_dbtp': -3.0, 'trechos_pretos': 0,
