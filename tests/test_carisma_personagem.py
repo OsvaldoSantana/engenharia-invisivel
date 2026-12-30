@@ -29,8 +29,10 @@ def _render(expr='neutro', x=540, y=1180, s=560, t=1.0, vira=1):
 
 class TestMascote(unittest.TestCase):
     def test_expressoes_e_nomes(self):
+        # redesenho EI-048: susto/vitoria/duvida somam às cinco originais
         self.assertEqual(M.EXPRESSOES,
-                         ('neutro', 'espanto', 'ironia', 'veredito', 'aposta'))
+                         ('neutro', 'espanto', 'ironia', 'veredito', 'aposta',
+                          'susto', 'vitoria', 'duvida'))
         self.assertEqual(M.NOME, 'Capitão Prancheta')
         self.assertEqual(M.OPCOES_NOME,
                          ('Zé Prumo', 'Capitão Prancheta', 'Mestre Arco'))

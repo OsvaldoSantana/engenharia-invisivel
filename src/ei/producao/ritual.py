@@ -39,6 +39,14 @@ from .mascote import CORES, mascote
 CX = W / 2
 
 BORDAO_PROVISORIO = 'Oxe, bora fazer a conta'
+# Bordão FALADO na voz atual (faber): "oxe" é gíria candidata em
+# config/girias.json ("só com voz de sotaque nordestino; não cabe na voz
+# atual") e o portão de gírias reprova roteiro com ela na fala. Então o
+# bordão sonoro de agora é sem o "oxe" — e o lugar dele está marcado:
+# quando a voz pernambucana for aprovada, troca-se BORDAO_FALADO por
+# BORDAO_VOZ_NOVA e o status da gíria, sem tocar em cena nenhuma.
+BORDAO_FALADO = 'Bora fazer a conta!'
+BORDAO_VOZ_NOVA = 'Oxe, bora fazer a conta!'
 OPCOES_BORDAO = (
     'Oxe, bora fazer a conta',      # provisório, usado na prova
     'Eita, aguenta ou não aguenta?',
@@ -140,14 +148,16 @@ def _balao(ctx, x, y, s, t, tam=64):
     ctx.restore()
 
 
-def abertura(ctx, t, titulo='', bordao=BORDAO_PROVISORIO, variante='normal',
+def abertura(ctx, t, titulo='', bordao=BORDAO_FALADO, variante='normal',
              canal=CANAL, fundo_cena=True):
-    """Abertura-ritual (~2 s; ``variante='curta'`` ~0,9 s p/ hook urgente).
+    """Entrada-ritual do Capitão (~2 s) SEM atrasar o gancho.
 
-    ``titulo`` é o hook do episódio e aparece desde t=0 (o ritual não
-    atrasa o hook); o mascote entra da esquerda, o balão traz o bordão e
-    a faixa-assinatura fecha o topo. Na variante curta não há balão: faixa
-    + mascote já em posição + título, e o bordão vai só na voz/assinatura.
+    O título/hook está no quadro desde t=0, grande, no topo. O Capitão
+    entra PULANDO da esquerda (corpo inteiro, ~700 px), pousa com
+    squash ao lado do objeto da cena, aponta para o hook e o balão traz
+    o bordão no instante em que ele é FALADO (a voz entra após a
+    assinatura sonora — ver montagem, hook capitao-opt-in). Na variante
+    curta ele já nasce em posição, apontando, sem balão.
     ``fundo_cena=False`` desenha só a moldura sobre a cena do episódio."""
     if variante not in VARIANTES:
         raise ValueError(f'variante desconhecida: {variante!r} (use {VARIANTES})')
@@ -156,61 +166,66 @@ def abertura(ctx, t, titulo='', bordao=BORDAO_PROVISORIO, variante='normal',
     faixa_assinatura(ctx, t, canal=canal)
     if titulo:
         k = pop(t, .35)
-        ctx.save(); ctx.translate(CX, 470); ctx.scale(k, k); ctx.translate(-CX, -470)
-        linhas = _quebra(ctx, titulo, 96, 900)
+        ctx.save(); ctx.translate(CX, 330); ctx.scale(k, k); ctx.translate(-CX, -330)
+        linhas = _quebra(ctx, titulo, 118, 940)
         for i, l in enumerate(linhas):
-            texto(ctx, l, CX, 470 + (i - (len(linhas) - 1) / 2) * 104, 96,
-                  'amarelo', contorno=18, largura_max=W - 100)
+            texto(ctx, l, CX + 70, 330 + (i - (len(linhas) - 1) / 2) * 126, 118,
+                  'amarelo', contorno=20, largura_max=W - 90)
         ctx.restore()
     if variante == 'curta':
-        mascote(ctx, 215, 1180, 430, t, expressao='aposta', entrada=False)
+        mascote(ctx, 304, 1500, 680, t, expressao='aposta', entrada=False,
+                falando=True, olhar=(0, -.6))
         return
-    # balão antes do mascote: a prancheta nunca fica escondida atrás dele
-    if bordao and t > .3:
-        _balao(ctx, 680, 850, bordao, t - .3, tam=60)
-    # mascote entra deslizando da esquerda e assenta na posição padrão
-    k = ease_out_cubic(clamp(t / .55))
-    x = -160 + (215 + 160) * k
-    mascote(ctx, x, 1180, 430, t, expressao='aposta', entrada=False)
+    # balão do bordão: entra com pop quando a voz do bordão começa
+    # (~0,55 s, depois da batida da assinatura) e sai antes da conta
+    if bordao and .45 < t < 2.6:
+        _balao(ctx, 742, 952, bordao, t - .45, tam=62)
+    # Capitão entra pulando: arco da esquerda até a posição, pouso com
+    # squash é do próprio mascote (expressão aposta + pop de entrada)
+    q = ease_out_cubic(clamp(t / .7))
+    x = -240 + (304 + 240) * q
+    arco = -190 * math.sin(math.pi * clamp(t / .7))
+    mascote(ctx, x, 1500 + arco, 700, t, expressao='aposta', entrada=False,
+            falando=.45 < t < 2.2, olhar=(0, -.7))
 
 
 def fechamento(ctx, t, veredito, frase_padrao=FRASE_VEREDITO_PADRAO,
-               cta=CTA_PADRAO, bordao=BORDAO_PROVISORIO, canal=CANAL,
+               cta=CTA_PADRAO, bordao=BORDAO_FALADO, canal=CANAL,
                fundo_cena=True):
-    """Fechamento-ritual (~2,6 s): veredito carimbado + CTA + eco do bordão.
-
-    ``frase_padrao`` é template com ``{veredito}`` (o texto do veredito vem
-    do roteiro, conferido por fatos como hoje — o ritual não inventa
-    número nem conclusão). O eco do bordão embaixo costura com a abertura
-    quando o vídeo repete (loop)."""
+    """Fechamento-ritual: Capitão em VITÓRIA comemorando, veredito
+    carimbado grande, CTA pulsando e eco do bordão falado ("...de
+    novo?") costurando com a abertura no loop. O veredito continua
+    vindo do roteiro (conferido por fatos) — o ritual só emoldura."""
     if fundo_cena:
         fundo(ctx, W, H, 'noite1', '#1E5AA8', t=t)
     faixa_assinatura(ctx, t, canal=canal)
-    mascote(ctx, 215, 1180, 430, t, expressao='veredito')
+    mascote(ctx, 262, 1500, 700, t, expressao='vitoria', entrada=False,
+            falando=t > 1.6)
     frase = frase_padrao.format(veredito=veredito) if '{veredito}' in frase_padrao \
         else frase_padrao
-    # carimbo no alto, deslocado p/ a direita: não cruza o rosto do mascote
-    k = pop(max(0.0, t - .25), .4)
-    ctx.save(); ctx.translate(600, 470); ctx.rotate(-.05); ctx.scale(k, k)
-    linhas = _quebra(ctx, frase, 84, 720)
-    meia = max(130, len(linhas) * 52 + 54)
-    ret_arredondado(ctx, -420, -meia, 840, 2 * meia, 40)
-    preencher(ctx, None, lw=24, stroke=cor(CORES['capacete']))
+    k = pop(max(0.0, t - .2), .4)
+    ctx.save(); ctx.translate(648, 470); ctx.rotate(-.05); ctx.scale(k, k)
+    linhas = _quebra(ctx, frase, 88, 740)
+    meia = max(140, len(linhas) * 56 + 58)
+    ret_arredondado(ctx, -430, -meia, 860, 2 * meia, 42)
+    preencher(ctx, (0.05, 0.03, 0.16, .55), lw=0)
+    ret_arredondado(ctx, -430, -meia, 860, 2 * meia, 42)
+    preencher(ctx, None, lw=26, stroke=cor(CORES['capacete']))
     for i, l in enumerate(linhas):
-        texto(ctx, l, 0, (i - (len(linhas) - 1) / 2) * 96, 84,
-              CORES['capacete'], contorno=16, largura_max=780)
+        texto(ctx, l, 0, (i - (len(linhas) - 1) / 2) * 100, 88,
+              CORES['capacete'], contorno=16, largura_max=800)
     ctx.restore()
-    if cta and t > .8:
-        kc = pop(t - .8, .35)
-        pulso = 1 + .025 * math.sin(t * 5)
-        ctx.save(); ctx.translate(670, 1120); ctx.scale(kc * pulso, kc * pulso)
-        ret_arredondado(ctx, -330, -70, 660, 140, 70)
-        preencher(ctx, CORES['acento_verde'], lw=10)
-        texto(ctx, cta, 0, 0, 58, 'branco', contorno=12, largura_max=600)
+    if cta and t > .7:
+        kc = pop(t - .7, .35)
+        pulso = 1 + .04 * math.sin(t * 6)
+        ctx.save(); ctx.translate(690, 1140); ctx.scale(kc * pulso, kc * pulso)
+        ret_arredondado(ctx, -320, -72, 640, 144, 72)
+        preencher(ctx, CORES['acento_verde'], lw=11)
+        texto(ctx, cta, 0, 0, 60, 'branco', contorno=12, largura_max=580)
         ctx.restore()
-    if bordao and t > 1.3:
-        texto(ctx, bordao + ' — de novo?', CX, 1280, 54, 'branco',
-              contorno=12, largura_max=W - 140)
+    if bordao and t > 1.5:
+        eco = bordao.rstrip('!') + ' de novo?'
+        _balao(ctx, 700, 880, eco, t - 1.5, tam=58)
 
 
 # --------------------------------------------------------------------------

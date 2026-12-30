@@ -16,10 +16,11 @@ def validar_roteiros():
     # obrigatório em roteiro novo, aviso em legado. Mora aqui e não em
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
-    from ei.producao import entonacao, humor, opiniao, reciprocidade, vulnerabilidade
+    from ei.producao import entonacao, humor, opiniao, qa_planos, reciprocidade, vulnerabilidade
     from ei.producao.roteiro import carregar
     avisos, total, com_vuln, com_humor, com_rec, episodios, ids = [], 0, 0, 0, 0, [], set()
     cenas_dirigidas, avisos_entonacao = 0, []
+    com_planos, lote5_sem_planos = 0, []
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
             ids.add(carregar(arq)['id'])  # callback do humor referencia id existente
@@ -45,6 +46,20 @@ def validar_roteiros():
                                  for a in entonacao.validar(r)]
             cenas_dirigidas += sum(entonacao.tem_direcao(c)
                                    for c in r['cenas'])
+            # QA de planos (qa_planos.py): quem declara plano/recurso/
+            # estímulo (ou marca qa_planos) é cobrado por inteiro —
+            # declaração parcial/ruim reprova aqui. Lote 5 (EI-048–057)
+            # sem declaração ainda é aviso até a re-anotação entrar;
+            # legado fora do lote 5 sem declaração não é cobrado.
+            if qa_planos.declara(r) or r.get('qa_planos'):
+                com_planos += 1
+                rel = qa_planos.validar(r)
+                if not rel['aprovado']:
+                    raise AssertionError(
+                        f"{r['id']}: QA de planos reprovou: "
+                        + ' | '.join(rel['problemas']))
+            elif qa_planos.lote5(r) and pasta == 'roteiros':
+                lote5_sem_planos.append(r['id'])
             if pasta == 'roteiros' and not opiniao.legado(r):
                 # frequência conta só roteiro novo: legado grandfathered
                 # não entra na meta de pauta
@@ -75,6 +90,9 @@ def validar_roteiros():
           'legado sem direção não avisa).', flush=True)
     for aviso in avisos_entonacao:
         print(f'  aviso de entonação: {aviso}', flush=True)
+    print(f'QA de planos: {com_planos} roteiros com declaração aprovados; '
+          f'lote 5 sem declaração (aviso até re-anotar): '
+          f'{len(lote5_sem_planos)} {lote5_sem_planos}.', flush=True)
 
 def main():
     validar_roteiros()
