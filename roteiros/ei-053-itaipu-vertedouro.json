@@ -148,7 +148,7 @@
    "entonacao": {
     "intencao": "gancho"
    },
-   "fala": "Itaipu despeja quantas piscinas por segundo?",
+   "fala": "Bora fazer a conta! Itaipu despeja quantas piscinas por segundo?",
    "som": [
     "boom"
    ],
@@ -161,7 +161,8 @@
    "recurso_didatico": [],
    "estimulo_em_s": [
     0,
-    0.3
+    0.3,
+    2.0
    ]
   },
   {
@@ -591,7 +592,7 @@
    "entonacao": {
     "intencao": "cta"
    },
-   "fala": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta.",
+   "fala": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta. Bora fazer a conta de novo?",
    "som": [
     "pop"
    ],
@@ -606,7 +607,8 @@
     0,
     0.8,
     1.3,
-    3.0
+    3.0,
+    4.6
    ]
   }
  ],
@@ -639,7 +641,7 @@
   },
   "fechamento_pauta": {
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo.",
-   "texto": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta.",
+   "texto": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta. Bora fazer a conta de novo?",
    "tipo": "foto_ou_pergunta"
   }
  },
@@ -651,5 +653,11 @@
   "engenharia"
  ],
  "titulo": "Itaipu despeja quantas piscinas por segundo? 🏊",
- "versao_schema": 2
+ "versao_schema": 2,
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
 }

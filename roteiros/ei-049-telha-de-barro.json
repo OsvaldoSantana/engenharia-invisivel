@@ -29,7 +29,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "foto_ou_pergunta",
-   "texto": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta.",
+   "texto": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta. Bora fazer a conta de novo?",
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
   },
   "comentario_fixado": {
@@ -183,7 +183,7 @@
  ],
  "cenas": [
   {
-   "fala": "Como a telha de barro não vaza na chuva?",
+   "fala": "Bora fazer a conta! Como a telha de barro não vaza na chuva?",
    "visual": {
     "tipo": "telha",
     "modo": "abertura",
@@ -630,7 +630,7 @@
    ]
   },
   {
-   "fala": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta.",
+   "fala": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta. Bora fazer a conta de novo?",
    "visual": {
     "tipo": "telha",
     "modo": "fechamento",
@@ -648,10 +648,17 @@
     0,
     0.8,
     1.3,
-    3.0
+    3.0,
+    4.6
    ]
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "A água atravessa a telha ou escorre por cima? Comenta: atravessa a telha ou escorre por cima. Fonte: ABNT NBR 8039 citada para telha cerâmica francesa, declividade entre trinta e dois e quarenta por cento (https://listadaobra.com.br/metodologia/); chuva e área são do exemplo calculado."
+ "comentario_fixado": "A água atravessa a telha ou escorre por cima? Comenta: atravessa a telha ou escorre por cima. Fonte: ABNT NBR 8039 citada para telha cerâmica francesa, declividade entre trinta e dois e quarenta por cento (https://listadaobra.com.br/metodologia/); chuva e área são do exemplo calculado.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
 }

@@ -29,7 +29,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "pergunta",
-   "texto": "Tem conta absurda aí? Deixa a pergunta, que pode virar episódio."
+   "texto": "Tem conta absurda aí? Deixa a pergunta, que pode virar episódio. Bora fazer a conta de novo?"
   },
   "comentario_fixado": {
    "pergunta": "Todos juntos pesam mais ou menos que metade do concreto de Itaipu?",
@@ -188,7 +188,7 @@
  ],
  "cenas": [
   {
-   "fala": "Quanto pesam todos os brasileiros juntos?",
+   "fala": "Bora fazer a conta! Quanto pesam todos os brasileiros juntos?",
    "intencao": "gancho",
    "visual": {
     "tipo": "peso_brasil",
@@ -203,7 +203,8 @@
    "recurso_didatico": [],
    "estimulo_em_s": [
     0,
-    0.3
+    0.3,
+    2.0
    ]
   },
   {
@@ -595,7 +596,7 @@
    ]
   },
   {
-   "fala": "Tem conta absurda aí? Deixa a pergunta, que pode virar episódio.",
+   "fala": "Tem conta absurda aí? Deixa a pergunta, que pode virar episódio. Bora fazer a conta de novo?",
    "intencao": "cta",
    "visual": {
     "tipo": "peso_brasil",
@@ -612,10 +613,17 @@
     0,
     0.8,
     1.3,
-    3.0
+    3.0,
+    4.6
    ]
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Todos juntos pesam mais ou menos que metade do concreto de Itaipu? Comenta: mais que metade ou menos que metade. Fonte: IBGE, Estimativas da População 2026, com 214.211.951 habitantes; Itaipu Binacional, com 12,7 milhões de m³ de concreto convertidos a 2.400 kg/m³ de exemplo; setenta quilos por pessoa é hipótese declarada, não média medida."
+ "comentario_fixado": "Todos juntos pesam mais ou menos que metade do concreto de Itaipu? Comenta: mais que metade ou menos que metade. Fonte: IBGE, Estimativas da População 2026, com 214.211.951 habitantes; Itaipu Binacional, com 12,7 milhões de m³ de concreto convertidos a 2.400 kg/m³ de exemplo; setenta quilos por pessoa é hipótese declarada, não média medida.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
 }

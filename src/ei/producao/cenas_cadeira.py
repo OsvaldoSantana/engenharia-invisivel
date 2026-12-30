@@ -138,7 +138,7 @@ def cadeira(ctx, t, dur, v):
     if m == 'abertura':
         _cadeira(ctx, t, x=770, s=.85, pessoa=True, inclina=.10)
         ritual.abertura(ctx, t, titulo=v.get('tela', 'ISSO AGUENTA?'),
-                        bordao=ritual.BORDAO_PROVISORIO, fundo_cena=False)
+                        bordao=ritual.BORDAO_FALADO, fundo_cena=False)
     elif m == 'contexto':
         _cadeira(ctx, t, x=560, pessoa=True, inclina=.13)
         mascote(ctx, 215, CHAO, 380, t, expressao='espanto')

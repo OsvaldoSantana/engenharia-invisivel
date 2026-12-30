@@ -27,7 +27,7 @@
   "reciprocidade": {
     "fechamento_pauta": {
       "tipo": "pergunta",
-      "texto": "Ficou dúvida dessa conta? Deixa a pergunta, que pode virar episódio."
+      "texto": "Ficou dúvida dessa conta? Deixa a pergunta, que pode virar episódio. Bora fazer a conta de novo?"
     },
     "comentario_fixado": {
       "pergunta": "O degrau volta por baixo ou fica escondido no topo?",
@@ -139,7 +139,7 @@
   ],
   "cenas": [
     {
-      "fala": "Como o degrau da escada rolante some?",
+      "fala": "Bora fazer a conta! Como o degrau da escada rolante some?",
       "entonacao": {
         "intencao": "gancho"
       },
@@ -570,7 +570,7 @@
       ]
     },
     {
-      "fala": "Ficou dúvida dessa conta? Deixa a pergunta, que pode virar episódio.",
+      "fala": "Ficou dúvida dessa conta? Deixa a pergunta, que pode virar episódio. Bora fazer a conta de novo?",
       "entonacao": {
         "intencao": "cta"
       },
@@ -588,10 +588,17 @@
         0,
         0.8,
         1.3,
-        3.0
+        3.0,
+        4.6
       ]
     }
   ],
   "frases_sensiveis": {},
-  "comentario_fixado": "O degrau volta por baixo ou fica escondido no topo? Comenta: volta por baixo ou escondido no topo. Fonte: velocidade típica de 0,5 m/s em escadas rolantes (contexto da ABNT NBR NM 195) e passo de 40 cm entre degraus em especificação de fabricante; velocidade e passo variam por modelo."
+  "comentario_fixado": "O degrau volta por baixo ou fica escondido no topo? Comenta: volta por baixo ou escondido no topo. Fonte: velocidade típica de 0,5 m/s em escadas rolantes (contexto da ABNT NBR NM 195) e passo de 40 cm entre degraus em especificação de fabricante; velocidade e passo variam por modelo.",
+  "capitao": {
+    "bordao_falado": "Bora fazer a conta!",
+    "bordao_voz_nova": "Oxe, bora fazer a conta!",
+    "assinatura": true,
+    "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+  }
 }

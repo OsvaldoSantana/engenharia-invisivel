@@ -104,6 +104,28 @@ class TestPranchetaViva(unittest.TestCase):
                           humor.desenhar_reacao(c, 0.45, r))
             self.assertTrue(any(img), f'{reacao} vazio')
 
+    def test_bordao_declarado_nao_e_giria_solta(self):
+        # EI-049..057: bordão falado na abertura/fechamento + spoiler na
+        # cena 1 não reprova distância de gíria (assinatura, não gíria);
+        # sem a declaração capitao, o mesmo texto reprova.
+        import json
+        from ei.producao.girias import checar
+        for n in range(49, 58):
+            arq = next((RAIZ / 'roteiros').glob(f'ei-{n:03d}-*.json'))
+            r = json.loads(arq.read_text(encoding='utf-8'))
+            self.assertEqual(r['capitao']['bordao_falado'],
+                             'Bora fazer a conta!', arq.name)
+            self.assertTrue(r['cenas'][0]['fala'].startswith(
+                'Bora fazer a conta! '), arq.name)
+            self.assertTrue(r['cenas'][-1]['fala'].endswith(
+                'Bora fazer a conta de novo?'), arq.name)
+            self.assertEqual(checar(r), [], arq.name)
+        r = json.loads(next((RAIZ / 'roteiros').glob(
+            'ei-049-*.json')).read_text(encoding='utf-8'))
+        del r['capitao']
+        self.assertTrue(checar(r), 'sem declaração, bordão volta a ser gíria')
+
+
 
 if __name__ == '__main__':
     unittest.main()

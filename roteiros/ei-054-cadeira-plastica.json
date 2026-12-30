@@ -33,7 +33,7 @@
   "reciprocidade": {
     "fechamento_pauta": {
       "tipo": "foto_ou_pergunta",
-      "texto": "Cadeira sofrida aí? Manda a foto ou a pergunta, que ela pode virar conta.",
+      "texto": "Cadeira sofrida aí? Manda a foto ou a pergunta, que ela pode virar conta. Bora fazer a conta de novo?",
       "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
     },
     "comentario_fixado": {
@@ -176,7 +176,7 @@
   ],
   "cenas": [
     {
-      "fala": "Isso aguenta? Cadeira plástica de festa.",
+      "fala": "Bora fazer a conta! Isso aguenta? Cadeira plástica de festa.",
       "entonacao": {
         "intencao": "gancho"
       },
@@ -192,7 +192,8 @@
       "recurso_didatico": [],
       "estimulo_em_s": [
         0,
-        0.3
+        0.3,
+        2.0
       ]
     },
     {
@@ -636,7 +637,7 @@
       ]
     },
     {
-      "fala": "Cadeira sofrida aí? Manda a foto ou a pergunta, que ela pode virar conta.",
+      "fala": "Cadeira sofrida aí? Manda a foto ou a pergunta, que ela pode virar conta. Bora fazer a conta de novo?",
       "entonacao": {
         "intencao": "cta"
       },
@@ -660,5 +661,11 @@
     }
   ],
   "frases_sensiveis": {},
-  "comentario_fixado": "Inclinar pra trás dobra a carga ou reparte igual? Comenta: dobra a carga ou reparte igual. Fonte: Inmetro, Portaria nº 166/2021 e ABNT NBR 14776:2013 (ensaio de 154 kg na classe residencial e 182 kg no uso irrestrito, cadeira nova em laboratório); a conta de 90 kg é exemplo idealizado, pessoa parada, e não aprova cadeira nenhuma."
+  "comentario_fixado": "Inclinar pra trás dobra a carga ou reparte igual? Comenta: dobra a carga ou reparte igual. Fonte: Inmetro, Portaria nº 166/2021 e ABNT NBR 14776:2013 (ensaio de 154 kg na classe residencial e 182 kg no uso irrestrito, cadeira nova em laboratório); a conta de 90 kg é exemplo idealizado, pessoa parada, e não aprova cadeira nenhuma.",
+  "capitao": {
+    "bordao_falado": "Bora fazer a conta!",
+    "bordao_voz_nova": "Oxe, bora fazer a conta!",
+    "assinatura": true,
+    "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+  }
 }
