@@ -28,7 +28,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "foto_ou_pergunta",
-   "texto": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta.",
+   "texto": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta. Bora fazer a conta de novo?",
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
   },
   "comentario_fixado": {
@@ -269,7 +269,7 @@
  ],
  "cenas": [
   {
-   "fala": "Quantos baldes enchem uma piscina olímpica inteira?",
+   "fala": "Bora fazer a conta! Quantos baldes enchem uma piscina olímpica inteira?",
    "intencao": "gancho",
    "visual": {
     "tipo": "piscina",
@@ -732,7 +732,7 @@
    ]
   },
   {
-   "fala": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta.",
+   "fala": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta. Bora fazer a conta de novo?",
    "intencao": "cta",
    "visual": {
     "tipo": "piscina",
@@ -749,10 +749,17 @@
     0,
     0.8,
     1.3,
-    3.0
+    3.0,
+    4.6
    ]
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Você encheria a piscina de balde ou de mangueira? Comenta: de balde ou de mangueira. Fonte: World Aquatics, piscina de cinquenta por vinte e cinco metros; o exemplo clássico usa dois metros de fundura e balde de dez litros, e a regra atual pede dois metros e meio em Olimpíada e Mundial."
+ "comentario_fixado": "Você encheria a piscina de balde ou de mangueira? Comenta: de balde ou de mangueira. Fonte: World Aquatics, piscina de cinquenta por vinte e cinco metros; o exemplo clássico usa dois metros de fundura e balde de dez litros, e a regra atual pede dois metros e meio em Olimpíada e Mundial.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
 }

@@ -162,7 +162,7 @@ def escada_rolante(ctx, t, dur, v):
     if m == 'abertura':
         _banda(ctx, t, achata_topo=True)
         ritual.abertura(ctx, t, titulo=v.get('tela', 'O DEGRAU SOME?'),
-                        bordao=ritual.BORDAO_PROVISORIO, fundo_cena=False)
+                        bordao=ritual.BORDAO_FALADO, fundo_cena=False)
     elif m == 'contexto':
         _banda(ctx, t, achata_topo=True)
         mascote(ctx, 215, CHAO, 380, t, expressao='espanto')

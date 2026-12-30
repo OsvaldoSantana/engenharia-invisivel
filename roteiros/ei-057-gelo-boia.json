@@ -35,7 +35,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "foto_ou_pergunta",
-   "texto": "Tem objeto boiando aí? Manda foto ou pergunta, que pode virar conta.",
+   "texto": "Tem objeto boiando aí? Manda foto ou pergunta, que pode virar conta. Bora fazer a conta de novo?",
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
   },
   "comentario_fixado": {
@@ -160,7 +160,7 @@
  ],
  "cenas": [
   {
-   "fala": "Gelo boia, pedra afunda: por quê?",
+   "fala": "Bora fazer a conta! Gelo boia, pedra afunda: por quê?",
    "intencao": "gancho",
    "visual": {
     "tipo": "gelo_boia",
@@ -175,7 +175,8 @@
    "recurso_didatico": [],
    "estimulo_em_s": [
     0,
-    0.3
+    0.3,
+    2.0
    ]
   },
   {
@@ -556,7 +557,7 @@
    ]
   },
   {
-   "fala": "Tem objeto boiando aí? Manda foto ou pergunta, que pode virar conta.",
+   "fala": "Tem objeto boiando aí? Manda foto ou pergunta, que pode virar conta. Bora fazer a conta de novo?",
    "intencao": "cta",
    "visual": {
     "tipo": "gelo_boia",
@@ -573,10 +574,17 @@
     0,
     0.8,
     1.3,
-    3.0
+    3.0,
+    4.6
    ]
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "O gelo fica quase todo dentro ou fora da água? Comenta: dentro ou fora. Fonte: OpenStax College Physics, Tabela 11.1 de densidades, com gelo a 917 kg/m³ e água a 1.000 kg/m³; na água do mar o gelo aparece um pouco mais."
+ "comentario_fixado": "O gelo fica quase todo dentro ou fora da água? Comenta: dentro ou fora. Fonte: OpenStax College Physics, Tabela 11.1 de densidades, com gelo a 917 kg/m³ e água a 1.000 kg/m³; na água do mar o gelo aparece um pouco mais.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
 }

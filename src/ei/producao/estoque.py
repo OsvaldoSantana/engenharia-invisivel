@@ -82,7 +82,7 @@ def versao(i):
                          and (p.stem not in OPCIONAIS or usa_opcional[p.stem]))]
     for a in arquivos:
         dados = a.read_bytes()
-        if a.name in ('voz.py', 'montagem.py') and not (usa_entonacao and roteiro.get('capitao')):
+        if a.name in ('voz.py', 'montagem.py', 'girias.py') and not (usa_entonacao and roteiro.get('capitao')):
             dados = _sem_hook_entonacao(dados.decode('utf-8'),
                                         capitao=bool(roteiro.get('capitao')),
                                         entonacao=usa_entonacao).encode('utf-8')
