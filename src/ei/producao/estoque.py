@@ -18,7 +18,7 @@ from . import homologacao, publicacao as P
 
 MANIFESTO = P.MANIFESTO
 VALIDADE = homologacao.VALIDADE
-FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py'}  # serie.py é invólucro de postagem (Fase 2/E5): não desenha, não refaz vídeo pronto
+FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py', 'planos.py'}  # serie.py é invólucro de postagem (Fase 2/E5) e planos.py é portão de QA de roteiro: não desenham, não refazem vídeo pronto
 
 
 def _sem_hook_entonacao(texto, capitao=False, entonacao=False):
@@ -66,7 +66,7 @@ def versao(i):
     # mascote.py (e vulnerabilidade.py/humor.py/reciprocidade.py
     # importam opiniao.py),
     # então quem usa um deles também depende do mascote (e da opinião).
-    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao', 'qa_planos'}  # qa_planos: validador de declarações, não desenha
+    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao'}
     fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
                      for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
     usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}

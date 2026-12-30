@@ -1,78 +1,66 @@
 # QA de planos e linguagem visual didática
 
-Origem: avaliação do titular (29/dez/2026) — "o plano visual do vídeo
-foi muito o mesmo e menos dinâmico… o recurso visual para ser mais
-intuitivo e didatico é importante e o estímulo visual é o que prende".
-Diagnóstico: defeito do sistema de cenas do lote 5 (biblioteca sem
-regra de plano), não só de um roteiro.
+Regra de 29/12/2026, da avaliação do Osvaldo: "o plano visual do
+vídeo foi muito o mesmo e menos dinâmico… o recurso visual para ser
+mais intuitivo e didatico é importante e o estímulo visual é o que
+prende". Diagnóstico: defeito do sistema de cenas do lote 5
+(biblioteca sem regra de plano) — corte para o mesmo enquadramento,
+não falta de corte.
 
-Implementação: `src/ei/producao/qa_planos.py` (validador mensurável,
-testes em `tests/test_qa_planos.py`), cobrado no portão
-`scripts/check.py`. Fora do hash de estoque de quem não o importa
-(opt-in, como mascote/humor); `roteiro.py` não é tocado.
-
-## Declaração por cena (roteiro JSON)
-
-```json
-{
-  "fala": "…",
-  "visual": {"tipo": "varal", "modo": "conta"},
-  "plano": "diagrama",
-  "recurso_didatico": ["seta_proporcional"],
-  "estimulo_em_s": [0.0, 1.4],
-  "payoff": "mini",
-  "duracao_s": 3.6
-}
-```
+## Declaração obrigatória por cena (roteiro JSON, do EI-049 em diante)
 
 - `plano`: `geral | close_personagem | close_objeto | diagrama |
   zoom_detalhe | raio_x | comparacao | antes_depois`
 - `recurso_didatico`: lista de `seta_proporcional |
   deformacao_exagerada | contagem | comparacao_escala |
   objeto_conhecido | zoom_ponto_critico | antes_depois | raio_x |
-  troca_de_escala | comparacao` (vazia só em cena de ritual/
-  fechamento: primeira/última ou `papel`/`modo` de abertura/
-  fechamento/ritual)
-- `estimulo_em_s`: instantes relativos à cena em que algo visual novo
-  acontece (plano, recurso, número ou reação do personagem)
-- `payoff`: `"mini"` na mini-revelação, `"principal"` no número
-  principal (ou `mini_payoff`/`payoff_principal: true`; principal
-  também é reconhecido por `humor.cena_payoff` ou `modo: payoff`)
-- `duracao_s` opcional; sem ele a duração é estimada pela fala
-  (palavras/2,5 + 0,12 s, mínimo 1,2 s). Quem tem durações reais do
-  planejamento passa `validar(roteiro, duracoes=[...])`.
+  troca_de_escala` — só o que a cena de fato desenha ou passará a
+  desenhar via `componentes.py` (pendência registrada, nunca
+  declarada como pronta)
+- `estimulo_em_s`: instantes relativos à cena em que algo visual
+  novo acontece (entrada/pouso de elemento, reação, ciclo do objeto
+  bespoke). Respiração/piscar do mascote não conta.
 
-## Itens automáticos (reprovam)
+## Itens automáticos (`src/ei/producao/planos.py`, portão no check.py)
 
-1. **Planos distintos** ≥ 4 por vídeo.
-2. **Nenhum enquadramento repetido** em cenas consecutivas.
-3. **Tempo sem estímulo novo** ≤ 3,0 s em qualquer trecho (união dos
-   `estimulo_em_s` + cortes de cena + fim do vídeo).
-4. **Cena de conta com recurso**: cena com número/cálculo
-   (`modo` conta/calculo/formula/payoff, `valores`/`resultado` no
-   visual, dígito na `tela` ou `"conta": true`) declara ≥ 1 recurso.
-5. **Payoff com comparação**: cena do número principal com plano
-   `comparacao` ou recurso `seta_proporcional`/`comparacao_escala`.
-6. **Tempo-até-payoff**: mini-revelação ≤ 25% do vídeo e principal
-   ≤ 60% (início da cena marcada / duração total).
+1. Planos distintos ≥ 4 por vídeo.
+2. Nenhum plano repetido em cenas consecutivas.
+3. Tempo sem estímulo novo ≤ 3,0 s (estimulos + cortes; duração
+   estimada pela fala, 2,75 palavras/s do lote 5).
+4. Cena de conta com ≥ 1 `recurso_didatico`.
+5. Payoff em plano `comparacao` ou com
+   `seta_proporcional`/`comparacao_escala`, e reação do Capitão
+   Prancheta Viva (conceito C) declarada em `reacao_capitao`.
+6. Mini-revelação (spoiler) na cena 1 até 25% do vídeo; payoff
+   principal até 60%; sem meta-conversa de abertura nem fala
+   repetida (cauda de eco).
 
-Vocabulário é fechado: plano/recurso desconhecido, declaração parcial
-e estímulo fora da cena reprovam com a cena nomeada.
+## Pendências de desenho (declarado ≠ desenhado ainda)
 
-## Aplicabilidade (não quebra legado)
+Funções que faltam para o desenho acompanhar a declaração dos
+EI-049–057. Até entrarem, o re-render usa o desenho atual:
 
-- Roteiro **sem declaração e fora do lote 5** (EI-048–057):
-  `aplicavel=False`, passa em silêncio.
-- Roteiro que **declara** (qualquer cena) ou marca `"qa_planos": true`:
-  cobrado por inteiro — declaração parcial reprova.
-- **Lote 5 sem declaração**: `aplicavel=True` no validador (reprova
-  nele), mas `scripts/check.py` trata como **aviso** listando os ids
-  até a re-anotação EI-049–057 entrar; depois disso o aviso vira erro.
-  Cena reprovada volta para reescrita de plano, não só de texto.
-
-## Fora deste validador (precisa de render)
-
-Personagem varia com o plano (close na aposta/veredito, menor no
-diagrama, reação desenhada × declarada no payoff), ocupação média do
-quadro ≥ 32% e composição repetida ≤ 30% das cenas são itens do QA
-visual sobre quadros renderizados, não das declarações.
+- **Geral**: `capitao_prancheta_viva()` em `mascote.py` — conceito C
+  (prancheta é a cabeça, papel amassa no susto, carimbo na testa no
+  veredito, capacete minúsculo torto). Hoje o mascote é o boneco com
+  prancheta na mão; a reação do payoff está declarada no roteiro.
+- **EI-049**: `_projecao_horizontal()` (planta/diagrama da área,
+  cena 8) e zoom da amarração em `cenas_telha.py` (cena 14;
+  antes/depois 32%→40% pode usar o parâmetro `raso` existente).
+- **EI-050**: cota por eixo + `_piscina_corte_lateral()` (largura e
+  fundura, cenas 5–6) e comparador balde×piscina no payoff
+  (`componentes.comparador_escala` ligado em `cenas_piscina.py`).
+- **EI-051**: interior/raio-x do vapor (cena 4), `zoom_valvula()`
+  (cena 5) e `seta_proporcional()` em `componentes.py` para o
+  empurrão do payoff crescer com o valor (310→390 kgf).
+- **EI-052**: zoom da junta já no spoiler (cena 1; reusar
+  `junta_zoom`) e comparação de escala dos 3,19 m no payoff
+  (objeto conhecido ao lado da conta).
+- **EI-054**: `setas_proporcionais_perna()` — 22,5 × 45 kgf lado a
+  lado no payoff, comprimento = magnitude.
+- **EI-055**: `contagem_degraus_pente()` — contagem animada dos
+  degraus passando no pente no payoff (75/min).
+- **EI-056**: comparador gente×concreto já no payoff (reusar o
+  `comparador` da cena 11) e barra da metade no veredito.
+- EI-053 e EI-057: payoff já desenha a comparação (grade de 25
+  piscinas acendendo; pontinha do gelo fora da água).

@@ -47,15 +47,17 @@ Mesma API e comportamento da prova de dinamismo:
   0 atrasada 0,55 s). Quem não declara `capitao` não muda de hash
   (pino EI-006 `0f8995ba3fb976fe` conferido em teste).
 
-## QA de planos (`src/ei/producao/qa_planos.py`, `docs/QA_PLANOS.md`)
+## QA de planos (`src/ei/producao/planos.py`, `docs/QA_PLANOS.md`)
 
 Validador mensurável das declarações por cena (`plano`,
-`recurso_didatico`, `estimulo_em_s`): planos distintos ≥4, sem
-repetição consecutiva, ≤3,0 s sem estímulo, cena de conta com recurso,
-payoff com comparação, mini-revelação ≤25% e principal ≤60%.
-Quem declara (ou marca `qa_planos: true`) é cobrado por inteiro no
-portão `scripts/check.py`; legado sem declaração fora do lote 5 não
-quebra; lote 5 sem declaração é aviso até a re-anotação entrar.
+`recurso_didatico`, `estimulo_em_s`) mergeado no PR #131 junto da
+re-anotação EI-049–057: planos distintos ≥4, sem repetição
+consecutiva, ≤3,0 s sem estímulo, cena de conta com recurso, payoff
+com comparação e reação do Capitão declarada, mini-revelação ≤25% e
+principal ≤60%. Obrigatório do EI-049 em diante no portão
+`scripts/check.py`; EI-048 e legados sem declaração não quebram.
+(Este PR trazia um validador equivalente, `qa_planos.py`, removido na
+reconciliação para não duplicar a regra.)
 
 ## Impacto se mergear
 
