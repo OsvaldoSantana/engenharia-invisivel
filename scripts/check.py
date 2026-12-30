@@ -16,7 +16,8 @@ def validar_roteiros():
     # obrigatório em roteiro novo, aviso em legado. Mora aqui e não em
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
-    from ei.producao import entonacao, humor, opiniao, reciprocidade, vulnerabilidade
+    from ei.producao import (entonacao, humor, opiniao, planos,
+                             reciprocidade, vulnerabilidade)
     from ei.producao.roteiro import carregar
     avisos, total, com_vuln, com_humor, com_rec, episodios, ids = [], 0, 0, 0, 0, [], set()
     cenas_dirigidas, avisos_entonacao = 0, []
@@ -45,6 +46,11 @@ def validar_roteiros():
                                  for a in entonacao.validar(r)]
             cenas_dirigidas += sum(entonacao.tem_direcao(c)
                                    for c in r['cenas'])
+            # Planos (regra de 29/12/2026, docs/QA_PLANOS.md):
+            # declaração plano/recurso/estímulo por cena obrigatória
+            # do EI-049 em diante; legado sem declaração é silêncio,
+            # declaração parcial ou inválida é erro.
+            planos.validar(r)
             if pasta == 'roteiros' and not opiniao.legado(r):
                 # frequência conta só roteiro novo: legado grandfathered
                 # não entra na meta de pauta
