@@ -29,7 +29,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "pergunta",
-   "texto": "Tem uma conta absurda aí na sua cabeça? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio."
+   "texto": "Tem conta absurda aí? Deixa a pergunta, que pode virar episódio."
   },
   "comentario_fixado": {
    "pergunta": "Todos juntos pesam mais ou menos que metade do concreto de Itaipu?",
@@ -170,6 +170,7 @@
   {
    "id": "A7",
    "cenas": [
+    1,
     2,
     13,
     17
@@ -197,10 +198,16 @@
    },
    "som": [
     "boom"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.3
    ]
   },
   {
-   "fala": "O resultado rivaliza com o concreto de Itaipu inteiro, olha só.",
+   "fala": "Spoiler, gente junta chega perto de metade do concreto de Itaipu.",
    "intencao": "tensao",
    "visual": {
     "tipo": "peso_brasil",
@@ -209,6 +216,16 @@
    },
    "som": [
     "pop"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "troca_de_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -221,6 +238,13 @@
    },
    "som": [
     "suspense"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
    ]
   },
   {
@@ -233,6 +257,13 @@
    },
    "som": [
     "tique"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
    ]
   },
   {
@@ -247,6 +278,16 @@
    },
    "som": [
     "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem",
+    "troca_de_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -261,6 +302,16 @@
    },
    "som": [
     "tique"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -274,6 +325,12 @@
    },
    "som": [
     "tique"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7
    ]
   },
   {
@@ -291,6 +348,17 @@
    },
    "som": [
     "raiox"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.2,
+    0.6,
+    1.0
    ]
   },
   {
@@ -304,7 +372,23 @@
    },
    "som": [
     "boom"
-   ]
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.8,
+    3.5
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "capacete_torto_cai",
+    "expressao": "espanto"
+   }
   },
   {
    "fala": "Itaipu consumiu doze milhões e setecentos mil metros cúbicos de concreto.",
@@ -318,6 +402,16 @@
    },
    "som": [
     "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -332,6 +426,16 @@
    },
    "som": [
     "tique"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "raio_x",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -348,6 +452,15 @@
    },
    "som": [
     "boom"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.1
    ]
   },
   {
@@ -361,10 +474,18 @@
    },
    "som": [
     "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
    ]
   },
   {
-   "fala": "Ou seja: a gente soma quarenta e nove por cento desse concreto.",
+   "fala": "Ou seja: a gente soma quarenta e nove por cento disso.",
    "intencao": "payoff",
    "visual": {
     "tipo": "peso_brasil",
@@ -377,6 +498,16 @@
    },
    "som": [
     "ding"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.55,
+    1.1
    ]
   },
   {
@@ -390,6 +521,15 @@
    },
    "som": [
     "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -403,6 +543,13 @@
    },
    "som": [
     "tique"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -416,6 +563,15 @@
    },
    "som": [
     "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
    ]
   },
   {
@@ -428,10 +584,18 @@
    },
    "som": [
     "boom"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
    ]
   },
   {
-   "fala": "Tem uma conta absurda aí na sua cabeça? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio.",
+   "fala": "Tem conta absurda aí? Deixa a pergunta, que pode virar episódio.",
    "intencao": "cta",
    "visual": {
     "tipo": "peso_brasil",
@@ -441,6 +605,14 @@
    },
    "som": [
     "ding"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.3,
+    3.0
    ]
   }
  ],

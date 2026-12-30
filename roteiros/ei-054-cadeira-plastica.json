@@ -12,7 +12,7 @@
     "engenharia"
   ],
   "opiniao": {
-    "texto": "Eu prefiro cadeira com os pés no chão, sem pedágio atrás.",
+    "texto": "Eu prefiro cadeira firme no chão, sem pedágio.",
     "alvo": "habito"
   },
   "vulnerabilidade": {
@@ -162,7 +162,7 @@
       "id": "A6",
       "cenas": [
         11,
-        12
+        13
       ],
       "diz": [
         "massa_pessoa",
@@ -187,6 +187,12 @@
       },
       "som": [
         "boom"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.3
       ]
     },
     {
@@ -200,6 +206,15 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "deformacao_exagerada"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -224,6 +239,13 @@
       },
       "som": [
         "suspense"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
       ]
     },
     {
@@ -247,6 +269,13 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
       ]
     },
     {
@@ -263,6 +292,13 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.25,
+        2.2
       ]
     },
     {
@@ -277,6 +313,16 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -297,10 +343,21 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "contagem",
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        0.2,
+        0.6,
+        1.0
       ]
     },
     {
-      "fala": "Cada perna recebe vinte e dois e meio quilos de força.",
+      "fala": "Cada perna recebe vinte e dois e meio.",
       "entonacao": {
         "intencao": "conta"
       },
@@ -311,6 +368,14 @@
       },
       "som": [
         "ding"
+      ],
+      "plano": "diagrama",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0
       ]
     },
     {
@@ -331,6 +396,17 @@
       },
       "som": [
         "whoosh"
+      ],
+      "plano": "antes_depois",
+      "recurso_didatico": [
+        "antes_depois",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        0.2,
+        0.6,
+        1.0
       ]
     },
     {
@@ -348,7 +424,24 @@
       "som": [
         "boom",
         "ding"
-      ]
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "deformacao_exagerada"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.8,
+        3.5,
+        5.2
+      ],
+      "reacao_capitao": {
+        "personagem": "capitao_prancheta_viva",
+        "conceito": "C",
+        "gesto": "capacete_torto_cai",
+        "expressao": "espanto"
+      }
     },
     {
       "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
@@ -362,6 +455,12 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.45
       ]
     },
     {
@@ -382,6 +481,39 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.1
+      ]
+    },
+    {
+      "fala": "E entra flexão: a perna de trás entorta, não só aperta.",
+      "entonacao": {
+        "intencao": "tensao"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "flexao",
+        "tela": "FLEXÃO NA PERNA"
+      },
+      "som": [
+        "raiox"
+      ],
+      "plano": "zoom_detalhe",
+      "recurso_didatico": [
+        "deformacao_exagerada",
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -402,20 +534,15 @@
       },
       "som": [
         "pop"
-      ]
-    },
-    {
-      "fala": "E entra flexão: a perna de trás entorta, não só aperta.",
-      "entonacao": {
-        "intencao": "tensao"
-      },
-      "visual": {
-        "tipo": "cadeira",
-        "modo": "flexao",
-        "tela": "FLEXÃO NA PERNA"
-      },
-      "som": [
-        "raiox"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.1
       ]
     },
     {
@@ -430,6 +557,15 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -446,20 +582,34 @@
       },
       "som": [
         "ding"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.25,
+        2.2
       ]
     },
     {
-      "fala": "Eu prefiro cadeira com os pés no chão, sem pedágio atrás.",
+      "fala": "Eu prefiro cadeira firme no chão, sem pedágio.",
       "entonacao": {
         "intencao": "ironia"
       },
       "visual": {
         "tipo": "cadeira",
         "modo": "opiniao",
-        "texto": "Eu prefiro cadeira com os pés no chão, sem pedágio atrás."
+        "texto": "Eu prefiro cadeira firme no chão, sem pedágio."
       },
       "som": [
         "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0
       ]
     },
     {
@@ -474,6 +624,15 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -488,6 +647,15 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.8,
+        1.3,
+        3.0,
+        4.7
       ]
     }
   ],

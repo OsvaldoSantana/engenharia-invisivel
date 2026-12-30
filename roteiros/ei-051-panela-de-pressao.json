@@ -18,12 +18,12 @@
   "vulnerabilidade": {
     "padrao": "confissao",
     "ficcional": true,
-    "texto": "Confesso, história inventada: achei que o apito era defeito.",
-    "correcao": "A conta me corrigiu: o apito é a válvula trabalhando."
+    "texto": "Confesso, história inventada: achei defeito, mas o apito é a válvula trabalhando.",
+    "correcao": "A conta me corrigiu: chiado ritmado é pressão segurada trabalhando."
   },
   "humor": {
     "reacao": "prancheta_voa",
-    "cena_payoff": 11,
+    "cena_payoff": 12,
     "pausa_antes_ms": 500,
     "pausa_depois_ms": 550,
     "callback": {
@@ -34,7 +34,7 @@
   "reciprocidade": {
     "fechamento_pauta": {
       "tipo": "pergunta",
-      "texto": "Ficou alguma dúvida? Deixa a pergunta nos comentários, que ela pode virar episódio."
+      "texto": "Ficou alguma dúvida? Deixa a pergunta, que pode virar episódio."
     },
     "comentario_fixado": {
       "pergunta": "Na sua casa, o apito assusta ou tranquiliza?",
@@ -129,7 +129,8 @@
     {
       "id": "A1",
       "cenas": [
-        6
+        6,
+        7
       ],
       "diz": [
         "pressao_min",
@@ -145,7 +146,7 @@
     {
       "id": "A2",
       "cenas": [
-        7
+        8
       ],
       "diz": [
         "temp_aberta",
@@ -158,7 +159,7 @@
     {
       "id": "A3",
       "cenas": [
-        8
+        9
       ],
       "diz": [
         "diametro"
@@ -168,7 +169,7 @@
     {
       "id": "A4",
       "cenas": [
-        9
+        10
       ],
       "diz": [
         "area_cm2"
@@ -180,7 +181,7 @@
     {
       "id": "A5",
       "cenas": [
-        10
+        11
       ],
       "diz": [
         "pressao",
@@ -194,7 +195,7 @@
     {
       "id": "A6",
       "cenas": [
-        11
+        12
       ],
       "diz": [
         "forca"
@@ -207,7 +208,7 @@
     {
       "id": "A7",
       "cenas": [
-        13
+        14
       ],
       "diz": [
         "forca_kgf"
@@ -219,7 +220,7 @@
     {
       "id": "A8",
       "cenas": [
-        14
+        15
       ],
       "diz": [
         "pressao_alta",
@@ -241,10 +242,17 @@
       },
       "som": [
         "boom"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.3,
+        2.0
       ]
     },
     {
-      "fala": "Confesso, história inventada: achei que o apito era defeito.",
+      "fala": "Confesso, história inventada: achei defeito, mas o apito é a válvula trabalhando.",
       "intencao": "contexto",
       "visual": {
         "tipo": "panela",
@@ -254,6 +262,15 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -277,6 +294,13 @@
       },
       "som": [
         "suspense"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
       ]
     },
     {
@@ -299,6 +323,13 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
       ]
     },
     {
@@ -311,6 +342,14 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7
       ]
     },
     {
@@ -324,10 +363,18 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "zoom_detalhe",
+      "recurso_didatico": [
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7
       ]
     },
     {
-      "fala": "Nos modelos citados, fica entre setenta quilopascais e noventa quilopascais; o exemplo usa oitenta.",
+      "fala": "Nos modelos citados, fica entre setenta quilopascais e noventa quilopascais.",
       "intencao": "conta",
       "visual": {
         "tipo": "panela",
@@ -346,10 +393,42 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.1
       ]
     },
     {
-      "fala": "Aberta, ferve a cem graus; fechada no exemplo, a cento e dezessete.",
+      "fala": "O exemplo dessa conta usa oitenta quilopascais.",
+      "intencao": "conta",
+      "visual": {
+        "tipo": "panela",
+        "modo": "valvula",
+        "valor": "80 kPa",
+        "nota": "pressão do exemplo",
+        "mascote": "neutro"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "contagem",
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7
+      ]
+    },
+    {
+      "fala": "Aberta, ferve a cem graus; fechada, a cento e dezessete.",
       "intencao": "conta",
       "visual": {
         "tipo": "panela",
@@ -366,6 +445,15 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "antes_depois",
+      "recurso_didatico": [
+        "antes_depois",
+        "comparacao_escala"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.1
       ]
     },
     {
@@ -378,6 +466,16 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -391,6 +489,16 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "diagrama",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -408,6 +516,17 @@
       },
       "som": [
         "suspense"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "contagem",
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        0.2,
+        0.6,
+        1.0
       ]
     },
     {
@@ -423,7 +542,24 @@
       "som": [
         "boom",
         "ding"
-      ]
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.8,
+        3.5,
+        5.2
+      ],
+      "reacao_capitao": {
+        "personagem": "capitao_prancheta_viva",
+        "conceito": "C",
+        "gesto": "carimbo_na_testa",
+        "expressao": "espanto"
+      }
     },
     {
       "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
@@ -436,6 +572,12 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        1.7
       ]
     },
     {
@@ -450,6 +592,16 @@
       },
       "som": [
         "boom"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -463,6 +615,16 @@
       },
       "som": [
         "whoosh"
+      ],
+      "plano": "antes_depois",
+      "recurso_didatico": [
+        "antes_depois",
+        "seta_proporcional"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -476,6 +638,15 @@
       },
       "som": [
         "tique"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -489,10 +660,18 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7
       ]
     },
     {
-      "fala": "A conta me corrigiu: o apito é a válvula trabalhando.",
+      "fala": "A conta me corrigiu: chiado ritmado é pressão segurada trabalhando.",
       "intencao": "veredito",
       "visual": {
         "tipo": "panela",
@@ -502,6 +681,13 @@
       },
       "som": [
         "ding"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
       ]
     },
     {
@@ -515,10 +701,18 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7
       ]
     },
     {
-      "fala": "Ficou alguma dúvida? Deixa a pergunta nos comentários, que ela pode virar episódio.",
+      "fala": "Ficou alguma dúvida? Deixa a pergunta, que pode virar episódio.",
       "intencao": "cta",
       "visual": {
         "tipo": "panela",
@@ -528,6 +722,14 @@
       },
       "som": [
         "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.8,
+        1.3,
+        3.0
       ]
     }
   ],

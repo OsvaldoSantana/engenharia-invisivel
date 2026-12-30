@@ -18,7 +18,7 @@ from . import homologacao, publicacao as P
 
 MANIFESTO = P.MANIFESTO
 VALIDADE = homologacao.VALIDADE
-FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py'}  # serie.py é invólucro de postagem (Fase 2/E5): não desenha, não refaz vídeo pronto
+FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py', 'planos.py'}  # serie.py é invólucro de postagem (Fase 2/E5) e planos.py é portão de QA de roteiro: não desenham, não refazem vídeo pronto
 
 
 def _sem_hook_entonacao(texto):

@@ -29,7 +29,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "foto_ou_pergunta",
-   "texto": "Tem goteira misteriosa aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "texto": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta.",
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
   },
   "comentario_fixado": {
@@ -194,7 +194,14 @@
    ],
    "entonacao": {
     "intencao": "gancho"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.3,
+    2.0
+   ]
   },
   {
    "fala": "Spoiler, ela não veda sozinha; o telhado guia a água.",
@@ -207,7 +214,16 @@
    ],
    "entonacao": {
     "intencao": "contexto"
-   }
+   },
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "A água atravessa a telha ou escorre por cima?",
@@ -220,7 +236,14 @@
    ],
    "entonacao": {
     "intencao": "pergunta"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
   },
   {
    "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
@@ -234,7 +257,14 @@
    ],
    "entonacao": {
     "intencao": "suspense"
-   }
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
   },
   {
    "fala": "Primeiro vêm as ripas inclinadas, desenhando a descida da água.",
@@ -247,7 +277,16 @@
    ],
    "entonacao": {
     "intencao": "contexto"
-   }
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "troca_de_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "As telhas entram do beiral pra cumeeira, fileira sobre fileira.",
@@ -260,7 +299,16 @@
    ],
    "entonacao": {
     "intencao": "contexto"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Cada fileira cobre a borda da de baixo, como escama.",
@@ -273,7 +321,17 @@
    ],
    "entonacao": {
     "intencao": "tensao"
-   }
+   },
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Na chuva do exemplo, caem cinquenta milímetros em uma hora.",
@@ -287,7 +345,17 @@
    ],
    "entonacao": {
     "intencao": "conta"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "A projeção horizontal do telhado soma cem metros quadrados.",
@@ -301,7 +369,15 @@
    ],
    "entonacao": {
     "intencao": "conta"
-   }
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "fala": "Multiplicando chuva por área, sai o volume escoando.",
@@ -321,7 +397,18 @@
    ],
    "entonacao": {
     "intencao": "conta"
-   }
+   },
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.2,
+    0.6,
+    1.0
+   ]
   },
   {
    "fala": "São cinco mil litros escoando em uma hora.",
@@ -342,6 +429,23 @@
     "intencao": "payoff",
     "pausa_antes_ms": 450,
     "texto_tts": "São cinco mil litros, escoando em uma hora."
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.55,
+    1.1,
+    1.8
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "papel_amassa_no_susto",
+    "expressao": "espanto"
    }
   },
   {
@@ -356,7 +460,13 @@
    ],
    "entonacao": {
     "intencao": "cta"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.45
+   ]
   },
   {
    "fala": "Em cada metro quadrado, são cinquenta litros procurando descida.",
@@ -374,7 +484,15 @@
    ],
    "entonacao": {
     "intencao": "conta"
-   }
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.1
+   ]
   },
   {
    "fala": "Na telha francesa, a declividade mínima é trinta e dois por cento.",
@@ -388,7 +506,17 @@
    ],
    "entonacao": {
     "intencao": "conta"
-   }
+   },
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "antes_depois",
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Acima de quarenta por cento, a norma pede telha amarrada.",
@@ -402,7 +530,17 @@
    ],
    "entonacao": {
     "intencao": "tensao"
-   }
+   },
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "antes_depois"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Sem caimento bastante, capilaridade e vento empurram água fresta acima.",
@@ -415,7 +553,17 @@
    ],
    "entonacao": {
     "intencao": "tensao"
-   }
+   },
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "deformacao_exagerada"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Igual ao varal molhado, a água de novo cobra respeito.",
@@ -428,7 +576,16 @@
    ],
    "entonacao": {
     "intencao": "ironia"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Eu desconfio de telhado quase plano com telha de barro.",
@@ -441,7 +598,14 @@
    ],
    "entonacao": {
     "intencao": "ironia"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "fala": "Ressalva honesta, telha quebrada, rufo ruim e calha entupida vazam.",
@@ -454,10 +618,19 @@
    ],
    "entonacao": {
     "intencao": "neutro"
-   }
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
-   "fala": "Tem goteira misteriosa aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "fala": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta.",
    "visual": {
     "tipo": "telha",
     "modo": "fechamento",
@@ -468,7 +641,15 @@
    ],
    "entonacao": {
     "intencao": "cta"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.3,
+    3.0
+   ]
   }
  ],
  "frases_sensiveis": {},

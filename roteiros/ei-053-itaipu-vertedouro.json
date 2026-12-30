@@ -156,13 +156,19 @@
     "modo": "abertura",
     "tela": "ITAIPU DESPEJA QUANTAS PISCINAS POR SEGUNDO?",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.3
+   ]
   },
   {
    "entonacao": {
     "intencao": "contexto"
    },
-   "fala": "Spoiler, a piscina olímpica vira régua nessa conta.",
+   "fala": "Spoiler, são dezenas de piscinas por segundo, sem exagero.",
    "som": [
     "pop"
    ],
@@ -170,7 +176,16 @@
     "modo": "barragem",
     "tela": "PISCINA DE RÉGUA",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "objeto_conhecido",
+    "troca_de_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "entonacao": {
@@ -183,7 +198,14 @@
    "visual": {
     "modo": "aposta",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
   },
   {
    "entonacao": {
@@ -197,7 +219,14 @@
     "modo": "pausa",
     "tela": "PAUSA E COMENTA",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
   },
   {
    "entonacao": {
@@ -210,7 +239,15 @@
    "visual": {
     "modo": "vertedouro",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "entonacao": {
@@ -225,7 +262,16 @@
     "rodape": "Fonte: Itaipu Binacional",
     "tela": "62.200 m³/s",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "entonacao": {
@@ -239,7 +285,17 @@
     "modo": "cataratas",
     "tela": "40× AS CATARATAS",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "entonacao": {
@@ -254,7 +310,18 @@
     "rodape": "Fonte: Diário Oficial",
     "tela": "50 m × 25 m",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    2.5,
+    4.2
+   ]
   },
   {
    "entonacao": {
@@ -269,7 +336,18 @@
     "rodape": "Volume mínimo · Diário Oficial",
     "tela": "2.500 m³",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    2.5,
+    4.2
+   ]
   },
   {
    "entonacao": {
@@ -289,7 +367,18 @@
      "2.500 m³"
     ],
     "rodape": "Capacidade máxima, volume mínimo"
-   }
+   },
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.2,
+    0.6,
+    1.0
+   ]
   },
   {
    "entonacao": {
@@ -306,6 +395,25 @@
     "modo": "payoff",
     "tela": "≈ 25 PISCINAS/S",
     "tipo": "itaipu"
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "contagem",
+    "objeto_conhecido",
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.6,
+    1.8,
+    2.4
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "olho_arregalado_no_papel",
+    "expressao": "espanto"
    }
   },
   {
@@ -320,7 +428,13 @@
     "modo": "cta",
     "tela": "SEGUE PRA PRÓXIMA CONTA",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "entonacao": {
@@ -333,7 +447,15 @@
    "visual": {
     "modo": "calma",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "antes_depois"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "entonacao": {
@@ -346,7 +468,15 @@
    "visual": {
     "modo": "comportas",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "deformacao_exagerada"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "entonacao": {
@@ -359,7 +489,17 @@
    "visual": {
     "modo": "piscina_funda",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "antes_depois"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    2.5
+   ]
   },
   {
    "entonacao": {
@@ -373,7 +513,16 @@
     "modo": "callback",
     "tela": "DE NOVO?!",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "entonacao": {
@@ -386,7 +535,13 @@
    "visual": {
     "modo": "ressalva",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
   },
   {
    "entonacao": {
@@ -400,7 +555,14 @@
     "modo": "opiniao",
     "tela": "OPINIÃO DO CAPITÃO",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "entonacao": {
@@ -414,13 +576,22 @@
     "modo": "veredito",
     "texto": "PISCINA ATRÁS DE PISCINA",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
   },
   {
    "entonacao": {
     "intencao": "cta"
    },
-   "fala": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "fala": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta.",
    "som": [
     "pop"
    ],
@@ -428,7 +599,15 @@
     "modo": "fechamento",
     "texto": "piscina atrás de piscina",
     "tipo": "itaipu"
-   }
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.3,
+    3.0
+   ]
   }
  ],
  "comentario_fixado": "Itaipu despeja piscina atrás de piscina ou só um fiozinho? Comenta: piscina atrás de piscina ou só um fiozinho. Fonte: Itaipu Binacional (capacidade máxima do vertedouro de 62.200 m³/s) e Diário Oficial (piscina olímpica de volume mínimo de 2.500 m³). Conta de capacidade máxima, não do despejo de todo dia.",
@@ -460,7 +639,7 @@
   },
   "fechamento_pauta": {
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo.",
-   "texto": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "texto": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta.",
    "tipo": "foto_ou_pergunta"
   }
  },
