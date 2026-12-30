@@ -66,7 +66,7 @@ def versao(i):
     # mascote.py (e vulnerabilidade.py/humor.py/reciprocidade.py
     # importam opiniao.py),
     # então quem usa um deles também depende do mascote (e da opinião).
-    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao'}
+    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao', 'rigor'}  # rigor.py = base da direção prova-rigor (30/12/2026): só entra no hash de quem importa
     fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
                      for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
     usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}
