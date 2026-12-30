@@ -91,8 +91,10 @@ def _cabecalho(ctx, num, rotulo, palavra, cor_palavra):
           ancora='esquerda', contorno=0)
     tam = 118
     larg = largura_texto(ctx, palavra, tam)
-    if larg > 950:
-        tam = tam * 950 / larg
+    # teto de 880: com o zoom de câmera da montagem, palavra mais
+    # larga encosta nas margens de 5% do QA de texto
+    if larg > 880:
+        tam = tam * 880 / larg
     texto(ctx, palavra, 60, 232, tam, cor_palavra, ancora='esquerda',
           contorno=0)
     ctx.save()
