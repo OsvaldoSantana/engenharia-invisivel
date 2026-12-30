@@ -21,22 +21,23 @@ VALIDADE = homologacao.VALIDADE
 FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py', 'planos.py'}  # serie.py é invólucro de postagem (Fase 2/E5) e planos.py é portão de QA de roteiro: não desenham, não refazem vídeo pronto
 
 
-def _sem_hook_entonacao(texto):
-    """Remove o hook opt-in da entonação (item 7) de voz.py/montagem.py:
-    bloco entre marcadores sai, linha com ``# entonacao-opt-in: <legado>``
-    volta a ser a linha legada. Sem cena dirigida o hook é inerte
-    (provado em tests/test_carisma_entonacao.py), então ele não entra
-    no hash de quem não usa — mesmo princípio dos OPCIONAIS abaixo.
-    Quem usa entonação hasheia voz.py/montagem.py inteiros + o módulo."""
+def _sem_hook_entonacao(texto, capitao=False, entonacao=False):
+    """Remove os hooks opt-in (entonação item 7; Capitão/assinatura)
+    de voz.py/montagem.py: bloco entre marcadores sai, linha com
+    ``# entonacao-opt-in: <legado>`` volta a ser a linha legada. Sem o
+    opt-in o hook é inerte, então ele não entra no hash de quem não
+    usa — mesmo princípio dos OPCIONAIS abaixo. Quem usa hasheia o
+    arquivo inteiro + o módulo do opt-in."""
+    marcadores = ([] if entonacao else ['entonacao-opt-in']) + ([] if capitao else ['capitao-opt-in'])
     out, dentro = [], False
     for linha in texto.splitlines(keepends=True):
-        if 'entonacao-opt-in:inicio' in linha:
+        if any(f'{m}:inicio' in linha for m in marcadores):
             dentro = True; continue
-        if 'entonacao-opt-in:fim' in linha:
+        if any(f'{m}:fim' in linha for m in marcadores):
             dentro = False; continue
         if dentro:
             continue
-        if '# entonacao-opt-in: ' in linha:
+        if not entonacao and '# entonacao-opt-in: ' in linha:
             indent = linha[:len(linha) - len(linha.lstrip())]
             linha = indent + linha.split('# entonacao-opt-in: ', 1)[1]
         out.append(linha)
@@ -81,8 +82,10 @@ def versao(i):
                          and (p.stem not in OPCIONAIS or usa_opcional[p.stem]))]
     for a in arquivos:
         dados = a.read_bytes()
-        if not usa_entonacao and a.name in ('voz.py', 'montagem.py'):
-            dados = _sem_hook_entonacao(dados.decode('utf-8')).encode('utf-8')
+        if a.name in ('voz.py', 'montagem.py') and not (usa_entonacao and roteiro.get('capitao')):
+            dados = _sem_hook_entonacao(dados.decode('utf-8'),
+                                        capitao=bool(roteiro.get('capitao')),
+                                        entonacao=usa_entonacao).encode('utf-8')
         h.update(a.name.encode() + b'\0' + dados)
     return h.hexdigest()[:16]
 

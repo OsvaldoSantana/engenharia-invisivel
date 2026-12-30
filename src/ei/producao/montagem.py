@@ -32,6 +32,14 @@ def planejar(roteiro, voz):
     cenas, t = [], 0.0
     for i, c in enumerate(roteiro['cenas']):
         pcm, (palavras, aprox) = voz.falar(c['fala'], entonacao.cena_efetiva(roteiro, i, c))  # entonacao-opt-in: pcm, (palavras, aprox) = voz.falar(c['fala'])
+        # capitao-opt-in:inicio (entrada ritual: a assinatura sonora toca
+        # e SÓ ENTÃO a voz do bordão entra; o hook visual já está na tela
+        # desde t=0, então o gancho não atrasa — quem espera é a voz)
+        if i == 0 and roteiro.get('capitao'):
+            atraso = 0.55
+            pcm = b'\0\0' * round(atraso * RATE) + pcm
+            palavras = [(p_, a + atraso, b + atraso) for p_, a, b in palavras]
+        # capitao-opt-in:fim
         dur = max(CENA_MIN, len(pcm) / 2 / RATE + FOLGA_CENA)
         cenas.append({'i': i, 'inicio': t, 'dur': dur, 'pcm': pcm, 'palavras': palavras, 'alinhamento_aproximado': aprox,
                       'grupos': legenda.blocos(palavras), 'visual': c['visual'], 'som': c.get('som', [])})
@@ -173,6 +181,15 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     blocos = [(c['inicio'], som.reamostrar(c['pcm'], RATE)) for c in cenas]
     efeitos = [e for c in cenas for e in efeitos_da_cena(c)]
     mix = som.mixar(total, blocos, efeitos, estilo=roteiro.get('trilha', 'animada'))
+    # capitao-opt-in:inicio (assinatura sonora do ritual: abertura em
+    # t=0 sob o bordão falado e fechamento na última cena; até aqui a
+    # assinatura existia em ritual.py mas nunca entrava num vídeo)
+    if roteiro.get('capitao', {}).get('assinatura'):
+        from . import ritual as _ritual
+        mix = _ritual.mixar_assinatura(mix, 0.0, 'abertura', ganho=.85)
+        mix = _ritual.mixar_assinatura(mix, cenas[-1]['inicio'], 'fechamento', ganho=.7)
+        mix = mix / max(1.0, float(abs(mix).max()) / .95)
+    # capitao-opt-in:fim
     wav = saida / 'audio_mix.wav'; escrever_wav(wav, mix, som.SR)
     # vídeo
     escala = .5 if rascunho else 1.0

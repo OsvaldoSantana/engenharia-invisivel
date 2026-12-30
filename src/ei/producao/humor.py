@@ -417,26 +417,23 @@ def estado_reacao(reacao, t):
 
 
 def _capacete(ctx, cx, cy, s, giro=0.0):
-    """Capacete-assinatura solto (mesma geometria do mascote.py), p/
-    girar/cair sem duplicar o da cabeça (quem chama recorta o original)."""
-    lw = max(5, s * .02)
+    """Capacete MINÚSCULO torto solto (mesma geometria do conceito C em
+    mascote.py: canto superior direito da prancheta-cabeça), p/ girar/
+    cair sem duplicar o da cabeça (quem chama recorta o original).
+    (cx, cy) = centro da aba."""
+    lw = max(4, s * .016)
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(giro)
     ctx.new_path()
-    ctx.arc(0, -.105 * s, .225 * s, math.pi, 2 * math.pi)
+    ctx.arc(0, 0, .105 * s, math.pi, 2 * math.pi)
     ctx.close_path(); preencher(ctx, CORES['capacete'], lw=lw)
-    ctx.save()
-    ctx.new_path(); ctx.arc(0, -.105 * s, .225 * s, math.pi, 2 * math.pi)
-    ctx.close_path(); ctx.clip()
-    ctx.rectangle(-.035 * s, -.34 * s, .07 * s, .24 * s)
-    preencher(ctx, CORES['acento_verde'], lw=0)
-    ctx.restore()
-    ret_arredondado(ctx, -.285 * s, -.14 * s, .57 * s, .055 * s, .027 * s)
+    ret_arredondado(ctx, -.135 * s, -.014 * s, .27 * s, .03 * s, .015 * s)
     preencher(ctx, CORES['capacete'], lw=lw)
     ctx.restore()
 
 
 def _prancheta_voando(ctx, cx, cy, s, giro, t):
-    """Prancheta solta girando + folhas esvoaçando (determinístico)."""
+    """Folha pautada voando da prancheta-cabeça (conceito C: a cabeça
+    não sai do lugar; quem voa é a folha da conta) + folhas menores."""
     for i in range(3):
         fx = cx + (i - 1) * .16 * s + .05 * s * math.sin(t * 9 + i * 2)
         fy = cy + .18 * s + i * .09 * s + .04 * s * math.cos(t * 7 + i)
@@ -447,7 +444,7 @@ def _prancheta_voando(ctx, cx, cy, s, giro, t):
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(giro)
     w, h = .30 * s, .40 * s
     ret_arredondado(ctx, -w / 2, -h / 2, w, h, .03 * s)
-    preencher(ctx, CORES['prancheta'], lw=max(5, s * .02))
+    preencher(ctx, CORES['papel'], lw=max(5, s * .02))
     ret_arredondado(ctx, -w / 2 + .028 * s, -h / 2 + .04 * s,
                     w - .056 * s, h - .075 * s, .015 * s)
     preencher(ctx, CORES['papel'], lw=max(4, s * .012))
@@ -458,8 +455,8 @@ def _prancheta_voando(ctx, cx, cy, s, giro, t):
 
 
 def _mascote_recortado(ctx, x, y, s, t, expressao, excluir=None):
-    """Mascote sem a região ``excluir`` (x0, y0, w, h): o capacete ou a
-    prancheta originais somem p/ a versão animada da gag entrar."""
+    """Mascote sem a região ``excluir`` (x0, y0, w, h): o capacete
+    minúsculo original some p/ a versão animada da gag entrar."""
     if excluir is None:
         mascote(ctx, x, y, s, t, expressao=expressao, entrada=False)
         return
@@ -487,23 +484,23 @@ def desenhar_reacao(ctx, t, reacao, x=CX, y=1420, s=640):
     ctx.translate(-x, -y)
     excluir = None
     if reacao in ('capacete_gira', 'capacete_cai'):
-        excluir = (x - .31 * s, yy - 1.18 * s, .62 * s, .26 * s)
-    elif reacao == 'prancheta_voa':
-        excluir = (x + .16 * s, yy - .72 * s, .38 * s, .50 * s)
+        # só o capacete minúsculo do canto direito da prancheta-cabeça
+        excluir = (x + .10 * s, yy - 1.24 * s, .34 * s, .22 * s)
+    # prancheta_voa: sem recorte — a cabeça-prancheta fica, a folha voa
     _mascote_recortado(ctx, x, yy, s, t_mascote, expressao, excluir)
     if reacao in ('capacete_gira', 'capacete_cai'):
-        _capacete(ctx, x + est['desloc_capacete_x'] * s,
-                  yy - .80 * s + est['desloc_capacete_y'] * s, s,
-                  giro=est['giro_capacete'])
+        _capacete(ctx, x + (.25 + est['desloc_capacete_x']) * s,
+                  yy - 1.08 * s + est['desloc_capacete_y'] * s, s,
+                  giro=.38 + est['giro_capacete'])
     elif reacao == 'prancheta_voa':
         _prancheta_voando(
-            ctx, x + (.335 + est['desloc_prancheta_x']) * s,
-            yy + (-.47 + est['desloc_prancheta_y']) * s, s,
+            ctx, x + (.10 + est['desloc_prancheta_x']) * s,
+            yy + (-.80 + est['desloc_prancheta_y']) * s, s,
             est['giro_prancheta'], t)
     if est['olho'] > 1.05:      # olho arregalado por cima do desenho
         for lado in (-1, 1):
-            ex, ey = x + lado * .085 * s, yy - .795 * s
-            r = .045 * s * est['olho']
+            ex, ey = x + lado * .115 * s, yy - .88 * s
+            r = .062 * s * est['olho']
             ctx.arc(ex, ey, r, 0, 2 * math.pi)
             preencher(ctx, 'branco', lw=max(4, s * .014))
             ctx.arc(ex, ey + .01 * s, r * .34, 0, 2 * math.pi)

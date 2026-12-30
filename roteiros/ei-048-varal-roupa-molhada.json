@@ -34,7 +34,7 @@
  "reciprocidade": {
   "fechamento_pauta": {
    "tipo": "foto_ou_pergunta",
-   "texto": "Tem varal sofrendo aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "texto": "Tem varal sofrendo aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta. Bora fazer a conta de novo?",
    "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
   },
   "comentario_fixado": {
@@ -238,15 +238,13 @@
  ],
  "cenas": [
   {
-   "fala": "Isso aguenta? Varal cheio de roupa molhada.",
+   "fala": "Bora fazer a conta! Isso aguenta? Varal cheio de roupa molhada.",
    "visual": {
     "tipo": "varal",
     "modo": "abertura",
     "tela": "ISSO AGUENTA?"
    },
-   "som": [
-    "boom"
-   ],
+   "som": [],
    "entonacao": {
     "intencao": "gancho"
    }
@@ -373,11 +371,15 @@
     "modo": "formula",
     "valores": [
      "25",
-     "16 m²"
+     "16 m²",
+     "1,6"
     ],
-    "operador": "÷",
+    "operador": [
+     "×",
+     "÷"
+    ],
     "resultado": "250",
-    "nota": "T = w·L²/(8·f): w por metro, T em newtons"
+    "nota": "T = w·L² ÷ (8·f), w por metro, T em newtons"
    },
    "som": [
     "tique"
@@ -518,7 +520,7 @@
    }
   },
   {
-   "fala": "Tem varal sofrendo aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "fala": "Tem varal sofrendo aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta. Bora fazer a conta de novo?",
    "visual": {
     "tipo": "varal",
     "modo": "fechamento",
@@ -533,5 +535,11 @@
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Cada ponta sente metade ou mais que o dobro? Comenta: metade do peso ou mais que o dobro. Fonte: conta do cabo flexível com carga distribuída, T = w·L²/(8·f), no exemplo declarado de dez quilos, vão de quatro metros e flecha de vinte centímetros; gancho, parede e nó mudam o resultado real."
+ "comentario_fixado": "Cada ponta sente metade ou mais que o dobro? Comenta: metade do peso ou mais que o dobro. Fonte: conta do cabo flexível com carga distribuída, T = w·L²/(8·f), no exemplo declarado de dez quilos, vão de quatro metros e flecha de vinte centímetros; gancho, parede e nó mudam o resultado real.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
 }
