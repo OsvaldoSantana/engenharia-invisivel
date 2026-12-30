@@ -1,12 +1,12 @@
 {
  "id": "ei-057-gelo-boia",
- "mp4_sha256": "04032746a07e3b885cd443dffeaf38572cf06534110650a8b63d9f95693fd333",
+ "mp4_sha256": "c132e901c0ea9a9c4eaa6f3215121dbc80b9857bdd74238227775282528c0ce7",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 197,
+ "iguais": 196,
  "aviso": null,
- "com_tempo": 187,
+ "com_tempo": 188,
  "desvio_mediano_s": 0.071,
  "fora_de_meio_segundo": 1,
  "trocas": [
@@ -17,10 +17,22 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 14.1,
+   "aos": 14.0,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
+  },
+  {
+   "aos": 33.3,
+   "esperado": "",
+   "ouviu": "por cento",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 36.0,
+   "esperado": "sobram",
+   "ouviu": "sobe um",
+   "numero_ou_unidade": true
   },
   {
    "aos": 47.7,
@@ -29,9 +41,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 72.5,
+   "aos": 72.3,
    "esperado": "manda",
-   "ouviu": "nanda",
+   "ouviu": "nada",
    "numero_ou_unidade": false
   }
  ]

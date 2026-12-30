@@ -1,29 +1,41 @@
 {
  "id": "ei-021-quanto-pesa-uma-nuvem",
- "mp4_sha256": "084304915d3edea2ca80d344c353a620f024b9b10e2af3a35a9f9e0286927ce9",
+ "mp4_sha256": "2c77be6c090fdef0a2a7888e0a1a6a21b47eb9c0fdfa3ef9efb8a932f2419081",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 251,
- "iguais": 249,
+ "iguais": 246,
  "aviso": null,
- "com_tempo": 246,
- "desvio_mediano_s": 0.069,
+ "com_tempo": 243,
+ "desvio_mediano_s": 0.066,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 32.0,
+   "aos": 4.6,
+   "esperado": "o",
+   "ouviu": "ao",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 32.5,
    "esperado": "",
    "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 76.5,
-   "esperado": "gota",
-   "ouviu": "bota",
+   "aos": 36.1,
+   "esperado": "segue o",
+   "ouviu": "sai do",
    "numero_ou_unidade": false
   },
   {
-   "aos": 80.2,
+   "aos": 38.1,
+   "esperado": "raio",
+   "ouviu": "ralho",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 80.8,
    "esperado": "juntou",
    "ouviu": "juntam",
    "numero_ou_unidade": false

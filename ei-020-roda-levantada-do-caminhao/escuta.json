@@ -1,14 +1,14 @@
 {
  "id": "ei-020-roda-levantada-do-caminhao",
- "mp4_sha256": "51c4b124241ffba283d58097ca5c2ba36795a796258b3d2aa7d015e289391185",
+ "mp4_sha256": "5a3eced78478246cb3f9f004580d53b61a4d174393818f91e67321b6a89d23ee",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 238,
- "iguais": 233,
+ "iguais": 228,
  "aviso": null,
- "com_tempo": 233,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 228,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
    "aos": 10.7,
@@ -17,33 +17,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.9,
-   "esperado": "ate lei",
-   "ouviu": "a tela ai",
+   "aos": 21.5,
+   "esperado": "o",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 29.6,
+   "esperado": "tem ate lei",
+   "ouviu": "tenha a tela ai",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.1,
-   "esperado": "",
-   "ouviu": "a",
+   "aos": 31.8,
+   "esperado": "paga",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 41.3,
+   "aos": 41.2,
    "esperado": "oito",
    "ouviu": "eita",
    "numero_ou_unidade": true
   },
   {
-   "aos": 82.2,
-   "esperado": "a",
-   "ouviu": "na",
+   "aos": 57.4,
+   "esperado": "dobra",
+   "ouviu": "doura",
    "numero_ou_unidade": false
   },
   {
-   "aos": 86.6,
-   "esperado": "",
-   "ouviu": "tchau tchau",
+   "aos": 71.6,
+   "esperado": "e regra",
+   "ouviu": "rh",
    "numero_ou_unidade": false
   }
  ]

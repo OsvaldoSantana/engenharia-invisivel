@@ -1,21 +1,15 @@
 {
  "id": "ei-054-cadeira-plastica",
- "mp4_sha256": "0bb96c415f9350ef434b5ce739e8cd9bdb7cb361b10fd00c27a7a607da663790",
+ "mp4_sha256": "e4bcd9146c949c4b465185e10082cb1a38b6396ba28ead0f5072c57e2eaecdff",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 204,
- "iguais": 196,
+ "iguais": 194,
  "aviso": null,
- "com_tempo": 185,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 6,
+ "com_tempo": 183,
+ "desvio_mediano_s": 0.07,
+ "fora_de_meio_segundo": 2,
  "trocas": [
-  {
-   "aos": 9.5,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
   {
    "aos": 12.4,
    "esperado": "pausa",
@@ -29,33 +23,45 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 30.3,
+   "aos": 30.4,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 38.7,
+   "aos": 38.8,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 45.3,
+   "aos": 45.1,
+   "esperado": "e",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 45.4,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
    "aos": 63.3,
-   "esperado": "ressalva honesta",
-   "ouviu": "e salvou nesta",
+   "esperado": "ressalva",
+   "ouviu": "ressalvo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.7,
+   "aos": 66.8,
    "esperado": "",
    "ouviu": "a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 69.8,
+   "esperado": "manda a foto",
+   "ouviu": "nada falta",
    "numero_ou_unidade": false
   }
  ]
