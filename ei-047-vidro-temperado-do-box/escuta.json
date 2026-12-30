@@ -1,49 +1,67 @@
 {
  "id": "ei-047-vidro-temperado-do-box",
- "mp4_sha256": "713662ce1c9816f9aefe1b6a5e888ed409d45a6962c3c1b8bc8bc342390d1fb5",
+ "mp4_sha256": "1db84c645d21c962dcbbf7300e952b8283a6db8ba626fe303c043580241cb857",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 217,
- "iguais": 211,
+ "iguais": 207,
  "aviso": null,
- "com_tempo": 205,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 201,
+ "desvio_mediano_s": 0.063,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 18.2,
+   "aos": 9.3,
+   "esperado": "pausa",
+   "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 13.7,
+   "esperado": "comum na",
+   "ouviu": "com uma",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 18.1,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.1,
+   "aos": 20.0,
    "esperado": "cortar",
    "ouviu": "cortaram",
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.5,
+   "aos": 20.3,
    "esperado": "furar",
-   "ouviu": "furaram",
+   "ouviu": "foraram",
    "numero_ou_unidade": false
   },
   {
-   "aos": 30.3,
+   "aos": 28.6,
+   "esperado": "faces",
+   "ouviu": "fases",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 30.1,
    "esperado": "bora",
    "ouviu": "fora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 61.0,
-   "esperado": "comum",
-   "ouviu": "como um",
-   "numero_ou_unidade": true
+   "aos": 60.7,
+   "esperado": "vidro",
+   "ouviu": "hidro",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 68.6,
+   "aos": 68.4,
    "esperado": "ressalva",
-   "ouviu": "e salvou a",
+   "ouviu": "ressalvo",
    "numero_ou_unidade": false
   }
  ]

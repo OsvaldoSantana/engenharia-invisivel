@@ -1,19 +1,25 @@
 {
  "id": "ei-051-panela-de-pressao",
- "mp4_sha256": "d3fef978fe4265b6c0b98e6b1728a4b2493ac9051d6cc42cef2fe2fcf12e167c",
+ "mp4_sha256": "c13a421536d07e4980a066541b923a45b7fe9de867e78c032eae04a91ed6dc42",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 212,
- "iguais": 196,
+ "iguais": 194,
  "aviso": null,
- "com_tempo": 185,
- "desvio_mediano_s": 0.069,
- "fora_de_meio_segundo": 9,
+ "com_tempo": 183,
+ "desvio_mediano_s": 0.072,
+ "fora_de_meio_segundo": 3,
  "trocas": [
   {
    "aos": 13.7,
    "esperado": "pausa",
    "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 14.7,
+   "esperado": "seu chute",
+   "ouviu": "seus chutes",
    "numero_ou_unidade": false
   },
   {
@@ -23,19 +29,13 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 23.7,
-   "esperado": "fica",
-   "ouviu": "ficam",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 24.7,
+   "aos": 24.8,
    "esperado": "quilopascais",
    "ouviu": "kilopascais",
    "numero_ou_unidade": false
   },
   {
-   "aos": 25.9,
+   "aos": 26.0,
    "esperado": "quilopascais",
    "ouviu": "kilopascais",
    "numero_ou_unidade": false
@@ -47,13 +47,13 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 50.3,
-   "esperado": "segue",
-   "ouviu": "sede",
+   "aos": 50.2,
+   "esperado": "segue o",
+   "ouviu": "sai do",
    "numero_ou_unidade": false
   },
   {
-   "aos": 51.5,
+   "aos": 51.4,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
@@ -73,31 +73,31 @@
   {
    "aos": 61.3,
    "esperado": "ressalva",
-   "ouviu": "ressalvou",
+   "ouviu": "ressalvou a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 72.3,
-   "esperado": "chiado",
-   "ouviu": "tiado",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 76.4,
+   "aos": 76.5,
    "esperado": "conferida apito",
    "ouviu": "com ferida apeto",
    "numero_ou_unidade": false
   },
   {
-   "aos": 78.4,
+   "aos": 78.6,
    "esperado": "apito",
    "ouviu": "apeto",
    "numero_ou_unidade": false
   },
   {
-   "aos": 81.9,
+   "aos": 82.1,
    "esperado": "deixa",
    "ouviu": "deixe",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 84.9,
+   "esperado": "bora",
+   "ouviu": "qual e",
    "numero_ou_unidade": false
   }
  ]

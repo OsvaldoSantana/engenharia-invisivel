@@ -1,20 +1,44 @@
 {
  "id": "ei-042-prateleira-de-livros",
- "mp4_sha256": "9d7398738d9b48d195b27c101b40e50fe76c99d1e8f6aeb2785e03fb53b21d3c",
+ "mp4_sha256": "8e4caea40fff4e6291f1482c4bdca3d80ce48fcb2385036aa05d00fcac605f9f",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 218,
- "iguais": 214,
+ "iguais": 211,
  "aviso": null,
- "com_tempo": 208,
- "desvio_mediano_s": 0.07,
+ "com_tempo": 205,
+ "desvio_mediano_s": 0.069,
  "fora_de_meio_segundo": 1,
  "trocas": [
+  {
+   "aos": 10.7,
+   "esperado": "",
+   "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 11.9,
+   "esperado": "pausa",
+   "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 22.5,
    "esperado": "trinta",
    "ouviu": "tenta",
    "numero_ou_unidade": true
+  },
+  {
+   "aos": 28.4,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 56.7,
+   "esperado": "carga",
+   "ouviu": "caida",
+   "numero_ou_unidade": false
   },
   {
    "aos": 64.8,
@@ -23,13 +47,13 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.9,
+   "aos": 67.0,
    "esperado": "ressalva",
-   "ouviu": "ressalvo a",
+   "ouviu": "ressalvou a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.5,
+   "aos": 68.6,
    "esperado": "parede bucha",
    "ouviu": "parei de puxa",
    "numero_ou_unidade": false

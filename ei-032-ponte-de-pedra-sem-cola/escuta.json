@@ -1,19 +1,31 @@
 {
  "id": "ei-032-ponte-de-pedra-sem-cola",
- "mp4_sha256": "b8056953c4b5690161f1f8da241aedf445f9ce468fce9b3a4360092ba9d45b08",
+ "mp4_sha256": "8219692da833f13e65bc0f82c2ad3c735e58b9454ebb43d026bf5b472c8942de",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 252,
- "iguais": 242,
+ "iguais": 239,
  "aviso": null,
- "com_tempo": 232,
- "desvio_mediano_s": 0.063,
+ "com_tempo": 229,
+ "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 5,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "por que",
    "ouviu": "porque",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 5.3,
+   "esperado": "esse",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 5.6,
+   "esperado": "o",
+   "ouviu": "seu",
    "numero_ou_unidade": false
   },
   {
@@ -35,27 +47,33 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.6,
+   "aos": 32.7,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 36.8,
-   "esperado": "no",
-   "ouviu": "nao",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 50.5,
+   "aos": 50.9,
    "esperado": "centimetro quadrado",
    "ouviu": "c metros quadrados",
    "numero_ou_unidade": true
   },
   {
-   "aos": 56.7,
+   "aos": 53.1,
+   "esperado": "bom",
+   "ouviu": "bons",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 57.1,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 60.6,
+   "esperado": "faltar",
+   "ouviu": "altar",
    "numero_ou_unidade": false
   }
  ]

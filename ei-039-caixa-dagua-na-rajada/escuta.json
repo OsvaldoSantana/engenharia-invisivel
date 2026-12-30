@@ -1,23 +1,35 @@
 {
  "id": "ei-039-caixa-dagua-na-rajada",
- "mp4_sha256": "96d90ec271ba93f90538fd897eb306f4680d381d4ebb3dd04f1c0779b7d2dfdb",
+ "mp4_sha256": "351f4241d7879d33bfc4dc931c1a16d8fefec5e19f0ffb0ced6ed7f81510120c",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 215,
- "iguais": 202,
+ "iguais": 203,
  "aviso": null,
- "com_tempo": 195,
- "desvio_mediano_s": 0.061,
+ "com_tempo": 194,
+ "desvio_mediano_s": 0.064,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 9.6,
-   "esperado": "empurrando ou",
-   "ouviu": "empuvando o",
+   "aos": 1.4,
+   "esperado": "derrubam",
+   "ouviu": "devolvam",
    "numero_ou_unidade": false
   },
   {
-   "aos": 11.4,
+   "aos": 9.5,
+   "esperado": "vento",
+   "ouviu": "tenta",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 10.1,
+   "esperado": "ou",
+   "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 11.5,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
@@ -29,39 +41,21 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 22.3,
-   "esperado": "empurrao",
-   "ouviu": "empuvao",
-   "numero_ou_unidade": false
-  },
-  {
    "aos": 31.4,
    "esperado": "empurrao",
    "ouviu": "empuvao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.3,
+   "aos": 37.4,
    "esperado": "vento",
-   "ouviu": "dentro",
+   "ouviu": "bento",
    "numero_ou_unidade": false
   },
   {
-   "aos": 38.1,
-   "esperado": "",
-   "ouviu": "por cento",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 41.5,
+   "aos": 41.6,
    "esperado": "pra",
    "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 48.0,
-   "esperado": "e",
-   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
@@ -77,7 +71,7 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 74.8,
+   "aos": 75.0,
    "esperado": "fazem numa",
    "ouviu": "fazendo uma",
    "numero_ou_unidade": true

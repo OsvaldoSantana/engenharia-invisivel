@@ -1,15 +1,21 @@
 {
  "id": "ei-057-gelo-boia",
- "mp4_sha256": "2d4f2806bcad428cf8db3373fe6d9dc216bdd182d32a99e5078e282c2e13b3a5",
+ "mp4_sha256": "04032746a07e3b885cd443dffeaf38572cf06534110650a8b63d9f95693fd333",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 195,
+ "iguais": 197,
  "aviso": null,
- "com_tempo": 185,
- "desvio_mediano_s": 0.072,
+ "com_tempo": 187,
+ "desvio_mediano_s": 0.071,
  "fora_de_meio_segundo": 1,
  "trocas": [
+  {
+   "aos": 3.3,
+   "esperado": "afunda",
+   "ouviu": "funda",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 14.1,
    "esperado": "pausa",
@@ -17,21 +23,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.1,
-   "esperado": "veredito gelo boia",
-   "ouviu": "peredito gilboia",
+   "aos": 47.7,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 70.2,
-   "esperado": "tem",
-   "ouviu": "quem",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 72.3,
+   "aos": 72.5,
    "esperado": "manda",
-   "ouviu": "nada",
+   "ouviu": "nanda",
    "numero_ou_unidade": false
   }
  ]

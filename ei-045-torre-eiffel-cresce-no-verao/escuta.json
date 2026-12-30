@@ -1,15 +1,21 @@
 {
  "id": "ei-045-torre-eiffel-cresce-no-verao",
- "mp4_sha256": "4dd028ca5c75344eff6727ffb2d36052ce17e66a22673c28387975827fcee9a7",
+ "mp4_sha256": "d16680002c16ad8df2e20fad91d37764867f105d91fb85cc933d6471ed12e0d6",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 213,
- "iguais": 206,
+ "iguais": 204,
  "aviso": null,
- "com_tempo": 193,
- "desvio_mediano_s": 0.063,
+ "com_tempo": 191,
+ "desvio_mediano_s": 0.062,
  "fora_de_meio_segundo": 1,
  "trocas": [
+  {
+   "aos": 0.5,
+   "esperado": "eiffel",
+   "ouviu": "fiel",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 10.7,
    "esperado": "pausa",
@@ -17,33 +23,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 54.2,
+   "aos": 53.1,
+   "esperado": "segue o",
+   "ouviu": "sai do",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 54.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.6,
+   "aos": 62.7,
    "esperado": "ressalva",
-   "ouviu": "ressalvo",
+   "ouviu": "e salvo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 64.3,
+   "aos": 64.4,
    "esperado": "trelica",
-   "ouviu": "delicia",
+   "ouviu": "felicia",
    "numero_ou_unidade": false
   },
   {
-   "aos": 65.9,
+   "aos": 66.0,
    "esperado": "ferro",
    "ouviu": "fel",
    "numero_ou_unidade": false
   },
   {
-   "aos": 73.2,
-   "esperado": "eiffel cresce",
-   "ouviu": "e fel crescem",
+   "aos": 73.3,
+   "esperado": "eiffel",
+   "ouviu": "e fel",
    "numero_ou_unidade": false
   }
  ]

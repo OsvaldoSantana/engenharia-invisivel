@@ -1,13 +1,13 @@
 {
  "id": "ei-053-itaipu-vertedouro",
- "mp4_sha256": "9e87c8a3c1e7e65b46ea9ffe07dba1c974a42997b1c4a586b4e14f74ef70fd2f",
+ "mp4_sha256": "3248f75a05aea1f79bb1fc8a92aab7773e4ba3f2522a04c12966bb564862b28c",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 219,
- "iguais": 207,
+ "iguais": 206,
  "aviso": null,
- "com_tempo": 196,
- "desvio_mediano_s": 0.073,
+ "com_tempo": 195,
+ "desvio_mediano_s": 0.07,
  "fora_de_meio_segundo": 2,
  "trocas": [
   {
@@ -17,9 +17,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 8.4,
+   "aos": 8.5,
    "esperado": "itaipu",
    "ouviu": "itapo",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 9.2,
+   "esperado": "",
+   "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
@@ -29,15 +35,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 14.9,
-   "esperado": "vertedouro",
-   "ouviu": "ver que douro",
+   "aos": 14.7,
+   "esperado": "vertedouro escoa a agua",
+   "ouviu": "ver que douro escoagua",
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.6,
-   "esperado": "a",
-   "ouviu": "",
+   "aos": 35.4,
+   "esperado": "bora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
@@ -47,9 +53,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 61.2,
-   "esperado": "ressalva honesta",
-   "ouviu": "e salvou nesta",
+   "aos": 61.1,
+   "esperado": "ressalva",
+   "ouviu": "e salvou",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 70.9,
+   "esperado": "itaipu",
+   "ouviu": "e tempo",
    "numero_ou_unidade": false
   },
   {
@@ -60,8 +72,8 @@
   },
   {
    "aos": 74.1,
-   "esperado": "tem gambiarra ai manda",
-   "ouviu": "endambiai nanda",
+   "esperado": "tem gambiarra",
+   "ouviu": "vem gambiar",
    "numero_ou_unidade": false
   }
  ]
