@@ -1,223 +1,533 @@
-"""Cadeira plástica de festa (EI-054, Isso aguenta?).
+"""Cadeira plástica de festa (EI-054) — direção prova-rigor.
 
-Compõe componentes.py + Capitão Prancheta (mascote.py) reagindo, ritual
-de abertura/fechamento, reação do humor no payoff e os quadros opt-in de
-vulnerabilidade/opinião. Desenho bespoke só do objeto central: cadeira
-monobloco em vista lateral, com pessoa sentada. Número na tela vem do
-visual do roteiro; constante aqui é só proporção de desenho.
+Objeto pela geometria real: cadeira monobloco de polipropileno vista de
+frente — encosto curvo com ripas vazadas (o fundo aparece pelos vãos),
+assento trapezoidal com furos de drenagem, quatro pernas abertas
+(empilhável) e travessas laterais. Vista lateral só onde a física pede:
+inclinar pra trás e flexão da perna. Número na tela vem do visual do
+roteiro; constante aqui é só proporção de desenho.
 """
 import math
+import random
 
-from . import componentes as C
-from . import W
-from . import humor, ritual, vulnerabilidade
-from .desenho import cor, preencher, ret_arredondado, seta, texto
-from .mascote import mascote
+import cairocffi as cairo
+
+from . import rigor as R
+from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
+from .humor import desenhar_reacao
 
 CX = 540
-CHAO = 1180
+CHAO = 1240
+REGUA, CLARA = '#1E7FB8', '#8FD0F2'
+VERMELHO, AZUL, VERDE = '#B3371F', '#2456C8', '#0E7A5F'
+PLASTICO, PLASTICO_E, PLASTICO_S = '#F4F1E8', '#CFC8B4', '#A79E86'
+
+SEQ = {
+    'abertura': (1, 'a pergunta', 'ISSO AGUENTA?', VERMELHO, 'aposta'),
+    'contexto': (2, 'o spoiler', 'É INCLINAR', AZUL, 'ironia'),
+    'aposta': (3, 'a aposta', 'DOBRA OU REPARTE?', AZUL, 'aposta'),
+    'pausa': (4, 'pausa e comenta', 'SEU CHUTE?', AZUL, 'aposta'),
+    'exemplo': (6, 'o exemplo', '90 KG PARADO', AZUL, 'neutro'),
+    'conta': (7, 'a conta', 'REPARTE EM 4', AZUL, 'neutro'),
+    'resultado': (8, 'o reparto', '22,5 POR PERNA', VERDE, 'neutro'),
+    'inclinada_conta': (9, 'inclinou', 'SÓ 2 NO CHÃO', VERMELHO, 'espanto'),
+    'payoff': (10, 'o pedágio', '45 POR PERNA!', VERMELHO, 'susto'),
+    'cta': (11, 'segue aí', 'PRÓXIMO RAIO-X', AZUL, 'veredito'),
+    'flexao': (13, 'não é só aperto', 'FLEXÃO!', VERMELHO, 'espanto'),
+    'callback': (15, 'de novo?!', 'O APOIO PAGA', AZUL, 'ironia'),
+    'opiniao': (17, 'eu acho', 'FIRME NO CHÃO', VERDE, 'ironia'),
+    'ressalva': (18, 'ressalva honesta', 'SOL TRINCA', VERMELHO, 'neutro'),
+    'fechamento': (19, 'veredito', 'PEDÁGIO ATRÁS', VERMELHO, 'veredito'),
+}
 
 
-def _cadeira(ctx, t, x=600, chao=CHAO, s=1.0, inclina=0.0, pessoa=False,
-             rachada=False, flexao=0.0, setas=False):
-    """Vista lateral; origem no pé da perna de trás. ``inclina`` gira pra
-    trás em volta desse pé (pernas da frente saem do chão)."""
-    balanco = inclina * .012 * math.sin(t * 5) if inclina else 0.0
+def _seq(v):
+    m = v.get('modo', 'contexto')
+    if m == 'vulnerabilidade':
+        return ((5, 'confesso', 'APOSTEI ERRADO', AZUL, 'duvida')
+                if v.get('fase') == 'texto' else
+                (16, 'a correção', 'A CONTA VENCEU', VERDE, 'vitoria'))
+    if m == 'comparador':
+        return ((12, 'o ensaio', 'CLASSE A: 154', AZUL, 'neutro')
+                if v.get('destaque') == 'a' else
+                (14, 'o ensaio', 'IRRESTRITO: 182', VERDE, 'neutro'))
+    return SEQ.get(m, SEQ['contexto'])
+
+
+def _grad(ctx, x0, x1, stops):
+    g = cairo.LinearGradient(x0, 0, x1, 0)
+    for p, c in stops:
+        g.add_color_stop_rgb(p, *cor(c))
+    ctx.set_source(g)
+
+
+def _speckle(ctx, x0, y0, x1, y1, n, seed):
+    rnd = random.Random(seed)
+    for _ in range(n):
+        ctx.arc(rnd.uniform(x0, x1), rnd.uniform(y0, y1),
+                rnd.uniform(1.5, 4), 0, 2 * math.pi)
+        set_cor(ctx, (0.45, .4, .3, rnd.uniform(.05, .16)))
+        ctx.fill()
+
+
+def _perna(ctx, x_topo, y_topo, x_pe, y_pe, larg_topo, larg_pe, c=PLASTICO):
+    ctx.move_to(x_topo - larg_topo / 2, y_topo)
+    ctx.line_to(x_topo + larg_topo / 2, y_topo)
+    ctx.line_to(x_pe + larg_pe / 2, y_pe)
+    ctx.line_to(x_pe - larg_pe / 2, y_pe)
+    ctx.close_path()
+    _grad(ctx, x_pe - larg_pe, x_pe + larg_pe,
+          [(0, PLASTICO_E), (.45, c), (1, PLASTICO_S)])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(7)
+    ctx.stroke()
+    ctx.move_to(x_topo, y_topo + 14)
+    ctx.line_to(x_pe, y_pe - 16)
+    set_cor(ctx, (0.55, .5, .4, .45))
+    ctx.set_line_width(4)
+    ctx.stroke()
+
+
+def _cadeira_frente(ctx, cx=CX, chao=CHAO, s=1.0, pessoa=False,
+                    rachada=False, t=0.0):
     ctx.save()
-    ctx.translate(x, chao)
-    ctx.rotate(-(inclina + balanco))
+    ctx.translate(cx, chao)
     ctx.scale(s, s)
-    plastico = '#D8D2C4' if rachada else '#F2EEE2'
-    longe = '#B9B2A0'
-    # pernas do fundo (deslocadas, mais escuras): dão o volume monobloco
-    for px, topo in ((46, -300), (306, -300)):
-        ctx.move_to(px, topo); ctx.line_to(px + 14, 0)
-        preencher(ctx, None, lw=30, stroke=cor(longe))
-        ctx.move_to(px, topo); ctx.line_to(px + 14, 0)
-        preencher(ctx, None, lw=7, stroke=cor('#14102A'))
-    # encosto inclinado com ripas
-    ctx.move_to(-6, -306); ctx.line_to(-84, -586)
-    preencher(ctx, None, lw=118, stroke=cor(plastico))
-    ctx.move_to(-6, -306); ctx.line_to(-84, -586)
-    preencher(ctx, None, lw=8, stroke=cor('#14102A'))
-    for k in (.28, .52, .76):                    # ripas do encosto
-        ex, ey = -6 - 78 * k, -306 - 280 * k
-        ctx.move_to(ex - 52, ey + 10); ctx.line_to(ex + 52, ey - 10)
-        preencher(ctx, None, lw=9, stroke=cor('#14102A', .45))
-    # assento
-    ret_arredondado(ctx, -44, -344, 392, 52, 22)
-    preencher(ctx, plastico, lw=9)
-    # perna da frente
-    ctx.move_to(286, -306); ctx.line_to(306, 0)
-    preencher(ctx, None, lw=48, stroke=cor(plastico))
-    ctx.move_to(286, -306); ctx.line_to(306, 0)
-    preencher(ctx, None, lw=8, stroke=cor('#14102A'))
-    # perna de trás (a que cobra o pedágio; entorta no modo flexão)
-    if flexao:
-        dobra = 46 * flexao * (1 + .08 * math.sin(t * 7))
-        ctx.move_to(8, -306)
-        ctx.curve_to(8 + dobra, -200, 8 + dobra, -110, 14, 0)
-    else:
-        ctx.move_to(8, -306); ctx.line_to(14, 0)
-    preencher(ctx, None, lw=50,
-              stroke=cor('vermelho') if flexao else cor(plastico))
-    if flexao:
-        ctx.move_to(8, -306)
-        ctx.curve_to(8 + dobra, -200, 8 + dobra, -110, 14, 0)
-    else:
-        ctx.move_to(8, -306); ctx.line_to(14, 0)
-    preencher(ctx, None, lw=8, stroke=cor('#14102A'))
-    if rachada:                                  # trinca do plástico velho
-        ctx.move_to(120, -330)
-        for dx, dy in ((34, 40), (-22, 44), (36, 40), (-18, 46)):
+    R.sombra_chao(ctx, 0, 6, 330)
+    _perna(ctx, -196, -430, -238, 0, 62, 46, PLASTICO_E)
+    _perna(ctx, 196, -430, 238, 0, 62, 46, PLASTICO_E)
+    topo_y, base_y = -872, -452
+    for lado in (-1, 1):
+        ctx.move_to(lado * 252, topo_y + 60)
+        ctx.curve_to(lado * 238, -680, lado * 214, -540, lado * 202, base_y)
+        ctx.line_to(lado * 150, base_y)
+        ctx.curve_to(lado * 164, -560, lado * 188, -690, lado * 198, topo_y + 74)
+        ctx.close_path()
+        _grad(ctx, lado * 150, lado * 260,
+              [(0, PLASTICO), (1, PLASTICO_E)] if lado > 0
+              else [(0, PLASTICO_E), (1, PLASTICO)])
+        ctx.fill_preserve()
+        set_cor(ctx, R.TINTA)
+        ctx.set_line_width(7)
+        ctx.stroke()
+    # ripas VERTICAIS vazadas do encosto (declarado no roteiro), com
+    # trilho superior curvo ligando os montantes
+    ctx.move_to(-252, topo_y + 66)
+    ctx.curve_to(-120, topo_y - 6, 120, topo_y - 6, 252, topo_y + 66)
+    ctx.line_to(240, topo_y + 138)
+    ctx.curve_to(110, topo_y + 72, -110, topo_y + 72, -240, topo_y + 138)
+    ctx.close_path()
+    _grad(ctx, -250, 250,
+          [(0, PLASTICO_E), (.35, PLASTICO), (.62, '#FFFFFF'),
+           (1, PLASTICO_S)])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(7)
+    ctx.stroke()
+    for i, fx in enumerate((-168, -84, 0, 84, 168)):
+        ctx.move_to(fx - 27, topo_y + 118)
+        ctx.curve_to(fx - 20, -680, fx - 16, -560, fx - 14, base_y + 6)
+        ctx.line_to(fx + 14, base_y + 6)
+        ctx.curve_to(fx + 16, -560, fx + 20, -680, fx + 27, topo_y + 118)
+        ctx.close_path()
+        _grad(ctx, fx - 28, fx + 28,
+              [(0, PLASTICO_E), (.45, PLASTICO), (.75, '#FFFFFF'),
+               (1, PLASTICO_S)])
+        ctx.fill_preserve()
+        set_cor(ctx, R.TINTA)
+        ctx.set_line_width(6)
+        ctx.stroke()
+        _speckle(ctx, fx - 20, -740, fx + 20, -520, 10, 10 + i)
+    ret_arredondado(ctx, -216, -492, 432, 52, 20)
+    preencher(ctx, PLASTICO, lw=7)
+    ctx.move_to(-238, -452)
+    ctx.line_to(238, -452)
+    ctx.line_to(292, -372)
+    ctx.curve_to(150, -338, -150, -338, -292, -372)
+    ctx.close_path()
+    _grad(ctx, -290, 290,
+          [(0, PLASTICO_E), (.35, PLASTICO), (.65, '#FFFFFF'),
+           (1, PLASTICO_S)])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    for fx in (-150, -50, 50, 150):
+        ctx.save()
+        ctx.translate(fx, -402)
+        ctx.scale(1, .32)
+        ctx.arc(0, 0, 34, 0, 2 * math.pi)
+        ctx.restore()
+        preencher(ctx, PLASTICO_S, lw=5)
+    ctx.move_to(-292, -372)
+    ctx.curve_to(-150, -338, 150, -338, 292, -372)
+    ctx.line_to(284, -318)
+    ctx.curve_to(140, -288, -140, -288, -284, -318)
+    ctx.close_path()
+    preencher(ctx, PLASTICO_E, lw=7)
+    for lado in (-1, 1):
+        ctx.move_to(lado * 262, -330)
+        ctx.line_to(lado * 246, -120)
+        set_cor(ctx, PLASTICO_S)
+        ctx.set_line_width(26)
+        ctx.stroke()
+    _perna(ctx, -252, -348, -308, 0, 74, 54)
+    _perna(ctx, 252, -348, 308, 0, 74, 54)
+    if rachada:
+        ctx.move_to(-120, -470)
+        for dx, dy in ((46, 52), (-30, 58), (48, 54), (-24, 60), (40, 48)):
             ctx.rel_line_to(dx, dy)
-        preencher(ctx, None, lw=7, stroke=cor('vermelho'))
-    if pessoa:                                   # sentado, perfil simples
-        ctx.move_to(96, -352); ctx.line_to(52, -566)          # tronco
-        preencher(ctx, None, lw=52, stroke=cor('ciano'))
-        ctx.move_to(96, -352); ctx.line_to(268, -352)         # coxa
-        preencher(ctx, None, lw=44, stroke=cor('#3155A4'))
-        ctx.move_to(268, -352); ctx.line_to(272, -52)         # canela
-        preencher(ctx, None, lw=50, stroke=cor('#3155A4'))
-        ctx.move_to(272, -40); ctx.line_to(330, -40)          # pé
-        preencher(ctx, None, lw=26, stroke=cor('#14102A'))
-        ctx.arc(44, -616, 56, 0, 2 * math.pi)                 # cabeça
-        preencher(ctx, '#F2C49B', lw=8)
-        ctx.move_to(66, -520); ctx.line_to(196, -392)         # braço
-        preencher(ctx, None, lw=32, stroke=cor('ciano'))
-    if setas:                                    # peso descendo no assento
-        pulso = 1 + .12 * math.sin(t * 6)
-        seta(ctx, 176, -790, 176, -430, 'vermelho', lw=int(24 * pulso))
+        set_cor(ctx, VERMELHO)
+        ctx.set_line_width(8)
+        ctx.stroke()
+        ctx.move_to(150, -760)
+        for dx, dy in ((-38, 44), (26, 40), (-34, 46)):
+            ctx.rel_line_to(dx, dy)
+        ctx.stroke()
+    if pessoa:
+        _pessoa_frente(ctx, t)
     ctx.restore()
 
 
-def _sol(ctx, t, x=920, y=580):
-    ctx.arc(x, y, 74, 0, 2 * math.pi)
-    preencher(ctx, 'amarelo', lw=9)
+def _pessoa_frente(ctx, t):
+    bob = 4 * math.sin(t * 2.2)
+    for lado in (-1, 1):
+        ctx.move_to(lado * 128, -330 + bob)
+        ctx.line_to(lado * 138, -64)
+        set_cor(ctx, R.TINTA)
+        ctx.set_line_width(76)
+        ctx.stroke()
+        ctx.move_to(lado * 128, -330 + bob)
+        ctx.line_to(lado * 138, -64)
+        set_cor(ctx, '#3155A4')
+        ctx.set_line_width(60)
+        ctx.stroke()
+        ret_arredondado(ctx, lado * 138 - 46, -58, 118, 42, 18)
+        preencher(ctx, '#2B2440', lw=7)
+    for lado in (-1, 1):
+        ctx.move_to(lado * 62, -418 + bob)
+        ctx.line_to(lado * 150, -348 + bob)
+        set_cor(ctx, R.TINTA)
+        ctx.set_line_width(92)
+        ctx.stroke()
+        ctx.move_to(lado * 62, -418 + bob)
+        ctx.line_to(lado * 150, -348 + bob)
+        set_cor(ctx, '#3D66B8')
+        ctx.set_line_width(74)
+        ctx.stroke()
+    ctx.move_to(-118, -430 + bob)
+    ctx.curve_to(-132, -580, -104, -668, -66, -706 + bob)
+    ctx.line_to(66, -706 + bob)
+    ctx.curve_to(104, -668, 132, -580, 118, -430 + bob)
+    ctx.close_path()
+    _grad(ctx, -130, 130, [(0, '#1E7FB8'), (.5, '#3EC6FF'), (1, '#1668A0')])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    for lado in (-1, 1):
+        ctx.move_to(lado * 104, -676 + bob)
+        ctx.curve_to(lado * 168, -560, lado * 166, -452, lado * 138, -372 + bob)
+        set_cor(ctx, R.TINTA)
+        ctx.set_line_width(58)
+        ctx.stroke()
+        ctx.move_to(lado * 104, -676 + bob)
+        ctx.curve_to(lado * 168, -560, lado * 166, -452, lado * 138, -372 + bob)
+        set_cor(ctx, '#2FA8E0')
+        ctx.set_line_width(42)
+        ctx.stroke()
+        ctx.arc(lado * 136, -362 + bob, 30, 0, 2 * math.pi)
+        preencher(ctx, '#F2C49B', lw=7)
+    ctx.arc(0, -788 + bob, 72, 0, 2 * math.pi)
+    preencher(ctx, '#F2C49B', lw=8)
+    ctx.save()
+    ctx.arc(0, -788 + bob, 72, math.pi * 1.02, math.pi * 1.98)
+    ctx.line_to(0, -788 + bob)
+    ctx.close_path()
+    preencher(ctx, '#3A2A1E', lw=0)
+    ctx.restore()
+    for dx in (-26, 26):
+        ctx.arc(dx, -792 + bob, 7, 0, 2 * math.pi)
+        set_cor(ctx, R.TINTA)
+        ctx.fill()
+    ctx.arc(0, -748 + bob, 26, math.pi * .15, math.pi * .85)
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(7)
+    ctx.stroke()
+
+
+def _cadeira_lado(ctx, cx=430, chao=CHAO, s=1.0, inclina=0.0,
+                  pessoa=True, flexao=0.0, t=0.0):
+    balanco = inclina * .014 * math.sin(t * 5) if inclina else 0.0
+    ctx.save()
+    ctx.translate(cx, chao)
+    R.sombra_chao(ctx, 190 * s, 8, 320 * s)
+    ctx.rotate(-(inclina + balanco))
+    ctx.scale(s, s)
+    _perna(ctx, 66, -430, 84, 0, 46, 38, PLASTICO_E)
+    _perna(ctx, 452, -430, 486, 0, 52, 42, PLASTICO_E)
+    ctx.move_to(28, -438)
+    ctx.curve_to(-16, -620, -52, -760, -78, -880)
+    ctx.line_to(6, -892)
+    ctx.curve_to(38, -748, 72, -600, 104, -448)
+    ctx.close_path()
+    _grad(ctx, -80, 110, [(0, PLASTICO_E), (.55, PLASTICO), (1, '#FFFFFF')])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    for fy in (-806, -694, -582):
+        off = (fy + 806) * .12
+        ctx.move_to(-58 + off, fy)
+        ctx.line_to(58 + off, fy - 14)
+        set_cor(ctx, R.PAPEL)
+        ctx.set_line_width(34)
+        ctx.stroke()
+        ctx.move_to(-58 + off, fy)
+        ctx.line_to(58 + off, fy - 14)
+        set_cor(ctx, (0.55, .5, .4, .5))
+        ctx.set_line_width(4)
+        ctx.stroke()
+    ctx.move_to(6, -452)
+    ctx.line_to(486, -452)
+    ctx.line_to(500, -388)
+    ctx.line_to(20, -388)
+    ctx.close_path()
+    _grad(ctx, 0, 500, [(0, PLASTICO_E), (.5, PLASTICO), (1, '#FFFFFF')])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    _perna(ctx, 452, -400, 492, 0, 66, 50)
+    if flexao:
+        dobra = 58 * flexao * (1 + .07 * math.sin(t * 7))
+        ctx.move_to(18, -430)
+        ctx.curve_to(18 + dobra, -290, 18 + dobra, -140, 30, 0)
+        ctx.line_to(88, 0)
+        ctx.curve_to(76 + dobra, -150, 76 + dobra, -300, 82, -430)
+        ctx.close_path()
+        preencher(ctx, '#F6C9B8', lw=8)
+        for fy in (-330, -230, -130):
+            ctx.move_to(30 + dobra * .8, fy)
+            ctx.line_to(86 + dobra * .8, fy - 16)
+            set_cor(ctx, VERMELHO)
+            ctx.set_line_width(6)
+            ctx.stroke()
+    else:
+        _perna(ctx, 50, -430, 58, 0, 70, 54)
+    if pessoa:
+        _pessoa_lado(ctx, t)
+    ctx.restore()
+
+
+def _pessoa_lado(ctx, t):
+    bob = 4 * math.sin(t * 2.2)
+    ctx.move_to(452, -400 + bob)
+    ctx.line_to(458, -70)
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(78)
+    ctx.stroke()
+    ctx.move_to(452, -400 + bob)
+    ctx.line_to(458, -70)
+    set_cor(ctx, '#3155A4')
+    ctx.set_line_width(62)
+    ctx.stroke()
+    ret_arredondado(ctx, 420, -64, 128, 44, 18)
+    preencher(ctx, '#2B2440', lw=7)
+    ctx.move_to(150, -462 + bob)
+    ctx.line_to(452, -412 + bob)
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(96)
+    ctx.stroke()
+    ctx.move_to(150, -462 + bob)
+    ctx.line_to(452, -412 + bob)
+    set_cor(ctx, '#3D66B8')
+    ctx.set_line_width(78)
+    ctx.stroke()
+    ctx.move_to(96, -470 + bob)
+    ctx.curve_to(52, -610, 30, -700, 44, -764 + bob)
+    ctx.line_to(176, -748 + bob)
+    ctx.curve_to(196, -640, 196, -540, 210, -470 + bob)
+    ctx.close_path()
+    _grad(ctx, 30, 210, [(0, '#1668A0'), (.6, '#3EC6FF'), (1, '#1E7FB8')])
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    ctx.move_to(150, -706 + bob)
+    ctx.curve_to(250, -600, 330, -500, 402, -440 + bob)
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(58)
+    ctx.stroke()
+    ctx.move_to(150, -706 + bob)
+    ctx.curve_to(250, -600, 330, -500, 402, -440 + bob)
+    set_cor(ctx, '#2FA8E0')
+    ctx.set_line_width(42)
+    ctx.stroke()
+    ctx.arc(408, -434 + bob, 30, 0, 2 * math.pi)
+    preencher(ctx, '#F2C49B', lw=7)
+    ctx.arc(118, -848 + bob, 70, 0, 2 * math.pi)
+    preencher(ctx, '#F2C49B', lw=8)
+    ctx.save()
+    ctx.arc(104, -862 + bob, 68, math.pi * .95, math.pi * 1.95)
+    ctx.line_to(104, -862 + bob)
+    ctx.close_path()
+    preencher(ctx, '#3A2A1E', lw=0)
+    ctx.restore()
+    ctx.arc(148, -852 + bob, 7, 0, 2 * math.pi)
+    set_cor(ctx, R.TINTA)
+    ctx.fill()
+    ctx.arc(150, -812 + bob, 22, math.pi * .1, math.pi * .7)
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(7)
+    ctx.stroke()
+
+
+def _sol(ctx, t, x=892, y=520):
+    ctx.arc(x, y, 78, 0, 2 * math.pi)
+    preencher(ctx, '#FFD23F', lw=8)
     for i in range(8):
-        a = i * math.pi / 4 + t * .25
-        ctx.move_to(x + 96 * math.cos(a), y + 96 * math.sin(a))
-        ctx.line_to(x + 138 * math.cos(a), y + 138 * math.sin(a))
-        preencher(ctx, None, lw=12, stroke=cor('laranja'))
+        a = i * math.pi / 4 + t * .3
+        ctx.move_to(x + 100 * math.cos(a), y + 100 * math.sin(a))
+        ctx.line_to(x + 146 * math.cos(a), y + 146 * math.sin(a))
+        set_cor(ctx, '#FF8C42')
+        ctx.set_line_width(13)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.stroke()
 
 
-def _opcoes(v):
-    return [(o[0], o[1]) for o in v.get('opcoes', [])]
+def _barras_ensaio(ctx, t, valores, destaque):
+    rotulos = ['EXEMPLO', 'CLASSE A', 'CLASSE B']
+    cores = [AZUL, '#D9A400', VERDE]
+    nums = [float(str(v).split()[0].replace(',', '.')) for v in valores]
+    base, topo = 1180, 560
+    for i, (rot, c, n) in enumerate(zip(rotulos, cores, nums)):
+        x = 270 + i * 270
+        h = (base - topo) * n / max(nums) * min(1.0, .25 + t * .9)
+        ativo = (i == 0 or i == destaque)
+        ret_arredondado(ctx, x - 96, base - h, 192, h, 22)
+        preencher(ctx, c if ativo else '#D8CFBB', lw=8)
+        R.placa(ctx, x, base - h - 78, valores[i], tam=54,
+                cor_fundo='branco' if ativo else '#EFE6D2')
+        texto(ctx, rot, x, base + 58, 42,
+              R.TINTA if ativo else R.TEXTO_SUAVE, contorno=0)
+    ctx.move_to(90, base)
+    ctx.line_to(990, base)
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(7)
+    ctx.stroke()
 
-
-
-def _opiniao(ctx, t, texto_op):
-    """Quadro da opinião com o nome atual do mascote (o selo de
-    opiniao.desenhar ainda diz o nome provisório antigo)."""
-    C.cartao(ctx, CX, 330, 760, 140, 'OPINIÃO DO CAPITÃO', 'amarelo',
-             tam=64, t=t)
-    palavras, linhas, atual = texto_op.split(), [], ''
-    for p in palavras:
-        cand = (atual + ' ' + p).strip()
-        if atual and len(cand) > 24:
-            linhas.append(atual); atual = p
-        else:
-            atual = cand
-    if atual:
-        linhas.append(atual)
-    h = len(linhas) * 74 + 56
-    ret_arredondado(ctx, CX - 340, 620 - h / 2, 800, h, 44)
-    preencher(ctx, 'branco', lw=9)
-    for i, l in enumerate(linhas):
-        texto(ctx, l, CX + 60, 620 + (i - (len(linhas) - 1) / 2) * 74, 52,
-              '#14102A', contorno=0)
-    mascote(ctx, 200, CHAO, 380, t, expressao='ironia')
-    texto(ctx, 'discorda? conta aí nos comentários', CX + 130, 1280, 50,
-          'branco', contorno=12, largura_max=W - 420)
 
 def cadeira(ctx, t, dur, v):
     m = v.get('modo', 'contexto')
-    raiox = m in ('conta', 'inclinada_conta', 'flexao')
-    C.cenario(ctx, t, 'raiox' if raiox else 'normal',
-              chao=None if m in ('aposta', 'pausa', 'comparador') else CHAO)
+    seq = _seq(v)
+    R.cena_base(ctx, t, seq, REGUA, CLARA)
+    R.chao(ctx, CHAO)
     if m == 'abertura':
-        _cadeira(ctx, t, x=770, s=.85, pessoa=True, inclina=.10)
-        ritual.abertura(ctx, t, titulo=v.get('tela', 'ISSO AGUENTA?'),
-                        bordao=ritual.BORDAO_FALADO, fundo_cena=False)
+        _cadeira_frente(ctx, cx=470, s=.92, pessoa=True, t=t)
+        for i in range(4):                     # pilha de cadeiras iguais
+            _cadeira_frente(ctx, cx=872, chao=CHAO - i * 52, s=.46,
+                            pessoa=False, t=t)
+        texto(ctx, 'empilhável: peça única', 872, 620, 40,
+              R.TEXTO_SUAVE, contorno=0)
+        R.etiqueta(ctx, 262, 560, 196, 470,
+                   ['encosto vazado', 'monobloco de festa'])
     elif m == 'contexto':
-        _cadeira(ctx, t, x=560, pessoa=True, inclina=.13)
-        mascote(ctx, 215, CHAO, 380, t, expressao='espanto')
-    elif m == 'aposta':
-        C.pausa_binaria(ctx, t, _opcoes(v), pergunta=v.get('pergunta'),
-                        pausa=False)
-        mascote(ctx, CX, CHAO, 360, t, expressao='aposta')
-    elif m == 'pausa':
-        C.pausa_binaria(ctx, t, _opcoes(v), y=560)
-        mascote(ctx, CX, CHAO, 320, t, expressao='aposta')
+        _cadeira_lado(ctx, cx=400, s=.94, inclina=.15, t=t)
+        texto(ctx, 'pernas da frente no ar', 680, 1140, 44, VERMELHO,
+              contorno=0)
+    elif m in ('aposta', 'pausa'):
+        _cadeira_lado(ctx, cx=300, s=.62, inclina=.15, t=t)
+        R.opcoes(ctx, [(o[0], o[1]) for o in v.get('opcoes', [])], y=760)
+        if m == 'pausa':
+            texto(ctx, '⏸ pausa e comenta', CX, 1120, 48, R.TINTA,
+                  contorno=0)
     elif m == 'vulnerabilidade':
-        vulnerabilidade.desenhar(
-            ctx, t, {'padrao': 'aposta_errada', 'texto': v.get('texto', ''),
-                     'correcao': v.get('correcao', '')},
-            fase=v.get('fase', 'correcao'), fundo_cena=False)
+        _cadeira_frente(ctx, cx=740, s=.66, pessoa=True, t=t)
+        txt = v.get('texto', '') if v.get('fase') == 'texto' \
+            else v.get('correcao', '')
+        palavras, linhas, atual = txt.split(), [], ''
+        for p in palavras:
+            cand = (atual + ' ' + p).strip()
+            if atual and len(cand) > 20:
+                linhas.append(atual)
+                atual = p
+            else:
+                atual = cand
+        if atual:
+            linhas.append(atual)
+        for i, l in enumerate(linhas[:4]):
+            R.placa(ctx, 330, 620 + i * 128, l, tam=46)
     elif m == 'exemplo':
-        _cadeira(ctx, t, x=560, pessoa=True, setas=True)
-        mascote(ctx, 215, CHAO, 380, t, expressao='neutro')
+        _cadeira_frente(ctx, cx=560, s=.9, pessoa=True, t=t)
+        pulso = 1 + .1 * math.sin(t * 6)
+        seta(ctx, 560, 380, 560, 560, VERMELHO, lw=int(26 * pulso))
         if v.get('valor'):
-            C.cartao(ctx, 760, 430, 420, 160, v['valor'], 'amarelo',
-                     tam=88, t=t)
+            R.placa(ctx, 838, 452, v['valor'], tam=72,
+                    cor_fundo='#FFD23F', nota='pessoa parada')
     elif m in ('conta', 'inclinada_conta'):
-        if m == 'inclinada_conta':
-            _cadeira(ctx, t, x=640, s=.44, pessoa=True, inclina=.16)
+        if m == 'conta':
+            _cadeira_frente(ctx, cx=540, s=.52, pessoa=True, t=t)
+            for px in (392, 688):
+                seta(ctx, px, 1030, px, 1180, VERDE, lw=18)
+        else:
+            _cadeira_lado(ctx, cx=330, s=.56, inclina=.17, t=t)
         valores = v.get('valores', ['', ''])
-        C.conta_na_tela(ctx, t, [(valores[0], 'ciano'), (valores[1], 'rosa')],
-                        operador=v.get('operador', '÷'),
-                        resultado=v.get('resultado', ''), y=470,
-                        nota=v.get('nota', ''))
-        mascote(ctx, 150, CHAO, 260, t,
-                expressao='espanto' if m == 'inclinada_conta' else 'neutro')
+        R.conta(ctx, valores, v.get('operador', '÷'),
+                v.get('resultado', ''), nota=v.get('nota', ''), y=470,
+                cor_resultado=VERDE if m == 'conta' else VERMELHO, t=t)
     elif m == 'resultado':
-        _cadeira(ctx, t, x=560, pessoa=True)
-        for px in (574, 880):                    # força em cada perna
-            seta(ctx, px, 760, px, 1010, 'verde', lw=20)
-        mascote(ctx, 215, CHAO, 380, t, expressao='neutro')
-        if v.get('valor'):
-            C.cartao(ctx, 720, 430, 620, 160, v['valor'] + ' POR PERNA',
-                     'verde', tam=72, t=t)
+        _cadeira_frente(ctx, cx=540, s=.9, pessoa=True, t=t)
+        for px in (268, 812):
+            seta(ctx, px, 820, px, 1150, VERDE, lw=22)
+            R.placa(ctx, px, 760, v.get('valor', ''), tam=48,
+                    cor_fundo='#DFF3E4')
+        texto(ctx, 'reparto perfeito, pessoa parada', CX, 420, 44,
+              R.TEXTO_SUAVE, contorno=0)
     elif m == 'payoff':
-        _cadeira(ctx, t, x=620, pessoa=True, inclina=.17)
-        seta(ctx, 640, 700, 640, 1010, 'vermelho', lw=26)
-        humor.desenhar_reacao(ctx, t, v.get('reacao', 'capacete_cai'),
-                              x=230, y=CHAO, s=430)
+        _cadeira_lado(ctx, cx=470, s=.9, inclina=.18, t=t)
+        seta(ctx, 528, 760, 528, 1150, VERMELHO, lw=30)
         if v.get('valor'):
-            C.cartao(ctx, 730, 400, 620, 160, v['valor'] + ' POR PERNA',
-                     'vermelho', tam=72, t=t)
+            R.placa(ctx, 752, 470, v['valor'] + ' POR PERNA', tam=54,
+                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+        desenhar_reacao(ctx, t, v.get('reacao', 'capacete_cai'),
+                        x=196, y=1470, s=330)
     elif m == 'cta':
-        _cadeira(ctx, t, x=600, pessoa=True)
-        mascote(ctx, 215, CHAO, 400, t, expressao='veredito')
+        _cadeira_frente(ctx, cx=540, s=.88, pessoa=True, t=t)
+        R.placa(ctx, CX, 440, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
+                cor_texto='branco')
     elif m == 'comparador':
-        valores = v.get('valores', ['0', '0', '0'])
-        rotulos = ['EXEMPLO', 'CLASSE A', 'CLASSE B']
-        cores = ['ciano', 'amarelo', 'verde']
         destaque = {'a': 1, 'b': 2}.get(v.get('destaque'), 0)
-        itens = [{'rotulo': rotulos[i],
-                  'valor': float(str(valores[i]).split()[0].replace(',', '.')),
-                  'texto': valores[i],
-                  'cor': cores[i] if i == destaque or i == 0 else 'cinza'}
-                 for i in range(3)]
-        C.comparador_escala(ctx, t, itens, nota=v.get('nota', ''))
-        texto(ctx, 'ENSAIO DO INMETRO', CX, 232, 64, 'branco', contorno=13)
+        _barras_ensaio(ctx, t, v.get('valores', ['0', '0', '0']), destaque)
+        texto(ctx, 'ensaio do Inmetro · cadeira nova em laboratório',
+              CX, 420, 42, R.TEXTO_SUAVE, contorno=0)
+        if v.get('nota'):
+            texto(ctx, v['nota'], CX, 1296, 40, R.TEXTO_SUAVE, contorno=0)
     elif m == 'flexao':
-        _cadeira(ctx, t, x=560, pessoa=True, inclina=.15, flexao=1.0)
-        mascote(ctx, 215, CHAO, 380, t, expressao='espanto')
+        _cadeira_lado(ctx, cx=420, s=.94, inclina=.16, flexao=1.0, t=t)
+        R.etiqueta(ctx, 520, 1010, 820, 900,
+                   ['perna entorta', 'não só aperta'])
     elif m == 'callback':
-        _cadeira(ctx, t, x=600, pessoa=True, inclina=.12)
-        mascote(ctx, 215, CHAO, 400, t, expressao='ironia')
+        _cadeira_lado(ctx, cx=420, s=.9, inclina=.14, t=t)
+        R.placa(ctx, 790, 500, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
+                giro=.04)
     elif m == 'opiniao':
-        _opiniao(ctx, t, v.get('texto', ''))
+        _cadeira_frente(ctx, cx=760, s=.72, pessoa=False, t=t)
+        R.placa(ctx, 360, 640, 'OPINIÃO DO', tam=56, cor_fundo='#FFD23F')
+        R.placa(ctx, 360, 768, 'CAPITÃO', tam=56, cor_fundo='#FFD23F')
+        texto(ctx, 'discorda? conta aí', 360, 920, 46, R.TEXTO_SUAVE,
+              contorno=0)
     elif m == 'ressalva':
         _sol(ctx, t)
-        _cadeira(ctx, t, x=520, rachada=True)
-        mascote(ctx, 215, CHAO, 380, t, expressao='neutro')
+        _cadeira_frente(ctx, cx=500, s=.9, pessoa=False, rachada=True, t=t)
         if v.get('cartao'):
-            C.cartao(ctx, CX, 430, 820, 160, v['cartao'], 'amarelo',
-                     tam=64, t=t)
+            R.placa(ctx, CX, 440, v['cartao'], tam=56,
+                    cor_fundo='#FFD23F')
     elif m == 'fechamento':
-        _cadeira(ctx, t, x=740, s=.72, pessoa=True)
-        ritual.fechamento(ctx, t, veredito=v.get('veredito', ''),
-                          cta=ritual.CTA_PADRAO, fundo_cena=False)
-    C.tela(ctx, v, t, y=290)
+        _cadeira_lado(ctx, cx=430, s=.86, inclina=.16, t=t)
+        R.placa(ctx, 706, 520, v.get('veredito', ''), tam=50,
+                cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+        texto(ctx, 'manda a foto ou a pergunta', 740, 680, 46,
+              R.TEXTO_SUAVE, contorno=0)
+    R.fechar(ctx, t, seq, REGUA, CLARA)

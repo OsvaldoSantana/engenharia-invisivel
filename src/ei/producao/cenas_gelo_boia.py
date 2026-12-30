@@ -1,172 +1,389 @@
-"""Por que o gelo boia e a pedra afunda (EI-057, por que isso acontece).
+"""Gelo boia, pedra afunda (EI-057) — direção prova-rigor.
 
-Compõe componentes.py, o Capitão Prancheta (mascote.py), o ritual de
-abertura/fechamento (ritual.py) e a reação do humor no payoff
-(humor.py). Número na tela vem do visual do roteiro; a fração
-submersa do desenho é proporção ilustrativa, não medição.
+Objeto pela geometria real: copo de vidro com água e cubo de gelo
+translúcido cruzando a linha d'água (só a pontinha fora: 91,7%
+submerso), pedra de granito facetada afundando com bolhas, e iceberg
+com a parte submersa desenhada sob a superfície do mar. Número na tela
+vem do visual do roteiro; valores são de tabela (OpenStax).
 """
 import math
+import random
 
-from . import componentes as C
-from . import humor, ritual
-from .desenho import cor, preencher, ret_arredondado, seta, texto
-from .mascote import mascote
+import cairocffi as cairo
+
+from . import rigor as R
+from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
+from .humor import desenhar_reacao
 
 CX = 540
-AGUA_Y = 760          # linha da água no tanque
-FUNDO_Y = 1180
+CHAO = 1240
+REGUA, CLARA = '#1E7FB8', '#8FD0F2'
+VERMELHO, AZUL, VERDE = '#B3371F', '#2456C8', '#0E7A5F'
+AGUA, AGUA_E = '#2FA8E0', '#1668A0'
+
+SEQ = {
+    'abertura': (1, 'a pergunta', 'GELO BOIA?', VERMELHO, 'aposta'),
+    'confissao': (2, 'confesso', 'ACHEI LEVEZA', AZUL, 'duvida'),
+    'aposta': (3, 'a aposta', 'DENTRO OU FORA?', AZUL, 'aposta'),
+    'pausa': (4, 'pausa e comenta', 'SEU CHUTE?', AZUL, 'aposta'),
+    'agua': (6, 'a tabela', 'ÁGUA: 1.000', AZUL, 'neutro'),
+    'pedra': (7, 'a tabela', 'GRANITO: 2.700', VERMELHO, 'espanto'),
+    'mecanismo': (8, 'o mecanismo', 'DENSIDADE MANDA', AZUL, 'neutro'),
+    'conta': (9, 'a conta', 'DIVIDE AÍ', AZUL, 'neutro'),
+    'payoff': (10, 'o truque', 'SÓ 8,3% FORA!', VERMELHO, 'susto'),
+    'iceberg': (11, 'escala maior', 'ICEBERG IGUAL', AZUL, 'espanto'),
+    'mar': (12, 'água do mar', 'APARECE MAIS', VERDE, 'ironia'),
+    'callback': (14, 'de novo?!', 'ÁGUA ESCONDE', AZUL, 'ironia'),
+    'correcao': (15, 'a correção', 'A CONTA VENCEU', VERDE, 'vitoria'),
+    'ressalva': (16, 'ressalva honesta', 'VALOR DE TABELA', VERMELHO, 'neutro'),
+    'opiniao': (17, 'eu acho', 'DESCONFIO DO BONITO', VERDE, 'ironia'),
+    'veredito': (18, 'veredito', 'MENOS DENSO, BOIA', VERDE, 'veredito'),
+    'fechamento': (19, 'veredito', 'MENOS DENSO, BOIA', VERDE, 'veredito'),
+}
 
 
-def _tanque(ctx, t, x0=150, x1=930):
-    """Tanque de vidro com água e ondinhas na superfície."""
-    ctx.rectangle(x0, AGUA_Y, x1 - x0, FUNDO_Y - AGUA_Y)
-    preencher(ctx, cor('oceano', .75), lw=0)
-    for i in range(3):                           # faixas de profundidade
-        yy = AGUA_Y + 110 + i * 120 + 10 * math.sin(t * 2 + i * 1.7)
-        ctx.move_to(x0 + 30, yy)
-        for x in range(x0 + 30, x1 - 30, 60):
-            ctx.line_to(x + 30, yy + 12 * math.sin(t * 3 + x / 70 + i))
-        preencher(ctx, None, lw=6, stroke=cor('ciano', .45))
-    ctx.move_to(x0, AGUA_Y)
-    for x in range(x0, x1, 52):                  # superfície ondulando
-        ctx.line_to(x + 26, AGUA_Y + 9 * math.sin(t * 3.4 + x / 65))
-    preencher(ctx, None, lw=10, stroke=cor('ciano'))
-    for x in (x0, x1):                           # paredes do tanque
-        ctx.move_to(x, AGUA_Y - 190); ctx.line_to(x, FUNDO_Y)
-        preencher(ctx, None, lw=13, stroke=cor('branco', .8))
+def _seq(v):
+    m = v.get('modo', 'abertura')
+    if m == 'gelo':
+        return ((13, 'segue aí', 'PRÓXIMO RAIO-X', AZUL, 'veredito')
+                if v.get('tela') else
+                (5, 'a tabela', 'GELO: 917', AZUL, 'neutro'))
+    return SEQ.get(m, SEQ['abertura'])
 
 
-def _gelo(ctx, t, x=CX, s=330):
-    """Cubo de gelo flutuando: só a pontinha fora da água (desenho)."""
-    bob = 10 * math.sin(t * 2.2)
-    topo = AGUA_Y - .14 * s + bob                # quase tudo submerso
-    ctx.save(); ctx.translate(x, topo + s / 2)
-    ctx.rotate(.05 * math.sin(t * 1.8))
-    ret_arredondado(ctx, -s / 2, -s / 2, s, s, 34)
-    preencher(ctx, (0.78, 0.93, 1.0, .92), lw=10)
-    ctx.move_to(-s / 2 + 24, -s / 6); ctx.line_to(s / 6, s / 3)
-    ctx.line_to(s / 2 - 30, -s / 4)             # trinca interna
-    preencher(ctx, None, lw=6, stroke=(1, 1, 1, .75))
-    for dx, dy in ((-0.28, 0.18), (0.05, 0.34), (0.3, 0.05)):   # bolhas
-        ctx.arc(dx * s, dy * s + 6 * math.sin(t * 3 + dx * 9), 13, 0, 2 * math.pi)
-        preencher(ctx, (1, 1, 1, .65), lw=4)
+def _cubo_gelo(ctx, cx, cy, lado, giro=0.0, alfa=1.0, seed=3):
+    """Cubo de gelo translúcido: faces, arestas, bolhas internas, brilho."""
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(giro)
+    d = lado * .22                             # deslocamento da face trás
+    frente = [(-lado / 2, -lado / 2), (lado / 2, -lado / 2),
+              (lado / 2, lado / 2), (-lado / 2, lado / 2)]
+    tras = [(x + d, y - d) for x, y in frente]
+    for pts, c, a in ((tras, '#BFE3F5', .55),
+                      ([frente[0], tras[0], tras[1], frente[1]],
+                       '#E8F6FD', .8),
+                      ([frente[1], tras[1], tras[2], frente[2]],
+                       '#A8D8F0', .7),
+                      (frente, '#DFF2FC', .62)):
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.close_path()
+        set_cor(ctx, (*cor(c), a * alfa))
+        ctx.fill_preserve()
+        set_cor(ctx, (0.1, .42, .68, .9 * alfa))
+        ctx.set_line_width(6)
+        ctx.stroke()
+    rnd = random.Random(seed)                  # bolhas de ar no gelo
+    for _ in range(16):
+        x = rnd.uniform(-lado / 2 + 18, lado / 2 - 18)
+        y = rnd.uniform(-lado / 2 + 18, lado / 2 - 18)
+        ctx.arc(x, y, rnd.uniform(3, 9), 0, 2 * math.pi)
+        set_cor(ctx, (1, 1, 1, .75 * alfa))
+        ctx.fill()
+    ctx.move_to(-lado / 2 + 26, -lado / 2 + 60)   # brilho diagonal
+    ctx.line_to(-lado / 2 + 86, -lado / 2 + 18)
+    set_cor(ctx, (1, 1, 1, .9 * alfa))
+    ctx.set_line_width(13)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.stroke()
     ctx.restore()
 
 
-def _pedra(ctx, t, x=CX, y=FUNDO_Y - 92, s=210):
-    """Pedra de granito no fundo do tanque, com bolhinhas subindo."""
-    ctx.move_to(x - s / 2, y + s * .42)
-    for dx, dy in ((-0.42, -0.1), (-0.15, -0.44), (0.22, -0.4), (0.48, -0.05),
-                   (0.4, 0.42)):
-        ctx.line_to(x + dx * s, y + dy * s)
+def _copo(ctx, t, cx=540, base=1240, w=560, h=680, gelo=True,
+          pedra=False, nivel=.78):
+    """Copo de vidro: parede dupla, água com superfície ondulada, gelo
+    na linha d'água (8,3% fora) e/ou pedra no fundo."""
+    topo = base - h
+    # água
+    agua_y = base - h * nivel
+    ctx.move_to(cx - w / 2 + 26, agua_y)
+    for i in range(13):
+        x = cx - w / 2 + 26 + (w - 52) * i / 12
+        ctx.line_to(x, agua_y + 7 * math.sin(t * 3 + i * 1.1))
+    ctx.line_to(cx + w / 2 - 52, base - 34)
+    ctx.line_to(cx - w / 2 + 52, base - 34)
     ctx.close_path()
-    preencher(ctx, '#6E7488', lw=10)
-    for dx, dy in ((-0.2, 0.05), (0.12, -0.18), (0.28, 0.16)):  # pintas do granito
-        ctx.arc(x + dx * s, y + dy * s, 11, 0, 2 * math.pi)
-        preencher(ctx, '#3A3F52', lw=0)
-    for i in range(3):
-        yy = y - 60 - ((t * 150 + i * 140) % 300)
-        ctx.arc(x - 60 + i * 60, yy, 12 + 4 * math.sin(t * 5 + i), 0, 2 * math.pi)
-        preencher(ctx, (1, 1, 1, .55), lw=4)
+    g = cairo.LinearGradient(0, agua_y, 0, base)
+    g.add_color_stop_rgba(0, *cor(AGUA), .55)
+    g.add_color_stop_rgba(1, *cor(AGUA_E), .8)
+    ctx.set_source(g)
+    ctx.fill()
+    if pedra:
+        _pedra(ctx, cx + 90, base - 130, 210, giro=.4)
+        _bolhas(ctx, t, cx + 90, base - 240, n=7)
+    if gelo:
+        bob = 6 * math.sin(t * 1.8)
+        # cubo cruzando a superfície: só a pontinha (8,3%) fora
+        _cubo_gelo(ctx, cx - 60, agua_y + 138 + bob, 300, giro=-.06)
+        _cubo_gelo(ctx, cx + 150, agua_y + 162 - bob, 210, giro=.14,
+                   seed=9)
+        # água translúcida por cima da parte submersa do gelo
+        ctx.move_to(cx - w / 2 + 26, agua_y)
+        for i in range(13):
+            x = cx - w / 2 + 26 + (w - 52) * i / 12
+            ctx.line_to(x, agua_y + 7 * math.sin(t * 3 + i * 1.1))
+        ctx.line_to(cx + w / 2 - 52, base - 34)
+        ctx.line_to(cx - w / 2 + 52, base - 34)
+        ctx.close_path()
+        set_cor(ctx, (*cor(AGUA), .34))
+        ctx.fill()
+        # linha d'água destacada
+        ctx.move_to(cx - w / 2 + 10, agua_y)
+        ctx.line_to(cx + w / 2 - 10, agua_y)
+        set_cor(ctx, (1, 1, 1, .85))
+        ctx.set_line_width(6)
+        ctx.set_dash([22, 16], 0)
+        ctx.stroke()
+        ctx.set_dash([])
+    # vidro (parede + fundo grosso + borda)
+    ctx.move_to(cx - w / 2, topo)
+    ctx.line_to(cx - w / 2 + 52, base)
+    ctx.line_to(cx + w / 2 - 52, base)
+    ctx.line_to(cx + w / 2, topo)
+    set_cor(ctx, (0.35, .55, .72, .9))
+    ctx.set_line_width(13)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke()
+    ctx.move_to(cx - w / 2 + 52, base - 40)
+    ctx.line_to(cx + w / 2 - 52, base - 40)
+    set_cor(ctx, (0.35, .55, .72, .55))
+    ctx.set_line_width(9)
+    ctx.stroke()
+    ctx.save()                                 # brilho do vidro
+    ctx.translate(cx - w / 2 + 74, topo + 120)
+    ctx.rotate(.06)
+    ret_arredondado(ctx, -13, 0, 26, h - 300, 13)
+    set_cor(ctx, (1, 1, 1, .5))
+    ctx.fill()
+    ctx.restore()
+    R.sombra_chao(ctx, cx, base + 14, w * .52)
+    return agua_y
 
 
-def _iceberg(ctx, t, mar=False):
-    """Iceberg: pontinha fora, montanha escondida embaixo da linha."""
-    bob = 8 * math.sin(t * 1.9)
-    ctx.move_to(300, AGUA_Y + bob); ctx.line_to(430, AGUA_Y - 230 + bob)
-    ctx.line_to(560, AGUA_Y - 120 + bob); ctx.line_to(700, AGUA_Y - 260 + bob)
-    ctx.line_to(800, AGUA_Y + bob); ctx.close_path()
-    preencher(ctx, (0.85, 0.95, 1.0, .95), lw=10)
-    ctx.move_to(300, AGUA_Y + bob); ctx.line_to(430, AGUA_Y + 300 + bob)
-    ctx.line_to(620, AGUA_Y + 380 + bob); ctx.line_to(800, AGUA_Y + bob)
+def _pedra(ctx, cx, cy, s, giro=0.0):
+    """Granito facetado com pintas de quartzo/feldspato."""
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(giro)
+    pts = [(-.5, -.18), (-.34, -.46), (.08, -.52), (.44, -.3),
+           (.52, .08), (.3, .44), (-.12, .52), (-.46, .3)]
+    ctx.move_to(pts[0][0] * s, pts[0][1] * s)
+    for x, y in pts[1:]:
+        ctx.line_to(x * s, y * s)
     ctx.close_path()
-    preencher(ctx, (0.55, 0.8, 1.0, .8), lw=10)
-    if mar:                                      # ondas do mar, maiores
-        for i in range(5):
-            x = 320 + i * 160
-            yy = AGUA_Y + 16 * math.sin(t * 3.6 + i * 1.4)
-            ctx.arc(x, yy, 62, math.pi, 2 * math.pi)
-            preencher(ctx, None, lw=10, stroke=cor('ciano', .85))
+    g = cairo.LinearGradient(-s / 2, -s / 2, s / 2, s / 2)
+    g.add_color_stop_rgb(0, *cor('#8A8FA3'))
+    g.add_color_stop_rgb(1, *cor('#4A4E63'))
+    ctx.set_source(g)
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    for a, b in (((-.34, -.46), (-.05, -.05)), ((.44, -.3), (-.05, -.05)),
+                 ((-.05, -.05), (.3, .44)), ((-.05, -.05), (-.46, .3))):
+        ctx.move_to(a[0] * s, a[1] * s)
+        ctx.line_to(b[0] * s, b[1] * s)
+        set_cor(ctx, (0.12, .13, .22, .55))
+        ctx.set_line_width(5)
+        ctx.stroke()
+    rnd = random.Random(21)
+    for _ in range(46):                        # pintas do granito
+        x, y = rnd.uniform(-.42, .42) * s, rnd.uniform(-.42, .42) * s
+        ctx.arc(x, y, rnd.uniform(2.5, 6.5), 0, 2 * math.pi)
+        set_cor(ctx, (1, .92, .85, rnd.uniform(.35, .8)))
+        ctx.fill()
+    ctx.restore()
 
 
-def _nota(ctx, v):
-    if v.get('nota'):
-        texto(ctx, v['nota'], CX, 1252, 44, 'branco', contorno=10,
-              largura_max=940)
+def _bolhas(ctx, t, x, y_base, n=8, altura=340):
+    rnd = random.Random(5)
+    for i in range(n):
+        bx = x + rnd.uniform(-70, 70)
+        y = y_base - ((t * 150 + i * altura / n) % altura)
+        ctx.arc(bx + 8 * math.sin(t * 4 + i), y, rnd.uniform(7, 17),
+                0, 2 * math.pi)
+        set_cor(ctx, (1, 1, 1, .28))
+        ctx.fill_preserve()
+        set_cor(ctx, (1, 1, 1, .8))
+        ctx.set_line_width(3.5)
+        ctx.stroke()
 
 
-def _cartao_valor(ctx, t, v, tam=84):
-    if v.get('valor'):
-        C.cartao(ctx, CX, 400, 800, 175, v['valor'], 'amarelo', tam=tam, t=t)
-    _nota(ctx, v)
+def _mar(ctx, t, y=760, cor_mar=AGUA):
+    """Superfície do mar com ondas, da linha d'água pra baixo."""
+    ctx.move_to(0, y)
+    for i in range(25):
+        x = W_ * i / 24
+        ctx.line_to(x, y + 10 * math.sin(t * 2.2 + i * 1.3))
+    ctx.line_to(W_, CHAO + 60)
+    ctx.line_to(0, CHAO + 60)
+    ctx.close_path()
+    g = cairo.LinearGradient(0, y, 0, CHAO + 60)
+    g.add_color_stop_rgba(0, *cor(cor_mar), .5)
+    g.add_color_stop_rgba(1, *cor(AGUA_E), .88)
+    ctx.set_source(g)
+    ctx.fill()
+    ctx.move_to(0, y)                          # linha d'água
+    for i in range(25):
+        x = W_ * i / 24
+        ctx.line_to(x, y + 10 * math.sin(t * 2.2 + i * 1.3))
+    set_cor(ctx, (1, 1, 1, .9))
+    ctx.set_line_width(7)
+    ctx.stroke()
+
+
+W_ = 1080
+
+
+def _iceberg(ctx, t, cx=540, y_agua=760, s=1.0, fracao_fora=.083):
+    """Iceberg: pontinha facetada fora, massa enorme submersa (raio-x)."""
+    bob = 7 * math.sin(t * 1.4)
+    altura_fora = 190 * s
+    altura_dentro = altura_fora * (1 - fracao_fora) / max(fracao_fora, .01)
+    altura_dentro = min(altura_dentro, 430 * s)   # desenho, não escala
+    # parte submersa (mais escura, sob o mar desenhado depois com alfa)
+    ctx.move_to(cx - 300 * s, y_agua + bob)
+    ctx.line_to(cx + 300 * s, y_agua + bob)
+    ctx.line_to(cx + 150 * s, y_agua + altura_dentro * .72 + bob)
+    ctx.line_to(cx + 30 * s, y_agua + altura_dentro + bob)
+    ctx.line_to(cx - 170 * s, y_agua + altura_dentro * .8 + bob)
+    ctx.close_path()
+    preencher(ctx, '#A8D8F0', lw=8)
+    # parte fora: pico facetado com neve
+    ctx.move_to(cx - 300 * s, y_agua + bob)
+    ctx.line_to(cx - 170 * s, y_agua - altura_fora * .72 + bob)
+    ctx.line_to(cx - 40 * s, y_agua - altura_fora + bob)
+    ctx.line_to(cx + 110 * s, y_agua - altura_fora * .8 + bob)
+    ctx.line_to(cx + 300 * s, y_agua + bob)
+    ctx.close_path()
+    g = cairo.LinearGradient(cx - 300 * s, 0, cx + 300 * s, 0)
+    g.add_color_stop_rgb(0, *cor('#DFF2FC'))
+    g.add_color_stop_rgb(.55, *cor('#FFFFFF'))
+    g.add_color_stop_rgb(1, *cor('#BFE3F5'))
+    ctx.set_source(g)
+    ctx.fill_preserve()
+    set_cor(ctx, R.TINTA)
+    ctx.set_line_width(8)
+    ctx.stroke()
+    for a, b in (((-170, -.72), (-60, 0)), ((-40, -1), (30, 0)),
+                 ((110, -.8), (150, 0))):
+        ctx.move_to(cx + a[0] * s, y_agua + a[1] * altura_fora + bob)
+        ctx.line_to(cx + b[0] * s, y_agua + bob)
+        set_cor(ctx, (0.35, .62, .85, .6))
+        ctx.set_line_width(5)
+        ctx.stroke()
 
 
 def gelo_boia(ctx, t, dur, v):
-    m = v.get('modo', 'gelo')
-    expr = v.get('expressao', 'neutro')
-    if m == 'fechamento':
-        ritual.fechamento(ctx, t, v.get('texto', 'MENOS DENSO, BOIA'),
-                          cta=v.get('cta', ritual.CTA_PADRAO))
-        return
-    raiox = m == 'conta'
-    C.cenario(ctx, t, 'raiox' if raiox else 'alerta' if m == 'payoff' else 'normal',
-              chao=None if raiox or m in ('aposta', 'pausa') else 1180)
+    m = v.get('modo', 'abertura')
+    seq = _seq(v)
+    R.cena_base(ctx, t, seq, REGUA, CLARA)
+    R.chao(ctx, CHAO)
     if m == 'abertura':
-        _tanque(ctx, t)
-        _gelo(ctx, t, x=380, s=270)
-        _pedra(ctx, t, x=720, s=180)
-        ritual.abertura(ctx, t, titulo=v.get('tela', ''), fundo_cena=False)
-        return
-    if m == 'aposta':
-        C.pausa_binaria(ctx, t, [('DENTRO', 'ciano'), ('FORA', 'amarelo')],
-                        pergunta='QUASE TODO DENTRO OU FORA?', pausa=False)
-        mascote(ctx, CX, 1180, 380, t, expressao='aposta')
-    elif m == 'pausa':
-        C.pausa_binaria(ctx, t, [('DENTRO', 'ciano'), ('FORA', 'amarelo')], y=560)
-        mascote(ctx, 170, 1180, 320, t, expressao='aposta')
-    elif m in ('gelo', 'agua', 'pedra'):
-        _tanque(ctx, t, x0=130, x1=800)
-        if m == 'gelo':
-            _gelo(ctx, t)
-        elif m == 'pedra':
-            _pedra(ctx, t)
-        mascote(ctx, 935, 1180, 330, t, expressao=expr)
-        _cartao_valor(ctx, t, v)
+        _copo(ctx, t, cx=430, pedra=True)
+        R.etiqueta(ctx, 370, 640, 220, 470,
+                   ['gelo na linha d’água', 'pedra no fundo'])
+    elif m == 'confissao':
+        _copo(ctx, t, cx=720, w=480, h=600)
+        R.placa(ctx, 320, 600, 'CONFESSO:', tam=60, cor_fundo='#FFD23F')
+        texto(ctx, 'história inventada', 320, 720, 46, R.TEXTO_SUAVE,
+              contorno=0)
+    elif m in ('aposta', 'pausa'):
+        _copo(ctx, t, cx=540, w=520, h=560, base=900)
+        R.opcoes(ctx, [('QUASE TUDO DENTRO', 'ciano'),
+                       ('QUASE TUDO FORA', 'vermelho')], y=1020, tam=52)
+        if m == 'pausa':
+            texto(ctx, '⏸ pausa e comenta', CX, 420, 48, R.TINTA,
+                  contorno=0)
+    elif m == 'gelo':
+        _copo(ctx, t, cx=460, pedra=False)
+        if v.get('tela'):
+            R.placa(ctx, CX, 440, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
+                    cor_texto='branco')
+        elif v.get('valor'):
+            R.placa(ctx, 800, 520, v['valor'], tam=68,
+                    cor_fundo='#DFF2FC', nota=v.get('nota', ''))
+    elif m == 'agua':
+        _copo(ctx, t, cx=460, gelo=False, pedra=False)
+        _bolhas(ctx, t, 460, 1080, n=6, altura=420)
+        if v.get('valor'):
+            R.placa(ctx, 800, 520, v['valor'], tam=64,
+                    cor_fundo=AZUL, cor_texto='branco',
+                    nota=v.get('nota', ''))
+    elif m == 'pedra':
+        _copo(ctx, t, cx=460, gelo=False, pedra=True)
+        seta(ctx, 760, 620, 760, 880, VERMELHO, lw=26)
+        if v.get('valor'):
+            R.placa(ctx, 790, 500, v['valor'], tam=64,
+                    cor_fundo='#4A4E63', cor_texto='branco',
+                    nota=v.get('nota', ''))
     elif m == 'mecanismo':
-        _tanque(ctx, t)
-        _gelo(ctx, t, x=360, s=260)
-        _pedra(ctx, t, x=720, y=930 + 40 * math.sin(t * 2.6), s=190)
-        seta(ctx, 360, 560, 360, 440, 'verde', lw=16)     # gelo sobe
-        seta(ctx, 720, 700, 720, 820, 'vermelho', lw=16)  # pedra desce
-        mascote(ctx, 120, 1180, 300, t, expressao=expr)
+        _copo(ctx, t, cx=360, w=460, h=620, pedra=True)
+        seta(ctx, 300, 900, 300, 660, VERDE, lw=24)     # empuxo sobe
+        texto(ctx, 'menos denso sobe', 300, 600, 44, VERDE, contorno=0)
+        seta(ctx, 800, 620, 800, 900, VERMELHO, lw=24)  # peso desce
+        _pedra(ctx, 800, 560, 170, giro=.3)
+        texto(ctx, 'mais denso desce', 800, 1000, 44, VERMELHO,
+              contorno=0)
     elif m == 'conta':
+        _copo(ctx, t, cx=540, w=520, h=520, base=1240)
         valores = v.get('valores', ['', ''])
-        C.conta_na_tela(ctx, t, [(valores[0], 'ciano'), (valores[1], 'rosa')],
-                        operador='÷', resultado=v.get('resultado', ''), y=600,
-                        nota=v.get('nota', ''))
+        R.conta(ctx, valores, '÷', v.get('resultado', ''),
+                nota=v.get('nota', ''), y=440, cor_resultado=AZUL, t=t)
     elif m == 'payoff':
-        _tanque(ctx, t, x0=110, x1=620)
-        _gelo(ctx, t, x=360, s=300)
-        humor.desenhar_reacao(ctx, t, v.get('reacao', 'freeze'),
-                              x=820, y=1180, s=430)
-        _cartao_valor(ctx, t, v, tam=80)
-    elif m in ('iceberg', 'mar'):
-        _tanque(ctx, t, x0=250, x1=990)
-        _iceberg(ctx, t, mar=m == 'mar')
-        mascote(ctx, 150, 1180, 330, t, expressao=expr)
+        agua_y = _copo(ctx, t, cx=500, w=640, h=760)
+        # régua da fração fora × dentro
+        x = 880
+        ctx.rectangle(x, agua_y - 42, 54, 42)
+        preencher(ctx, '#FFFFFF', lw=6)
+        ctx.rectangle(x, agua_y, 54, 460)
+        preencher(ctx, AGUA, lw=6)
+        texto(ctx, 'fora', x + 27, agua_y - 84, 42, R.TINTA, contorno=0)
+        texto(ctx, 'dentro', x + 27, agua_y + 520, 42, R.TEXTO_SUAVE,
+              contorno=0)
+        if v.get('valor'):
+            R.placa(ctx, CX, 450, v['valor'], tam=88,
+                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+        desenhar_reacao(ctx, t, v.get('reacao', 'freeze'),
+                        x=170, y=1470, s=320)
+    elif m in ('iceberg', 'mar', 'callback'):
+        _iceberg(ctx, t, fracao_fora=.105 if m == 'mar' else .083)
+        _mar(ctx, t, y=760, cor_mar='#1E7FB8' if m == 'mar' else AGUA)
+        if m == 'iceberg':
+            R.etiqueta(ctx, 540, 1020, 350, 1120,
+                       ['a maior parte', 'escondida embaixo'])
+        elif m == 'mar':
+            R.placa(ctx, CX, 470, '10,5% FORA NO MAR', tam=64,
+                    cor_fundo=VERDE, cor_texto='branco')
+            texto(ctx, 'água do mar é mais densa: 1.025 kg/m³', CX, 580,
+                  44, R.TEXTO_SUAVE, contorno=0)
+        else:
+            R.placa(ctx, 800, 470, 'DE NOVO?!', tam=72,
+                    cor_fundo='#FFD23F', giro=.04)
+    elif m == 'correcao':
+        _copo(ctx, t, cx=720, w=480, h=600)
+        R.placa(ctx, 330, 600, 'QUASE TUDO', tam=58, cor_fundo=VERDE,
+                cor_texto='branco')
+        R.placa(ctx, 330, 724, 'SUBMERSO', tam=58, cor_fundo=VERDE,
+                cor_texto='branco')
     elif m == 'ressalva':
-        _tanque(ctx, t, x0=130, x1=800)
-        _gelo(ctx, t)
-        C.cartao(ctx, CX, 430, 820, 180, v.get('texto', 'VALOR DE TABELA'),
-                 'amarelo', tam=74, t=t)
-        mascote(ctx, 935, 1180, 330, t, expressao=expr)
-    elif m in ('confissao', 'correcao', 'callback', 'opiniao'):
-        _tanque(ctx, t, x0=440, x1=990)
-        _gelo(ctx, t, x=720, s=260)
-        mascote(ctx, 230, 1180, 440, t, expressao=expr)
-    elif m == 'veredito':
-        _tanque(ctx, t, x0=110, x1=680)
-        _gelo(ctx, t, x=360, s=300)
-        C.veredito(ctx, t, v.get('texto', 'MENOS DENSO, BOIA'), y=520)
-        mascote(ctx, 880, 1180, 360, t, expressao='veredito')
-    C.tela(ctx, v, t, y=290)
+        _copo(ctx, t, cx=460, pedra=False)
+        R.placa(ctx, 760, 560, v.get('texto', ''), tam=56,
+                cor_fundo='#FFD23F', giro=-.03)
+        texto(ctx, 'bolha e temperatura mexem', 760, 690, 44,
+              R.TEXTO_SUAVE, contorno=0)
+    elif m == 'opiniao':
+        _copo(ctx, t, cx=720, w=480, h=600, pedra=True)
+        R.placa(ctx, 330, 600, 'OPINIÃO DO', tam=56, cor_fundo='#FFD23F')
+        R.placa(ctx, 330, 724, 'CAPITÃO', tam=56, cor_fundo='#FFD23F')
+    elif m in ('veredito', 'fechamento'):
+        _iceberg(ctx, t, cx=680, s=.92)
+        _mar(ctx, t, y=760)
+        R.placa(ctx, 400, 500, v.get('texto', 'MENOS DENSO, BOIA'),
+                tam=56, cor_fundo=VERDE, cor_texto='branco', giro=-.03)
+        if v.get('cta'):
+            texto(ctx, 'manda foto ou pergunta', 400, 640, 46,
+                  R.TEXTO_SUAVE, contorno=0)
+    R.fechar(ctx, t, seq, REGUA, CLARA)
