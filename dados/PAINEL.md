@@ -1,4 +1,4 @@
-# Painel mínimo — Engenharia Invisível (30/12/2026 14:14 BRT)
+# Painel mínimo — Engenharia Invisível (30/12/2026 15:24 BRT)
 
 Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no
 Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.
@@ -94,7 +94,7 @@ aguardando amostra (0/4) · métrica primária: comments/1.000 Views (mediana po
 
 ### E7 — Intercalação lote 5 / Capitão Prancheta (em_coleta)
 
-amostra parcial (0/6) — não concluir · métrica primária: follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)
+amostra parcial (0/12) — não concluir · métrica primária: follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)
 
 | Variante | Posts | Views (soma) | Share+Save/1k | Follows/1k | Comments/1k | Skip mediano | Watch mediano |
 |---|---|---|---|---|---|---|---|
