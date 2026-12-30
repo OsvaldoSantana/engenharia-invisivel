@@ -22,7 +22,7 @@
   "pausa_depois_ms": 600,
   "callback": {
    "referencia": "ei-049-telha-de-barro",
-   "texto": "Igual à telha do episódio passado, a água de novo aprontou quietinha."
+   "texto": "Igual na telha de barro, a água de novo aprontou quietinha, sem fazer barulho."
   }
  },
  "reciprocidade": {
@@ -274,7 +274,9 @@
    "visual": {
     "tipo": "piscina",
     "modo": "abertura",
-    "tela": "QUANTOS BALDES?"
+    "tela": "QUANTOS BALDES?",
+    "rotulo": "a pergunta",
+    "palavra": "QUANTOS BALDES?"
    },
    "som": [
     "boom"
@@ -293,7 +295,9 @@
    "visual": {
     "tipo": "piscina",
     "modo": "contexto",
-    "mascote": "neutro"
+    "mascote": "neutro",
+    "rotulo": "o spoiler",
+    "palavra": "PASSA DE 100 MIL"
    },
    "som": [
     "pop"
@@ -325,7 +329,9 @@
       "MENOS",
       "ciano"
      ]
-    ]
+    ],
+    "rotulo": "a aposta",
+    "palavra": "MAIS OU MENOS?"
    },
    "som": [
     "suspense"
@@ -354,7 +360,9 @@
       "MENOS",
       "ciano"
      ]
-    ]
+    ],
+    "rotulo": "a pausa",
+    "palavra": "PAUSA E COMENTA"
    },
    "som": [
     "tique"
@@ -374,7 +382,9 @@
     "tipo": "piscina",
     "modo": "medida",
     "valor": "50 m",
-    "nota": "comprimento oficial"
+    "nota": "comprimento oficial",
+    "rotulo": "o comprimento",
+    "palavra": "50 METROS"
    },
    "som": [
     "tique"
@@ -396,7 +406,9 @@
     "tipo": "piscina",
     "modo": "medida",
     "valor": "25 m",
-    "nota": "largura oficial"
+    "nota": "largura oficial",
+    "rotulo": "a largura",
+    "palavra": "25 METROS"
    },
    "som": [
     "pop"
@@ -419,7 +431,9 @@
     "tipo": "piscina",
     "modo": "medida",
     "valor": "2 m",
-    "nota": "fundura do exemplo clássico"
+    "nota": "fundura do exemplo clássico",
+    "rotulo": "a fundura",
+    "palavra": "2 METROS"
    },
    "som": [
     "pop"
@@ -446,7 +460,9 @@
      "25 m"
     ],
     "resultado": "2.500 m³",
-    "nota": "vezes a fundura do exemplo"
+    "nota": "vezes a fundura do exemplo",
+    "rotulo": "a conta",
+    "palavra": "2.500 m³"
    },
    "som": [
     "tique"
@@ -469,7 +485,9 @@
    "visual": {
     "tipo": "piscina",
     "modo": "litros",
-    "valor": "2,5 MILHÕES DE LITROS"
+    "valor": "2,5 MILHÕES DE LITROS",
+    "rotulo": "os litros",
+    "palavra": "2,5 MILHÕES"
    },
    "som": [
     "boom"
@@ -491,7 +509,9 @@
     "tipo": "piscina",
     "modo": "balde",
     "valor": "10 L",
-    "mascote": "neutro"
+    "mascote": "neutro",
+    "rotulo": "o balde",
+    "palavra": "BALDE DE 10 L"
    },
    "som": [
     "pop"
@@ -513,7 +533,9 @@
     "tipo": "piscina",
     "modo": "payoff",
     "valor": "250 MIL BALDES",
-    "mascote": "espanto"
+    "mascote": "espanto",
+    "rotulo": "o payoff",
+    "palavra": "250 MIL BALDES"
    },
    "som": [
     "boom",
@@ -544,7 +566,9 @@
     "tipo": "piscina",
     "modo": "cta",
     "texto": "SEGUE PRA PRÓXIMA CONTA",
-    "mascote": "aposta"
+    "mascote": "aposta",
+    "rotulo": "o convite",
+    "palavra": "SEGUE A CONTA"
    },
    "som": [
     "pop"
@@ -563,7 +587,9 @@
     "tipo": "piscina",
     "modo": "ritmo",
     "valor": "1 BALDE POR MINUTO",
-    "mascote": "neutro"
+    "mascote": "neutro",
+    "rotulo": "o ritmo",
+    "palavra": "1 POR MINUTO"
    },
    "som": [
     "tique"
@@ -586,7 +612,9 @@
     "modo": "dias",
     "valor": "174 DIAS",
     "nota": "sem parar, dia e noite",
-    "mascote": "espanto"
+    "mascote": "espanto",
+    "rotulo": "o tempo",
+    "palavra": "174 DIAS"
    },
    "som": [
     "boom"
@@ -603,13 +631,15 @@
    ]
   },
   {
-   "fala": "Igual à telha do episódio passado, a água de novo aprontou quietinha.",
+   "fala": "Igual na telha de barro, a água de novo aprontou quietinha, sem fazer barulho.",
    "intencao": "ironia",
    "visual": {
     "tipo": "piscina",
     "modo": "callback",
     "tela": "DE NOVO?!",
-    "mascote": "ironia"
+    "mascote": "ironia",
+    "rotulo": "o retorno",
+    "palavra": "DE NOVO?!"
    },
    "som": [
     "pop"
@@ -630,7 +660,9 @@
    "visual": {
     "tipo": "piscina",
     "modo": "contexto",
-    "mascote": "neutro"
+    "mascote": "neutro",
+    "rotulo": "a ressalva",
+    "palavra": "RESSALVA HONESTA"
    },
    "som": [
     "tique"
@@ -652,7 +684,9 @@
     "tipo": "piscina",
     "modo": "ressalva",
     "valor": "2,5 m",
-    "nota": "fundura mínima atual em Olimpíada e Mundial"
+    "nota": "fundura mínima atual em Olimpíada e Mundial",
+    "rotulo": "a regra atual",
+    "palavra": "2,5 METROS"
    },
    "som": [
     "tique"
@@ -674,7 +708,9 @@
     "tipo": "piscina",
     "modo": "sensibilidade",
     "valor": "312.500 BALDES",
-    "mascote": "espanto"
+    "mascote": "espanto",
+    "rotulo": "e se for mais fundo",
+    "palavra": "312.500 BALDES"
    },
    "som": [
     "whoosh"
@@ -696,7 +732,9 @@
     "tipo": "piscina",
     "modo": "veredito",
     "texto": "250 MIL BALDES",
-    "mascote": "veredito"
+    "mascote": "veredito",
+    "rotulo": "o veredito",
+    "palavra": "VEREDITO"
    },
    "som": [
     "ding"
@@ -718,7 +756,9 @@
     "tipo": "piscina",
     "modo": "opiniao",
     "tela": "EU ACHO:",
-    "mascote": "ironia"
+    "mascote": "ironia",
+    "rotulo": "a opinião",
+    "palavra": "MANGUEIRA!"
    },
    "som": [
     "pop"
@@ -738,7 +778,9 @@
     "tipo": "piscina",
     "modo": "fechamento",
     "texto": "250 MIL BALDES",
-    "tela": "MANDA A PAUTA"
+    "tela": "MANDA A PAUTA",
+    "rotulo": "o fechamento",
+    "palavra": "MANDA A PAUTA"
    },
    "som": [
     "pop"
@@ -761,9 +803,10 @@
    "nome": "piscina olímpica (balde de 10 L como comparador)",
    "geometria_real": [
     "retângulo 2:1 (50 m × 25 m) visto em perspectiva, água azul com linhas de raia no fundo",
-    "8 raias separadas por cordas flutuantes com boias alternadas",
+    "10 raias separadas por cordas flutuantes com boias alternadas, bandeirinhas de costas e escada de inox",
     "blocos de partida inclinados e numerados na cabeceira",
-    "balde tronco-cônico com alça semicircular e borda reforçada, ao lado da borda"
+    "balde tronco-cônico com alça semicircular e borda reforçada, ao lado da borda",
+    "deck e parede de azulejos, linhas de fundo com T"
    ],
    "reconhecivel_sem_etiqueta": true,
    "teste_1s": "Em 1 s lê-se piscina de competição pelas raias e pelos blocos de partida, e o balde pela forma tronco-cônica com alça — sem ler placa nenhuma."

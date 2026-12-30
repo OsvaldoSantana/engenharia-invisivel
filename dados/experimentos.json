@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T13:52:51-03:00",
+  "atualizado_em": "2026-12-30T15:24:10-03:00",
   "experimentos": [
     {
       "amostra_minima": 12,
@@ -277,8 +277,15 @@
       ]
     },
     {
-      "amostra_minima": 6,
+      "amostra_minima": 12,
       "criterio_decisao": "Com pelo menos 6 posts do lote 5 e 6 da fila normal intercalados e D+7 do último, manter personagem se a mediana de follows/1.000 do lote 5 superar a da fila normal; um vídeo só é sinal inicial, não prova.",
+      "decisao_direcao_rigor": {
+        "adotada_em": "2026-12-30T14:08:00-03:00",
+        "decisao": "Osvaldo adotou a direção prova-rigor (objeto pela geometria real reconhecível sem etiqueta, assinatura faixa tinta/grade/Capitão Prancheta Viva/carimbo, fundo claro quente, placas, palavra gigante, cena numerada) como padrão do canal, a partir da prova do EI-049 aprovada e da crítica à prova genérica anterior.",
+        "estado_2026_12_30": "EI-050 homologado (PR #139+#141, gatilho 16h52 BRT); EI-051–053 re-renderizados, código mergeado (PR #137) e homologados por revisor independente neste PR dados; EI-054–057 re-renderizados QA 16/16 mas homologação NÃO concedida e PR #138 aberto: palavra gigante fora da margem do QA de texto (test_nenhum_texto_sai_da_margem), aguardando correção do cabeçalho + re-render do produtor e nova homologação sobre os novos hashes.",
+        "leitura": "A direção rigor não muda o desenho do E7 (intercalação lote 5 × fila normal, follows/1.000): EI-050–057 são a variante lote5 já com a direção nova; posts anteriores do lote5 (EI-048/049) ficam como estão, sem re-render retroativo além dos já decididos. Nenhuma conclusão de efeito sem amostra 6+6 e D+7.",
+        "registro": "docs/DIRECAO_ARTE_RIGOR.md + portão QA direcao_arte no check.py (PR #136)."
+      },
       "desenho": "Decisão do Osvaldo em 29/dez/2026 20h09 BRT: postar intercalado 1 do lote 5 e 1 da fila normal, começando imediatamente pelo EI-048. Sequência: EI-048 (lote5) → EI-028 (normal) → EI-049 (lote5) → EI-010 (normal) → EI-050 → EI-032... até esgotar um dos lados. Cadência 1.000 Views ou 3h mantida. Fila reordenada em config/canal.json.",
       "hipotese": "Personagem com identidade (Capitão Prancheta, lote 5) converte melhor que vídeo sem personagem: follows/1.000 Views acima da base de 0,2.",
       "id": "E7",
