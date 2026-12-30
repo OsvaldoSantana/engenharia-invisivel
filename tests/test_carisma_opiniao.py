@@ -61,7 +61,8 @@ class TestTransicao(unittest.TestCase):
                             if i >= 'ei-048'))
         var = {json.loads(p.read_text(encoding='utf-8'))['id']
                for p in (RAIZ / 'roteiros' / 'variantes').glob('*.json')}
-        self.assertEqual(var, set(O.LEGADOS_VARIANTES))
+        # variante do EI-001 (E9) é nova, com opiniao: fora dos legados
+        self.assertEqual(var, set(O.LEGADOS_VARIANTES) | {'ei-001-pum-variante'})
 
     def test_legado_sem_opiniao_eh_aviso_nao_erro(self):
         for pasta in ('roteiros', 'roteiros/variantes'):

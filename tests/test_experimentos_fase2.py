@@ -94,7 +94,9 @@ class TestPainelExperimentos(unittest.TestCase):
 class TestRegistroExperimentos(unittest.TestCase):
     def test_experimentos_com_schema_e_amostra_coerente(self):
         exps = M.ler_experimentos()
-        self.assertEqual([e['id'] for e in exps], ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'])  # E7 = intercalação lote 5 (29/12/2026)
+        ids = [e['id'] for e in exps]
+        self.assertEqual(ids[:7], ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'])  # E7 = intercalação lote 5 (29/12/2026)
+        self.assertEqual(len(ids), len(set(ids)))  # experimento novo (E9) entra sem renumerar
         for e in exps:
             for campo in ('nome', 'hipotese', 'desenho', 'metrica_primaria', 'amostra_minima',
                           'criterio_decisao', 'janela', 'status', 'variantes', 'posts'):
