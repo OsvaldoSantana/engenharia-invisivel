@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T15:24:10-03:00",
+  "atualizado_em": "2026-12-30T17:05:00-03:00",
   "experimentos": [
     {
       "amostra_minima": 12,
@@ -282,7 +282,7 @@
       "decisao_direcao_rigor": {
         "adotada_em": "2026-12-30T14:08:00-03:00",
         "decisao": "Osvaldo adotou a direção prova-rigor (objeto pela geometria real reconhecível sem etiqueta, assinatura faixa tinta/grade/Capitão Prancheta Viva/carimbo, fundo claro quente, placas, palavra gigante, cena numerada) como padrão do canal, a partir da prova do EI-049 aprovada e da crítica à prova genérica anterior.",
-        "estado_2026_12_30": "EI-050 homologado (PR #139+#141, gatilho 16h52 BRT); EI-051–053 re-renderizados, código mergeado (PR #137) e homologados por revisor independente neste PR dados; EI-054–057 re-renderizados QA 16/16 mas homologação NÃO concedida e PR #138 aberto: palavra gigante fora da margem do QA de texto (test_nenhum_texto_sai_da_margem), aguardando correção do cabeçalho + re-render do produtor e nova homologação sobre os novos hashes.",
+        "estado_2026_12_30": "EI-050 homologado (PR #139+#141, gatilho 16h52 BRT); EI-051–053 re-renderizados, código mergeado (PR #137) e homologados por revisor independente (PR dados #142); EI-054–057 corrigidos na margem de texto (teto de 880 px na palavra gigante em rigor.cabecalho), re-renderizados QA 16/16, código mergeado (PR #138) e homologados por revisor independente sobre os MP4 exatos neste PR dados (EI-054 14a9125c, EI-055 22fcd555, EI-056 9fdd1f61, EI-057 e9b7a745). Nada publicado por esta homologação; fila intercalada intocada.",
         "leitura": "A direção rigor não muda o desenho do E7 (intercalação lote 5 × fila normal, follows/1.000): EI-050–057 são a variante lote5 já com a direção nova; posts anteriores do lote5 (EI-048/049) ficam como estão, sem re-render retroativo além dos já decididos. Nenhuma conclusão de efeito sem amostra 6+6 e D+7.",
         "registro": "docs/DIRECAO_ARTE_RIGOR.md + portão QA direcao_arte no check.py (PR #136)."
       },
