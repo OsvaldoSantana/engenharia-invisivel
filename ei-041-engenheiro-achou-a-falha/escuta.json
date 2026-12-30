@@ -1,14 +1,14 @@
 {
  "id": "ei-041-engenheiro-achou-a-falha",
- "mp4_sha256": "403f9a46547db40a644b98eecc1dc96c5a9a37a43287069d437a848760f8ea6c",
+ "mp4_sha256": "21f8b57112b28e6706eb4891c5a128c0f320aebc0d7b00031ee1e987dd6680ef",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 216,
- "iguais": 210,
+ "iguais": 209,
  "aviso": null,
- "com_tempo": 197,
+ "com_tempo": 196,
  "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 2,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
    "aos": 2.6,
@@ -17,31 +17,43 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 39.0,
+   "aos": 10.1,
+   "esperado": "ou",
+   "ouviu": "ficou",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 11.4,
+   "esperado": "pausa",
+   "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 39.1,
    "esperado": "",
    "ouviu": "o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 41.7,
+   "aos": 41.9,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 42.5,
+   "aos": 42.6,
    "esperado": "raio",
-   "ouviu": "raro",
+   "ouviu": "rar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 55.7,
+   "aos": 55.9,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 61.8,
+   "aos": 61.9,
    "esperado": "reavaliacao",
    "ouviu": "e a avaliacao",
    "numero_ou_unidade": false
@@ -50,18 +62,6 @@
    "aos": 63.1,
    "esperado": "",
    "ouviu": "o",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 69.8,
-   "esperado": "",
-   "ouviu": "e",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 70.0,
-   "esperado": "e",
-   "ouviu": "a",
    "numero_ou_unidade": false
   }
  ]
