@@ -17,10 +17,10 @@ def validar_roteiros():
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
     from ei.producao import (direcao_arte, entonacao, humor, opiniao, planos,
-                             reciprocidade, vulnerabilidade)
+                             reciprocidade, roteiro_qa, vulnerabilidade)
     from ei.producao.roteiro import carregar
     avisos, total, com_vuln, com_humor, com_rec, episodios, ids = [], 0, 0, 0, 0, [], set()
-    cenas_dirigidas, avisos_entonacao, com_direcao = 0, [], 0
+    cenas_dirigidas, avisos_entonacao, com_direcao, com_qa = 0, [], 0, 0
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
             ids.add(carregar(arq)['id'])  # callback do humor referencia id existente
@@ -58,6 +58,14 @@ def validar_roteiros():
             # silêncio, declaração parcial ou inválida é erro.
             direcao_arte.validar(r)
             com_direcao += bool(r.get('direcao_arte'))
+            # QA de roteiro PESQ-36/37 + objeto-documento/fonte
+            # (regra de 30/12/2026, docs/PADRAO_PESQ36_37.md):
+            # declaração roteiro_qa obrigatória para roteiro novo
+            # (EI-058+ e variantes novas); EI-050–057 grandfathered
+            # nesta regra (re-render paralelo do lote 5), legados
+            # sem declaração são silêncio, parcial/inválida é erro.
+            roteiro_qa.validar(r, variante=pasta.endswith('variantes'))
+            com_qa += bool(r.get('roteiro_qa'))
             if pasta == 'roteiros' and not opiniao.legado(r):
                 # frequência conta só roteiro novo: legado grandfathered
                 # não entra na meta de pauta
@@ -70,6 +78,9 @@ def validar_roteiros():
           'grandfathered com aviso).', flush=True)
     print(f'Direção de arte (EI-050+ obrigatório): {com_direcao} '
           'roteiros com declaração direcao_arte.', flush=True)
+    print(f'QA de roteiro PESQ-36/37 (EI-058+/variante nova '
+          f'obrigatório; EI-050–057 grandfathered): {com_qa} '
+          'roteiros com declaração roteiro_qa.', flush=True)
     print(f'Vulnerabilidade (opt-in): {com_vuln} de {len(episodios)} '
           'episódios novos (meta ~1 em 3; legados e demos fora da conta).',
           flush=True)
