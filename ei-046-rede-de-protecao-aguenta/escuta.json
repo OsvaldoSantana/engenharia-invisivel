@@ -1,18 +1,24 @@
 {
  "id": "ei-046-rede-de-protecao-aguenta",
- "mp4_sha256": "75666b02ee8f1be52711b5839064735bb3dbd801cad020235b57552b34d63c32",
+ "mp4_sha256": "80351564826331ed7e82f9fdc5593e553ab6fc40a442e1ff6d43943032119aff",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 206,
- "iguais": 195,
+ "iguais": 199,
  "aviso": null,
- "com_tempo": 178,
- "desvio_mediano_s": 0.064,
+ "com_tempo": 182,
+ "desvio_mediano_s": 0.067,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
+   "aos": 5.1,
+   "esperado": "nao",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
    "aos": 5.3,
-   "esperado": "no achismo",
+   "esperado": "achismo",
    "ouviu": "machismo",
    "numero_ou_unidade": false
   },
@@ -23,21 +29,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.0,
-   "esperado": "a",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 20.4,
+   "aos": 20.5,
    "esperado": "pras",
    "ouviu": "para as",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 26.2,
-   "esperado": "tracao",
-   "ouviu": "acao",
    "numero_ou_unidade": false
   },
   {
@@ -47,27 +41,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 47.2,
+   "aos": 47.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.5,
+   "aos": 58.4,
    "esperado": "pra",
    "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.9,
-   "esperado": "gancho",
-   "ouviu": "dancho",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 65.3,
-   "esperado": "ressalva",
-   "ouviu": "e salva",
    "numero_ou_unidade": false
   }
  ]
