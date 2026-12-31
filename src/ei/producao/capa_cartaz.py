@@ -53,6 +53,7 @@ PADRAO = {
     'ei-056-peso-dos-brasileiros': ('QUANTO PESAM JUNTOS?',
                                     '15 milhões de t'),
     'ei-057-gelo-boia': ('GELO BOIA, PEDRA AFUNDA?', '92% submerso'),
+    'ei-029-chuveiro-pouca-agua': ('MENOS ÁGUA, MAIS QUENTE?', '+26 °C'),
 }
 
 
@@ -279,11 +280,79 @@ def _piscina(ctx, x, y, w, h):
                      (x + w * t, y + h - 16)], 10, '#BFE3FF')
 
 
+def _chuveiro(ctx, x, y, w, h):
+    # parede de azulejos + cano + corpo em sino com chave seletora +
+    # espalhador com furos + jato fino vermelho (pouca água, quente)
+    # + registro de cruzeta quase fechado
+    ctx.rectangle(x, y, w, h * .78)
+    preencher(ctx, '#BFE3F2', lw=10)
+    for gx in range(int(x) + 128, int(x + w), 128):
+        _linha(ctx, [(gx, y), (gx, y + h * .78)], 5, '#7FB8D4')
+    for gy in range(int(y) + 110, int(y + h * .78), 110):
+        _linha(ctx, [(x, gy), (x + w, gy)], 5, '#7FB8D4')
+    cx, ey, s = x + w * .56, y + h * .52, w * .64
+    ret_arredondado(ctx, x + w * .04, ey - 1.02 * s, .92 * s, .17 * s,
+                    .08 * s)
+    preencher(ctx, '#9AA7BC', lw=9)
+    ctx.move_to(cx - .20 * s, ey - .94 * s)
+    ctx.line_to(cx + .20 * s, ey - .94 * s)
+    ctx.curve_to(cx + .24 * s, ey - .72 * s, cx + .44 * s, ey - .58 * s,
+                 cx + .50 * s, ey - .30 * s)
+    ctx.line_to(cx + .50 * s, ey - .18 * s)
+    ctx.line_to(cx - .50 * s, ey - .18 * s)
+    ctx.line_to(cx - .50 * s, ey - .30 * s)
+    ctx.curve_to(cx - .44 * s, ey - .58 * s, cx - .24 * s, ey - .72 * s,
+                 cx - .20 * s, ey - .94 * s)
+    ctx.close_path()
+    preencher(ctx, '#FFFFFF', lw=11)
+    ctx.save()
+    ctx.rectangle(cx - .50 * s, ey - .40 * s, s, .13 * s); ctx.clip()
+    ctx.rectangle(cx - .50 * s, ey - .40 * s, s, .13 * s)
+    set_cor(ctx, '#1E7FB8'); ctx.fill()
+    ctx.restore()
+    ctx.arc(cx + .52 * s, ey - .55 * s, .075 * s, 0, 2 * math.pi)
+    preencher(ctx, '#4A5468', lw=7)
+    ctx.save(); ctx.translate(cx + .52 * s, ey - .55 * s); ctx.rotate(-.7)
+    ret_arredondado(ctx, 0, -.045 * s, .30 * s, .09 * s, .045 * s)
+    preencher(ctx, '#B3371F', lw=8)
+    ctx.restore()
+    ret_arredondado(ctx, cx - .54 * s, ey - .18 * s, 1.08 * s, .18 * s,
+                    .07 * s)
+    preencher(ctx, '#9AA7BC', lw=10)
+    for i in range(9):
+        ctx.arc(cx + (i - 4) * .115 * s, ey - .09 * s, .026 * s,
+                0, 2 * math.pi)
+        set_cor(ctx, '#4A5468'); ctx.fill()
+    # jato fino e vermelho + vapor
+    for i in range(5):
+        xx = cx + (i - 2) * .16 * s
+        for j in range(4):
+            yy = ey + 26 + j * h * .085
+            _linha(ctx, [(xx, yy), (xx + (i - 2) * 7, yy + h * .055)],
+                   13, '#E63946')
+    for dx in (-120, 0, 120):
+        ctx.arc(cx + dx, y + h * .86, 42, 0, 2 * math.pi)
+        set_cor(ctx, (1, 1, 1, .45)); ctx.fill()
+    # registro de cruzeta quase fechado, à esquerda
+    rx, ry, r = x + w * .90, y + h * .70, 62
+    ctx.arc(rx, ry, r * .66, 0, 2 * math.pi)
+    preencher(ctx, '#9AA7BC', lw=9)
+    ctx.save(); ctx.translate(rx, ry); ctx.rotate(-.45)
+    for i in range(4):
+        ctx.save(); ctx.rotate(i * math.pi / 2)
+        ret_arredondado(ctx, -r * .17, -r, r * .34, r * .92, r * .16)
+        preencher(ctx, '#1E8A4C' if i == 0 else '#8D93A8', lw=8)
+        ctx.restore()
+    ctx.arc(0, 0, r * .30, 0, 2 * math.pi)
+    preencher(ctx, '#FFFFFF', lw=8)
+    ctx.restore()
+
+
 OBJETOS = {
     'panela': _panela, 'ponte_rio': _ponte_rio, 'itaipu': _itaipu,
     'cadeira': _cadeira, 'escada_rolante': _escada_rolante,
     'peso_brasil': _peso_brasil, 'gelo_boia': _gelo_boia,
-    'piscina': _piscina,
+    'piscina': _piscina, 'chuveiro': _chuveiro,
 }
 
 
