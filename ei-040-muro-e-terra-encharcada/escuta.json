@@ -1,20 +1,26 @@
 {
  "id": "ei-040-muro-e-terra-encharcada",
- "mp4_sha256": "1601b819020bd922c4619cbf2ef84e7113727722821dc1addc507aa9c594b6b9",
+ "mp4_sha256": "151f2b6858b6d3b1fb4f75e62c04ef05f5c60897052038f0bd5e4c146b91aecf",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 222,
- "iguais": 212,
+ "iguais": 207,
  "aviso": null,
- "com_tempo": 204,
+ "com_tempo": 199,
  "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 1.2,
-   "esperado": "derrubam",
-   "ouviu": "derrubou",
-   "numero_ou_unidade": false
+   "esperado": "derrubam um",
+   "ouviu": "devolvam o",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 3.9,
+   "esperado": "um",
+   "ouviu": "o",
+   "numero_ou_unidade": true
   },
   {
    "aos": 8.8,
@@ -23,43 +29,67 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.2,
-   "esperado": "a",
-   "ouviu": "ha",
+   "aos": 17.5,
+   "esperado": "bora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 39.6,
+   "aos": 25.3,
+   "esperado": "num",
+   "ouviu": "no",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 32.7,
+   "esperado": "vazios",
+   "ouviu": "vazia os",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 39.8,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 44.7,
+   "aos": 44.8,
    "esperado": "dreno",
-   "ouviu": "vendo o",
+   "ouviu": "lendo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 45.9,
+   "aos": 46.1,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.2,
+   "aos": 56.6,
    "esperado": "trinca nova",
-   "ouviu": "vem canova",
+   "ouviu": "e encanova",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.9,
+   "aos": 58.5,
+   "esperado": "",
+   "ouviu": "e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 60.3,
+   "esperado": "ressalva",
+   "ouviu": "se salva",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 69.1,
    "esperado": "encharcada",
    "ouviu": "enxacada",
    "numero_ou_unidade": false
   },
   {
-   "aos": 71.9,
+   "aos": 72.2,
    "esperado": "encharcada",
    "ouviu": "enxacada",
    "numero_ou_unidade": false

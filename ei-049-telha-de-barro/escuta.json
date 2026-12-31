@@ -1,13 +1,13 @@
 {
  "id": "ei-049-telha-de-barro",
- "mp4_sha256": "945d16bc3e4e3e09e5833d6da020aae2373c55735ca4c2db690aeb2142d95360",
+ "mp4_sha256": "d255aa6e2dec53437ce594e5219c37d448b605593ab17ebcaa7b9526fa2ff6c9",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 206,
- "iguais": 193,
+ "iguais": 191,
  "aviso": null,
- "com_tempo": 186,
- "desvio_mediano_s": 0.068,
+ "com_tempo": 184,
+ "desvio_mediano_s": 0.069,
  "fora_de_meio_segundo": 3,
  "trocas": [
   {
@@ -17,21 +17,21 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 11.7,
+   "aos": 11.8,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 12.7,
+   "aos": 12.8,
    "esperado": "seu chute",
    "ouviu": "seus chutes",
    "numero_ou_unidade": false
   },
   {
-   "aos": 19.8,
-   "esperado": "pra cumeeira",
-   "ouviu": "para a comeira",
+   "aos": 20.1,
+   "esperado": "cumeeira",
+   "ouviu": "cumeira",
    "numero_ou_unidade": false
   },
   {
@@ -43,31 +43,37 @@
   {
    "aos": 47.9,
    "esperado": "declividade",
-   "ouviu": "adequidade",
+   "ouviu": "deglividade",
    "numero_ou_unidade": false
   },
   {
-   "aos": 54.5,
-   "esperado": "caimento",
-   "ouviu": "camento",
+   "aos": 54.4,
+   "esperado": "sem caimento",
+   "ouviu": "sincamento",
    "numero_ou_unidade": false
   },
   {
-   "aos": 65.4,
+   "aos": 65.6,
    "esperado": "ressalva honesta",
-   "ouviu": "desalvo nesta",
+   "ouviu": "e salvou nesta",
    "numero_ou_unidade": false
   },
   {
-   "aos": 67.2,
-   "esperado": "rufo",
-   "ouviu": "ufo",
+   "aos": 67.4,
+   "esperado": "rufo ruim",
+   "ouviu": "ou furruim",
    "numero_ou_unidade": false
   },
   {
-   "aos": 70.1,
+   "aos": 70.3,
    "esperado": "goteira",
-   "ouviu": "no teira",
+   "ouviu": "noteira",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 72.2,
+   "esperado": "manda",
+   "ouviu": "nada",
    "numero_ou_unidade": false
   }
  ]

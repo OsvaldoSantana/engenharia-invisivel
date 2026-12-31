@@ -1,14 +1,14 @@
 {
  "id": "ei-057-gelo-boia",
- "mp4_sha256": "b8e1a3292e45549e59d7218e722076155a723438b4f533cfe4fd5a4ddc45cc57",
+ "mp4_sha256": "1f5b3980f51acc9c0b042d0a7403901e4a5ea5dfdde150b36e9109b76480afe0",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 195,
+ "iguais": 194,
  "aviso": null,
- "com_tempo": 185,
+ "com_tempo": 186,
  "desvio_mediano_s": 0.07,
- "fora_de_meio_segundo": 2,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
    "aos": 3.3,
@@ -23,27 +23,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 35.8,
-   "esperado": "sobram",
-   "ouviu": "sobra um",
+   "aos": 24.0,
+   "esperado": "granito",
+   "ouviu": "pranito",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 33.5,
+   "esperado": "",
+   "ouviu": "por cento",
    "numero_ou_unidade": true
   },
   {
-   "aos": 47.5,
-   "esperado": "pra",
-   "ouviu": "para",
+   "aos": 46.7,
+   "esperado": "segue o",
+   "ouviu": "sai do",
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.0,
+   "aos": 66.2,
    "esperado": "veredito",
-   "ouviu": "peredito",
+   "ouviu": "beredito",
    "numero_ou_unidade": false
   },
   {
-   "aos": 72.2,
+   "aos": 70.5,
+   "esperado": "",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 72.4,
    "esperado": "manda",
-   "ouviu": "nada",
+   "ouviu": "nanda",
    "numero_ou_unidade": false
   }
  ]

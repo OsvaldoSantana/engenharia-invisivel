@@ -1,14 +1,14 @@
 {
  "id": "ei-047-vidro-temperado-do-box",
- "mp4_sha256": "d0007bc9ec24078d867e5ebee18e55b6ec529f309dbc7c949e5ecfd65a2e1a2a",
+ "mp4_sha256": "4ea4569038f6e2092faffd9fe60581775cd2e503c3b239a4798d0b669623b9fe",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 217,
- "iguais": 209,
+ "iguais": 206,
  "aviso": null,
- "com_tempo": 203,
- "desvio_mediano_s": 0.062,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 199,
+ "desvio_mediano_s": 0.065,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
    "aos": 18.2,
@@ -17,9 +17,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.4,
+   "aos": 20.5,
    "esperado": "furar",
    "ouviu": "forar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 28.7,
+   "esperado": "faces",
+   "ouviu": "fases",
    "numero_ou_unidade": false
   },
   {
@@ -29,7 +35,13 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 42.1,
+   "aos": 40.3,
+   "esperado": "e",
+   "ouviu": "litros",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 42.2,
    "esperado": "flexao",
    "ouviu": "feccao",
    "numero_ou_unidade": false
@@ -53,7 +65,13 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.5,
+   "aos": 60.8,
+   "esperado": "vidro",
+   "ouviu": "hidro",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 68.6,
    "esperado": "ressalva",
    "ouviu": "e salvo",
    "numero_ou_unidade": false

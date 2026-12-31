@@ -1,73 +1,73 @@
 {
  "id": "ei-055-escada-rolante",
- "mp4_sha256": "bdbd37ab508d0cc3214b25a578cc783e186c0758484e180c9515a0fcccce9c40",
+ "mp4_sha256": "476139b2a89bb0da4b32145f5c1e15d2b68c20d45acef25288164aee4278b245",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 193,
+ "iguais": 192,
  "aviso": null,
- "com_tempo": 190,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 189,
+ "desvio_mediano_s": 0.065,
+ "fora_de_meio_segundo": 3,
  "trocas": [
   {
-   "aos": 11.3,
+   "aos": 3.3,
+   "esperado": "rolante",
+   "ouviu": "rolande",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 11.4,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 19.4,
-   "esperado": "rodinhas",
-   "ouviu": "fadinhas",
+   "aos": 12.4,
+   "esperado": "seu chute",
+   "ouviu": "seus chutes",
    "numero_ou_unidade": false
   },
   {
-   "aos": 30.3,
+   "aos": 30.4,
    "esperado": "",
    "ouviu": "o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 39.8,
+   "aos": 40.2,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 51.0,
+   "aos": 51.5,
    "esperado": "pra",
    "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 51.6,
-   "esperado": "",
-   "ouviu": "e",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 55.0,
-   "esperado": "truque",
-   "ouviu": "trouque",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 58.8,
-   "esperado": "mao",
-   "ouviu": "mal",
    "numero_ou_unidade": false
   },
   {
    "aos": 61.8,
+   "esperado": "",
+   "ouviu": "a",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 62.4,
    "esperado": "achata",
    "ouviu": "chata",
    "numero_ou_unidade": false
   },
   {
-   "aos": 63.8,
+   "aos": 64.4,
    "esperado": "ressalva",
    "ouviu": "e salvo",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 71.2,
+   "esperado": "deixa",
+   "ouviu": "deixe",
    "numero_ou_unidade": false
   }
  ]

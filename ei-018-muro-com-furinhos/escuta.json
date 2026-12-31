@@ -1,13 +1,13 @@
 {
  "id": "ei-018-muro-com-furinhos",
- "mp4_sha256": "7fa5864dd6c69401737e3f2c89c9fab7b134c7084a0ecacb623a66afb52b0473",
+ "mp4_sha256": "e1603951e0ca24d994aceb07c7b08a31ea73a50d1c2b905f896a5b517e120fbc",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 247,
- "iguais": 239,
+ "iguais": 237,
  "aviso": null,
- "com_tempo": 235,
- "desvio_mediano_s": 0.063,
+ "com_tempo": 233,
+ "desvio_mediano_s": 0.064,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
@@ -23,12 +23,6 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.7,
-   "esperado": "",
-   "ouviu": "a",
-   "numero_ou_unidade": false
-  },
-  {
    "aos": 30.9,
    "esperado": "pro",
    "ouviu": "para o",
@@ -41,9 +35,15 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 55.2,
+   "aos": 55.3,
    "esperado": "barbaca",
-   "ouviu": "clarbacan",
+   "ouviu": "barbacan",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 61.1,
+   "esperado": "empurrao",
+   "ouviu": "empuvao",
    "numero_ou_unidade": false
   },
   {
@@ -53,9 +53,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 74.9,
-   "esperado": "rachou",
-   "ouviu": "achou",
+   "aos": 74.8,
+   "esperado": "ou rachou",
+   "ouviu": "o acho",
    "numero_ou_unidade": false
   }
  ]

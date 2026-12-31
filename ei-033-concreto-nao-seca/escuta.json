@@ -1,50 +1,62 @@
 {
  "id": "ei-033-concreto-nao-seca",
- "mp4_sha256": "beb8ea21a79ad862202ad9da58afb6a02933eb2890cf0adb887f7da41dd746b0",
+ "mp4_sha256": "ff431e2b051de31644511a886abb04b6c58a4f6a4475ac55fe48e4f4b8a401a9",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 240,
- "iguais": 230,
+ "iguais": 229,
  "aviso": null,
- "com_tempo": 224,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 5,
+ "com_tempo": 223,
+ "desvio_mediano_s": 0.066,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "por que molham o",
-   "ouviu": "porque molhou um",
+   "ouviu": "porque mora um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 7.3,
+   "aos": 7.4,
    "esperado": "roupa",
    "ouviu": "opa",
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.9,
+   "aos": 16.0,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.8,
+   "aos": 27.8,
+   "esperado": "pega",
+   "ouviu": "era",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 40.7,
+   "esperado": "raio",
+   "ouviu": "rar",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.9,
+   "esperado": "a",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 54.2,
+   "esperado": "casca",
+   "ouviu": "casta e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 57.7,
    "esperado": "rachar",
    "ouviu": "achar",
    "numero_ou_unidade": false
-  },
-  {
-   "aos": 63.6,
-   "esperado": "molham",
-   "ouviu": "moleao",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 84.1,
-   "esperado": "molham o",
-   "ouviu": "mole um",
-   "numero_ou_unidade": true
   }
  ]
 }

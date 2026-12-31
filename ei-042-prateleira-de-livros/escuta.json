@@ -1,61 +1,85 @@
 {
  "id": "ei-042-prateleira-de-livros",
- "mp4_sha256": "8e4caea40fff4e6291f1482c4bdca3d80ce48fcb2385036aa05d00fcac605f9f",
+ "mp4_sha256": "fc4d07f573e6e507933009c406b4493abb7b7a395c850dd6cdc1c40f9128739b",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 218,
- "iguais": 211,
+ "iguais": 207,
  "aviso": null,
- "com_tempo": 205,
- "desvio_mediano_s": 0.069,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 199,
+ "desvio_mediano_s": 0.066,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 10.7,
+   "aos": 10.6,
    "esperado": "",
-   "ouviu": "o",
+   "ouviu": "algo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 11.9,
+   "aos": 11.7,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 22.5,
+   "aos": 22.4,
    "esperado": "trinta",
    "ouviu": "tenta",
    "numero_ou_unidade": true
   },
   {
-   "aos": 28.4,
-   "esperado": "bora",
-   "ouviu": "hora",
+   "aos": 42.8,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.7,
-   "esperado": "carga",
-   "ouviu": "caida",
+   "aos": 52.4,
+   "esperado": "segue",
+   "ouviu": "sede",
    "numero_ou_unidade": false
   },
   {
-   "aos": 64.8,
+   "aos": 53.5,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 61.4,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 64.6,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 67.0,
-   "esperado": "ressalva",
-   "ouviu": "ressalvou a",
+   "aos": 65.5,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.6,
+   "aos": 66.7,
+   "esperado": "ressalva",
+   "ouviu": "e salvo",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 68.4,
    "esperado": "parede bucha",
    "ouviu": "parei de puxa",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 77.2,
+   "esperado": "prateleira",
+   "ouviu": "para a teleira",
    "numero_ou_unidade": false
   }
  ]
