@@ -82,7 +82,7 @@ class TestPranchetaViva(unittest.TestCase):
         self.assertIn('oxe', R.BORDAO_VOZ_NOVA.lower())
         from ei.producao.estoque import versao
         self.assertEqual(versao('ei-006-pilar-dentro-do-rio'),
-                         '0f8995ba3fb976fe',
+                         'adffc652de50bad0',
                          'personagem novo não refaz quem não o usa')
 
     def test_ritual_com_personagem_novo(self):

@@ -1,8 +1,40 @@
-# Painel mínimo — Engenharia Invisível (31/12/2026 14:15 BRT)
+# Painel mínimo — Engenharia Invisível (01/01/2027 01:05 BRT)
 
 Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no
 Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.
-Vídeos têm idades diferentes e Views continuam crescendo: comparar taxa, não view bruta.
+Vídeos têm idades diferentes: comparar taxa, não view bruta.
+
+## Por ordem de publicação
+
+**QUEDA:** mediana de 119 Views nos últimos 5 posts, contra 1121.5 nos 18 anteriores. O painel mostra quando caiu, não por quê.
+
+| Publicado (BRT) | Vídeo | Views | Mediana dos 5 até aqui | Skip | Watch |
+|---|---|---|---|---|---|
+| 26/12 19:53 | ei-003-ciclovia-tim-maia | 1507 | 1507 | 21.6% | 32 s |
+| 27/12 02:35 | ei-014-elefante-ou-salto-fino | 1353 | 1430 | 25.2% | 24 s |
+| 27/12 12:53 | ei-001-pum-mundial | 1677 | 1507 | 29.2% | 36 s |
+| 27/12 14:28 | ei-006-pilar-dentro-do-rio | 148 | 1430 | 35.3% | 18 s |
+| 27/12 19:34 | ei-025-predios-tortos-de-santos | 1405 | 1405 | 30.9% | 32 s |
+| 28/12 00:19 | ei-007-tabua-deitada-ou-em-pe | 137 | 1353 | 31.7% | 13 s |
+| 28/12 03:29 | ei-022-descarga-ao-mesmo-tempo | 1297 | 1297 | 23.2% | 30 s |
+| 28/12 05:47 | ei-008-tampa-de-bueiro-redonda | 1413 | 1297 | 26.2% | 37 s |
+| 28/12 09:11 | ei-024-ponte-que-balancava | 639 | 1297 | 22.6% | 29 s |
+| 28/12 12:30 | ei-002-caixa-dagua-laje | 1448 | 1297 | 20.2% | 36 s |
+| 28/12 16:28 | ei-009-lago-ou-piscina-na-barragem | 139 | 1297 | 23% | 17 s |
+| 28/12 20:29 | ei-021-quanto-pesa-uma-nuvem | 982 | 982 | 32% | 22 s |
+| 29/12 00:29 | ei-027-torre-de-pisa | 1397 | 982 | 30% | 38 s |
+| 29/12 11:01 | ei-004-pilar-redondo-ou-quadrado | 1261 | 1261 | 25% | 36 s |
+| 29/12 14:29 | ei-026-guindaste-cresce-sozinho | 680 | 982 | 30.4% | 21 s |
+| 29/12 18:29 | ei-015-predio-alto-balanca | 201 | 982 | 29.6% | 24 s |
+| 29/12 20:10 | ei-048-varal-roupa-molhada | 135 | 680 | 37% | 10 s |
+| 29/12 23:30 | ei-028-todo-mundo-pula | 147 | 201 | 42.9% | – |
+| 30/12 03:29 | ei-049-telha-de-barro | 119 | 147 | 39.1% | 9 s |
+| 30/12 13:52 | ei-010-macaneta-longe-da-dobradica | 142 | 142 | 28.2% | 15 s |
+| 30/12 17:29 | ei-050-baldes-piscina-olimpica | 129 | 135 | 50% | 10 s |
+| 30/12 21:29 | ei-032-ponte-de-pedra-sem-cola | 104 | 129 | 55.9% | 9 s |
+| 31/12 01:29 | ei-051-panela-de-pressao | 108 | 119 | 65.4% | 5 s |
+
+## Por vídeo
 
 | Vídeo | Fórmula | Dur. | Idade | Views | Likes/1k | Comments/1k | Shares/1k | Saves/1k | Follows/1k | Average watch time | Reels skip rate |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -100,14 +132,12 @@ aguardando amostra (0/4) · métrica primária: comments/1.000 Views (mediana po
 
 ### E7 — Intercalação lote 5 / Capitão Prancheta (em_coleta)
 
-amostra parcial (0/12) — não concluir · métrica primária: follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)
+amostra parcial (10/12) — não concluir · métrica primária: follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)
 
 | Variante | Posts | Views (soma) | Share+Save/1k | Follows/1k | Comments/1k | Skip mediano | Watch mediano |
 |---|---|---|---|---|---|---|---|
-| F2 | 1/– | 135 | 0 | 0 | 0 | 37% | 10 s |
-| F3 | 2/– | 250 | 0 | 0 | 0 | 46.8% | 10 s |
-| F5 | 2/– | 223 | 0 | 0 | 0 | 47.5% | 9 s |
-| F6 | 2/– | 276 | 0 | 0 | 0 | 46.5% | 10 s |
+| lote5 | 5/6 | 491 | 0 | 0 | 0 | 44.5% | 9.5 s |
+| normal | 5/6 | 393 | 0 | 0 | 0 | 42.9% | 12 s |
 
 ### E9 — Variante de vencedor (EI-001, gancho novo) (preparado)
 

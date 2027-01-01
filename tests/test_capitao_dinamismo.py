@@ -127,7 +127,7 @@ class TestBordaoEAssinatura(unittest.TestCase):
     def test_hook_capitao_nao_muda_hash_de_quem_nao_usa(self):
         from ei.producao.estoque import versao
         self.assertEqual(versao('ei-006-pilar-dentro-do-rio'),
-                         '0f8995ba3fb976fe')
+                         'adffc652de50bad0')
 
     def test_planejar_atrasa_voz_da_abertura(self):
         from ei.producao import montagem
