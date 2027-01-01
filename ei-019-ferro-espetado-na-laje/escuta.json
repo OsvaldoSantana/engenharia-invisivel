@@ -1,14 +1,14 @@
 {
  "id": "ei-019-ferro-espetado-na-laje",
- "mp4_sha256": "4449b5ed7f5b30ee23fe97d2c71e15b69ff96715211a5b8082f8084cebb78eb3",
+ "mp4_sha256": "a828e5f414c463600feee6b3cd6f6fb0813e4ee8e2883830cc5b625c2ae66b19",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 248,
- "iguais": 241,
+ "iguais": 233,
  "aviso": null,
- "com_tempo": 237,
+ "com_tempo": 227,
  "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 2,
+ "fora_de_meio_segundo": 10,
  "trocas": [
   {
    "aos": 0.2,
@@ -17,33 +17,69 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 6.9,
+   "aos": 6.8,
    "esperado": "o",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 19.1,
+   "aos": 11.3,
+   "esperado": "olha",
+   "ouviu": "qual e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 12.8,
+   "esperado": "num",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 18.8,
    "esperado": "puxa",
    "ouviu": "puxe",
    "numero_ou_unidade": false
   },
   {
-   "aos": 24.8,
-   "esperado": "botam",
-   "ouviu": "bota um",
-   "numero_ou_unidade": true
+   "aos": 21.4,
+   "esperado": "rasga",
+   "ouviu": "rasda",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 28.7,
+   "aos": 24.5,
+   "esperado": "botam aco",
+   "ouviu": "bota o maco",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 26.1,
+   "esperado": "no",
+   "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 28.4,
    "esperado": "vigas",
    "ouviu": "vidas",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.5,
+   "aos": 49.2,
    "esperado": "",
-   "ouviu": "o",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 62.2,
+   "esperado": "anos",
+   "ouviu": "danos",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 82.8,
+   "esperado": "tem laje",
+   "ouviu": "vem la",
    "numero_ou_unidade": false
   }
  ]

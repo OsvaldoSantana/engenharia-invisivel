@@ -1,73 +1,61 @@
 {
  "id": "ei-033-concreto-nao-seca",
- "mp4_sha256": "752c092b72552ccdf2d1da432b119baa275ab56efedf593247d0c56e413674c6",
+ "mp4_sha256": "079da8e51a11bcf471b3e3b1d4dbf342c74674386a3263b62416c488e513c355",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 240,
- "iguais": 227,
+ "iguais": 229,
  "aviso": null,
- "com_tempo": 221,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 4,
+ "com_tempo": 224,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 0.1,
-   "esperado": "por que molham o",
-   "ouviu": "porque molhou um",
+   "aos": 0.5,
+   "esperado": "molham o",
+   "ouviu": "molhou um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 7.4,
+   "aos": 7.3,
    "esperado": "roupa",
    "ouviu": "opa",
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.9,
+   "aos": 16.0,
    "esperado": "bora",
-   "ouviu": "hora",
+   "ouviu": "fora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 35.0,
-   "esperado": "",
-   "ouviu": "virgula cinco",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 35.4,
-   "esperado": "e meio",
-   "ouviu": "",
+   "aos": 40.7,
+   "esperado": "raio x",
+   "ouviu": "rarx",
    "numero_ou_unidade": false
   },
   {
-   "aos": 41.0,
-   "esperado": "raio",
-   "ouviu": "rair",
+   "aos": 42.2,
+   "esperado": "receita",
+   "ouviu": "aceita",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 54.3,
+   "esperado": "casca",
+   "ouviu": "casta",
    "numero_ou_unidade": false
   },
   {
    "aos": 63.6,
-   "esperado": "por",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 63.9,
    "esperado": "molham",
    "ouviu": "molion",
    "numero_ou_unidade": false
   },
   {
-   "aos": 80.2,
-   "esperado": "",
-   "ouviu": "o",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 84.4,
+   "aos": 84.2,
    "esperado": "molham o",
-   "ouviu": "molha um",
+   "ouviu": "mora um",
    "numero_ou_unidade": true
   }
  ]

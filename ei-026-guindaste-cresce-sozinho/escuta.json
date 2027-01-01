@@ -1,29 +1,35 @@
 {
  "id": "ei-026-guindaste-cresce-sozinho",
- "mp4_sha256": "d7fc0b4af29b15c80960c159d269fc8bfbf10600687cd7db0ff4ff87d56a88fd",
+ "mp4_sha256": "41f9b6234e34be1d7d1a140ec232688c866e9b7650a33c7b787752e472e9c422",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 236,
- "iguais": 231,
+ "iguais": 229,
  "aviso": null,
- "com_tempo": 229,
- "desvio_mediano_s": 0.069,
- "fora_de_meio_segundo": 15,
+ "com_tempo": 227,
+ "desvio_mediano_s": 0.067,
+ "fora_de_meio_segundo": 4,
  "trocas": [
   {
-   "aos": 28.7,
+   "aos": 27.3,
+   "esperado": "um macaco",
+   "ouviu": "uma capa",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 28.5,
    "esperado": "o",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 35.4,
+   "aos": 35.1,
    "esperado": "abriu",
-   "ouviu": "abrir",
+   "ouviu": "abri",
    "numero_ou_unidade": false
   },
   {
-   "aos": 52.1,
+   "aos": 52.0,
    "esperado": "uns",
    "ouviu": "os",
    "numero_ou_unidade": false
@@ -31,11 +37,11 @@
   {
    "aos": 53.9,
    "esperado": "torre",
-   "ouviu": "toy",
+   "ouviu": "estao em",
    "numero_ou_unidade": false
   },
   {
-   "aos": 72.2,
+   "aos": 72.6,
    "esperado": "grandao",
    "ouviu": "brandao",
    "numero_ou_unidade": false

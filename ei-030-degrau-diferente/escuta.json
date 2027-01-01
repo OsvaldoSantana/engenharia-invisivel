@@ -1,15 +1,21 @@
 {
  "id": "ei-030-degrau-diferente",
- "mp4_sha256": "66fde3cd706cbe4662091683f9562313f71a5087a8d315459b1e81eaf32b5751",
+ "mp4_sha256": "06efced2aeaef5f029fc059a38a9492121573ce7f5c6fc9948829accd4bbdea2",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 213,
- "iguais": 204,
+ "iguais": 198,
  "aviso": null,
- "com_tempo": 201,
+ "com_tempo": 196,
  "desvio_mediano_s": 0.064,
- "fora_de_meio_segundo": 5,
+ "fora_de_meio_segundo": 0,
  "trocas": [
+  {
+   "aos": 14.2,
+   "esperado": "a",
+   "ouviu": "",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 16.4,
    "esperado": "num",
@@ -17,9 +23,15 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 26.9,
-   "esperado": "folga",
-   "ouviu": "fogo",
+   "aos": 33.4,
+   "esperado": "raio x",
+   "ouviu": "rarx",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 35.9,
+   "esperado": "quina",
+   "ouviu": "quima",
    "numero_ou_unidade": false
   },
   {
@@ -30,14 +42,14 @@
   },
   {
    "aos": 50.8,
-   "esperado": "piso",
-   "ouviu": "isso",
+   "esperado": "piso novo",
+   "ouviu": "isonovam",
    "numero_ou_unidade": false
   },
   {
    "aos": 56.3,
-   "esperado": "e meio",
-   "ouviu": "virgula cinco",
+   "esperado": "e meio pra",
+   "ouviu": "virgula cinco para",
    "numero_ou_unidade": true
   },
   {
@@ -47,15 +59,9 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 61.3,
-   "esperado": "",
-   "ouviu": "e",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 64.7,
-   "esperado": "a",
-   "ouviu": "",
+   "aos": 64.6,
+   "esperado": "a trena",
+   "ouviu": "treina",
    "numero_ou_unidade": false
   }
  ]

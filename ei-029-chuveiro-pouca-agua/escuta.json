@@ -1,15 +1,21 @@
 {
  "id": "ei-029-chuveiro-pouca-agua",
- "mp4_sha256": "e4080b7d4a88633290227467942a5fac66daf3e1e2356d47e99f826d4147269a",
+ "mp4_sha256": "27f89cfec7e2c7cec2d401f9bbbb5525e69f9a54a4971d9d6be052960c435c54",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 235,
- "iguais": 231,
+ "iguais": 223,
  "aviso": null,
- "com_tempo": 223,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 211,
+ "desvio_mediano_s": 0.07,
+ "fora_de_meio_segundo": 7,
  "trocas": [
+  {
+   "aos": 29.8,
+   "esperado": "num",
+   "ouviu": "no",
+   "numero_ou_unidade": false
+  },
   {
    "aos": 42.2,
    "esperado": "pra",
@@ -23,21 +29,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 53.4,
+   "aos": 49.0,
+   "esperado": "sai a",
+   "ouviu": "saia",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 51.4,
+   "esperado": "de",
+   "ouviu": "te",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 53.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.8,
-   "esperado": "desliga",
-   "ouviu": "desleida",
+   "aos": 54.9,
+   "esperado": "sai a",
+   "ouviu": "saia",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.3,
-   "esperado": "",
-   "ouviu": "a",
+   "aos": 66.8,
+   "esperado": "desliga falta",
+   "ouviu": "desleida alta",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 74.7,
+   "esperado": "encurta",
+   "ouviu": "encurpa",
    "numero_ou_unidade": false
   }
  ]

@@ -1,55 +1,61 @@
 {
  "id": "ei-047-vidro-temperado-do-box",
- "mp4_sha256": "07d72e2e78d21e07a69a93039f63c290d7911b59ba9b837ecc32c2580f134978",
+ "mp4_sha256": "3676f85756eb2d86d349bf31477110be429e4d6d8a08064386c4d44ae4a819d1",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 217,
- "iguais": 210,
+ "iguais": 209,
  "aviso": null,
- "com_tempo": 204,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 203,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 9.3,
-   "esperado": "pausa",
-   "ouviu": "pause",
+   "aos": 13.8,
+   "esperado": "comum",
+   "ouviu": "como",
    "numero_ou_unidade": false
   },
   {
-   "aos": 18.2,
+   "aos": 18.3,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.0,
-   "esperado": "cortar",
-   "ouviu": "cortaram",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 20.4,
+   "aos": 20.6,
    "esperado": "furar",
-   "ouviu": "furaram",
+   "ouviu": "forar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 30.1,
+   "aos": 30.3,
    "esperado": "bora",
-   "ouviu": "fora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.9,
-   "esperado": "comum",
-   "ouviu": "como um",
-   "numero_ou_unidade": true
+   "aos": 42.3,
+   "esperado": "flexao",
+   "ouviu": "feccao",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 51.4,
+   "esperado": "flexao",
+   "ouviu": "feccao",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 58.8,
+   "esperado": "pra",
+   "ouviu": "para",
+   "numero_ou_unidade": false
   },
   {
    "aos": 68.4,
    "esperado": "ressalva",
-   "ouviu": "e salvo",
+   "ouviu": "ressalvo",
    "numero_ou_unidade": false
   }
  ]

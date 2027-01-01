@@ -1,19 +1,25 @@
 {
  "id": "ei-027-torre-de-pisa",
- "mp4_sha256": "27d33f089e970de0a06946425653321799915b54cf0474a4da22c8e5feffe2be",
+ "mp4_sha256": "2bbb5abcbefdfa42f2e3a32357fc8f13dde3539d19acf5140f9b6967d04fe773",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 254,
- "iguais": 249,
+ "iguais": 251,
  "aviso": null,
- "com_tempo": 240,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 242,
+ "desvio_mediano_s": 0.067,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "por que",
-   "ouviu": "porque",
+   "aos": 7.2,
+   "esperado": "ali",
+   "ouviu": "ai",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 8.4,
+   "esperado": "",
+   "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
@@ -23,7 +29,7 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 46.6,
+   "aos": 46.5,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
@@ -31,19 +37,13 @@
   {
    "aos": 47.5,
    "esperado": "cavar",
-   "ouviu": "a vara",
+   "ouviu": "cavara",
    "numero_ou_unidade": false
   },
   {
    "aos": 55.9,
    "esperado": "",
    "ouviu": "a",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 72.4,
-   "esperado": "endireitaram",
-   "ouviu": "indileitaram",
    "numero_ou_unidade": false
   }
  ]

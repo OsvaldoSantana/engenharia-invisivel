@@ -1,14 +1,14 @@
 {
  "id": "ei-040-muro-e-terra-encharcada",
- "mp4_sha256": "81f45efa7cfe53c22f33e2d640ddda299ec42ead31a2949c3e466c86ddd9e2c7",
+ "mp4_sha256": "5b216ad5e57486ee584cddc3167d0bdf86d26d8a09d1cfea95cf568847db4add",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 222,
- "iguais": 212,
+ "iguais": 210,
  "aviso": null,
- "com_tempo": 204,
- "desvio_mediano_s": 0.06,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 202,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 1.2,
@@ -17,15 +17,27 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 3.9,
-   "esperado": "um",
-   "ouviu": "o",
-   "numero_ou_unidade": true
+   "aos": 8.7,
+   "esperado": "ou a encharcada pausa",
+   "ouviu": "la enjarcada pause",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 10.0,
-   "esperado": "pausa",
-   "ouviu": "pause",
+   "aos": 17.4,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 25.2,
+   "esperado": "num",
+   "ouviu": "no",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 32.2,
+   "esperado": "a",
+   "ouviu": "ha",
    "numero_ou_unidade": false
   },
   {
@@ -35,39 +47,21 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 50.9,
+   "aos": 44.7,
+   "esperado": "dreno",
+   "ouviu": "lendo",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 46.0,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.2,
-   "esperado": "trinca nova",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 56.9,
-   "esperado": "",
-   "ouviu": "canovem",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 68.9,
-   "esperado": "encharcada",
-   "ouviu": "enxacada",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 71.9,
-   "esperado": "encharcada",
-   "ouviu": "enxacada",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 72.6,
-   "esperado": "num",
-   "ouviu": "no",
+   "aos": 56.5,
+   "esperado": "trinca",
+   "ouviu": "enca",
    "numero_ou_unidade": false
   }
  ]

@@ -1,21 +1,15 @@
 {
  "id": "ei-004-pilar-redondo-ou-quadrado",
- "mp4_sha256": "eb5cdc36a103c68f9345d1bf017b98f43fc85fa0921b6f6f5588259843cb3b06",
+ "mp4_sha256": "7d593fe2487889faf9e88fedc4e201460670e1176ee9c8fd1b20c825a7bdc2c5",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 256,
- "iguais": 247,
+ "iguais": 248,
  "aviso": null,
- "com_tempo": 242,
- "desvio_mediano_s": 0.059,
+ "com_tempo": 244,
+ "desvio_mediano_s": 0.06,
  "fora_de_meio_segundo": 0,
  "trocas": [
-  {
-   "aos": 4.9,
-   "esperado": "cada um",
-   "ouviu": "adam",
-   "numero_ou_unidade": true
-  },
   {
    "aos": 17.8,
    "esperado": "num",
@@ -23,33 +17,45 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 37.6,
+   "aos": 37.4,
    "esperado": "aguenta uns",
    "ouviu": "aguentam",
    "numero_ou_unidade": true
   },
   {
-   "aos": 48.6,
+   "aos": 48.5,
    "esperado": "pros",
    "ouviu": "para os",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.9,
+   "aos": 49.7,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 65.1,
-   "esperado": "pro",
-   "ouviu": "para o",
+   "aos": 64.1,
+   "esperado": "neste",
+   "ouviu": "deste",
    "numero_ou_unidade": false
   },
   {
-   "aos": 78.8,
+   "aos": 78.6,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 79.0,
+   "esperado": "",
+   "ouviu": "o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 81.1,
+   "esperado": "placar",
+   "ouviu": "vacar",
    "numero_ou_unidade": false
   }
  ]

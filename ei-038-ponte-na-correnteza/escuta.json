@@ -1,53 +1,41 @@
 {
  "id": "ei-038-ponte-na-correnteza",
- "mp4_sha256": "a427e40e19dcae278b235df34474b6054610cdd1cc5e3fd14f053323b9127a88",
+ "mp4_sha256": "5eb4f1a90dc685e0ca0344c622674c4e99bd3b610c245356ae314eb5995b8e5e",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 224,
- "iguais": 216,
+ "iguais": 218,
  "aviso": null,
- "com_tempo": 200,
- "desvio_mediano_s": 0.062,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 204,
+ "desvio_mediano_s": 0.069,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
-   "aos": 3.0,
-   "esperado": "pora e",
-   "ouviu": "por",
+   "aos": 3.1,
+   "esperado": "pora",
+   "ouviu": "pura",
    "numero_ou_unidade": false
   },
   {
-   "aos": 9.6,
+   "aos": 9.9,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 17.7,
-   "esperado": "bora",
-   "ouviu": "hora",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 31.6,
+   "aos": 31.8,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.6,
-   "esperado": "o",
-   "ouviu": "um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 36.3,
+   "aos": 36.4,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.5,
+   "aos": 43.4,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
@@ -59,7 +47,7 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 54.0,
+   "aos": 54.1,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
@@ -68,6 +56,12 @@
    "aos": 64.3,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 65.8,
+   "esperado": "ressalva",
+   "ouviu": "ressalvo",
    "numero_ou_unidade": false
   }
  ]
