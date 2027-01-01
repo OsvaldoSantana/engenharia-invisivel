@@ -1,13 +1,13 @@
 {
  "id": "ei-011-torneira-pingando",
- "mp4_sha256": "a692d8d2ab7566b98a014509f5b95c8c2705294ea44b568f154485fe1d01463c",
+ "mp4_sha256": "551cae56b921c85f2341f04660ea6b5c173a354c87452be0169f8d7ecc3a0a6f",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 239,
  "iguais": 234,
  "aviso": null,
- "com_tempo": 223,
- "desvio_mediano_s": 0.068,
+ "com_tempo": 221,
+ "desvio_mediano_s": 0.069,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
@@ -17,39 +17,33 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 7.6,
-   "esperado": "liga",
-   "ouviu": "lida",
-   "numero_ou_unidade": false
+   "aos": 1.6,
+   "esperado": "quanta",
+   "ouviu": "quanto a",
+   "numero_ou_unidade": true
   },
   {
-   "aos": 12.9,
+   "aos": 12.8,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 35.5,
+   "aos": 21.9,
+   "esperado": "ai",
+   "ouviu": "dai",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 35.2,
    "esperado": "",
    "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.6,
-   "esperado": "pinga",
-   "ouviu": "pinda",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 61.5,
-   "esperado": "",
-   "ouviu": "que",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 76.0,
-   "esperado": "pingando",
-   "ouviu": "pinda andando",
+   "aos": 61.2,
+   "esperado": "gasta",
+   "ouviu": "que asta",
    "numero_ou_unidade": false
   }
  ]
