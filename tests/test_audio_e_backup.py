@@ -2,6 +2,8 @@
 import hashlib
 import importlib.util
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -40,6 +42,37 @@ class TestFiltroAudio(unittest.TestCase):
         with mock.patch.object(M.subprocess, 'run', return_value=mock.Mock(stderr='sem json')):
             with self.assertRaises(RuntimeError):
                 M.filtro_audio('audio_mix.wav', ff='ffmpeg')
+
+
+@unittest.skipUnless(TEM and shutil.which('ffmpeg'), 'ffmpeg ou requirements-producao.txt ausente')
+class TestSegurarPico(unittest.TestCase):
+    def gerar(self, d, volume):
+        wav, mp4 = Path(d) / 'a.wav', Path(d) / 'v.mp4'
+        ff = shutil.which('ffmpeg')
+        subprocess.run([ff, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=3', '-ac', '2', str(wav)], check=True)
+        # o seno do FFmpeg sai a -18 dBFS: o volume leva o pico até acima do teto
+        subprocess.run([ff, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=90x160:rate=30:duration=3', '-i', str(wav), '-af', f'volume={volume}dB',
+                        '-bf', '0', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-use_editlist', '0', '-shortest', str(mp4)], check=True)
+        return wav, mp4, ff
+
+    def quadros(self, mp4):
+        return subprocess.run(['ffmpeg', '-v', 'error', '-i', str(mp4), '-map', '0:v', '-f', 'md5', '-'], capture_output=True, text=True, check=True).stdout
+
+    def test_acima_do_teto_baixa_so_o_audio(self):
+        with tempfile.TemporaryDirectory() as d:
+            wav, mp4, ff = self.gerar(d, 20)
+            antes = self.quadros(mp4)
+            self.assertGreater(M.medir(mp4)['pico_dbtp'], M.PICO_MAX)
+            self.assertLess(M.segurar_pico(mp4, wav, 'volume=20dB', ff), 0)
+            self.assertLessEqual(M.medir(mp4)['pico_dbtp'], M.PICO_MAX)
+            self.assertEqual(self.quadros(mp4), antes)
+
+    def test_dentro_do_teto_nao_toca_no_arquivo(self):
+        with tempfile.TemporaryDirectory() as d:
+            wav, mp4, ff = self.gerar(d, 10)
+            antes = mp4.read_bytes()
+            self.assertEqual(M.segurar_pico(mp4, wav, 'volume=10dB', ff), 0)
+            self.assertEqual(mp4.read_bytes(), antes)
 
 
 class TestBackupMp4(unittest.TestCase):

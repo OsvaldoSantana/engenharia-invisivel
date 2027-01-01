@@ -166,6 +166,27 @@ def filtro_audio(wav, ff=None):
                     'mix_lufs': float(medido['input_i']), 'mix_pico_dbtp': float(medido['input_tp'])}
 
 
+def segurar_pico(mp4, wav, af, ff, alvo=-2.0, tentativas=3):
+    """Mede o pico no MP4 pronto e, se passar do teto, refaz só o áudio com menos volume.
+
+    O AAC devolve picos acima do limiter, e quanto devolve depende da versão do FFmpeg: 23 de 54 vídeos
+    reprovaram no CI entre -0,8 e -1,2 dBTP. Aqui a decisão sai do arquivo final, não do sinal de antes.
+    A imagem é copiada sem recodificar. Quem já está dentro do teto não é tocado.
+    """
+    mp4 = Path(mp4); ganho = 0.0
+    for _ in range(tentativas):
+        pico = medir(mp4)['pico_dbtp']
+        if pico is None or pico <= PICO_MAX:
+            break
+        ganho -= round(pico - alvo, 2)
+        novo = mp4.with_suffix('.ajuste.mp4')
+        subprocess.run([ff, '-y', '-v', 'error', '-i', str(mp4), '-i', str(wav), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
+                        '-af', f'{af},volume={ganho:.2f}dB', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+                        '-use_editlist', '0', '-movflags', '+faststart', '-shortest', str(novo)], check=True)
+        novo.replace(mp4)
+    return round(ganho, 2)
+
+
 def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     import cairocffi as cairo
     from ..audiovisual import RATE
@@ -228,6 +249,7 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError('ffmpeg falhou')
+    audio_info['ajuste_db'] = segurar_pico(mp4, wav, af, ff)
     relatorio = qa(roteiro, cenas, total, mp4, rascunho)
     relatorio['audio'] = audio_info
     relatorio['creditos_fotos'] = creditos
