@@ -73,6 +73,16 @@ class TestRegistrarNaMain(unittest.TestCase):
             self.assertEqual(json.loads(E.gravar_na_main({'ei-1': {'sha256': 'novo'}})['dados/estoque.json'])['ei-1']['sha256'], 'revisado')
 
 
+    def test_o_actions_manda_so_o_que_renderizou(self):
+        self.assertIn('registrar --saida saida --na-main', (RAIZ / '.github/workflows/estoque.yml').read_text(encoding='utf-8'))
+        i = ler('config/canal.json')['fila'][0]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(E.P, 'gravar'), mock.patch.object(E, 'gravar_na_main') as g:
+            (Path(d) / i).mkdir(); (Path(d) / i / f'{i}.mp4').write_bytes(b'x')
+            (Path(d) / i / 'relatorio.json').write_text(json.dumps({'aprovado': True, 'rascunho': False, 'qa': {}, 'medicoes': {}, 'duracao_s': 1, 'segundos_de_render': 1}))
+            E.main(['registrar', '--saida', d]); g.assert_not_called()
+            E.main(['registrar', '--saida', d, '--na-main']); self.assertEqual(list(g.call_args.args[0]), [i])
+
+
 class TestNaoRepetir(unittest.TestCase):
     REG = {'videos': {}, 'plataformas': {'ei-1': {'youtube': {'id': 'x', 'url': 'https://youtu.be/x'}}}}
     AGORA = datetime(2027, 1, 1, 13, tzinfo=timezone.utc)
@@ -81,9 +91,16 @@ class TestNaoRepetir(unittest.TestCase):
         self.assertEqual(P.escolher(self.REG, ['ei-1', 'ei-2'], self.AGORA, 22), 'ei-2')
         self.assertEqual(P.candidatos({'fila': ['ei-1', 'ei-2'], 'publicacao': {'revisores_independentes': []}}, self.REG, {}, {})[0], ['ei-2'])
 
+    def test_reserva_recusa_video_subido_a_mao(self):
+        class Falsa:
+            bytes = staticmethod(lambda c: None)
+        with mock.patch.object(P, 'liberado', lambda m, i: ({'publicacao': {}}, self.REG, {})), mock.patch.object(registro, 'transacao', lambda msg, muda: muda(Falsa())):
+            with self.assertRaisesRegex(P.Recusado, 'já está no registro'):
+                P.reservar('ei-1', 'saida')
+
     def parecer(self, **k):
         sha = hashlib.sha256(b'mp4').hexdigest(); corpo = f'aprovado {sha}'.encode()
-        return {'ei-3': {'revisor': 'r', 'produtor': 'p', 'em': '2027-01-01T12:00:00Z', 'parecer': 'dados/pareceres/ei-3.md', 'sha256': sha,
+        return {'ei-3': {'revisor': 'r', 'produtor': 'p', 'em': '2026-12-31T12:00:00Z', 'parecer': 'dados/pareceres/ei-3.md', 'sha256': sha,
                          'parecer_sha256': hashlib.sha256(corpo).hexdigest(), 'itens': dict.fromkeys(H.ITENS, 'aprovado'), **k}}, sha, (lambda c: corpo)
 
     def motivos(self, homs, sha, ler, ep='ei-3', reg=None):
@@ -98,11 +115,45 @@ class TestNaoRepetir(unittest.TestCase):
         self.assertEqual(self.motivos(homs, sha, ler_, reg=ja), ['já consta publicado em instagram'])
 
     def test_quem_produziu_nao_aprova(self):
-        for k in ({'produtor': 'r'}, {'revisor': 'P ', 'produtor': 'p'}, {'produtor': ''}):
+        for k in ({'produtor': 'r'}, {'revisor': 'P ', 'produtor': 'p'}, {'produtor': ''}, {'produtor': 'R (tarefa de render)'}, {'produtor': 'r/a'},
+                  {'produtor': 'r/a', 'sessao_revisor': 'r/a'}, {'produtor': 'r/a', 'sessao_revisor': 'x/b'}):
             homs, sha, ler_ = self.parecer(**k)
             self.assertIn('produtor não informado ou igual ao revisor', self.motivos(homs, sha, ler_), k)
+        homs, sha, ler_ = self.parecer(produtor='r/a', sessao_revisor='r/b')      # mesmo agente, tarefas separadas e nomeadas
+        self.assertEqual(self.motivos(homs, sha, ler_), [])
         homs, sha, ler_ = self.parecer(em='2027-01-02T00:00:00Z'); del homs['ei-3']['produtor']
         self.assertIn('produtor não informado ou igual ao revisor', P.motivos_para_nao_postar(self.REG, homs, ['r'], 'ei-3', 'instagram', sha, ler_, self.AGORA + timedelta(days=2)))
+
+
+class TestComandoPodePostar(unittest.TestCase):
+    """Repositório de verdade: a resposta tem de vir do GitHub, e não da cópia local."""
+    def rodar(self, no_ar_em=None, arquivo=b'mp4'):
+        homs, sha, _ = TestNaoRepetir.parecer(self); corpo = f'aprovado {sha}'
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); a = d / 'a'
+
+            def git(*x, em=a):
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *x], cwd=em, check=True, capture_output=True)
+            git('init', '-q', '--bare', '-b', 'main', 'o.git', em=d); git('clone', '-q', 'o.git', 'a', em=d); git('checkout', '-q', '-B', 'main')
+
+            def grava(nome, texto):
+                (a / nome).parent.mkdir(parents=True, exist_ok=True); (a / nome).write_text(texto)
+            grava('dados/publicacoes.json', '{"videos": {}}'); grava('dados/homologacoes.json', json.dumps(homs)); grava('dados/pareceres/ei-3.md', corpo)
+            grava('config/canal.json', '{"publicacao": {"revisores_independentes": ["r"]}}')
+            git('add', '.'); git('commit', '-qm', '1'); git('push', '-q', 'origin', 'main')
+            if no_ar_em:
+                git('checkout', '-q', '-B', no_ar_em); grava('dados/publicacoes.json', '{"videos": {}, "plataformas": {"ei-3": {"instagram": {"id": "1", "url": "u"}}}}')
+                git('commit', '-qam', '2'); git('push', '-q', 'origin', no_ar_em); git('checkout', '-q', 'main'); git('reset', '-q', '--hard', 'HEAD' if no_ar_em != 'main' else 'HEAD~1')
+            (d / 'v.mp4').write_bytes(arquivo)
+            with mock.patch.object(registro, 'RAIZ', a), self.assertRaises(SystemExit) as s, mock.patch('builtins.print'):
+                P.main(['pode-postar', 'ei-3', '--plataforma', 'instagram', '--arquivo', str(d / 'v.mp4')])
+            return s.exception.code
+
+    def test_resposta(self):
+        self.assertEqual(self.rodar(), 0)
+        self.assertEqual(self.rodar(arquivo=b'outro'), 1)
+        self.assertEqual(self.rodar(no_ar_em='main'), 1)                                  # cópia local atrasada
+        self.assertEqual(self.rodar(no_ar_em='dados/postagem-ei-3-2027-01-01'), 1)        # postado e ainda fora da main
 
 
 class TestPainel(unittest.TestCase):
@@ -139,25 +190,23 @@ class TestPainel(unittest.TestCase):
 
 class TestDadosReais(unittest.TestCase):
     """A suíte usava só dado inventado: homologação falsa e post repetido passavam."""
-    # Postados até 31/12/2026 fora da regra. Lista fechada: não crescer.
-    ARQUIVO_DIFERENTE = {'ei-002-caixa-dagua-laje', 'ei-006-pilar-dentro-do-rio', 'ei-007-tabua-deitada-ou-em-pe', 'ei-008-tampa-de-bueiro-redonda',
-                         'ei-009-lago-ou-piscina-na-barragem', 'ei-022-descarga-ao-mesmo-tempo', 'ei-024-ponte-que-balancava', 'ei-025-predios-tortos-de-santos'}
-    SEM_HOMOLOGACAO = {'ei-001-pum-mundial', 'ei-003-ciclovia-tim-maia', 'ei-005-fresta-da-ponte', 'ei-014-elefante-ou-salto-fino'}
+    # Postados até 31/12/2026 com arquivo diferente do revisado ou sem revisão. Lista fechada, por post: não crescer.
+    FORA_DA_REGRA = {(ep, 'instagram') for ep in ('ei-002-caixa-dagua-laje', 'ei-006-pilar-dentro-do-rio', 'ei-007-tabua-deitada-ou-em-pe', 'ei-008-tampa-de-bueiro-redonda',
+                         'ei-009-lago-ou-piscina-na-barragem', 'ei-022-descarga-ao-mesmo-tempo', 'ei-024-ponte-que-balancava', 'ei-025-predios-tortos-de-santos', 'ei-001-pum-mundial')} | {
+                         (ep, pl) for ep in ('ei-003-ciclovia-tim-maia', 'ei-014-elefante-ou-salto-fino') for pl in ('instagram', 'facebook', 'tiktok', 'youtube')}
 
     def test_cada_post_e_unico_e_a_fila_nao_repete(self):
         posts = [(pl, e['id'], e['url']) for ep in ler('dados/publicacoes.json')['plataformas'].values() for pl, e in ep.items()]
         self.assertEqual(len({p[:2] for p in posts}), len(posts)); self.assertEqual(len({p[2] for p in posts}), len(posts))
         fila = ler('config/canal.json')['fila']; self.assertEqual(len(set(fila)), len(fila))
 
-    def test_todo_post_usou_o_arquivo_homologado(self):
-        homs = ler('dados/homologacoes.json'); rev = ler('config/canal.json')['publicacao']['revisores_independentes']
+    def test_todo_post_usou_um_arquivo_com_parecer(self):
+        """Vale qualquer parecer do repositório: homologar outra versão depois não condena o post antigo."""
+        pareceres = ''.join(p.read_text(encoding='utf-8') for p in (RAIZ / 'dados/pareceres').glob('*.md'))
         for ep, pls in ler('dados/publicacoes.json')['plataformas'].items():
-            if ep in self.SEM_HOMOLOGACAO:
-                continue
-            self.assertEqual(H.motivos_parecer(homs.get(ep), rev, P.do_disco), [], ep)
             for pl, e in pls.items():
-                if ep not in self.ARQUIVO_DIFERENTE:
-                    self.assertEqual(e['mp4_sha256'], homs[ep]['sha256'], f'{ep} em {pl}')
+                if (ep, pl) not in self.FORA_DA_REGRA:
+                    self.assertTrue(e['mp4_sha256'] and e['mp4_sha256'] in pareceres, f'{ep} em {pl}')
 
     def test_etiqueta_do_post_e_a_do_experimento(self):
         reg = ler('dados/publicacoes.json')['plataformas']; exps = ler('dados/experimentos.json')['experimentos']

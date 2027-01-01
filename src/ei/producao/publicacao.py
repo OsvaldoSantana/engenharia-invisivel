@@ -440,10 +440,12 @@ def main(argv=None):
     if a.acao == 'pode-postar':
         if not (a.id and a.plataforma and a.arquivo):
             p.error('pode-postar pede ID, --plataforma e --arquivo')
-        m = registro.Main()      # a main de agora, e não a cópia local: outro operador pode ter postado há minutos
-        erros = motivos_para_nao_postar(m.json(REG), m.json('dados/homologacoes.json'), m.json('config/canal.json')['publicacao']['revisores_independentes'],
+        # A main de agora e as branches dados/* ainda não mescladas: outro operador pode ter postado há minutos
+        m = registro.Main(); erros = [f'já consta publicado em {a.plataforma} na branch {r}, ainda fora da main'
+                                      for r in registro.ramos('dados/') if ja_publicado(registro.Main(r).json(REG), a.id, a.plataforma)]
+        erros += motivos_para_nao_postar(m.json(REG), m.json('dados/homologacoes.json'), m.json('config/canal.json')['publicacao']['revisores_independentes'],
                                         a.id, a.plataforma, sha(Path(a.arquivo)), m.bytes)
-        print(f'{a.id} em {a.plataforma}: ' + ('NÃO POSTAR: ' + '; '.join(erros) if erros else 'arquivo homologado e ainda não publicado. Falta o sim do titular, se este vídeo ainda não teve.'))
+        print(f'{a.id} em {a.plataforma}: ' + ('NÃO POSTAR: ' + '; '.join(erros) if erros else 'arquivo homologado, e nenhum registro desta postagem na main nem nas branches dados/*. Falta o sim do titular, se este vídeo ainda não teve.'))
         raise SystemExit(1 if erros else 0)
     if a.acao == 'planejar':
         print(f'registro: {len(reg["videos"])} vídeo(s)')      # log público: só totais

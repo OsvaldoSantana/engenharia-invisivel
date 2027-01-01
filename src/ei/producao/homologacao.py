@@ -12,7 +12,8 @@ from datetime import datetime, timedelta, timezone
 PRODUTOR = 'claude-gestor'
 ITENS = ('fatos', 'audiovisual', 'direitos')
 # Desde 27/12/2026 quem produz varia: o nome fixo acima não pega quem revisa o próprio trabalho. Daqui em diante cada
-# homologação diz quem produziu.
+# homologação diz quem produziu, como 'agente' ou 'agente/sessao'.
+AGENTE = re.compile(r'[a-z0-9-]+(/[a-z0-9._-]+)?')
 PRODUTOR_DESDE = datetime(2027, 1, 2, tzinfo=timezone.utc)
 VALIDADE = timedelta(days=80)          # o artefato do GitHub vence em 90
 HEX = re.compile(r'[0-9a-f]{64}')
@@ -39,11 +40,18 @@ def artefato_valido(m, agora):
 
 
 def _produtor_ok(h, em):
-    """Quem produziu está dito e não é quem revisou. Homologação anterior à regra passa sem o campo."""
+    """Quem produziu está dito e não é quem revisou. Homologação anterior à regra passa sem o campo.
+
+    Mesmo agente dos dois lados só vale em sessões diferentes, as duas nomeadas: produtor 'muse/render-1' e
+    sessao_revisor 'muse/revisao-1'. Isso separa as tarefas; não torna a revisão independente."""
     p = h.get('produtor')
     if p is None:
         return bool(em and em < PRODUTOR_DESDE)
-    return isinstance(p, str) and bool(p.strip()) and p.strip().casefold() != str(h.get('revisor')).strip().casefold()
+    if not (isinstance(p, str) and AGENTE.fullmatch(p)):
+        return False
+    revisor, outra = str(h.get('revisor')).strip().casefold(), h.get('sessao_revisor')
+    return p.split('/')[0] != revisor or bool('/' in p and isinstance(outra, str) and AGENTE.fullmatch(outra)
+                                              and outra.startswith(f'{revisor}/') and outra != p)
 
 
 def motivos_parecer(h, revisores, ler=None, agora=None):
