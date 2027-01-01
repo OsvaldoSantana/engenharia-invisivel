@@ -49,7 +49,7 @@ class TestSegurarPico(unittest.TestCase):
     def gerar(self, d, volume):
         wav, mp4 = Path(d) / 'a.wav', Path(d) / 'v.mp4'
         ff = shutil.which('ffmpeg')
-        subprocess.run([ff, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=3', '-ac', '2', str(wav)], check=True)
+        subprocess.run([ff, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=3.5', '-ac', '2', str(wav)], check=True)
         # o seno do FFmpeg sai a -18 dBFS: o volume leva o pico até acima do teto
         subprocess.run([ff, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=90x160:rate=30:duration=3', '-i', str(wav), '-af', f'volume={volume}dB',
                         '-bf', '0', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-use_editlist', '0', '-shortest', str(mp4)], check=True)
@@ -66,6 +66,8 @@ class TestSegurarPico(unittest.TestCase):
             self.assertLess(M.segurar_pico(mp4, wav, 'volume=20dB', ff), 0)
             self.assertLessEqual(M.medir(mp4)['pico_dbtp'], M.PICO_MAX)
             self.assertEqual(self.quadros(mp4), antes)
+            s = M.sondar(mp4)
+            self.assertLessEqual(abs(s['duracao_video_s'] - s['duracao_audio_s']), 1.5 / M.FPS)
 
     def test_dentro_do_teto_nao_toca_no_arquivo(self):
         with tempfile.TemporaryDirectory() as d:

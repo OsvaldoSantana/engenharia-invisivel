@@ -173,15 +173,16 @@ def segurar_pico(mp4, wav, af, ff, alvo=-2.0, tentativas=3):
     reprovaram no CI entre -0,8 e -1,2 dBTP. Aqui a decisão sai do arquivo final, não do sinal de antes.
     A imagem é copiada sem recodificar e sem -shortest, que tirava o último quadro. Quem já está dentro do teto não é tocado.
     """
-    mp4 = Path(mp4); ganho = 0.0
+    mp4 = Path(mp4); ganho = 0.0; fim = None
     for _ in range(tentativas):
         pico = medir(mp4)['pico_dbtp']
         if pico is None or pico <= PICO_MAX:
             break
         ganho -= round(pico - alvo, 2)
+        fim = fim or sondar(mp4)['duracao_video_s']     # o som acaba junto com a imagem, sem cortar quadro
         novo = mp4.with_suffix('.ajuste.mp4')
         subprocess.run([ff, '-y', '-v', 'error', '-i', str(mp4), '-i', str(wav), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
-                        '-af', f'{af},volume={ganho:.2f}dB', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+                        '-af', f'{af},volume={ganho:.2f}dB,apad,atrim=end={fim:.6f}', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
                         '-use_editlist', '0', '-movflags', '+faststart', str(novo)], check=True)
         novo.replace(mp4)
     return round(ganho, 2)
