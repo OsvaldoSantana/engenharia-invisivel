@@ -64,9 +64,16 @@ def junta(ctx, t, dur, v):
         fundo(ctx, W, H, *{'sol': ('#1E7FD0', '#8AD4FF'), 'trava': ('#7A2A12', '#E8803A'), 'frio': ('#0E1B3F', '#29457F')}.get(m, ('noite1', '#1E5AA8')),
               t=t, bolinhas=False)
     folga, arco = {'carro': 70, 'sol': 96 - 66 * k, 'frio': 30 + 90 * k, 'regua': 96 - 66 * k}.get(m, 0), 0
+    if v.get('_larga'):
+        folga = 170
     if m == 'trava':
         arco = 150 * k + 4 * math.sin(t * 22)
     _tabuleiro(ctx, folga, m in ('regua', 'forca'), arco)
+    if v.get('_larga'):      # borda gasta
+        for lado in (-1, 1):
+            b = CX + lado * folga / 2
+            for i in range(3):
+                ctx.move_to(b, Y + 8 + i * 26); ctx.line_to(b + lado * (34 - i * 8), Y + 4 + i * 26); ctx.line_to(b + lado * 8, Y + 26 + i * 26); preencher(ctx, '#2B2B38', lw=5)
     if m == 'carro':
         x = -200 + (t * 620) % (W + 400); pulo = 26 * math.exp(-((x - CX) / 60) ** 2)
         carro(ctx, x, Y - pulo, 300)
@@ -83,8 +90,8 @@ def junta(ctx, t, dur, v):
         for s_ in (-1, 1):
             seta(ctx, CX + s_ * 130, Y + E / 2, CX + s_ * (160 + 190 * k), Y + E / 2, 'ciano', lw=20)
     elif m == 'regua':
-        seta(ctx, 120, 620, W - 120, 620, 'raiox_linha', lw=10); seta(ctx, W - 120, 620, 120, 620, 'raiox_linha', lw=10)
-        texto(ctx, v.get('trecho', '100 m'), CX, 550, 84, 'branco', contorno=14)
+        seta(ctx, 260, 620, 40, 620, 'raiox_linha', lw=10); seta(ctx, 260, 620, CX - 50, 620, 'raiox_linha', lw=10)
+        texto(ctx, v.get('trecho', '100 m'), 265, 550, 84, 'branco', contorno=14)
         texto(ctx, f"+{v.get('cm', 3) * k:.0f} cm", CX, 960, 190, 'amarelo', contorno=26)
     elif m == 'trava':
         for i, dx in enumerate((-70, -20, 34, 80)):

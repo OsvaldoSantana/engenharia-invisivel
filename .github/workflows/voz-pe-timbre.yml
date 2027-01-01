@@ -36,6 +36,7 @@ jobs:
           kaggle quota --csv 2>&1 | grep -E '^(resource|GPU)' | tee q.csv
           if [ "$ETAPA" = estado ]; then      # só estado, horas e as linhas de andamento que o caderno imprime
             kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' || echo "sem leitura"
+            for k in ei-voz-pe-treino ei-voz-propria ei-voz-pe-timbre-2; do echo "$k $(kaggle kernels status osvaldosantana/$k 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1)"; done
             timeout 120 kaggle kernels logs "$ID" > l.txt 2>&1 || true
             grep -oE "dados: \{[^}]*\}|treino [ab] na placa [01]|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
           fi

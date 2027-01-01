@@ -1,0 +1,363 @@
+{
+ "id": "ei-041-engenheiro-achou-a-falha",
+ "formula": "F4",
+ "titulo": "Ele achou a falha no próprio prédio 🏢",
+ "descricao": "Em 1978, um ano depois de pronto, o Citicorp Center de Nova York tinha um problema escondido: com vento na diagonal, a tração em quatro das oito diagonais subia cerca de 40%, e as juntas projetadas soldadas tinham sido executadas parafusadas. O engenheiro William LeMessurier refez a conta, contou aos envolvidos e reforçou as juntas. Ressalva: reavaliação posterior com métodos modernos achou as cargas diagonais menos ameaçadoras do que se temia em 1978; a história aqui é a decisão de contar e corrigir, sem sensacionalismo.",
+ "tags": [
+  "Citicorp",
+  "LeMessurier",
+  "vento",
+  "diagonal",
+  "história",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "ano": {
+    "valor": 1978,
+    "unidade": "data",
+    "fonte": 0
+   },
+   "andares": {
+    "valor": 59,
+    "unidade": "andares",
+    "fonte": 0
+   },
+   "aumento": {
+    "valor": 40,
+    "unidade": "%",
+    "fonte": 0
+   },
+   "base": {
+    "valor": 100,
+    "unidade": "%",
+    "hipotese": "índice da tração com vento de frente"
+   },
+   "afetadas": {
+    "valor": 4,
+    "unidade": "1",
+    "fonte": 0
+   },
+   "total_diag": {
+    "valor": 8,
+    "unidade": "1",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "diagonal_pct": {
+    "valor": 140,
+    "unidade": "%",
+    "formula": "base + base * aumento"
+   }
+  },
+  "nota": "Citicorp Center, 59 andares, colunas no meio das faces e diagonais em chevron (ASCE). O código de Nova York exigia verificar vento perpendicular; ao testar vento a 45 graus, LeMessurier achou aumento de 40% na tração de quatro das oito diagonais afetadas (ASCE; NSPE fala em aproximadamente 40% sobre as hipóteses de projeto). As juntas das diagonais, projetadas soldadas, foram executadas parafusadas sem a margem extra prevista para colunas (ASCE). Índice da conta: frente = 100, diagonal = 100 + 40% = 140. Reforço confidencial no verão de 1978, história pública em 1995 (NSPE); reavaliação posterior do NIST com Database-Assisted Design indicou cargas de esquina menos governantes que as de face.",
+  "fontes": [
+   "ASCE, Civil Engineering Magazine, \"William J. LeMessurier\" (2007): prédio de 59 andares, colunas no meio das faces, vento a 45 graus elevando em 40% a tração de quatro das oito diagonais, juntas soldadas trocadas por parafusadas. https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2007/07/william-j-lemessurier",
+   "NSPE, \"Engineering Innovation, Risk Discovery, and Ethical Reflection\": aumento de aproximadamente 40% nas tensões com vento diagonal, reforço confidencial no verão de 1978 e história pública em 1995. https://www.nspe.org/career-growth/pe-magazine/issue-1-2026/engineering-innovation-risk-discovery-ethical-reflection",
+   "NIST, \"Blown Away: Revisiting a Famous Engineering Case\": reavaliação com Database-Assisted Design e cargas de esquina menos governantes que as de face. https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "diz": [
+    "ano"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "andares"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "base",
+    "aumento",
+    "diagonal_pct"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "base",
+    "diagonal_pct",
+    "afetadas",
+    "total_diag"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "base",
+    "diagonal_pct"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Ele achou a falha no próprio prédio.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "gancho",
+    "tela": "FALHA NO PRÓPRIO PRÉDIO!"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Nova York, mil novecentos e setenta e oito: prédio novinho na cidade.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Qual vento castiga mais o prédio: de frente ou na diagonal?",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "pausa",
+    "tela": "COMENTA AÍ"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O prédio tinha cinquenta e nove andares e pernas bem no meio.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Um estudante de engenharia perguntou pelo vento vindo da esquina.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "pergunta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: ele refez a conta inteira na diagonal.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Na diagonal da esquina, a tração subia quarenta por cento.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "conta",
+    "valores": [
+     "100%",
+     "+40%"
+    ],
+    "operador": "+",
+    "resultado": "140%",
+    "nota": "índice da tração nas diagonais"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O aumento aparecia em quatro das oito, nas diagonais afetadas.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "comparador",
+    "valores": [
+     "100%",
+     "140%"
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "De frente era cem; na diagonal, cento e quarenta.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "barra",
+    "valor": "140%"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E a solda projetada no papel tinha virado parafuso na obra.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "junta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "veredito",
+    "texto": "DIAGONAL"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ele contou aos envolvidos, reforçou as juntas e assumiu o erro.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "reforco"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "O reforço aconteceu sem alarde, ainda naquele ano.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A história só apareceu nos jornais muitos anos depois daquilo tudo.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "contexto"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Reforçar junta por junta foi o caminho pra resolver o problema.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "reforco"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Assumir o erro protegeu gente e também a profissão dele.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "contexto"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ressalva: reavaliação posterior achou risco menor que o temido.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "ressalva"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mesmo assim, contar e corrigir na hora foi a decisão certa.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "reforco"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Pergunta boa de estudante também é ferramenta de engenharia séria.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "pergunta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E foi assim que ele achou a falha no próprio prédio.",
+   "visual": {
+    "tipo": "diagonal",
+    "modo": "gancho",
+    "tela": "ELE CONTOU!",
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Vento de frente ou vento na diagonal: qual castiga mais um prédio? Fonte: ASCE sobre William LeMessurier (tração 40% maior em quatro das oito diagonais com vento a 45 graus) e NIST (reavaliação posterior das cargas diagonais)."
+}

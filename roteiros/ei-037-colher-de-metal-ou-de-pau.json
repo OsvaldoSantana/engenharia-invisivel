@@ -1,0 +1,295 @@
+{
+ "id": "ei-037-colher-de-metal-ou-de-pau",
+ "formula": "F3",
+ "titulo": "Por que a colher de metal esquenta a mão? 🥄",
+ "descricao": "Mesma sopa, duas colheres: o inox conduz cerca de noventa e quatro vezes mais calor que a madeira de carvalho, comparando a condutividade térmica dos dois materiais. Valores de tabela, à temperatura ambiente; muda a liga ou a madeira, muda o número. Episódio-prova da biblioteca de cenas da Fase 3, fora da fila.",
+ "tags": [
+  "colher",
+  "sopa",
+  "calor",
+  "condutividade",
+  "cozinha",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "inox": {
+    "valor": 16,
+    "unidade": "W/m/C",
+    "fonte": 0
+   },
+   "carvalho": {
+    "valor": 0.17,
+    "unidade": "W/m/C",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "razao": {
+    "valor": 94.12,
+    "unidade": "x",
+    "formula": "inox / carvalho"
+   }
+  },
+  "nota": "Condutividade térmica k à temperatura ambiente: aço inox 16 W/(m·K) e carvalho 0,17 W/(m·K) na tabela do Engineering ToolBox (intervalo de 1 K = intervalo de 1 °C, por isso W/m/C no portão de contas). Razão 16 / 0,17 = 94,1: para o mesmo cabo (mesma área, comprimento e diferença de temperatura), o fluxo de calor por condução q = k·A·ΔT/L é 94 vezes maior no inox. Na prática pesam também espessura do cabo, temperatura da sopa, tempo de contato e a liga/madeira exatas; o gráfico é ilustrativo, sem escala.",
+  "fontes": [
+   "Engineering ToolBox, Thermal Conductivity of Common Materials: aço inox 16 W/(m·K), carvalho (oak) 0,17 W/(m·K), valores típicos à temperatura ambiente. https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html",
+   "Lei de Fourier da condução: q = k·A·ΔT/L; com A, ΔT e L iguais, a razão dos fluxos é a razão dos k."
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    7,
+    8,
+    9
+   ],
+   "diz": [
+    "inox",
+    "carvalho"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    10,
+    11
+   ],
+   "diz": [
+    "inox",
+    "carvalho",
+    "razao"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Mesma sopa, duas colheres. Por que a de metal esquenta a sua mão?",
+   "visual": {
+    "tipo": "colher",
+    "modo": "gancho",
+    "tela": "MESMA SOPA!"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: a de madeira segue fria, segurando a mesma sopa quente.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "duas"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Qual das duas leva o calor até a sua mão: metal ou madeira?",
+   "visual": {
+    "tipo": "colher",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "pausa",
+    "tela": "COMENTA AÍ"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A intuição acerta o metal, mas erra o tamanho da diferença.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "metal"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: o calor atravessa o cabo, da sopa até a mão.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Quem manda nessa travessia tem nome: condutividade térmica do material.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "corte"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "No aço inox da colher, esse número fica em dezesseis.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "comparador",
+    "valores": [
+     "16",
+     "0,17"
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Na madeira de carvalho, nem um quinto de um. Quase nada.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "comparador",
+    "valores": [
+     "16",
+     "0,17"
+    ]
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Repara nas barras: mesmo em escala de raiz, o metal dispara.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "comparador",
+    "valores": [
+     "16",
+     "0,17"
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Dividindo dezesseis por esse pouquinho, dá noventa e quatro vezes.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "conta",
+    "valores": [
+     "16",
+     "0,17"
+    ],
+    "resultado": "94×"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Ou seja: no mesmo cabo, o inox conduz noventa e quatro vezes mais calor.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "barra",
+    "valor": "94× MAIS"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x da sua casa.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "veredito",
+    "texto": "CONDUTIVIDADE"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Com o tempo na sopa, a ponta do cabo de metal esquenta rapidinho.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "grafico"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A de madeira esquenta devagar, porque o calor tropeça no caminho.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "pau"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta: muda a liga, muda a madeira, muda o número.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Cabo mais grosso, sopa mais fria e mão longe também pesam.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "duas"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Resumindo: não é a sopa que muda. É o material do cabo.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "duas"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E é por isso que a colher de metal esquenta a sua mão.",
+   "visual": {
+    "tipo": "colher",
+    "modo": "gancho",
+    "final": true,
+    "tela": "É O MATERIAL!"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Na sua casa, colher de metal ou de pau na sopa? Fonte: Engineering ToolBox (condutividade térmica: inox 16, carvalho 0,17 W/(m·K)); a razão vale para o mesmo cabo, e muda com a liga e a madeira.",
+ "biblioteca": {
+  "fase": "Fase 3, item 2",
+  "nota": "Episódio-prova produzido só com src/ei/producao/componentes.py via cenas_colher.py. Fora da fila e do estoque até decisão do titular + homologação própria."
+ }
+}

@@ -1,0 +1,628 @@
+{
+  "id": "ei-055-escada-rolante",
+  "formula": "F5",
+  "versao_schema": 2,
+  "titulo": "Como o degrau da escada rolante some? 🛗",
+  "descricao": "O degrau não some: ele é uma peça presa numa corrente fechada, guiada por duas trilhas. Na velocidade típica de 0,5 m/s e com passo de 40 cm entre degraus, passa um degrau a cada 0,8 s no pente, setenta e cinco por minuto. Perto do patamar as trilhas se aproximam, o degrau achata, desliza pra baixo do pente e volta por baixo, de cabeça pra baixo, escondido na estrutura. Ressalva: desenho esquemático; velocidade e passo variam por modelo e fabricante.",
+  "tags": [
+    "escada rolante",
+    "degrau",
+    "shopping",
+    "engenharia"
+  ],
+  "opiniao": {
+    "texto": "Eu acho escada boa achata sem você perceber.",
+    "alvo": "projeto"
+  },
+  "humor": {
+    "reacao": "olho_arregalado",
+    "cena_payoff": 9,
+    "pausa_antes_ms": 450,
+    "pausa_depois_ms": 600,
+    "callback": {
+      "referencia": "ei-054-cadeira-plastica",
+      "texto": "Igual à cadeira de festa, o truque morava no apoio de novo."
+    }
+  },
+  "reciprocidade": {
+    "fechamento_pauta": {
+      "tipo": "pergunta",
+      "texto": "Ficou dúvida dessa conta? Deixa a pergunta, que pode virar episódio. Bora fazer a conta de novo?"
+    },
+    "comentario_fixado": {
+      "pergunta": "O degrau volta por baixo ou fica escondido no topo?",
+      "opcoes": [
+        "Volta por baixo",
+        "Escondido no topo"
+      ]
+    }
+  },
+  "calculos": {
+    "entradas": {
+      "velocidade": {
+        "valor": 0.5,
+        "unidade": "m/s",
+        "fonte": 0
+      },
+      "passo_degrau": {
+        "valor": 40,
+        "unidade": "cm",
+        "fonte": 1
+      }
+    },
+    "resultados": {
+      "intervalo": {
+        "valor": 0.8,
+        "unidade": "s",
+        "formula": "passo_degrau / velocidade"
+      },
+      "ritmo": {
+        "valor": 75,
+        "unidade": "degraus/min",
+        "formula": "velocidade / passo_degrau"
+      }
+    },
+    "nota": "Conta do ritmo no pente: passo de quarenta centímetros entre degraus dividido pela velocidade de meio metro por segundo dá intervalo de zero vírgula oito segundo entre um degrau e o próximo; invertendo, são setenta e cinco degraus por minuto. Velocidade de meio metro por segundo é a típica/padrão citada nas fontes, dentro da faixa de operação associada à ABNT NBR NM 195; há modelos mais rápidos e o passo exato varia por fabricante, então o ritmo muda junto. O mecanismo: degraus presos a correntes em circuito fechado, com rodinhas em duas trilhas; a geometria das trilhas mantém o piso do degrau nivelado na subida, achata os degraus nos patamares pra deslizar sob o pente e faz o retorno por baixo, de cabeça pra baixo, dentro da estrutura.",
+    "fontes": [
+      "Velocidade típica de escada rolante de 0,5 m/s: artigo da UNITAU citando a ABNT NBR NM 195 (requisitos de segurança para construção e instalação de escadas rolantes e esteiras rolantes), com velocidade de operação de 0,5 m/s a 0,75 m/s e largura de degrau de 0,60 m a 1,00 m. https://periodicos.unitau.br/exatas/article/download/690/682/0",
+      "Passo entre degraus de 400 mm em especificação de fabricante (distância entre degraus de três passos de corrente de 133,33 mm), com velocidade nominal de 0,5 m/s no mesmo modelo. https://www.ecer.com/corp/details-uuubhtj-p12m5bw-escalera-mu00f3vil-del-centro-comercial-del-oem-de-la-escalera-mu00f3vil-del-paseo-mu00f3vil-de-la-anchura-1000-con-la-barandilla-ligting.html",
+      "Mecanismo: circuito fechado de degraus puxado por correntes, cada degrau com rodinhas em duas trilhas cuja geometria achata os degraus nos patamares, faz deslizar sob o pente e retorna por baixo, de cabeça pra baixo, dentro da estrutura. https://canvasofknowledge.com/stories/how-escalators-work/"
+    ]
+  },
+  "afirmacoes": [
+    {
+      "id": "A1",
+      "cenas": [
+        6
+      ],
+      "diz": [
+        "velocidade"
+      ],
+      "fontes": [
+        0
+      ]
+    },
+    {
+      "id": "A2",
+      "cenas": [
+        7
+      ],
+      "diz": [
+        "passo_degrau"
+      ],
+      "fontes": [
+        1
+      ]
+    },
+    {
+      "id": "A3",
+      "cenas": [
+        8
+      ],
+      "diz": [
+        "passo_degrau",
+        "velocidade",
+        "intervalo"
+      ],
+      "fontes": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "A4",
+      "cenas": [
+        9
+      ],
+      "diz": [
+        "ritmo"
+      ],
+      "fontes": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "A5",
+      "cenas": [
+        4,
+        5,
+        11,
+        12,
+        13,
+        15
+      ],
+      "fontes": [
+        2
+      ]
+    }
+  ],
+  "cenas": [
+    {
+      "fala": "Bora fazer a conta! Como o degrau da escada rolante some?",
+      "entonacao": {
+        "intencao": "gancho"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "abertura",
+        "tela": "O DEGRAU SOME?"
+      },
+      "som": [
+        "boom"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.3,
+        2.0
+      ]
+    },
+    {
+      "fala": "Spoiler de leve, ele achata e volta por baixo mesmo.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "contexto"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "deformacao_exagerada"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "O degrau volta por baixo ou fica escondido no topo?",
+      "entonacao": {
+        "intencao": "pergunta"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "aposta",
+        "opcoes": [
+          [
+            "VOLTA POR BAIXO",
+            "verde"
+          ],
+          [
+            "ESCONDIDO NO TOPO",
+            "vermelho"
+          ]
+        ],
+        "pergunta": "PRA ONDE ELE VAI?"
+      },
+      "som": [
+        "suspense"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
+      ]
+    },
+    {
+      "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+      "entonacao": {
+        "intencao": "suspense"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "pausa",
+        "opcoes": [
+          [
+            "VOLTA POR BAIXO",
+            "verde"
+          ],
+          [
+            "ESCONDIDO NO TOPO",
+            "vermelho"
+          ]
+        ]
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
+      ]
+    },
+    {
+      "fala": "Cada degrau é peça presa numa corrente fechada, sem fim.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "corrente"
+      },
+      "som": [
+        "raiox"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Duas trilhas guiam as rodinhas e mandam na postura do degrau.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "trilhas"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "zoom_detalhe",
+      "recurso_didatico": [
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "A velocidade típica dela é meio metro por segundo.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "velocidade",
+        "valor": "0,5 m/s"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7
+      ]
+    },
+    {
+      "fala": "De degrau pra degrau, o passo do exemplo tem quarenta centímetros.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "passo",
+        "valor": "40 cm"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "diagrama",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Dividindo passo por velocidade, o intervalo fica curtinho, piscou, passou.",
+      "entonacao": {
+        "intencao": "suspense"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "conta",
+        "valores": [
+          "40 cm",
+          "0,5 m/s"
+        ],
+        "operador": "÷",
+        "resultado": "0,8 s",
+        "nota": "tempo entre degraus no pente"
+      },
+      "som": [
+        "suspense"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "contagem",
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        0.2,
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "fala": "São setenta e cinco degraus por minuto passando no pente.",
+      "entonacao": {
+        "intencao": "payoff",
+        "pausa_antes_ms": 450
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "payoff",
+        "valor": "75 degraus/min",
+        "reacao": "olho_arregalado"
+      },
+      "som": [
+        "boom",
+        "ding"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "contagem",
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.8,
+        3.5
+      ],
+      "reacao_capitao": {
+        "personagem": "capitao_prancheta_viva",
+        "conceito": "C",
+        "gesto": "olho_arregalado_no_papel",
+        "expressao": "espanto"
+      }
+    },
+    {
+      "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+      "entonacao": {
+        "intencao": "cta"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "cta",
+        "tela": "PRÓXIMO RAIO-X"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        1.7
+      ]
+    },
+    {
+      "fala": "Perto do patamar, as trilhas se aproximam e o degrau achata.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "achata"
+      },
+      "som": [
+        "whoosh"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "deformacao_exagerada"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Achatado, ele desliza e some embaixo do pente de metal.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "pente"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "zoom_detalhe",
+      "recurso_didatico": [
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Por baixo, ele volta de cabeça pra baixo, escondido na estrutura.",
+      "entonacao": {
+        "intencao": "tensao"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "retorno"
+      },
+      "som": [
+        "raiox"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Igual à cadeira de festa, o truque morava no apoio de novo.",
+      "entonacao": {
+        "intencao": "ironia"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "callback",
+        "tela": "DE NOVO?!"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "O corrimão anda sincronizado, pra mão não ficar pra trás.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "corrimao"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "diagrama",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Eu acho escada boa achata sem você perceber.",
+      "entonacao": {
+        "intencao": "ironia"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "opiniao",
+        "texto": "Eu acho escada boa achata sem você perceber."
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0
+      ]
+    },
+    {
+      "fala": "Ressalva honesta, velocidade e passo variam por modelo e fabricante.",
+      "entonacao": {
+        "intencao": "neutro"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "ressalva",
+        "cartao": "DESENHO ESQUEMÁTICO"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Ficou dúvida dessa conta? Deixa a pergunta, que pode virar episódio. Bora fazer a conta de novo?",
+      "entonacao": {
+        "intencao": "cta"
+      },
+      "visual": {
+        "tipo": "escada_rolante",
+        "modo": "fechamento",
+        "veredito": "ELE VOLTA POR BAIXO"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.8,
+        1.3,
+        3.0,
+        4.6
+      ]
+    }
+  ],
+  "frases_sensiveis": {},
+  "comentario_fixado": "O degrau volta por baixo ou fica escondido no topo? Comenta: volta por baixo ou escondido no topo. Fonte: velocidade típica de 0,5 m/s em escadas rolantes (contexto da ABNT NBR NM 195) e passo de 40 cm entre degraus em especificação de fabricante; velocidade e passo variam por modelo.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "escada rolante",
+   "geometria_real": [
+    "degraus metálicos ranhurados subindo em diagonal, um atrás do outro",
+    "pente dentado na extremidade onde o degrau achata e some",
+    "corrimão preto contínuo em loop acompanhando a diagonal",
+    "balaustrada lateral fechada dos dois lados da escada"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se escada rolante pelos degraus ranhurados em diagonal com corrimão preto — sem ler placa."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+  "capitao": {
+    "bordao_falado": "Bora fazer a conta!",
+    "bordao_voz_nova": "Oxe, bora fazer a conta!",
+    "assinatura": true,
+    "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+  }
+}

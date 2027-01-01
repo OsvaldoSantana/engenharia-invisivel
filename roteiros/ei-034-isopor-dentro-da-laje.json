@@ -1,0 +1,473 @@
+{
+ "id": "ei-034-isopor-dentro-da-laje",
+ "formula": "F3",
+ "titulo": "Por que tem espuma dentro da laje? 🏠",
+ "descricao": "O bloco branco (EPS) alivia o miolo da laje, que quase não trabalha na flexão. A conta compara 12 cm de concreto maciço com um painel treliçado com EPS de mesma altura, no valor de um catálogo; cada laje tem o seu projeto. Furo, corte ou mudança em laje é com engenheiro.",
+ "tags": [
+  "laje",
+  "EPS",
+  "concreto",
+  "obra",
+  "engenharia civil",
+  "construção"
+ ],
+ "calculos": {
+  "entradas": {
+   "altura": {
+    "valor": 12,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "concreto": {
+    "valor": 2500,
+    "unidade": "kg/m3",
+    "fonte": 1
+   },
+   "leve": {
+    "valor": 218,
+    "unidade": "kg/m2",
+    "fonte": 0
+   },
+   "quarto": {
+    "valor": 12,
+    "unidade": "m2",
+    "hipotese": "quarto de exemplo, 3 m por 4 m"
+   },
+   "metro": {
+    "valor": 1,
+    "unidade": "m2",
+    "hipotese": "placa de um metro por um metro"
+   },
+   "carro": {
+    "valor": 989,
+    "unidade": "kg",
+    "fonte": 5
+   }
+  },
+  "resultados": {
+   "macica": {
+    "valor": 300,
+    "unidade": "kg/m2",
+    "formula": "altura * concreto"
+   },
+   "peca_macica": {
+    "valor": 300,
+    "unidade": "kg",
+    "formula": "macica * metro"
+   },
+   "peca_leve": {
+    "valor": 218,
+    "unidade": "kg",
+    "formula": "leve * metro"
+   },
+   "alivio": {
+    "valor": 82,
+    "unidade": "kg/m2",
+    "formula": "macica - leve"
+   },
+   "alivio_peca": {
+    "valor": 82,
+    "unidade": "kg",
+    "formula": "peca_macica - peca_leve"
+   },
+   "alivio_quarto": {
+    "valor": 0.984,
+    "unidade": "t",
+    "formula": "alivio * quarto"
+   }
+  },
+  "nota": "Peso próprio da laje maciça de 12 cm: 0,12 m × 2.500 kg/m³ = 300 kg/m². Painel treliçado nervurado com EPS, 12 cm de altura total: 218 kgf/m² no catálogo lido (0,057 m³ por m² de concreto lançado na obra, fora a base, por dedução: 0,087 × 2.500 = 218; base 3 cm + capa 4 cm deixam 5 cm para o EPS). 300 − 218 = 82; × 12 m² = 984 kg. Quilo, aqui, é a massa; no catálogo, kgf/m². Só peso próprio, sem revestimento, piso ou uso. Mesma altura não quer dizer mesma capacidade: vão, carga, armadura e cisalhamento são do projeto; por isso o vídeo não diz que uma substitui a outra. 'Quase não trabalha' vale para as tensões normais da flexão, que passam por zero na linha neutra; no miolo há cisalhamento, levado pelas costelas (nervuras). Na laje fissurada o concreto tracionado é desprezado e o aço leva a tração. Dobra exagerada, larguras de bloco e costela ilustrativas; um terço do miolo em concreto bate com o volume do catálogo. 'Isopor' é o nome popular do EPS no Brasil e também é marca registrada; a fala usa só o nome popular, uma vez.",
+  "fontes": [
+   "Pre-Mold RM, catálogo do painel treliçado nervurado com EPS (PTN-30). Lido: altura total 12 cm (treliça 8, capa 4, EPS 5): peso próprio 218 kgf/m² e 0,057 m³ de concreto por m². https://api.aecweb.com.br/cls/catalogos/Pre_mold_RM/Pre_mold_RM_paineltrelnerveps.pdf",
+   "Revista Eletrônica de Engenharia Civil (UFG), comparação de lajes. Lido: a NBR 6118 indica 2.500 kg/m³ para o concreto armado. https://revistas.ufg.br/reec/article/download/57832/39943/370198 . Mesmo valor (25 kN/m³) na apostila de cargas da PUCRS: https://www.politecnica.pucrs.br/professores/giugliani/ARQUITETURA_-_Sistemas_Estruturais_II/02_Cargas_Atuantes_sobre_Estruturas.pdf",
+   "UFSCar, dissertação sobre lajes nervuradas. Lido: abaixo da linha neutra o concreto está tracionado e sua resistência à tração é desprezada; nas nervuras ficam as armaduras de tração; o enchimento (entre eles o EPS) não tem função resistente, serve como fôrma e reduz o volume de concreto. https://repositorio.ufscar.br/bitstream/handle/ufscar/4711/DissMAFS.pdf",
+   "UFU, comparativo de lajes. Lido: a mesa de concreto resiste à compressão, as barras de aço à tração, e a nervura liga as duas; o enchimento reduz concreto e peso, serve de fôrma e não entra no cálculo de resistência e rigidez. https://repositorio.ufu.br/bitstream/123456789/26648/3/ComparativoLajesMaci%C3%A7as.pdf",
+   "Designing Buildings, dez fatos sobre o EPS. Lido: cerca de 98% ar e 2% plástico. https://designingbuildings.co.uk/wiki/Ten_facts_about_Expanded_Polystyrene_%28EPS%29_insulation_to_help_specifiers",
+   "Garagem 360, carros mais leves do Brasil. Lido: compactos entre 758 e 989 kg. https://garagem360.com.br/?p=129469"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    16,
+    17
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7,
+    8,
+    10
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    9
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "altura",
+    "macica",
+    "peca_macica",
+    "metro"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "peca_leve",
+    "leve",
+    "metro"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "alivio",
+    "alivio_peca",
+    "peca_macica",
+    "peca_leve"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "quarto",
+    "alivio_quarto",
+    "alivio",
+    "alivio_peca"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    14
+   ],
+   "compara": "alivio_quarto",
+   "maior_que": 0.9,
+   "menor_que": 1
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    15
+   ],
+   "compara": "alivio_quarto / carro",
+   "maior_que": 0.9,
+   "menor_que": 1.3,
+   "fontes": [
+    5
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que tem isopor dentro da laje?",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "abre",
+    "tela": "AÍ DENTRO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Essa espuma branca não tá ali pra fazer força.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "bloco",
+    "tela": "SÓ OCUPA LUGAR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Olha só: com gente e móvel em cima, a laje dobra um tiquinho.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "sala",
+    "dobra": true,
+    "rotulo": "dobra exagerada"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x. A parte de cima é apertada, e a de baixo é puxada.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "raiox"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Concreto vai bem no aperto. Mas, se puxar, racha fácil.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "cubos"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Por isso, embaixo, vai aço. Quem encara o puxão é ele.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "raiox",
+    "aco": true
+   },
+   "som": [
+    "raiox",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E o meio da laje? Folgado: quase não é apertado, nem puxado.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "raiox",
+    "folga": "MIOLO FOLGADO"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Só que concreto folgado pesa igual ao que trabalha.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "corte",
+    "miolo": "cheio",
+    "tela": "PESO À TOA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Aí vem a ideia: trocar parte desse miolo por um bloco levinho.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "corte",
+    "miolo": "eps",
+    "troca": true,
+    "perto": "bloco",
+    "tela": "TROCA!"
+   },
+   "som": [
+    "whoosh",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Essa espuma é quase só ar, preso em bolinhas de plástico.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "bolinhas",
+    "tela": "QUASE SÓ AR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Entre os blocos, costelas de concreto ligam a parte de cima com a de baixo.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "corte",
+    "miolo": "eps",
+    "costela": true,
+    "perto": "costela",
+    "tela": "COSTELA"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora a conta. Laje de doze centímetros, só de concreto: trezentos quilos por metro quadrado.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "balanca",
+    "valor": "300 kg",
+    "rotulo": "1 m² DE LAJE MACIÇA, 12 cm"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Com espuma, na mesma altura, um modelo de catálogo dá duzentos e dezoito quilos.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "balanca",
+    "eps": true,
+    "valor": "218 kg",
+    "rotulo": "1 m² COM ESPUMA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "São oitenta e dois quilos a menos em cada metro quadrado.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "placar",
+    "valores": [
+     "300 kg",
+     "218 kg"
+    ],
+    "dif": "-82 kg"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Num quarto de doze metros quadrados, dá quase uma tonelada a menos. Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "quarto",
+    "rotulo": "-82",
+    "tela": "QUASE 1 TONELADA"
+   },
+   "som": [
+    "tique",
+    "boom"
+   ]
+  },
+  {
+   "fala": "É como tirar um carro pequeno de cima das paredes.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "carro",
+    "tela": "MENOS PESO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E se a espuma sumisse com a laje pronta? A laje continuava lá.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "corte",
+    "miolo": "vazio",
+    "tela": "SUMIU!"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A espuma só serve de molde pro concreto mole.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "forma",
+    "tela": "VIRA MOLDE"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Mas nada de cutucar: furo em laje é com engenheiro.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "aviso",
+    "tela": "NADA DE FURAR"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Resumindo: concreto em cima, aço embaixo, leveza no meio.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "LEVEZA NO MEIO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E é por isso que tem espuma dentro da laje.",
+   "visual": {
+    "tipo": "isopor",
+    "modo": "abre",
+    "tela": "LEVEZA NO MEIO"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você já viu essa espuma numa obra: sim ou não? Fonte: catálogo de painel treliçado com EPS; NBR 6118. Furo em laje é com engenheiro."
+}

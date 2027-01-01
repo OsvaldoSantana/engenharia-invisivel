@@ -1,0 +1,361 @@
+{
+ "id": "ei-047-vidro-temperado-do-box",
+ "formula": "F5",
+ "titulo": "Como fazem o vidro temperado do box? 🚿",
+ "descricao": "Montagem passo a passo, esquemática: corta, fura e lapida a chapa comum, forno a cerca de 620 °C, resfriamento brusco com jatos de ar. A casca fica em compressão (mínimo de 10.000 psi, cerca de 69 MPa, segundo fabricante) e o miolo em tração; a resistência característica à flexão salta de cerca de 45 para 120 MPa, e o fabricante fala em até cinco vezes mais resistência a impacto que o vidro comum. Processo industrial, desenho sem escala; box segue a NBR 14207 e temperado, a NBR 14698.",
+ "tags": [
+  "vidro temperado",
+  "box",
+  "banheiro",
+  "têmpera",
+  "forno",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "forno": {
+    "valor": 620,
+    "unidade": "C",
+    "fonte": 0
+   },
+   "compressao": {
+    "valor": 69,
+    "unidade": "MPa",
+    "fonte": 0
+   },
+   "flexao_comum": {
+    "valor": 45,
+    "unidade": "MPa",
+    "fonte": 1
+   },
+   "flexao_temperado": {
+    "valor": 120,
+    "unidade": "MPa",
+    "fonte": 1
+   },
+   "impacto_x": {
+    "valor": 5,
+    "unidade": "x",
+    "fonte": 2
+   }
+  },
+  "resultados": {
+   "razao_flexao": {
+    "valor": 2.667,
+    "unidade": "x",
+    "formula": "flexao_temperado / flexao_comum"
+   }
+  },
+  "nota": "Passos segundo fabricante e literatura técnica: corte, furo, recorte e lapidado na chapa crua; forno a cerca de 620 °C (faixa típica varia por forno e espessura; outra literatura cita cerca de 600 °C); resfriamento brusco com ar nas duas faces. A superfície esfria e endurece primeiro; o centro esfria depois e puxa a casca, deixando compressão permanente na superfície (mínimo de 10.000 psi ≈ 69 MPa para temperado, GlassecViracon) e tração no miolo. Conta: resistência característica à flexão de cerca de 45 MPa (comum) para 120 MPa (temperado) = 2,7 vezes; o até cinco vezes da Cebrace é resistência a impacto/quebra, outra comparação, atribuída ao fabricante na fala. Quebra em fragmentos pequenos de borda menos cortante é critério da NBR 14698; box de banheiro segue a NBR 14207. Ressalva: processo industrial, desenho esquemático e sem escala; temperado não aceita corte nem furo depois, e vidro quebrado pede troca profissional.",
+  "fontes": [
+   "GlassecViracon, e-book Vidros Temperados e Termoendurecidos: corte e acabamento antes, forno a cerca de 620 °C, resfriamento quench com ar nas duas superfícies, compressão mínima de superfície de 10.000 psi (cerca de 69 MPa) e ensaios da ABNT NBR 14698. https://glassecviracon.com.br/wp-content/uploads/2021/06/GlassecViracon-E-book-Vidros-Temperados-e-termoendurecidos.pdf",
+   "Vidro Engenharia, têmpera de vidro: forno na faixa de cerca de 600 °C, resfriamento rápido com jatos de ar, resistência característica à flexão de cerca de 45 para 120 MPa (literatura de fabricantes) e fragmentação da NBR 14698. https://vidroengenharia.com.br/tempera-de-vidro.html",
+   "Cebrace, vidro temperado e laminado: corte na medida final e furos antes da têmpera, até cinco vezes mais resistente a impactos e quebras que o vidro comum, fragmentação em pequenos pedaços de aspecto não pontiagudo. https://www.cebrace.com.br/blog/vidro-temperado-e-vidro-laminado/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "forno"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "compressao"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    12,
+    13,
+    14
+   ],
+   "diz": [
+    "flexao_comum",
+    "flexao_temperado"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "razao_flexao"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "impacto_x"
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Como fazem o vidro temperado do box?",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "gancho",
+    "tela": "VIDRO DO BOX"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o furo vem antes do forno, acredita?",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "passo_furo"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O furo da dobradiça vem antes ou depois da têmpera?",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes dos passos.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Primeiro, cortam a chapa comum na medida final do box.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "passo_corte",
+    "tela": "PASSO 1"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Depois furam, recortam e lapidam as bordas, ainda a frio.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "passo_furo",
+    "tela": "PASSO 2"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Depois da têmpera, cortar ou furar estilhaça a peça inteira.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "gancho"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Aí a chapa entra no forno, a uns seiscentos e vinte graus.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "passo_forno",
+    "tela": "PASSO 3",
+    "valor": "620 °C"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "Saindo do forno, jatos de ar resfriam as duas faces depressa.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "passo_choque",
+    "tela": "PASSO 4"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: a casca esfria primeiro e fica apertada.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O miolo esfria depois, puxando a casca já dura pra dentro.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "corte"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na superfície, compressão mínima de sessenta e nove, presa no vidro.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "corte",
+    "valor": "69"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Na flexão, o comum marca quarenta e cinco, no ensaio característico.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "comparador",
+    "valores": [
+     "45",
+     "120"
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O temperado marca cento e vinte, na mesma comparação de laboratório.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "comparador",
+    "valores": [
+     "45",
+     "120"
+    ]
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A conta mostra o salto de flexão quase triplicando no temperado.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "conta",
+    "valores": [
+     "120",
+     "45"
+    ],
+    "resultado": "2,7×"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "No impacto, o fabricante fala em até cinco vezes o comum.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "barra",
+    "valor": "ATÉ 5×"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "veredito",
+    "texto": "TÊMPERA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vidro comum quebrado vira caco comprido, com ponta que corta.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "quebra_comum"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "O temperado se desfaz em pedacinhos pequenos, de borda menos cortante.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "quebra_temperado"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta: é processo industrial, e o desenho aqui é esquemático.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "E é assim que nasce o vidro temperado do box.",
+   "visual": {
+    "tipo": "tempera",
+    "modo": "gancho",
+    "final": true,
+    "tela": "É A TÊMPERA!"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você chutou o furo antes ou depois? Fontes: GlassecViracon (forno a cerca de 620 °C, compressão mínima de 10.000 psi, NBR 14698), literatura de fabricantes (flexão característica de cerca de 45 para 120 MPa) e Cebrace (até cinco vezes a impacto, furos antes da têmpera). Processo industrial, desenho esquemático."
+}

@@ -1,0 +1,525 @@
+{
+ "id": "ei-031-fio-de-alta-tensao",
+ "formula": "F3",
+ "titulo": "Por que a energia viaja com tanta voltagem? ⚡",
+ "descricao": "Dez vezes mais voltagem pede dez vezes menos corrente, e o calor perdido no fio cai cem vezes. A cidade, a linha e o chuveiro de cinco quilowatts são valores de exemplo, com o mesmo fio nos dois casos. Conta simplificada, com dois fios. Fio de rua é perigoso: fique longe e chame a distribuidora.",
+ "tags": [
+  "energia elétrica",
+  "alta tensão",
+  "linha de transmissão",
+  "transformador",
+  "engenharia",
+  "física"
+ ],
+ "calculos": {
+  "entradas": {
+   "potencia": {
+    "valor": 100000,
+    "unidade": "kW",
+    "hipotese": "cidade de exemplo"
+   },
+   "v_baixa": {
+    "valor": 50000,
+    "unidade": "V",
+    "hipotese": "voltagem de exemplo para comparar"
+   },
+   "v_alta": {
+    "valor": 500000,
+    "unidade": "V",
+    "fonte": 5
+   },
+   "resistencia": {
+    "valor": 2.5,
+    "unidade": "V/A",
+    "hipotese": "resistência total de uma linha de exemplo (2,5 ohms), igual nos dois casos"
+   },
+   "chuveiro": {
+    "valor": 5,
+    "unidade": "kW",
+    "hipotese": "potência de exemplo de um chuveiro elétrico"
+   },
+   "carga": {
+    "valor": 10,
+    "unidade": "caixas",
+    "hipotese": "analogia"
+   },
+   "um_caminhao": {
+    "valor": 1,
+    "unidade": "caminhões",
+    "hipotese": "analogia"
+   },
+   "discos_min": {
+    "valor": 26,
+    "unidade": "1",
+    "fonte": 2
+   },
+   "v_rua": {
+    "valor": 13800,
+    "unidade": "V",
+    "fonte": 4
+   },
+   "v_casa_a": {
+    "valor": 127,
+    "unidade": "V",
+    "fonte": 4
+   },
+   "v_casa_b": {
+    "valor": 220,
+    "unidade": "V",
+    "fonte": 4
+   }
+  },
+  "resultados": {
+   "i_baixa": {
+    "valor": 2000,
+    "unidade": "A",
+    "formula": "potencia / v_baixa"
+   },
+   "i_alta": {
+    "valor": 200,
+    "unidade": "A",
+    "formula": "potencia / v_alta"
+   },
+   "razao": {
+    "valor": 10,
+    "unidade": "x",
+    "formula": "i_baixa / i_alta"
+   },
+   "perda_baixa": {
+    "valor": 10000,
+    "unidade": "kW",
+    "formula": "resistencia * i_baixa ** 2"
+   },
+   "perda_alta": {
+    "valor": 100,
+    "unidade": "kW",
+    "formula": "resistencia * i_alta ** 2"
+   },
+   "razao_calor": {
+    "valor": 100,
+    "unidade": "x",
+    "formula": "perda_baixa / perda_alta"
+   },
+   "chuveiros_baixa": {
+    "valor": 2000,
+    "unidade": "1",
+    "formula": "perda_baixa / chuveiro"
+   },
+   "chuveiros_alta": {
+    "valor": 20,
+    "unidade": "1",
+    "formula": "perda_alta / chuveiro"
+   },
+   "dez_caminhoes": {
+    "valor": 10,
+    "unidade": "caminhões",
+    "formula": "carga * um_caminhao"
+   }
+  },
+  "nota": "Circuito simplificado de dois fios, com carga resistiva e a tensão dada na entrada: I = P/V e perda = R·I², com a mesma resistência total (2,5 ohms, ida e volta) nos dois casos. A linha real é trifásica (I = P/(√3·V·cos φ)), mas a proporção de dez para cem é a mesma. Na voltagem baixa a perda do exemplo é 10% da potência (10.000 kW em 100.000 kW); na alta, 0,1%. A linha real também perde por efeito corona e outros caminhos, não contados. 'Voltagem' é o nome popular de tensão. 127 e 220 V são os valores mais citados; há cidades com 380/220 V e outros. A tensão da rua varia por distribuidora.",
+  "fontes": [
+   "NASA Goddard, página sobre energia elétrica e corrente alternada (E11): potência W = I·V; calor no cabo W' = I²R; subir V e baixar I pelo mesmo fator mantém a potência e reduz a perda pelo quadrado do fator; quem faz a troca é o transformador. https://pwg.gsfc.nasa.gov/Electric/-E11-reason.htm",
+   "Energy Education (Universidade de Calgary), Electrical transmission: P = I × V, P perdida = I² × R, linhas aéreas de 100 kV a 800 kV fazem a maior parte do transporte de longa distância. https://energyeducation.ca/encyclopedia/Electrical_transmission",
+   "Universidade do Porto (FEUP), apostila Linhas: condutores nus presos por isoladores; em 120 kV usam-se de 6 a 8 isoladores e em 500 kV de 26 a 32; tabela com a mesma potência e a mesma linha, em que passar de 15 kV para 150 kV divide a perda por cem. https://paginas.fe.up.pt/~mam/Linhas-1.pdf",
+   "IFRN, Aula 01, funcionamento do sistema energético: elevar a tensão reduz a corrente e o aquecimento dos cabos; a subestação abaixadora leva, em geral, a 13,8 kV e o transformador seguinte à tensão de consumo. https://docente.ifrn.edu.br/gustavolima/disciplinas/instalacoes-eletricas-alta-tensao-i/aula-01-funcionamento-do-sistema-energetico",
+   "Cemig, ND-3.1 (2025): rede primária padronizada em 13.800, 22.000 e 34.500 V; rede secundária de transformador trifásico em 220/127 V. https://www.cemig.com.br/wp-content/uploads/2025/09/ND_3_1_2025.pdf",
+   "Anexo do PDE (Ministério de Minas e Energia): lista linhas de 230 a 500 kV e linhas em corrente contínua de 800 kV com 1.460 a 2.439 km. https://www.gov.br/mme/pt-br/arquivos/anexo-pde-2026.pdf",
+   "Agência Minas / Cemig: soltar pipa em local descampado e longe da rede elétrica; não tentar resgatar pipa presa. https://www.agenciaminas.mg.gov.br/noticia/entenda-os-riscos-de-soltar-pipas-proximo-a-rede-eletrica-110621"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0
+   ],
+   "diz": [
+    "v_alta"
+   ],
+   "fontes": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "fontes": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    2
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "carga",
+    "dez_caminhoes",
+    "um_caminhao"
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8,
+    9
+   ],
+   "diz": [
+    "potencia",
+    "v_baixa",
+    "i_baixa"
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "v_baixa",
+    "v_alta",
+    "i_baixa",
+    "i_alta",
+    "razao"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "razao",
+    "razao_calor"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "chuveiros_baixa",
+    "chuveiro"
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "chuveiros_alta",
+    "chuveiro"
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    14
+   ],
+   "compara": "discos_min",
+   "maior_que": 20,
+   "diz": [
+    "discos_min"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    13,
+    15,
+    16,
+    18
+   ],
+   "diz": [
+    "v_alta",
+    "v_rua",
+    "v_casa_a",
+    "v_casa_b"
+   ],
+   "fontes": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    6
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a energia viaja com tanta voltagem?",
+   "visual": {
+    "tipo": "linha",
+    "modo": "torre",
+    "tela": "500 MIL VOLTS?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: com voltagem baixa, o fio virava aquecedor de passarinho.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "passaro",
+    "tela": "VOLTAGEM BAIXA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Da usina até a cidade, tem muito, muito fio.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "caminho"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A corrente passa, e o fio esquenta. Esse calor é energia perdida.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "fio",
+    "nome": "CALOR PERDIDO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Menos corrente, menos calor.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "fio",
+    "pouca": true,
+    "nome": "MENOS CALOR"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Só que a cidade quer a mesma energia. Aí entra a voltagem.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "cidade"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pensa numa entrega. Voltagem é a carga de cada caminhão. Corrente é quantos passam.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "entrega",
+    "mostra": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Uma caixa em cada, dez caminhões. Dez caixas em cada, basta um.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "entrega",
+    "um": "10 CAMINHÕES",
+    "dez": "1 CAMINHÃO"
+   },
+   "som": [
+    "whoosh",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Vamos supor uma cidade que puxa cem mil quilowatts.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "cidade",
+    "valor": "100 MIL kW"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com cinquenta mil volts, passam dois mil ampères. Com quinhentos mil, só duzentos.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "corrente",
+    "v1": "50 MIL V",
+    "a1": "2.000 A",
+    "v2": "500 MIL V",
+    "a2": "200 A"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Dez vezes menos corrente. E o calor? Cai dez vezes dez: cem vezes. Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "calor",
+    "tela": "100 VEZES MENOS"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Nesse exemplo, o calor perdido vira chuveiro ligado à toa. Com voltagem baixa, dois mil.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "chuveiros",
+    "quantos": 2000,
+    "valor": "2.000"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Com a alta, só vinte.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "chuveiros",
+    "quantos": 20,
+    "valor": "20"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Então por que não chega assim na tomada?",
+   "visual": {
+    "tipo": "linha",
+    "modo": "tomada",
+    "tela": "AQUI NÃO!"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Porque voltagem alta pula pelo ar. Numa torre dessas, os pratinhos que isolam o fio do metal passam de vinte.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "pratos",
+    "n": 26,
+    "valor": "+ de 20"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Por isso ela desce em etapas. Na rua, em geral, treze mil e oitocentos volts.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "desce",
+    "v1": "500 MIL V",
+    "v2": "13.800 V",
+    "v3": "127/220 V"
+   },
+   "som": [
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "A lata cinza no poste faz a última descida: cento e vinte e sete ou duzentos e vinte.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "poste",
+    "valor": "127 ou 220 V"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "O fio da rua continua perigoso. Pipa, só longe dele.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "pipa"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Resumindo: alta na viagem, baixa em casa.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ALTA NA VIAGEM, BAIXA EM CASA",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E é por isso que a energia viaja com tanta voltagem.",
+   "visual": {
+    "tipo": "linha",
+    "modo": "torre",
+    "tela": "ALTA NA VIAGEM"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Tem torre dessas por aí: sim ou não? Fonte: NASA Goddard (P = I·V, perda I²R); Cemig ND-3.1. Pipa, só longe da rede."
+}

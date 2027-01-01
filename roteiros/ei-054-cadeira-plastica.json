@@ -1,0 +1,695 @@
+{
+  "id": "ei-054-cadeira-plastica",
+  "formula": "F2",
+  "versao_schema": 2,
+  "titulo": "Isso aguenta? Cadeira plástica de festa 🪑",
+  "descricao": "Pessoa de 90 kg sentada e parada vira 90 kgf sobre a cadeira; no reparto perfeito, são 22,5 kgf por perna. Inclinando pra trás e tirando as pernas da frente do chão, o modelo idealizado põe 45 kgf em cada perna de trás, e ainda entra flexão no plástico. No ensaio do Inmetro (Portaria nº 166/2021, ABNT NBR 14776:2013), a classe residencial pede carga de 154 kg e a de uso irrestrito, 182 kg, com cadeira nova em laboratório. Ressalva: a conta é exemplo idealizado, pessoa parada e reparto perfeito; não aprova cadeira nenhuma, e plástico envelhecido no sol trinca fora da conta.",
+  "tags": [
+    "cadeira",
+    "plastico",
+    "festa",
+    "carga",
+    "engenharia"
+  ],
+  "opiniao": {
+    "texto": "Eu prefiro cadeira firme no chão, sem pedágio.",
+    "alvo": "habito"
+  },
+  "vulnerabilidade": {
+    "padrao": "aposta_errada",
+    "texto": "Eu apostei que cadeira de festa repartia o peso sem cobrar pedágio.",
+    "correcao": "A conta me corrigiu, o pedágio cai nas pernas de trás."
+  },
+  "humor": {
+    "reacao": "capacete_cai",
+    "cena_payoff": 9,
+    "pausa_antes_ms": 500,
+    "pausa_depois_ms": 600,
+    "callback": {
+      "referencia": "ei-048-varal-roupa-molhada",
+      "texto": "Igual ao varal molhado, o apoio paga a conta de novo."
+    }
+  },
+  "reciprocidade": {
+    "fechamento_pauta": {
+      "tipo": "foto_ou_pergunta",
+      "texto": "Cadeira sofrida aí? Manda a foto ou a pergunta, que ela pode virar conta. Bora fazer a conta de novo?",
+      "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+    },
+    "comentario_fixado": {
+      "pergunta": "Inclinar pra trás dobra a carga ou reparte igual?",
+      "opcoes": [
+        "Dobra a carga",
+        "Reparte igual"
+      ]
+    }
+  },
+  "calculos": {
+    "entradas": {
+      "massa_pessoa": {
+        "valor": 90,
+        "unidade": "kg",
+        "hipotese": "pessoa do exemplo declarado, sentada e parada"
+      },
+      "peso_total": {
+        "valor": 90,
+        "unidade": "kgf",
+        "hipotese": "os mesmos noventa quilos, parados: noventa quilos de força sobre o assento; peso da cadeira desprezado"
+      },
+      "pernas_total": {
+        "valor": 4,
+        "unidade": "1",
+        "hipotese": "cadeira monobloco comum do exemplo, todas as pernas no chão"
+      },
+      "pernas_tras": {
+        "valor": 2,
+        "unidade": "1",
+        "hipotese": "inclinando pra trás, só as pernas de trás encostam no chão, no modelo idealizado"
+      },
+      "carga_classe_a": {
+        "valor": 154,
+        "unidade": "kg",
+        "fonte": 0
+      },
+      "carga_classe_b": {
+        "valor": 182,
+        "unidade": "kg",
+        "fonte": 0
+      }
+    },
+    "resultados": {
+      "por_perna": {
+        "valor": 22.5,
+        "unidade": "kgf",
+        "formula": "peso_total / pernas_total"
+      },
+      "por_perna_inclinada": {
+        "valor": 45,
+        "unidade": "kgf",
+        "formula": "peso_total / pernas_tras"
+      }
+    },
+    "nota": "Modelo idealizado de reparto: pessoa parada, carga dividida por igual entre as pernas que encostam no chão. Com todas no chão, noventa dividido pelas pernas dá vinte e dois e meio quilos de força por perna; inclinando, sobram as de trás e a conta ideal põe quarenta e cinco em cada uma. Na prática o reparto nunca é perfeito: posição do corpo, piso, balanço e sentar de repente mudam a força, e a perna de trás ainda trabalha em flexão, entortando, não só em compressão. As cargas de cento e cinquenta e quatro e cento e oitenta e dois quilos são do ensaio de certificação com cadeira nova em laboratório, não são autorização de uso nem de inclinar; plástico envelhecido no sol perde resistência e trinca fora dessa conta.",
+    "fontes": [
+      "Inmetro, alerta sobre cadeiras plásticas monobloco (Portaria Inmetro nº 166/2021): classe A, uso residencial, deve suportar no mínimo carga de 154 kg (± 1,5 kg); classe B, uso irrestrito, 182 kg (± 1,8 kg). A norma de requisitos e métodos de ensaio é a ABNT NBR 14776:2013, citada no Regulamento Técnico da Qualidade da Portaria Inmetro nº 341/2014. https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/2025/inmetro-alerta-cuidados-ao-comprar-e-utilizar-cadeiras-plasticas-monobloco",
+      "Equilíbrio estático com reparto idealizado: força por perna igual ao peso total dividido pelo número de pernas que encostam no chão; inclinar desloca a carga pras pernas de trás e soma flexão no plástico."
+    ]
+  },
+  "afirmacoes": [
+    {
+      "id": "A1",
+      "cenas": [
+        5
+      ],
+      "diz": [
+        "massa_pessoa",
+        "peso_total"
+      ]
+    },
+    {
+      "id": "A2",
+      "cenas": [
+        6
+      ],
+      "diz": [
+        "peso_total",
+        "pernas_total",
+        "por_perna"
+      ],
+      "fontes": [
+        1
+      ]
+    },
+    {
+      "id": "A3",
+      "cenas": [
+        7
+      ],
+      "diz": [
+        "por_perna"
+      ],
+      "fontes": [
+        1
+      ]
+    },
+    {
+      "id": "A4",
+      "cenas": [
+        8
+      ],
+      "diz": [
+        "peso_total",
+        "pernas_tras",
+        "por_perna_inclinada"
+      ],
+      "fontes": [
+        1
+      ]
+    },
+    {
+      "id": "A5",
+      "cenas": [
+        9
+      ],
+      "diz": [
+        "por_perna_inclinada"
+      ],
+      "fontes": [
+        1
+      ]
+    },
+    {
+      "id": "A6",
+      "cenas": [
+        11,
+        13
+      ],
+      "diz": [
+        "massa_pessoa",
+        "carga_classe_a",
+        "carga_classe_b"
+      ],
+      "fontes": [
+        0
+      ]
+    }
+  ],
+  "cenas": [
+    {
+      "fala": "Bora fazer a conta! Isso aguenta? Cadeira plástica de festa.",
+      "entonacao": {
+        "intencao": "gancho"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "abertura",
+        "tela": "ISSO AGUENTA?"
+      },
+      "som": [
+        "boom"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.3,
+        2.0
+      ]
+    },
+    {
+      "fala": "Spoiler de leve, o problema não é sentar, é inclinar.",
+      "entonacao": {
+        "intencao": "contexto"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "contexto"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "deformacao_exagerada"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Inclinar pra trás dobra a carga ou reparte igual?",
+      "entonacao": {
+        "intencao": "pergunta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "aposta",
+        "opcoes": [
+          [
+            "DOBRA A CARGA",
+            "vermelho"
+          ],
+          [
+            "REPARTE IGUAL",
+            "ciano"
+          ]
+        ],
+        "pergunta": "INCLINAR FAZ O QUÊ?"
+      },
+      "som": [
+        "suspense"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
+      ]
+    },
+    {
+      "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+      "entonacao": {
+        "intencao": "suspense"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "pausa",
+        "opcoes": [
+          [
+            "DOBRA A CARGA",
+            "vermelho"
+          ],
+          [
+            "REPARTE IGUAL",
+            "ciano"
+          ]
+        ]
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.15,
+        1.4
+      ]
+    },
+    {
+      "fala": "Eu apostei que cadeira de festa repartia o peso sem cobrar pedágio.",
+      "entonacao": {
+        "intencao": "ironia"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "vulnerabilidade",
+        "fase": "texto",
+        "texto": "Eu apostei que cadeira de festa repartia o peso sem cobrar pedágio.",
+        "correcao": "A conta me corrigiu, o pedágio cai nas pernas de trás."
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.25,
+        2.2
+      ]
+    },
+    {
+      "fala": "Pessoa de noventa quilos parada vira noventa quilos de força.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "exemplo",
+        "valor": "90 kg"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Com todas as pernas no chão, o reparto divide tudo.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "conta",
+        "valores": [
+          "90 kgf",
+          "4"
+        ],
+        "operador": "÷",
+        "resultado": "22,5 kgf",
+        "nota": "reparto perfeito, pessoa parada"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "raio_x",
+      "recurso_didatico": [
+        "contagem",
+        "raio_x"
+      ],
+      "estimulo_em_s": [
+        0,
+        0.2,
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "fala": "Cada perna recebe vinte e dois e meio.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "resultado",
+        "valor": "22,5 kgf"
+      },
+      "som": [
+        "ding"
+      ],
+      "plano": "diagrama",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0
+      ]
+    },
+    {
+      "fala": "Inclinou pra trás, as pernas da frente saem do chão.",
+      "entonacao": {
+        "intencao": "suspense"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "inclinada_conta",
+        "valores": [
+          "90 kgf",
+          "2"
+        ],
+        "operador": "÷",
+        "resultado": "45 kgf",
+        "nota": "só as pernas de trás no chão"
+      },
+      "som": [
+        "whoosh"
+      ],
+      "plano": "antes_depois",
+      "recurso_didatico": [
+        "antes_depois",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        0.2,
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "fala": "Na conta ideal, quarenta e cinco quilos de força em cada uma.",
+      "entonacao": {
+        "intencao": "payoff",
+        "pausa_antes_ms": 500
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "payoff",
+        "valor": "45 kgf",
+        "reacao": "capacete_cai"
+      },
+      "som": [
+        "boom",
+        "ding"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "seta_proporcional",
+        "deformacao_exagerada"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.8,
+        3.5,
+        5.2
+      ],
+      "reacao_capitao": {
+        "personagem": "capitao_prancheta_viva",
+        "conceito": "C",
+        "gesto": "capacete_torto_cai",
+        "expressao": "espanto"
+      }
+    },
+    {
+      "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+      "entonacao": {
+        "intencao": "cta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "cta",
+        "tela": "PRÓXIMO RAIO-X"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.45
+      ]
+    },
+    {
+      "fala": "O ensaio residencial pede cento e cinquenta e quatro quilos.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "comparador",
+        "valores": [
+          "90 kg",
+          "154 kg",
+          "182 kg"
+        ],
+        "destaque": "a",
+        "nota": "carga de ensaio, cadeira nova"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.1
+      ]
+    },
+    {
+      "fala": "E entra flexão: a perna de trás entorta, não só aperta.",
+      "entonacao": {
+        "intencao": "tensao"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "flexao",
+        "tela": "FLEXÃO NA PERNA"
+      },
+      "som": [
+        "raiox"
+      ],
+      "plano": "zoom_detalhe",
+      "recurso_didatico": [
+        "deformacao_exagerada",
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "No uso irrestrito, pede cento e oitenta e dois quilos.",
+      "entonacao": {
+        "intencao": "conta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "comparador",
+        "valores": [
+          "90 kg",
+          "154 kg",
+          "182 kg"
+        ],
+        "destaque": "b",
+        "nota": "carga de ensaio, cadeira nova"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "comparacao",
+      "recurso_didatico": [
+        "comparacao_escala",
+        "contagem"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.1
+      ]
+    },
+    {
+      "fala": "Igual ao varal molhado, o apoio paga a conta de novo.",
+      "entonacao": {
+        "intencao": "ironia"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "callback",
+        "tela": "DE NOVO?!"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "A conta me corrigiu, o pedágio cai nas pernas de trás.",
+      "entonacao": {
+        "intencao": "veredito"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "vulnerabilidade",
+        "fase": "correcao",
+        "texto": "Eu apostei que cadeira de festa repartia o peso sem cobrar pedágio.",
+        "correcao": "A conta me corrigiu, o pedágio cai nas pernas de trás."
+      },
+      "som": [
+        "ding"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.25,
+        2.2
+      ]
+    },
+    {
+      "fala": "Eu prefiro cadeira firme no chão, sem pedágio.",
+      "entonacao": {
+        "intencao": "ironia"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "opiniao",
+        "texto": "Eu prefiro cadeira firme no chão, sem pedágio."
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "geral",
+      "recurso_didatico": [
+        "objeto_conhecido"
+      ],
+      "estimulo_em_s": [
+        0
+      ]
+    },
+    {
+      "fala": "Ressalva honesta, plástico velho de sol trinca e ensaio não aprova cadeira.",
+      "entonacao": {
+        "intencao": "neutro"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "ressalva",
+        "cartao": "SOL ENVELHECE O PLÁSTICO"
+      },
+      "som": [
+        "tique"
+      ],
+      "plano": "close_objeto",
+      "recurso_didatico": [
+        "zoom_ponto_critico"
+      ],
+      "estimulo_em_s": [
+        0,
+        1.7,
+        3.4
+      ]
+    },
+    {
+      "fala": "Cadeira sofrida aí? Manda a foto ou a pergunta, que ela pode virar conta. Bora fazer a conta de novo?",
+      "entonacao": {
+        "intencao": "cta"
+      },
+      "visual": {
+        "tipo": "cadeira",
+        "modo": "fechamento",
+        "veredito": "PEDÁGIO NA PERNA DE TRÁS"
+      },
+      "som": [
+        "pop"
+      ],
+      "plano": "close_personagem",
+      "recurso_didatico": [],
+      "estimulo_em_s": [
+        0,
+        0.8,
+        1.3,
+        3.0,
+        4.7
+      ]
+    }
+  ],
+  "frases_sensiveis": {},
+  "comentario_fixado": "Inclinar pra trás dobra a carga ou reparte igual? Comenta: dobra a carga ou reparte igual. Fonte: Inmetro, Portaria nº 166/2021 e ABNT NBR 14776:2013 (ensaio de 154 kg na classe residencial e 182 kg no uso irrestrito, cadeira nova em laboratório); a conta de 90 kg é exemplo idealizado, pessoa parada, e não aprova cadeira nenhuma.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "cadeira plástica monobloco de festa",
+   "geometria_real": [
+    "encosto com ripas verticais vazadas, levemente curvado",
+    "assento quadrado com borda grossa de plástico moldado",
+    "quatro pernas levemente abertas, as de trás contínuas com o encosto",
+    "peça única sem parafuso, empilhável — pilha de cadeiras iguais ao lado"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se a cadeira plástica de festa pelo encosto vazado em ripas e pela peça única moldada — sem ler etiqueta."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+  "capitao": {
+    "bordao_falado": "Bora fazer a conta!",
+    "bordao_voz_nova": "Oxe, bora fazer a conta!",
+    "assinatura": true,
+    "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+  }
+}

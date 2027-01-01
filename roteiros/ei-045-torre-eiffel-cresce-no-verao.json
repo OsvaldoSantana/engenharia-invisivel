@@ -1,0 +1,419 @@
+{
+ "id": "ei-045-torre-eiffel-cresce-no-verao",
+ "formula": "F4",
+ "titulo": "A Torre Eiffel cresce no verão? 🗼",
+ "descricao": "História com conta: a torre de ferro de 1889 tem 300 m de estrutura (330 m hoje, com a antena). Num exemplo declarado de 40 °C de diferença, a dilatação do ferro (coeficiente 12 milionésimos por grau) dá 14,4 cm a mais. É conta de barra reta: a torre é treliça, o ferro esquenta desigual e o movimento descrito em documentação da operadora citada pela fonte é o topo fugindo do sol, até 18 cm. Desenho esquemático, sem escala.",
+ "tags": [
+  "torre eiffel",
+  "paris",
+  "dilatação térmica",
+  "ferro",
+  "história",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "altura_total": {
+    "valor": 330,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "altura_ferro": {
+    "valor": 300,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "ano": {
+    "valor": 1889,
+    "unidade": "data",
+    "fonte": 0
+   },
+   "alfa": {
+    "valor": 12,
+    "unidade": "1/C",
+    "fonte": 1
+   },
+   "alfa_aluminio": {
+    "valor": 24,
+    "unidade": "1/C",
+    "fonte": 1
+   },
+   "deltaT": {
+    "valor": 40,
+    "unidade": "C",
+    "hipotese": "exemplo declarado: diferença de temperatura do ferro entre um dia frio de inverno e um dia quente de verão"
+   },
+   "inclinacao": {
+    "valor": 18,
+    "unidade": "cm",
+    "fonte": 2
+   }
+  },
+  "resultados": {
+   "crescimento": {
+    "valor": 0.144,
+    "unidade": "m",
+    "formula": "alfa * altura_ferro * deltaT / 1000000"
+   },
+   "crescimento_cm": {
+    "valor": 14.4,
+    "unidade": "cm",
+    "formula": "crescimento"
+   },
+   "crescimento_aluminio_cm": {
+    "valor": 28.8,
+    "unidade": "cm",
+    "formula": "alfa_aluminio * altura_ferro * deltaT / 1000000"
+   },
+   "razao_alfa": {
+    "valor": 2,
+    "unidade": "x",
+    "formula": "alfa_aluminio / alfa"
+   }
+  },
+  "nota": "ΔL = α·L·ΔT com α do ferro = 12×10⁻⁶/°C (tabela; alfa entra em milionésimos, por isso o /1000000), L = 300 m da estrutura de ferro original (os 330 m atuais incluem a antena de 2022, que não é a treliça de 1889) e ΔT = 40 °C como exemplo declarado, não medição: ΔL = 0,144 m = 14,4 cm. Se fosse alumínio (α = 24×10⁻⁶/°C), o dobro: 28,8 cm. Ressalvas: treliça não é barra reta vertical, cada peça esquenta conforme o sol e o vento, e não achei medição publicada do crescimento vertical; o deslocamento descrito pela operadora (SETE, via fonte 2) é o topo descrevendo uma curva de até 18 cm em calor forte, fugindo do sol porque o lado ensolarado dilata mais. Desenho esquemático, inclinação exagerada.",
+  "fontes": [
+   "Société d’Exploitation de la Tour Eiffel (SETE), dossiê oficial 2022: altura atual de 330 m com a antena instalada em março de 2022; torre de ferro de 300 m para a Exposição Universal de 1889, projeto da empresa de Gustave Eiffel. https://sete.toureiffel.paris/sites/default/files/2023-05/DPtourEiffel_2022_ENG.pdf",
+   "SimulENEM, tabela de coeficientes de dilatação linear: ferro 12 e alumínio 24, em 10⁻⁶/°C. https://www.simulenem.com/preparatorio/fisica/22",
+   "Empuria, citando a documentação da SETE: o topo descreve em 24 h uma curva de cerca de 15 cm de diâmetro, até 18 cm em calor muito forte, inclinando para o lado oposto ao sol; sem medição publicada do crescimento vertical. https://www.empuria-network.fr/insolite/tour-eiffel-grandit-en-ete/",
+   "MundoEdu, dilatação linear ΔL = L0·α·ΔT e tabela com aço/ferro α = 12×10⁻⁶/°C. https://mundoedu.com.br/fisica/escalas-termometricas-e-dilatacao/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "ano"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "altura_total"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7,
+    11
+   ],
+   "diz": [
+    "altura_ferro"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "alfa",
+    "alfa_aluminio"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "alfa",
+    "alfa_aluminio",
+    "razao_alfa"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11,
+    12
+   ],
+   "diz": [
+    "deltaT",
+    "crescimento_cm"
+   ],
+   "fontes": [
+    1,
+    3
+   ],
+   "hipotese": "ΔT de 40 °C é exemplo declarado, não medição"
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "crescimento_aluminio_cm"
+   ],
+   "fontes": [
+    1,
+    3
+   ],
+   "hipotese": "mesmo exemplo de ΔT, trocando só o material"
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "inclinacao"
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "A Torre Eiffel cresce no verão?",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "gancho",
+    "tela": "CRESCENDO?!"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ela também foge do sol, bem de ladinho, todo verão.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "duas"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "No verão, ela cresce ou encolhe? Chuta aí, sem pesquisar.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Nasceu pra feira de mil oitocentos e oitenta e nove, em Paris.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "historia",
+    "tela": "1889"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O projeto saiu da empresa Eiffel, todinho em ferro da época.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "ferro"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Hoje são trezentos e trinta metros de altura, contando a antena.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "ferro",
+    "tela": "330 m"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Mas a estrutura de ferro original tem trezentos metros de altura.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "historia",
+    "tela": "300 m"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: o calor faz o ferro esticar um pouquinho.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "O coeficiente de dilatação do ferro é doze, em milionésimos por grau.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "comparador",
+    "valores": [
+     "12",
+     "24"
+    ]
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "No alumínio, são vinte e quatro: o dobro do ferro, fácil.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "comparador",
+    "valores": [
+     "12",
+     "24"
+    ]
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Num exemplo de quarenta graus de diferença, dá catorze centímetros.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "conta",
+    "valores": [
+     "300 m",
+     "40 °C"
+    ],
+    "resultado": "14,4 cm"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Ou seja: catorze centímetros e pouquinho a mais, no exemplo declarado.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "barra",
+    "valor": "14,4 cm"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Se fosse de alumínio, seriam quase vinte e nove centímetros.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "barra",
+    "valor": "28,8 cm"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "veredito",
+    "texto": "DILATAÇÃO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que o sol esquenta um lado só da torre.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "sol"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Esse lado estica mais, e o topo foge até dezoito centímetros.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "inclina",
+    "valor": "18 cm"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta: treliça não é barra reta, e o ferro esquenta desigual.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "No inverno, ela encolhe de volta. No verão, estica outra vez.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "duas"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E é por isso que a Torre Eiffel cresce no verão.",
+   "visual": {
+    "tipo": "eiffel",
+    "modo": "gancho",
+    "final": true,
+    "tela": "É DILATAÇÃO!"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você chutou cresce ou encolhe? Fontes: SETE (operadora oficial: 330 m com antena, ferro de 300 m de 1889) e tabela de dilatação (ferro 12, alumínio 24 milionésimos por grau). Os 14,4 cm são conta de exemplo com 40 °C de diferença, não medição da torre."
+}

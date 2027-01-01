@@ -65,10 +65,10 @@ def gancho_terra(ctx, t, dur, v):
 
 
 def cena_boneco(ctx, t, dur, v):
-    fundo(ctx, W, H, 'noite1', 'roxo', t=t)
+    fundo(ctx, W, H, *v.get('fundo', ('noite1', 'roxo')), t=t)
     k = pop(t, .35)
     ctx.save(); ctx.translate(CX, 1180); ctx.scale(k, k); ctx.translate(-CX, -1180)
-    boneco(ctx, CX, 1180, 820, v.get('expressao', 'feliz'), v.get('acao'), t)
+    boneco(ctx, CX, 1180, 820, v.get('expressao', 'feliz'), v.get('acao'), t, cor_corpo=v.get('cor', 'ciano'), epi=bool(v.get('epi')))
     ctx.restore()
     if v.get('acao') == 'tapa_nariz':
         for i in range(3):
@@ -96,7 +96,7 @@ def contador(ctx, t, dur, v):
 
 def copinho(ctx, t, dur, v):
     fundo(ctx, W, H, 'noite1', 'roxo', t=t)
-    nivel = .45 * ease_out_cubic(t / max(.8, dur * .6))
+    nivel = .95 * ease_out_cubic(t / max(.8, dur * .6))
     k = pop(t, .35)
     copo(ctx, CX, 820, 560 * k, nivel=nivel)
     texto(ctx, f"{v.get('ml', 50)} mL", CX, 300, 150, 'verde', contorno=20)
@@ -308,6 +308,7 @@ CHAO = 1180
 PAREDE_E, PAREDE_D = 200, 880        # eixos das paredes (px)
 LAJE_Y, LAJE_E = 700, 36             # face superior e espessura da laje
 PX_M = (PAREDE_D - PAREDE_E) / 4.0   # vão de 4 m
+DIVISORIA = 610
 
 
 def _casa(ctx, flecha_px=0.0, rachar=False, t=0.0):
@@ -351,6 +352,9 @@ def laje_carga(ctx, t, dur, v):
         flecha = 46 * v.get('flecha', 0.25 if not v.get('gancho') else 0.6) * ease_out_cubic(t / .8)
     rachar = v.get('rachar')      # o gancho pergunta o peso; não insinua que a laje vai ceder
     yb = _casa(ctx, flecha, rachar and t > .4, t)
+    if pos == 'parede':      # divisória: fina e sem fundação
+        ctx.rectangle(DIVISORIA - 12, LAJE_Y + LAJE_E, 24, CHAO - LAJE_Y - LAJE_E); preencher(ctx, '#F0C9A8', lw=6)
+        texto(ctx, v.get('etiqueta', ''), 405, 850, 50, 'branco', contorno=11, largura_max=330); seta(ctx, 480, 890, DIVISORIA - 18, 940, 'amarelo', lw=10)
     # pessoas (carga de uso) sobre a laje
     if v.get('gente'):
         for i, x in enumerate((300, 430, 560, 690, 800)):
@@ -359,9 +363,9 @@ def laje_carga(ctx, t, dur, v):
     larg = 1.16 * PX_M
     if pos in ('meio', 'parede'):
         if v.get('move'):
-            k = ease_in_out(clamp((t - .2) / 1.0)); xc = CX + (PAREDE_D - CX) * k
+            k = ease_in_out(clamp((t - .2) / 1.0)); xc = CX - 130 + (DIVISORIA - CX + 130) * k
         else:
-            xc = CX if pos == 'meio' else PAREDE_D
+            xc = CX if pos == 'meio' else DIVISORIA
         queda = 0.0
         if v.get('gancho') and not v.get('final'):
             queda = (1 - ease_out_cubic(t / .45)) * -170      # entra por baixo do título
@@ -391,6 +395,8 @@ def balanca_caixa(ctx, t, dur, v):
     fundo(ctx, W, H, 'noite1', 'azul', t=t)
     grande = v.get('grande')
     larg = 420 if not grande else 560
+    if v.get('pessoas'):      # a caixa de um lado, o grupo do outro: o visor pesa só a caixa
+        return _caixa_contra_pessoas(ctx, t, v)
     # balança
     ret_arredondado(ctx, CX - 330, 1040, 660, 120, 30); preencher(ctx, '#B9BED1', lw=9)
     ret_arredondado(ctx, CX - 190, 1070, 380, 64, 16); preencher(ctx, '#101020', lw=6)
@@ -400,17 +406,19 @@ def balanca_caixa(ctx, t, dur, v):
         texto(ctx, v['rotulo'], CX, 1215, 60, 'ciano', contorno=12)
     k2 = ease_out_back(t / .5)
     caixa_agua(ctx, CX, 1040, larg * k2)
-    if v.get('pessoas'):
-        n = v['pessoas']
-        texto(ctx, f'+ DE {n} PESSOAS', CX, 245, 104, 'amarelo', contorno=18); texto(ctx, v.get('rodape', ''), CX, 335, 44, 'branco', contorno=10)
-        for i in range(n):
-            if t > .2 + i * .05:
-                fila, col = divmod(i, 7)
-                x = CX - 3 * 120 + col * 120 + (60 if fila else 0)
-                boneco(ctx, x, 560 + fila * 150, 170, 'surpreso', None, t + i,
-                       cor_corpo=['ciano', 'rosa', 'laranja', 'verde', 'amarelo'][i % 5])
-    else:
-        texto(ctx, f"{_num(v['kg'] * k)} kg", CX, 330, 150, 'amarelo', contorno=20)
+    texto(ctx, f"{_num(v['kg'] * k)} kg", CX, 330, 150, 'amarelo', contorno=20)
+
+
+def _caixa_contra_pessoas(ctx, t, v):
+    n = v['pessoas']; x = 300
+    ret_arredondado(ctx, x - 240, 1030, 480, 110, 30); preencher(ctx, '#B9BED1', lw=9); ret_arredondado(ctx, x - 140, 1056, 280, 60, 16); preencher(ctx, '#101020', lw=6)
+    texto(ctx, f"{_num(v['kg'])} kg", x, 1087, 50, 'verde', contorno=0); caixa_agua(ctx, x, 1030, 300); texto(ctx, v.get('rotulo', ''), x, 1190, 50, 'ciano', contorno=11, largura_max=480)
+    texto(ctx, '>', 590, 860, 190, 'verde', contorno=20)
+    texto(ctx, f'PESA MAIS QUE {n} PESSOAS', CX, 270, 84, 'amarelo', contorno=18, largura_max=W - 110); texto(ctx, v.get('rodape', ''), CX, 365, 44, 'branco', contorno=10)
+    for i in range(n):
+        if t > .2 + i * .05:
+            fila, col = divmod(i, 4)
+            boneco(ctx, 700 + col * 95 + (45 if fila % 2 else 0), 640 + fila * 165, 175, 'surpreso', None, t + i, cor_corpo=['ciano', 'rosa', 'laranja', 'verde', 'amarelo'][i % 5])
 
 
 def medida_base(ctx, t, dur, v):

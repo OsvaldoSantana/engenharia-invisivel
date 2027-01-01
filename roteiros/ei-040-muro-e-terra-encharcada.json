@@ -1,0 +1,445 @@
+{
+ "id": "ei-040-muro-e-terra-encharcada",
+ "formula": "F1",
+ "trilha": "sobria",
+ "titulo": "Vinte e nove milímetros derrubam um muro? 🧱",
+ "descricao": "Em Visconde do Rio Branco (MG), choveu 29 mm em 20 minutos na noite de 17/12/2026 (Cemaden, via g1 Zona da Mata) e um muro caiu atingindo uma casa; a família ficou desalojada. A conta, num muro de exemplo com 2 m de terra: empuxo ativo seco de Rankine ≈ 12.000 N/m; com a terra saturada e poropressão sem drenagem, ≈ 26.700 N/m, mais que o dobro. Ressalvas: altura, solo e nível de água são exemplo declarado, não medição daquele muro; o vídeo explica a física do empuxo e da drenagem (barbacã), não a causa daquele caso, que depende de vistoria.",
+ "tags": [
+  "muro",
+  "empuxo",
+  "chuva",
+  "drenagem",
+  "barbacã",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "chuva": {
+    "valor": 29,
+    "unidade": "mm",
+    "fonte": 0
+   },
+   "tempo": {
+    "valor": 20,
+    "unidade": "min",
+    "fonte": 0
+   },
+   "altura": {
+    "valor": 2,
+    "unidade": "m",
+    "hipotese": "exemplo declarado de altura de terra retida, não a do caso"
+   },
+   "ka": {
+    "valor": 0.3333,
+    "unidade": "x",
+    "hipotese": "coeficiente de empuxo ativo de Rankine para atrito de 30 graus"
+   },
+   "gamma_seco": {
+    "valor": 18000,
+    "unidade": "N/m3",
+    "hipotese": "peso específico natural do solo do exemplo"
+   },
+   "gamma_sat": {
+    "valor": 20000,
+    "unidade": "N/m3",
+    "hipotese": "peso específico saturado do solo do exemplo"
+   },
+   "gamma_agua": {
+    "valor": 10000,
+    "unidade": "N/m3",
+    "hipotese": "peso específico da água, arredondado"
+   }
+  },
+  "resultados": {
+   "intensidade": {
+    "valor": 87,
+    "unidade": "mm/h",
+    "formula": "chuva / tempo"
+   },
+   "seco": {
+    "valor": 11999,
+    "unidade": "N/m",
+    "formula": "0.5 * ka * gamma_seco * altura ** 2"
+   },
+   "gamma_sub": {
+    "valor": 10000,
+    "unidade": "N/m3",
+    "formula": "gamma_sat - gamma_agua"
+   },
+   "efetivo": {
+    "valor": 6666,
+    "unidade": "N/m",
+    "formula": "0.5 * ka * gamma_sub * altura ** 2"
+   },
+   "poro": {
+    "valor": 20000,
+    "unidade": "N/m",
+    "formula": "0.5 * gamma_agua * altura ** 2"
+   },
+   "total": {
+    "valor": 26666,
+    "unidade": "N/m",
+    "formula": "efetivo + poro"
+   },
+   "razao": {
+    "valor": 2.222,
+    "unidade": "x",
+    "formula": "total / seco"
+   },
+   "total_tf": {
+    "valor": 2.719,
+    "unidade": "tf/m",
+    "formula": "total"
+   }
+  },
+  "nota": "Caso: 29 mm em 20 minutos em Visconde do Rio Branco na noite de 17/12/2026 (Cemaden), muro entre a casa e o Cemitério Municipal caiu e três moradores ficaram desalojados (g1 Zona da Mata, 18/12/2026). Intensidade média do intervalo: 29 mm em 1/3 h = 87 mm/h. Exemplo declarado (Rankine, parede vertical, terra horizontal, sem coesão nem sobrecarga): h = 2 m, Ka = 1/3, γ = 18 kN/m³ drenado dá Ea = ½·Ka·γ·h² ≈ 12,0 kN/m; saturado sem drenagem, com γsat = 20 e γw = 10 kN/m³, o empuxo efetivo do solo é ½·Ka·(γsat−γw)·h² ≈ 6,7 kN/m e a poropressão soma ½·γw·h² = 20 kN/m, total ≈ 26,7 kN/m (≈ 2,7 tf/m), 2,22 vezes o seco. Solo, altura e nível de água reais mudam o número; a causa do caso é da vistoria.",
+  "fontes": [
+   "g1 Zona da Mata, \"Temporal deixa família desalojada e provoca alagamentos em cidades da Zona da Mata\", 18/12/2026 (29 mm em 20 minutos em Visconde do Rio Branco, segundo o Cemaden; muro atingiu a casa e a família ficou desalojada). URL original do g1 não retornou na busca (domínio bloqueado na ferramenta); texto republicado acessado em https://radiovox3lagoas.aovivo.top/news/viewAuto/video-temporal-deixa-familia-desalojada-e-provoca-alagamentos-em-cidades-da-zona-da-mata",
+   "Empuxo ativo de Rankine Ea = ½·γ·H²·Ka, com Ka = (1−sen φ)/(1+sen φ). https://wpcalc.com/pt/engenharia/empuxo-ativo-do-solo/",
+   "Poropressão u = γw·h somando ao empuxo efetivo quando a drenagem não alivia a água atrás do muro. https://gengenhariaearquitetura.github.io/post19.html"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0
+   ],
+   "diz": [
+    "chuva"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "chuva",
+    "tempo"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "chuva",
+    "tempo",
+    "intensidade"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "altura",
+    "seco"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "altura",
+    "total"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "seco",
+    "total"
+   ],
+   "compara": "razao",
+   "maior_que": 2,
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "total_tf"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Vinte e nove milímetros derrubam um muro?",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "gancho",
+    "tela": "MURO NA CHUVA!"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Em Visconde do Rio Branco, um muro caiu naquela noite de temporal.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Qual terra empurra mais o muro: a seca ou a encharcada?",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "pausa",
+    "tela": "COMENTA AÍ"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Foram vinte e nove milímetros em só vinte minutos de temporal.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "chuva",
+    "texto": "29 mm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: terra empurra, água empurra junto atrás do muro.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Isso dá oitenta e sete por hora, na média do intervalo.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "conta",
+    "valores": [
+     "29 mm",
+     "20 min"
+    ],
+    "operador": "÷",
+    "resultado": "87 mm/h",
+    "nota": "intensidade média do intervalo"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Num muro de exemplo, com dois metros de terra.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "conta",
+    "valores": [
+     "2 m",
+     "SECO"
+    ],
+    "operador": "→",
+    "resultado": "12.000",
+    "nota": "newtons por metro de muro"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Saturado sem dreno, o mesmo exemplo recebe empurrão bem maior.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "conta",
+    "valores": [
+     "2 m",
+     "ÁGUA"
+    ],
+    "operador": "→",
+    "resultado": "26.700",
+    "nota": "newtons por metro de muro"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Por metro, a água nos vazios mais que dobra o empurrão.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "comparador",
+    "valores": [
+     "12.000",
+     "26.700"
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Por metro de muro, são toneladas empurrando de lado sem parar.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "barra",
+    "valor": "2,7 tf/m"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "veredito",
+    "texto": "EMPUXO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Barbacã é o furinho na parede que deixa a água sair.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "dreno"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Dreno entupido transforma chuva forte em pressão atrás do muro todo.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "defesa"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Muro de arrimo pede drenagem funcionando, não só parede grossa e pesada.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Água saindo pelo barbacã é sinal de dreno trabalhando direito.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "dreno"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Trinca nova em muro depois da chuva forte merece vistoria técnica.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "contexto"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ressalva: exemplo não é laudo daquele muro.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A causa daquele caso quem diz é a vistoria técnica completa.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Terra seca empurra de um jeito; encharcada empurra junto com a água.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "dreno"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E é isso que terra encharcada faz num muro de arrimo.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "gancho",
+    "tela": "É O EMPUXO!",
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Qual terra empurra mais o muro: a seca ou a encharcada? Fonte: g1 Zona da Mata (18/12/2026, 29 mm em 20 minutos segundo o Cemaden); empuxo de Rankine com poropressão no exemplo declarado de 2 m, sem veredito sobre o caso."
+}

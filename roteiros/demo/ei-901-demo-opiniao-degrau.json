@@ -1,0 +1,233 @@
+{
+ "id": "ei-901-demo-opiniao-degrau",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que um degrau um pouco mais alto cansa tanto? 🪜",
+ "descricao": "Demonstração do campo opiniao (carisma item 3), fora da fila. A conta compara dois espelhos de degrau de exemplo; o cansaço também depende de ritmo, corrimão e da pessoa.",
+ "tags": [
+  "escada",
+  "degrau",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Eu acho que escada boa é a que some do pensamento e deixa a perna no piloto automático.",
+  "alvo": "projeto"
+ },
+ "calculos": {
+  "entradas": {
+   "espelho_baixo": {
+    "valor": 17,
+    "unidade": "cm",
+    "hipotese": "espelho de exemplo, degrau confortável"
+   },
+   "espelho_alto": {
+    "valor": 25,
+    "unidade": "cm",
+    "hipotese": "espelho de exemplo, degrau alto"
+   }
+  },
+  "resultados": {
+   "razao": {
+    "valor": 1.47,
+    "unidade": "x",
+    "formula": "espelho_alto / espelho_baixo"
+   }
+  },
+  "nota": "Razão entre alturas de degrau de exemplo: 25/17 = 1,47. Energia de subida por passo cresce na mesma proporção da altura, para a mesma pessoa; valores de exemplo, sem norma de escada.",
+  "fontes": [
+   "Energia potencial gravitacional proporcional à altura: E = m·g·h",
+   "Valores de espelho são hipóteses de exemplo declaradas nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "espelho_baixo"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "espelho_alto"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "compara": "razao",
+   "maior_que": 1.4,
+   "menor_que": 1.5,
+   "fontes": [
+    0
+   ],
+   "diz": [
+    "razao"
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que um degrau um pouco mais alto cansa tanto?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "DEGRAU ALTO CANSA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Não é frescura da perna. É a conta da subida cobrando em cada passo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Escada é uma máquina de levantar o próprio corpo, degrau por degrau.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe um degrau de dezessete centímetros de altura, bem comportado.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "17 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Agora supõe outro de vinte e cinco centímetros, só um palmo a mais.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "25 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Parece pouca diferença no olho, mas a perna percebe na hora.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Cada passo levanta o corpo inteiro até a altura do degrau.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na conta, o degrau alto pede bem mais subida em cada passo.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "1,47× A SUBIDA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E escada não cobra uma vez só: cobra em todos os degraus, sem desconto.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso o ritmo quebra, a mão procura o corrimão e o fôlego reclama.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: degrau alto não é só altura, é esforço repetido.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "ESFORÇO REPETIDO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Eu acho que escada boa é a que some do pensamento e deixa a perna no piloto automático.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "EU ACHO:"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Me conta: sua escada some ou aparece? Segue o Engenharia Invisível pra próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Escada boa some do pensamento: sim ou não? Fonte: energia de subida proporcional à altura (E = m·g·h), valores de exemplo.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 3 do carisma (campo opiniao). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ }
+}

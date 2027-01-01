@@ -85,6 +85,7 @@
   {
    "id": "A3",
    "cenas": [
+    1,
     6
    ],
    "diz": [
@@ -170,18 +171,20 @@
    ]
   },
   {
-   "fala": "Spoiler: do outro lado, a porta ia parecer emperrada.",
+   "fala": "Spoiler: pertinho da dobradiça, a porta ia parecer emperrada.",
    "visual": {
-    "tipo": "boneco",
-    "expressao": "surpreso",
-    "acao": "aponta"
+    "tipo": "porta",
+    "modo": "empurra",
+    "d": 15,
+    "tam": 150,
+    "_dura": true
    },
    "som": [
     "pop"
    ]
   },
   {
-   "fala": "Olha a porta de cima. A dobradiça é o ponto que não sai do lugar.",
+   "fala": "Olha a porta, vista de cima. A dobradiça é o ponto que não sai do lugar.",
    "visual": {
     "tipo": "porta",
     "modo": "cima"

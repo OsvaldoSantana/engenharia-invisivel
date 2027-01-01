@@ -1,0 +1,501 @@
+{
+ "id": "ei-020-roda-levantada-do-caminhao",
+ "formula": "F3",
+ "titulo": "Por que tem caminhão com roda no ar? 🚛",
+ "descricao": "O eixo sobe quando o caminhão está vazio e desce quando ele carrega. Na conta, um caminhão de exemplo com dois eixos juntos atrás, quatro pneus em cada, no limite de dezessete toneladas do conjunto. O estrago no asfalto segue a regra aproximada da quarta potência.",
+ "tags": [
+  "caminhão",
+  "eixo suspenso",
+  "estrada",
+  "asfalto",
+  "pneu",
+  "pavimento",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "traseira_vazia": {
+    "valor": 4,
+    "unidade": "t",
+    "hipotese": "exemplo: chassi 6x2 com cerca de 3,5 t no eixo traseiro (ficha IVECO, fonte 1) mais parte da carroceria"
+   },
+   "pneus_eixo": {
+    "valor": 4,
+    "unidade": "1",
+    "fonte": 0
+   },
+   "eixos": {
+    "valor": 2,
+    "unidade": "1",
+    "hipotese": "caminhão de exemplo com dois eixos atrás, em tandem"
+   },
+   "limite_par": {
+    "valor": 17,
+    "unidade": "t",
+    "fonte": 0
+   },
+   "limite_um": {
+    "valor": 10,
+    "unidade": "t",
+    "fonte": 0
+   },
+   "expoente": {
+    "valor": 4,
+    "unidade": "1",
+    "fonte": 4
+   }
+  },
+  "resultados": {
+   "pneus_todos": {
+    "valor": 8,
+    "unidade": "1",
+    "formula": "pneus_eixo * eixos"
+   },
+   "vazio_no_ar": {
+    "valor": 1,
+    "unidade": "t",
+    "formula": "traseira_vazia / pneus_eixo"
+   },
+   "cheio_no_chao": {
+    "valor": 2.125,
+    "unidade": "t",
+    "formula": "limite_par / pneus_todos"
+   },
+   "cheio_no_ar": {
+    "valor": 4.25,
+    "unidade": "t",
+    "formula": "limite_par / pneus_eixo"
+   },
+   "dobro": {
+    "valor": 2,
+    "unidade": "x",
+    "formula": "cheio_no_ar / cheio_no_chao"
+   },
+   "estrago_eixo": {
+    "valor": 16,
+    "unidade": "x",
+    "formula": "dobro ** expoente"
+   },
+   "estrago_total": {
+    "valor": 8,
+    "unidade": "x",
+    "formula": "estrago_eixo / eixos"
+   },
+   "estrago_cubo": {
+    "valor": 4,
+    "unidade": "x",
+    "formula": "dobro ** 3 / eixos"
+   }
+  },
+  "nota": "Peso dividido por igual entre os pneus de trás; ao levantar o eixo, uma parte pequena do peso muda de lugar entre a frente e a traseira e isso foi desprezado. 17 t é o limite legal do conjunto de dois eixos em tandem; 10 t, o do eixo isolado de quatro pneus (Resolução CONTRAN 882/2021, art. 6º, incisos V e III), sem a tolerância de fiscalização. O caso '17 t num eixo só' é hipotético, para comparação: passa do limite legal. Dano por eixo pela regra da quarta potência: (8,5 → 17 t) 2⁴ = 16; dois eixos de 8,5 t fazem 2 passadas, então o conjunto fica em 16/2 = 8. Tratar o tandem como dois eixos soltos é simplificação. A FHWA registra que a regra é empírica e que reanálises chegam perto da terceira potência: aí seriam 8 vezes por eixo e 4 no total. A isenção de pedágio vale para eixos mantidos suspensos em veículo vazio (Lei 13.103/2015, art. 17, redação da Lei 13.711/2018). O vídeo não diz que motoristas andam carregados com o eixo no ar. Desenho da bolsa e do pavimento é esquema.",
+  "fontes": [
+   "Resolução CONTRAN 882/2021, art. 6º: eixo isolado de quatro pneus, 10 t; conjunto de dois eixos em tandem (1,20 m a 2,40 m), 17 t. A Resolução 1015/2024 só mudou o eixo dianteiro de veículos a gás, elétricos e híbridos. https://www.normasbrasil.com.br/norma/resolucao-882-2021_425133.html e https://www.legisweb.com.br/legislacao/?id=470246",
+   "IVECO Tector 24-280 (6x2), ficha técnica: terceiro eixo com elevação pneumática; em ordem de marcha, 3.386 a 3.657 kg no eixo traseiro; PBT legal 23.000 kg. https://www.iveco.com/Brasil/collections/technical_sheets/Documents/TECTOR_24%E2%80%93280_(6x2)_21x30_bx.pdf",
+   "Rubem Penteado de Melo (TRS Engenharia, 2010), estudo do suspensor de eixo: na volta vazio, o veículo não precisa de todos os eixos; menos pneu no chão, menos desgaste e menos resistência ao rolamento; suspender carregado sobrecarrega os outros eixos e danifica o pavimento. https://cargapesada.com.br/wp-content/uploads/2018/06/Confira-estudo-feito-ainda-em-2010-pelo-engenheiro-Rubem-Penteado-de-Melo-da-TRS-Engenharia-a-respeito-do-assunto..pdf ; SAE 2015-01-2874: 1,3% a 4,8% menos combustível com eixos levantados em carretas vazias. https://saemobilus.sae.org/articles/impact-lift-axles-fuel-economy-ghg-emissions-reduction-2015-01-2874",
+   "Lei 13.103/2015, art. 17, com redação da Lei 13.711/2018: veículos de carga que circulam vazios não pagam pedágio sobre os eixos mantidos suspensos. https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/Lei/L13711.htm",
+   "FHWA, Comprehensive Truck Size and Weight Study, vol. III, cap. 5: no AASHO Road Test a deterioração cresceu aproximadamente com a quarta potência da carga do eixo; dobrar a carga daria cerca de 16 vezes; estudos posteriores ficam perto da terceira potência. https://www.fhwa.dot.gov/reports/tswstudy/Vol3-Chapter5.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    3,
+    6
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "traseira_vazia"
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "pneus_eixo",
+    "vazio_no_ar"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "fontes": [
+    3
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "limite_par"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "pneus_todos",
+    "cheio_no_chao"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "limite_par",
+    "pneus_eixo",
+    "cheio_no_ar",
+    "dobro"
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "limite_um"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    12
+   ],
+   "compara": "limite_par / limite_um",
+   "maior_que": 1
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    13,
+    14
+   ],
+   "diz": [
+    "dobro",
+    "expoente",
+    "estrago_eixo"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "estrago_eixo",
+    "eixos",
+    "estrago_total"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    4
+   ],
+   "compara": "estrago_cubo",
+   "maior_que": "dobro"
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    2,
+    4
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que tem caminhão com roda no ar?",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "estrada",
+    "_ergue": true,
+    "_aponta": true,
+    "tela": "RODA NO AR?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ela sobe de propósito. E, quando desce, quem agradece é a estrada.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "roda",
+    "_vai": true
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "São dois eixos juntinhos. Um sistema a ar levanta um deles.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "bolsa"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Vazio, o caminhão não precisa de todos os pneus no chão.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "roda",
+    "_sobe": 1,
+    "tela": "VAZIO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vamos supor: vazio, só o peso do próprio caminhão põe quatro toneladas nas rodas de trás.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "carrega",
+    "_vazio": true,
+    "peso": "4 t",
+    "rotulo": "PESO DO CAMINHÃO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Com o eixo no ar, os pneus no chão ali atrás são quatro. Uma tonelada em cada.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "planta",
+    "_ar": true,
+    "cor": "verde",
+    "por_pneu": "1 t",
+    "rotulo": "1 t EM CADA PNEU"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Folgado. E roda no ar poupa pneu e diesel.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "estrada",
+    "_icones": true,
+    "tela": "MENOS GASTO"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Tem até lei: caminhão vazio não paga pedágio pelo eixo que tá no ar.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "pedagio"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora enche. O eixo desce, e os dois juntos levam até dezessete toneladas.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "carrega",
+    "_desce": true,
+    "_espera": 0.9,
+    "_peso_em": 2.3,
+    "peso": "17 t"
+   },
+   "som": [
+    "suspense",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Quantos pneus dividem isso? Oito. Umas duas toneladas em cada.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "planta",
+    "_conta": true,
+    "cor": "laranja",
+    "por_pneu": "2 t",
+    "rotulo": "≈ 2 t EM CADA PNEU"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E se o eixo ficasse lá em cima, com o caminhão cheio?",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "carrega",
+    "_cheio": true,
+    "_sobe": 1,
+    "tela": "E SE NÃO DESCER?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "As mesmas dezessete, divididas por quatro. Cada pneu leva o dobro.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "planta",
+    "_ar": true,
+    "cor": "vermelho",
+    "por_pneu": "4 t",
+    "rotulo": "≈ 4 t EM CADA PNEU"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "E, por lei, um eixo sozinho assim só pode levar dez toneladas.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "roda",
+    "_sobe": 1,
+    "_carga": 1,
+    "tela": "LIMITE: 10 t"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Dobrou o peso no eixo. Dobra o estrago na estrada? Que nada.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "asfalto",
+    "_dobra": true
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A regra clássica multiplica: dois vezes dois, vezes dois, vezes dois.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "asfalto",
+    "_forca": 2,
+    "tela": "2 × 2 × 2 × 2"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Dá dezesseis. Só que antes eram dois eixos: no total, umas oito vezes o estrago.",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "estrago",
+    "n": 2,
+    "tela": "16 ÷ 2 = 8×"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "É regra aproximada, tem estudo que acha menos. Mas o estrago cresce bem mais que o peso.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "falando",
+    "acao": "aponta",
+    "tela": "É APROXIMADO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Então, vazio, o eixo sobe e poupa pneu. Cheio, ele desce e poupa a estrada.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "CHEIO, TODA RODA NO CHÃO",
+    "cor": "verde"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Agora me conta: você já tinha reparado nessa roda no ar?",
+   "visual": {
+    "tipo": "eixo",
+    "modo": "estrada",
+    "_aponta": true,
+    "tela": "JÁ REPAROU?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {}
+}

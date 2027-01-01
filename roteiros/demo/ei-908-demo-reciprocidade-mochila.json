@@ -1,0 +1,247 @@
+{
+ "id": "ei-908-demo-reciprocidade-mochila",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Por que a mochila pesa mais num ombro só? 🎒",
+ "descricao": "Demonstração do campo reciprocidade (carisma item 6: fechamento pedindo foto da gambiarra ou pergunta, comentário fixado binário e enquete de Stories), fora da fila. A conta usa uma mochila de exemplo; o peso real depende do que vai dentro.",
+ "tags": [
+  "mochila",
+  "peso",
+  "engenharia",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Eu prefiro repartir o peso nos ombros, porque a conta cobra caro de quem carrega torto.",
+  "alvo": "habito"
+ },
+ "calculos": {
+  "entradas": {
+   "massa": {
+    "valor": 8,
+    "unidade": "kg",
+    "hipotese": "mochila de exemplo com livros e garrafa"
+   }
+  },
+  "resultados": {
+   "por_ombro": {
+    "valor": 4,
+    "unidade": "kg",
+    "formula": "massa * 0.5"
+   }
+  },
+  "nota": "Exemplo: mochila de 8 kg repartida igualmente são 4 kg por ombro; num ombro só, os 8 kg inteiros. Reparto real depende do ajuste das alças.",
+  "fontes": [
+   "Massa da mochila é hipótese de exemplo declarada nas entradas",
+   "Reparto igual entre os ombros é a hipótese simplificadora da conta"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "massa"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "por_ombro"
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "massa"
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a mochila pesa mais num ombro só?",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "MOCHILA TORTA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "A mochila é a mesma, mas o caminho do peso muda todinho.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe uma mochila de exemplo, com oito quilos de livros e garrafa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "8 kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Num ombro só, a alça fina recebe a carga inteira de uma vez.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O ombro vira o único apoio, e o corpo entorta pra compensar.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Com as alças repartindo, cada lado recebe só a sua parte.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "É a mesma massa, só muda quantos apoios dividem a conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na conta, repartida igual, são quatro quilos em cada ombro.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "4 kg POR OMBRO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Num ombro só, voltam os oito quilos inteiros naquele ponto.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "8 kg NUM PONTO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso a alça esquecida cobra pedágio no fim da caminhada.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E o corpo torto ainda gasta energia pra não tombar de lado.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: não é a mochila que engordou, é o apoio que sumiu.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "REPARTE O PESO",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Eu prefiro repartir o peso nos ombros, porque a conta cobra caro de quem carrega torto.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "MANDA A PAUTA"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você carrega a mochila num ombro ou nos dois? Comenta: num ombro ou nos dois. Fonte: conta de exemplo com mochila de 8 kg repartida igualmente entre os ombros.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 6 do carisma (campo reciprocidade: fechamento foto_ou_pergunta com aviso de privacidade, binário e enquete). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "foto_ou_pergunta",
+   "texto": "Tem uma gambiarra aí na sua casa? Manda a foto ou a pergunta, que ela pode virar a próxima conta.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "Você carrega a mochila num ombro ou nos dois?",
+   "opcoes": [
+    "Num ombro",
+    "Nos dois"
+   ]
+  }
+ }
+}

@@ -107,3 +107,37 @@ O titular viu a medição do PR 91 e mandou retomar o treino, para esta voz narr
 - **Avaliação:** 50 falas do canal, erro de transcrição contra a faber e a voz antiga, semelhança em três medidas e estabilidade do timbre.
 - **O que a licença não resolve:** a CC BY da Câmara cobre o áudio, não o direito de voz de cada pessoa. A voz só entra em vídeo depois de ouvida e aprovada pelo titular, com o crédito "Arquivo da Câmara dos Deputados".
 - **Falha de `ei-voz-propria`:** o caderno passava `--data.num_speakers`, que o Piper já liga a `--model.num_speakers`, e parava antes de treinar. Gastou 0,29 h.
+
+## Adendo 30/dez/2026 — Version 4 concluída, voz em avaliação, não adotada
+
+- Treino Kaggle `ei-voz-pe-treino` Version 4 concluído: época 535, passo
+  137.974, 2.317 frases, 17 falantes, maior fatia 9,4%. Outputs baixados
+  em 30/dez (amostras frase0–4, ONNX `pt_BR-ei_pe-medium`, relatório);
+  checkpoints não extraídos. Modelo e áudios ficam fora do repo
+  (`~/workspace/engenharia-invisivel-post/voz-escuta/`).
+- Análise corrigida: cada amostra tem falante mais parecido DIFERENTE
+  (5 nomes em 5 amostras, cossenos 0,959–0,978) — assinatura de média de
+  grupo, não cópia de indivíduo. Linha de base faber×faber média 0,949:
+  o limiar antigo de 0,90 reprovaria a própria faber. Limite: sem
+  `centroides.npz`, distribuição completa e margem 1º–2º não mensuráveis.
+- Escuta do Osvaldo (30/dez): sotaque presente, mas acústica/captação da
+  Câmara e tom oscilante entre frases. Voz NÃO adotada; produção segue faber.
+- Em avaliação: (1) tratamento do áudio gerado (EQ, redução de
+  reverberação, uniformização de tom); (2) Chatterbox com referência
+  construída da base de treino. Adoção só após escuta e decisão dele.
+
+### Rodada 1 do timbre único: resultado (27/12/2026, lido em 01/01/2027)
+
+Treino diferente do Version 4 acima: o modelo sabe quem fala, e a voz final é a média dos falantes. 9,57 h de sessão, 50 falas do canal.
+
+| Voz | Palavras erradas (transcritor) | Timbre estável, ResNet293 / TitaNet | Deputado mais parecido, no conjunto |
+|---|---|---|---|
+| a (parte da faber) | 20,7% | 0,843 / 0,828 | 0,505 / 0,555 |
+| b (parte da sessão 2) | 15,0% | 0,818 / 0,809 | 0,533 / 0,563 |
+| de 14/12 | 17,9% | 0,770 / 0,767 | 0,481 / 0,545 |
+| faber | 9,0% | 0,908 / 0,921 | 0,373 / 0,328 |
+| pessoas reais | | 0,867 / 0,845 | mesma pessoa 0,832 / 0,798; outra pessoa 0,419 / 0,425 |
+
+- O timbre ficou mais firme. A pronúncia melhorou pouco e ainda perde da faber.
+- **Corrige o PR 91:** com 50 falas, as vozes treinadas ficam acima do que é comum entre duas pessoas diferentes, e bem abaixo de "mesma pessoa". Quase empatam entre vários deputados: lembram o grupo, não uma pessoa.
+- **Rodada 2** (`kaggle/voz-pe-timbre-2`), pronta e não enviada: a faber entra como mais um falante para segurar a pronúncia e a acústica, e a voz final sai em misturas de 100, 70 e 50% de PE.

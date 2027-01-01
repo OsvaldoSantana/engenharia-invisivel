@@ -1,0 +1,418 @@
+{
+ "id": "ei-044-todo-mundo-no-chuveiro",
+ "formula": "F6",
+ "titulo": "E se todo mundo ligasse o chuveiro junto? 🚿",
+ "descricao": "Hipótese extrema: metade das casas ocupadas do país ligando um chuveiro de cinco mil e quinhentos watts ao mesmo tempo pediria cerca de noventa e dois por cento da capacidade instalada centralizada. Ressalva: ninguém toma banho sincronizado, capacidade instalada não é potência disponível em qualquer hora, e a rede tem proteção e diversidade de uso.",
+ "tags": [
+  "chuveiro",
+  "energia",
+  "rede elétrica",
+  "Brasil",
+  "banho",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "potencia": {
+    "valor": 5500,
+    "unidade": "W",
+    "fonte": 0
+   },
+   "domicilios": {
+    "valor": 72400000,
+    "unidade": "1",
+    "fonte": 1,
+    "hipotese": "contagem de domicílios particulares permanentes ocupados do Censo, arredondada de setenta e dois milhões e quatrocentos mil"
+   },
+   "fracao": {
+    "valor": 0.5,
+    "unidade": "fração",
+    "hipotese": "metade das casas ocupadas com chuveiro elétrico ligado ao mesmo tempo, hipótese extrema declarada"
+   },
+   "capacidade": {
+    "valor": 215576600,
+    "unidade": "kW",
+    "fonte": 2
+   }
+  },
+  "resultados": {
+   "chuveiros_ligados": {
+    "valor": 36200000,
+    "unidade": "1",
+    "formula": "domicilios * fracao"
+   },
+   "potencia_total": {
+    "valor": 199100000,
+    "unidade": "kW",
+    "formula": "chuveiros_ligados * potencia"
+   },
+   "percentual": {
+    "valor": 92.36,
+    "unidade": "%",
+    "formula": "potencia_total / capacidade"
+   },
+   "potencia_todos": {
+    "valor": 398200000,
+    "unidade": "kW",
+    "formula": "domicilios * potencia"
+   },
+   "razao_todos": {
+    "valor": 1.847,
+    "unidade": "x",
+    "formula": "potencia_todos / capacidade"
+   }
+  },
+  "nota": "Conta de hipótese extrema, não previsão: chuveiro Lorenzetti Loren Shower de cinco mil e quinhentos watts, produto regulamentado pelo Inmetro na ficha, ligado ao mesmo tempo em metade dos setenta e dois milhões e quatrocentos mil domicílios particulares permanentes ocupados do Censo de dois mil e vinte e dois. Metade dá trinta e seis milhões e duzentos mil chuveiros e cento e noventa e nove milhões e cem mil quilowatts, cerca de noventa e dois por cento dos duzentos e quinze milhões quinhentos e setenta e seis mil e seiscentos quilowatts de potência fiscalizada centralizada da ANEEL em dezembro de dois mil e vinte e cinco. Com todas as casas, seriam trezentos e noventa e oito milhões e duzentos mil quilowatts, perto de uma vez e oito décimos a capacidade. Capacidade instalada não é potência disponível simultânea: fonte solar depende da hora, usina tem manutenção e limite de transmissão, e a rede conta com diversidade de uso e proteções que desligam trechos. Nem toda casa tem chuveiro elétrico, nem todo chuveiro é desse modelo ou está na potência máxima.",
+  "fontes": [
+   "Lorenzetti Loren Shower multitemperatura, ficha do produto na Leroy Merlin: potência de 5.500 W e produto regulamentado pelo Inmetro. https://www.leroymerlin.com.br/chuveiro-eletrico-loren-shower-multitemperatura-5500w-127v--110v--branco-lorenzetti_91063371",
+   "IBGE, Censo Demográfico de dois mil e vinte e dois: setenta e dois milhões e quatrocentos mil domicílios particulares permanentes ocupados. https://censo2022.ibge.gov.br/component/content/article/2012-agencia-de-noticias/noticias/37238-pais-tem-90-milhoes-de-domicilios-34-a-mais-que-em-2010.html",
+   "ANEEL, dezembro de dois mil e vinte e cinco: duzentos e quinze mil quinhentos e setenta e seis megawatts e seis décimos de potência fiscalizada de usinas centralizadas, aqui convertidos para quilowatts. https://www.gov.br/aneel/pt-br/assuntos/noticias/2025/energia-solar-protagoniza-crescimento-da-matriz-eletrica-em-novembro"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    8
+   ],
+   "diz": [
+    "fracao"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    5,
+    9
+   ],
+   "diz": [
+    "potencia"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "domicilios"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    8,
+    9
+   ],
+   "diz": [
+    "chuveiros_ligados",
+    "potencia_total"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    10,
+    15
+   ],
+   "diz": [
+    "potencia_total",
+    "capacidade",
+    "potencia_todos"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "percentual"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    13,
+    14
+   ],
+   "diz": [
+    "potencia_todos",
+    "razao_todos"
+   ],
+   "fontes": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "E se todo mundo ligasse o chuveiro junto?",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "gancho",
+    "tela": "E SE...?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: metade das casas já quase consome a capacidade inteira.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "metade"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "A rede do país aguenta esse banho gigante ou não aguenta?",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes de continuar a conta.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Um chuveiro comum do exemplo puxa cinco mil e quinhentos watts.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "chuveiro",
+    "valor": "5.500 W"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Isso é só um banho, numa casa só, sem contar o resto.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "chuveiro",
+    "valor": "5.500 W"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Casas ocupadas no Brasil, pelo censo: setenta e dois milhões.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "casas",
+    "valor": "72,4 MILHÕES"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Imagina esse banho acontecendo na mesma hora, em todo lugar.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "casas"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Na nossa hipótese extrema, metade dessas casas liga o chuveiro.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "metade",
+    "valor": "36,2 MILHÕES"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Multiplicando, esse banho pede cento e noventa e nove milhões de quilowatts.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "conta",
+    "valores": [
+     "36,2 MILHÕES",
+     "5.500 W"
+    ],
+    "resultado": "199 MILHÕES DE kW",
+    "nota": "hipótese extrema, tudo ao mesmo tempo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Capacidade centralizada do país: duzentos e dezesseis milhões de quilowatts.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "comparador",
+    "valores": [
+     "199 MILHÕES DE kW",
+     "216 MILHÕES DE kW"
+    ],
+    "nota": "capacidade centralizada instalada, ANEEL"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ou seja: noventa e dois por cento da capacidade, só de chuveiro.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "barra",
+    "amp": 0.92,
+    "marca_rotulo": "CAPACIDADE INTEIRA",
+    "valor": "92%",
+    "titulo": "BANHO DA METADE DO PAÍS",
+    "_marca_amp": 0.98
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "veredito",
+    "texto": "QUASE TUDO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Se fossem todas as casas, passava bem da capacidade instalada.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "todos",
+    "valor": "398 MILHÕES DE kW"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Seria quase o dobro de tudo que o país instalou.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "todos",
+    "valor": "1,8× A CAPACIDADE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Olha as barras: o banho inteiro passa longe da capacidade.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "comparador",
+    "valores": [
+     "398 MILHÕES DE kW",
+     "216 MILHÕES DE kW"
+    ],
+    "nota": "todas as casas ocupadas, hipótese extrema"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta: hipótese extrema, porque ninguém toma banho sincronizado assim.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "ressalva",
+    "texto": "HIPÓTESE EXTREMA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Na vida real, os banhos se espalham e a rede respira.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "resumo"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Proteção da rede desliga trechos pra conter sobrecarga localizada.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "ressalva",
+    "texto": "TEM PROTEÇÃO"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Resumindo: chuveiro elétrico é pequeno, mas somado vira uma usina gigante.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "resumo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E é por isso que todo mundo no chuveiro junto assusta.",
+   "visual": {
+    "tipo": "chuveirao",
+    "modo": "gancho",
+    "final": true,
+    "tela": "QUASE TUDO!"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você chutou que a rede aguentava ou que não aguentava? Fontes: Lorenzetti Loren Shower de 5.500 W regulamentado pelo Inmetro, IBGE Censo com 72,4 milhões de domicílios ocupados e ANEEL com a capacidade centralizada; metade das casas ao mesmo tempo é hipótese extrema, com diversidade de uso e proteção na vida real."
+}
