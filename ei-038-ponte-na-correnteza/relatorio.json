@@ -1,11 +1,11 @@
 {
   "id": "ei-038-ponte-na-correnteza",
-  "duracao_s": 76.33,
+  "duracao_s": 76.24,
   "cenas": 21,
   "cenas_com_alinhamento_aproximado": [],
   "medicoes": {
     "lufs_integrado": -15.9,
-    "pico_dbtp": -0.8,
+    "pico_dbtp": -2.4,
     "trechos_pretos": 0,
     "congelamentos": 0,
     "decodificou": true
@@ -17,14 +17,14 @@
     "altura": 1920,
     "fps": "30/1",
     "fps_nominal": "30/1",
-    "duracao_video_s": 76.333333,
-    "duracao_audio_s": 76.315938,
+    "duracao_video_s": 76.233333,
+    "duracao_audio_s": 76.2235,
     "faixas": 2,
-    "quadros": 2290,
+    "quadros": 2287,
     "desvio_max_ms": 0.001
   },
   "problemas_de_conta": [],
-  "motor_sha256": "5671c8e4bfee82b2919d3219c5782995183e90bfce6fa7a291db77a4388b0599",
+  "motor_sha256": "80dde7c8b95fa9736e1dd5777438e1da2ee46e17e8b1414b74a62777eca73541",
   "para_o_revisor": {
     "frases_sensiveis": [],
     "situacao": "pendente: QA independente"
@@ -32,7 +32,7 @@
   "qa": {
     "duracao_60_150s": true,
     "lufs_-18_-14": true,
-    "pico_ate_-1.5dBTP": false,
+    "pico_ate_-1.5dBTP": true,
     "decodifica_inteiro": true,
     "sem_trecho_preto": true,
     "sem_congelamento": true,
@@ -47,12 +47,12 @@
     "contas_e_numeros": true,
     "legenda_completa_e_em_ordem": true
   },
-  "aprovado": false,
+  "aprovado": true,
   "audio": {
     "alvo_lufs": -15,
     "alvo_pico_dbtp": -3,
-    "mix_lufs": -17.02,
-    "mix_pico_dbtp": -0.44
+    "mix_lufs": -16.99,
+    "mix_pico_dbtp": -0.45
   },
   "creditos_fotos": [],
   "linha_do_tempo": [
@@ -66,134 +66,134 @@
     },
     {
       "inicio": 2.24,
-      "dur": 3.64,
+      "dur": 3.54,
       "tipo": "correnteza",
       "modo": "contexto",
       "fala": "Entre Ponta Porã e Antônio João, uma ponte cedeu na cheia.",
       "giria": false
     },
     {
-      "inicio": 5.88,
-      "dur": 3.84,
+      "inicio": 5.79,
+      "dur": 3.82,
       "tipo": "correnteza",
       "modo": "aposta",
       "fala": "Quem empurra mais o pilar: água parada ou correnteza?",
       "giria": false
     },
     {
-      "inicio": 9.73,
-      "dur": 3.85,
+      "inicio": 9.61,
+      "dur": 3.8,
       "tipo": "correnteza",
       "modo": "pausa",
       "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
       "giria": false
     },
     {
-      "inicio": 13.58,
-      "dur": 4.13,
+      "inicio": 13.41,
+      "dur": 4.07,
       "tipo": "correnteza",
       "modo": "chuva",
       "fala": "Choveu duzentos e sessenta e seis milímetros em três dias seguidos.",
       "giria": false
     },
     {
-      "inicio": 17.7,
-      "dur": 4.8,
+      "inicio": 17.48,
+      "dur": 4.76,
       "tipo": "correnteza",
       "modo": "corte",
       "fala": "Bora de raio-x: chuva vira volume, volume vira correnteza forte.",
       "giria": true
     },
     {
-      "inicio": 22.5,
-      "dur": 4.74,
+      "inicio": 22.24,
+      "dur": 4.85,
       "tipo": "correnteza",
       "modo": "conta",
       "fala": "Cada metro quadrado recebeu duzentos e sessenta e seis litros de chuva.",
       "giria": false
     },
     {
-      "inicio": 27.24,
-      "dur": 4.18,
+      "inicio": 27.09,
+      "dur": 4.24,
       "tipo": "correnteza",
       "modo": "conta",
       "fala": "Isso pesa duzentos e sessenta e seis quilos por metro quadrado.",
       "giria": false
     },
     {
-      "inicio": 31.42,
-      "dur": 3.25,
+      "inicio": 31.33,
+      "dur": 3.29,
       "tipo": "correnteza",
       "modo": "comparador",
       "fala": "Mas água correndo empurra com o quadrado da velocidade dela.",
       "giria": false
     },
     {
-      "inicio": 34.68,
-      "dur": 3.66,
+      "inicio": 34.62,
+      "dur": 3.75,
       "tipo": "correnteza",
       "modo": "conta",
       "fala": "Num pilar de exemplo, com correnteza a três metros por segundo.",
       "giria": false
     },
     {
-      "inicio": 38.34,
-      "dur": 3.79,
+      "inicio": 38.37,
+      "dur": 3.71,
       "tipo": "correnteza",
       "modo": "barra",
       "fala": "O empurrão no pilar chega a novecentos e dezoito quilos de força.",
       "giria": false
     },
     {
-      "inicio": 42.13,
-      "dur": 3.15,
+      "inicio": 42.08,
+      "dur": 3.16,
       "tipo": "correnteza",
       "modo": "veredito",
       "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
       "giria": false
     },
     {
-      "inicio": 45.28,
-      "dur": 3.09,
+      "inicio": 45.24,
+      "dur": 3.12,
       "tipo": "correnteza",
       "modo": "erosao",
       "fala": "Correnteza também cava o solo ao redor do apoio da ponte.",
       "giria": false
     },
     {
-      "inicio": 48.37,
-      "dur": 3.72,
+      "inicio": 48.36,
+      "dur": 3.74,
       "tipo": "correnteza",
       "modo": "erosao",
       "fala": "Apoio cavado perde contato com o fundo, e a ponte perde chão.",
       "giria": false
     },
     {
-      "inicio": 52.09,
-      "dur": 4.21,
+      "inicio": 52.1,
+      "dur": 4.17,
       "tipo": "correnteza",
       "modo": "defesa",
       "fala": "Defesa é fundação funda, proteção contra erosão e inspeção depois da cheia.",
       "giria": false
     },
     {
-      "inicio": 56.29,
-      "dur": 3.21,
+      "inicio": 56.27,
+      "dur": 3.22,
       "tipo": "correnteza",
       "modo": "contexto",
       "fala": "E fechar a estrada antes da água subir sobre a pista.",
       "giria": false
     },
     {
-      "inicio": 59.5,
-      "dur": 3.05,
+      "inicio": 59.49,
+      "dur": 3.12,
       "tipo": "correnteza",
       "modo": "erosao",
       "fala": "Detrito preso no pilar também aumenta a área empurrada.",
       "giria": false
     },
     {
-      "inicio": 62.55,
+      "inicio": 62.61,
       "dur": 3.08,
       "tipo": "correnteza",
       "modo": "defesa",
@@ -201,24 +201,24 @@
       "giria": false
     },
     {
-      "inicio": 65.63,
-      "dur": 3.99,
+      "inicio": 65.69,
+      "dur": 3.92,
       "tipo": "correnteza",
       "modo": "ressalva",
       "fala": "Ressalva: sem laudo daquele caso, nada de veredito aqui.",
       "giria": false
     },
     {
-      "inicio": 69.62,
-      "dur": 3.66,
+      "inicio": 69.61,
+      "dur": 3.65,
       "tipo": "correnteza",
       "modo": "contexto",
       "fala": "A conta mostra o mecanismo da cheia, não aponta culpado nenhum.",
       "giria": false
     },
     {
-      "inicio": 73.28,
-      "dur": 3.05,
+      "inicio": 73.26,
+      "dur": 2.98,
       "tipo": "correnteza",
       "modo": "gancho",
       "fala": "E é isso que a correnteza faz com uma ponte na cheia.",
@@ -230,600 +230,600 @@
       "cena": 0,
       "palavra": "O",
       "inicio": 0.232,
-      "fim": 0.302
+      "fim": 0.313
     },
     {
       "cena": 0,
       "palavra": "que",
-      "inicio": 0.302,
-      "fim": 0.441
+      "inicio": 0.313,
+      "fim": 0.464
     },
     {
       "cena": 0,
       "palavra": "a",
-      "inicio": 0.441,
-      "fim": 0.488
+      "inicio": 0.464,
+      "fim": 0.511
     },
     {
       "cena": 0,
       "palavra": "correnteza",
-      "inicio": 0.488,
-      "fim": 0.964
+      "inicio": 0.511,
+      "fim": 0.975
     },
     {
       "cena": 0,
       "palavra": "faz",
-      "inicio": 0.964,
-      "fim": 1.126
+      "inicio": 0.975,
+      "fim": 1.138
     },
     {
       "cena": 0,
       "palavra": "com",
-      "inicio": 1.126,
-      "fim": 1.242
+      "inicio": 1.138,
+      "fim": 1.254
     },
     {
       "cena": 0,
       "palavra": "uma",
-      "inicio": 1.242,
-      "fim": 1.405
+      "inicio": 1.254,
+      "fim": 1.44
     },
     {
       "cena": 0,
       "palavra": "ponte?",
-      "inicio": 1.405,
+      "inicio": 1.44,
       "fim": 2.125
     },
     {
       "cena": 1,
       "palavra": "Entre",
-      "inicio": 2.43,
-      "fim": 2.79
+      "inicio": 2.419,
+      "fim": 2.779
     },
     {
       "cena": 1,
       "palavra": "Ponta",
-      "inicio": 2.79,
-      "fim": 3.069
+      "inicio": 2.779,
+      "fim": 3.034
     },
     {
       "cena": 1,
       "palavra": "Porã",
-      "inicio": 3.069,
-      "fim": 3.336
+      "inicio": 3.034,
+      "fim": 3.324
     },
     {
       "cena": 1,
       "palavra": "e",
-      "inicio": 3.336,
-      "fim": 3.44
+      "inicio": 3.324,
+      "fim": 3.417
     },
     {
       "cena": 1,
       "palavra": "Antônio",
-      "inicio": 3.44,
-      "fim": 3.847
+      "inicio": 3.417,
+      "fim": 3.835
     },
     {
       "cena": 1,
       "palavra": "João,",
-      "inicio": 3.847,
-      "fim": 4.183
+      "inicio": 3.835,
+      "fim": 4.195
     },
     {
       "cena": 1,
       "palavra": "uma",
-      "inicio": 4.183,
+      "inicio": 4.195,
       "fim": 4.416
     },
     {
       "cena": 1,
       "palavra": "ponte",
       "inicio": 4.416,
-      "fim": 4.683
+      "fim": 4.648
     },
     {
       "cena": 1,
       "palavra": "cedeu",
-      "inicio": 4.683,
-      "fim": 4.961
+      "inicio": 4.648,
+      "fim": 4.927
     },
     {
       "cena": 1,
       "palavra": "na",
-      "inicio": 4.961,
-      "fim": 5.136
+      "inicio": 4.927,
+      "fim": 5.089
     },
     {
       "cena": 1,
       "palavra": "cheia.",
-      "inicio": 5.136,
-      "fim": 5.762
+      "inicio": 5.089,
+      "fim": 5.67
     },
     {
       "cena": 2,
       "palavra": "Quem",
-      "inicio": 6.091,
-      "fim": 6.242
+      "inicio": 5.999,
+      "fim": 6.149
     },
     {
       "cena": 2,
       "palavra": "empurra",
-      "inicio": 6.242,
-      "fim": 6.591
+      "inicio": 6.149,
+      "fim": 6.475
     },
     {
       "cena": 2,
       "palavra": "mais",
-      "inicio": 6.591,
-      "fim": 6.753
+      "inicio": 6.475,
+      "fim": 6.649
     },
     {
       "cena": 2,
       "palavra": "o",
-      "inicio": 6.753,
-      "fim": 6.834
+      "inicio": 6.649,
+      "fim": 6.73
     },
     {
       "cena": 2,
       "palavra": "pilar:",
-      "inicio": 6.834,
-      "fim": 7.496
+      "inicio": 6.73,
+      "fim": 7.392
     },
     {
       "cena": 2,
       "palavra": "água",
-      "inicio": 7.98,
-      "fim": 8.247
+      "inicio": 7.876,
+      "fim": 8.143
     },
     {
       "cena": 2,
       "palavra": "parada",
-      "inicio": 8.247,
-      "fim": 8.572
+      "inicio": 8.143,
+      "fim": 8.456
     },
     {
       "cena": 2,
       "palavra": "ou",
-      "inicio": 8.572,
-      "fim": 8.653
+      "inicio": 8.456,
+      "fim": 8.549
     },
     {
       "cena": 2,
       "palavra": "correnteza?",
-      "inicio": 8.653,
-      "fim": 9.605
+      "inicio": 8.549,
+      "fim": 9.489
     },
     {
       "cena": 3,
       "palavra": "Pausa",
-      "inicio": 9.853,
-      "fim": 10.132
+      "inicio": 9.795,
+      "fim": 10.027
     },
     {
       "cena": 3,
       "palavra": "o",
-      "inicio": 10.132,
-      "fim": 10.178
+      "inicio": 10.027,
+      "fim": 10.074
     },
     {
       "cena": 3,
       "palavra": "vídeo",
-      "inicio": 10.178,
-      "fim": 10.387
+      "inicio": 10.074,
+      "fim": 10.271
     },
     {
       "cena": 3,
       "palavra": "e",
-      "inicio": 10.387,
-      "fim": 10.457
+      "inicio": 10.271,
+      "fim": 10.329
     },
     {
       "cena": 3,
       "palavra": "comenta",
-      "inicio": 10.457,
-      "fim": 10.852
+      "inicio": 10.329,
+      "fim": 10.712
     },
     {
       "cena": 3,
       "palavra": "seu",
-      "inicio": 10.852,
-      "fim": 11.037
+      "inicio": 10.712,
+      "fim": 10.886
     },
     {
       "cena": 3,
       "palavra": "chute.",
-      "inicio": 11.037,
-      "fim": 11.699
+      "inicio": 10.886,
+      "fim": 11.513
     },
     {
       "cena": 3,
       "palavra": "Sem",
-      "inicio": 12.203,
-      "fim": 12.365
+      "inicio": 12.006,
+      "fim": 12.168
     },
     {
       "cena": 3,
       "palavra": "espiar",
-      "inicio": 12.365,
-      "fim": 12.725
+      "inicio": 12.168,
+      "fim": 12.551
     },
     {
       "cena": 3,
       "palavra": "a",
-      "inicio": 12.725,
-      "fim": 12.807
+      "inicio": 12.551,
+      "fim": 12.633
     },
     {
       "cena": 3,
       "palavra": "conta.",
-      "inicio": 12.807,
-      "fim": 13.457
+      "inicio": 12.633,
+      "fim": 13.294
     },
     {
       "cena": 4,
       "palavra": "Choveu",
-      "inicio": 13.786,
-      "fim": 14.088
+      "inicio": 13.623,
+      "fim": 13.902
     },
     {
       "cena": 4,
       "palavra": "duzentos",
-      "inicio": 14.088,
-      "fim": 14.517
+      "inicio": 13.902,
+      "fim": 14.343
     },
     {
       "cena": 4,
       "palavra": "e",
-      "inicio": 14.517,
-      "fim": 14.587
+      "inicio": 14.343,
+      "fim": 14.413
     },
     {
       "cena": 4,
       "palavra": "sessenta",
-      "inicio": 14.587,
-      "fim": 15.167
+      "inicio": 14.413,
+      "fim": 14.982
     },
     {
       "cena": 4,
       "palavra": "e",
-      "inicio": 15.167,
-      "fim": 15.295
+      "inicio": 14.982,
+      "fim": 15.086
     },
     {
       "cena": 4,
       "palavra": "seis",
-      "inicio": 15.295,
-      "fim": 15.539
+      "inicio": 15.086,
+      "fim": 15.33
     },
     {
       "cena": 4,
       "palavra": "milímetros",
-      "inicio": 15.539,
-      "fim": 16.061
+      "inicio": 15.33,
+      "fim": 15.864
     },
     {
       "cena": 4,
       "palavra": "em",
-      "inicio": 16.061,
-      "fim": 16.177
+      "inicio": 15.864,
+      "fim": 15.968
     },
     {
       "cena": 4,
       "palavra": "três",
-      "inicio": 16.177,
-      "fim": 16.456
+      "inicio": 15.968,
+      "fim": 16.236
     },
     {
       "cena": 4,
       "palavra": "dias",
-      "inicio": 16.456,
-      "fim": 16.7
+      "inicio": 16.236,
+      "fim": 16.468
     },
     {
       "cena": 4,
       "palavra": "seguidos.",
-      "inicio": 16.7,
-      "fim": 17.582
+      "inicio": 16.468,
+      "fim": 17.362
     },
     {
       "cena": 5,
       "palavra": "Bora",
-      "inicio": 17.923,
-      "fim": 18.167
+      "inicio": 17.702,
+      "fim": 17.934
     },
     {
       "cena": 5,
       "palavra": "de",
-      "inicio": 18.167,
-      "fim": 18.306
+      "inicio": 17.934,
+      "fim": 18.062
     },
     {
       "cena": 5,
       "palavra": "raio-x:",
-      "inicio": 18.306,
-      "fim": 19.223
+      "inicio": 18.062,
+      "fim": 18.968
     },
     {
       "cena": 5,
       "palavra": "chuva",
-      "inicio": 19.672,
-      "fim": 19.962
+      "inicio": 19.417,
+      "fim": 19.684
     },
     {
       "cena": 5,
       "palavra": "vira",
-      "inicio": 19.962,
-      "fim": 20.171
+      "inicio": 19.684,
+      "fim": 19.87
     },
     {
       "cena": 5,
       "palavra": "volume,",
-      "inicio": 20.171,
-      "fim": 20.671
+      "inicio": 19.87,
+      "fim": 20.415
     },
     {
       "cena": 5,
       "palavra": "volume",
-      "inicio": 20.671,
-      "fim": 21.007
+      "inicio": 20.415,
+      "fim": 20.752
     },
     {
       "cena": 5,
       "palavra": "vira",
-      "inicio": 21.007,
-      "fim": 21.205
+      "inicio": 20.752,
+      "fim": 20.961
     },
     {
       "cena": 5,
       "palavra": "correnteza",
-      "inicio": 21.205,
-      "fim": 21.681
+      "inicio": 20.961,
+      "fim": 21.448
     },
     {
       "cena": 5,
       "palavra": "forte.",
-      "inicio": 21.681,
-      "fim": 22.377
+      "inicio": 21.448,
+      "fim": 22.122
     },
     {
       "cena": 6,
       "palavra": "Cada",
-      "inicio": 22.671,
-      "fim": 22.962
+      "inicio": 22.37,
+      "fim": 22.718
     },
     {
       "cena": 6,
       "palavra": "metro",
-      "inicio": 22.962,
-      "fim": 23.229
+      "inicio": 22.718,
+      "fim": 23.02
     },
     {
       "cena": 6,
       "palavra": "quadrado",
-      "inicio": 23.229,
-      "fim": 23.693
+      "inicio": 23.02,
+      "fim": 23.496
     },
     {
       "cena": 6,
       "palavra": "recebeu",
-      "inicio": 23.693,
-      "fim": 24.181
+      "inicio": 23.496,
+      "fim": 24.007
     },
     {
       "cena": 6,
       "palavra": "duzentos",
-      "inicio": 24.181,
-      "fim": 24.773
+      "inicio": 24.007,
+      "fim": 24.622
     },
     {
       "cena": 6,
       "palavra": "e",
-      "inicio": 24.773,
-      "fim": 24.854
+      "inicio": 24.622,
+      "fim": 24.715
     },
     {
       "cena": 6,
       "palavra": "sessenta",
-      "inicio": 24.854,
-      "fim": 25.469
+      "inicio": 24.715,
+      "fim": 25.319
     },
     {
       "cena": 6,
       "palavra": "e",
-      "inicio": 25.469,
-      "fim": 25.597
+      "inicio": 25.319,
+      "fim": 25.446
     },
     {
       "cena": 6,
       "palavra": "seis",
-      "inicio": 25.597,
-      "fim": 25.876
+      "inicio": 25.446,
+      "fim": 25.736
     },
     {
       "cena": 6,
       "palavra": "litros",
-      "inicio": 25.876,
-      "fim": 26.271
+      "inicio": 25.736,
+      "fim": 26.108
     },
     {
       "cena": 6,
       "palavra": "de",
-      "inicio": 26.271,
-      "fim": 26.433
+      "inicio": 26.108,
+      "fim": 26.259
     },
     {
       "cena": 6,
       "palavra": "chuva.",
-      "inicio": 26.433,
-      "fim": 27.118
+      "inicio": 26.259,
+      "fim": 26.967
     },
     {
       "cena": 7,
       "palavra": "Isso",
-      "inicio": 27.459,
-      "fim": 27.749
+      "inicio": 27.319,
+      "fim": 27.621
     },
     {
       "cena": 7,
       "palavra": "pesa",
-      "inicio": 27.749,
-      "fim": 28.004
+      "inicio": 27.621,
+      "fim": 27.853
     },
     {
       "cena": 7,
       "palavra": "duzentos",
-      "inicio": 28.004,
-      "fim": 28.596
+      "inicio": 27.853,
+      "fim": 28.457
     },
     {
       "cena": 7,
       "palavra": "e",
-      "inicio": 28.596,
-      "fim": 28.678
+      "inicio": 28.457,
+      "fim": 28.538
     },
     {
       "cena": 7,
       "palavra": "sessenta",
-      "inicio": 28.678,
-      "fim": 29.305
+      "inicio": 28.538,
+      "fim": 29.177
     },
     {
       "cena": 7,
       "palavra": "e",
-      "inicio": 29.305,
-      "fim": 29.409
+      "inicio": 29.177,
+      "fim": 29.281
     },
     {
       "cena": 7,
       "palavra": "seis",
-      "inicio": 29.409,
-      "fim": 29.688
+      "inicio": 29.281,
+      "fim": 29.56
     },
     {
       "cena": 7,
       "palavra": "quilos",
-      "inicio": 29.688,
-      "fim": 30.024
+      "inicio": 29.56,
+      "fim": 29.92
     },
     {
       "cena": 7,
       "palavra": "por",
-      "inicio": 30.024,
-      "fim": 30.141
+      "inicio": 29.92,
+      "fim": 30.059
     },
     {
       "cena": 7,
       "palavra": "metro",
-      "inicio": 30.141,
-      "fim": 30.431
+      "inicio": 30.059,
+      "fim": 30.326
     },
     {
       "cena": 7,
       "palavra": "quadrado.",
-      "inicio": 30.431,
-      "fim": 31.302
+      "inicio": 30.326,
+      "fim": 31.209
     },
     {
       "cena": 8,
       "palavra": "Mas",
-      "inicio": 31.642,
-      "fim": 31.816
+      "inicio": 31.561,
+      "fim": 31.747
     },
     {
       "cena": 8,
       "palavra": "água",
-      "inicio": 31.816,
-      "fim": 32.025
+      "inicio": 31.747,
+      "fim": 31.967
     },
     {
       "cena": 8,
       "palavra": "correndo",
-      "inicio": 32.025,
-      "fim": 32.304
+      "inicio": 31.967,
+      "fim": 32.246
     },
     {
       "cena": 8,
       "palavra": "empurra",
-      "inicio": 32.304,
-      "fim": 32.629
+      "inicio": 32.246,
+      "fim": 32.571
     },
     {
       "cena": 8,
       "palavra": "com",
-      "inicio": 32.629,
-      "fim": 32.757
+      "inicio": 32.571,
+      "fim": 32.687
     },
     {
       "cena": 8,
       "palavra": "o",
-      "inicio": 32.757,
-      "fim": 32.803
+      "inicio": 32.687,
+      "fim": 32.733
     },
     {
       "cena": 8,
       "palavra": "quadrado",
-      "inicio": 32.803,
-      "fim": 33.256
+      "inicio": 32.733,
+      "fim": 33.175
     },
     {
       "cena": 8,
       "palavra": "da",
-      "inicio": 33.256,
-      "fim": 33.36
+      "inicio": 33.175,
+      "fim": 33.279
     },
     {
       "cena": 8,
       "palavra": "velocidade",
-      "inicio": 33.36,
-      "fim": 33.987
+      "inicio": 33.279,
+      "fim": 33.918
     },
     {
       "cena": 8,
       "palavra": "dela.",
-      "inicio": 33.987,
-      "fim": 34.556
+      "inicio": 33.918,
+      "fim": 34.498
     },
     {
       "cena": 9,
       "palavra": "Num",
-      "inicio": 34.885,
-      "fim": 35.071
+      "inicio": 34.839,
+      "fim": 35.013
     },
     {
       "cena": 9,
       "palavra": "pilar",
-      "inicio": 35.071,
-      "fim": 35.326
+      "inicio": 35.013,
+      "fim": 35.303
     },
     {
       "cena": 9,
       "palavra": "de",
-      "inicio": 35.326,
-      "fim": 35.419
+      "inicio": 35.303,
+      "fim": 35.396
     },
     {
       "cena": 9,
       "palavra": "exemplo,",
-      "inicio": 35.419,
-      "fim": 35.884
+      "inicio": 35.396,
+      "fim": 35.86
     },
     {
       "cena": 9,
       "palavra": "com",
-      "inicio": 35.884,
-      "fim": 36.023
+      "inicio": 35.86,
+      "fim": 36.011
     },
     {
       "cena": 9,
       "palavra": "correnteza",
-      "inicio": 36.023,
-      "fim": 36.476
+      "inicio": 36.011,
+      "fim": 36.464
     },
     {
       "cena": 9,
       "palavra": "a",
-      "inicio": 36.476,
+      "inicio": 36.464,
       "fim": 36.557
     },
     {
@@ -836,421 +836,421 @@
       "cena": 9,
       "palavra": "metros",
       "inicio": 36.847,
-      "fim": 37.219
+      "fim": 37.242
     },
     {
       "cena": 9,
       "palavra": "por",
-      "inicio": 37.219,
-      "fim": 37.37
+      "inicio": 37.242,
+      "fim": 37.381
     },
     {
       "cena": 9,
       "palavra": "segundo.",
-      "inicio": 37.37,
-      "fim": 38.217
+      "inicio": 37.381,
+      "fim": 38.252
     },
     {
       "cena": 10,
       "palavra": "O",
-      "inicio": 38.546,
-      "fim": 38.616
+      "inicio": 38.581,
+      "fim": 38.651
     },
     {
       "cena": 10,
       "palavra": "empurrão",
-      "inicio": 38.616,
+      "inicio": 38.651,
       "fim": 39.045
     },
     {
       "cena": 10,
       "palavra": "no",
       "inicio": 39.045,
-      "fim": 39.162
+      "fim": 39.138
     },
     {
       "cena": 10,
       "palavra": "pilar",
-      "inicio": 39.162,
+      "inicio": 39.138,
       "fim": 39.487
     },
     {
       "cena": 10,
       "palavra": "chega",
       "inicio": 39.487,
-      "fim": 39.707
+      "fim": 39.696
     },
     {
       "cena": 10,
       "palavra": "a",
-      "inicio": 39.707,
-      "fim": 39.754
+      "inicio": 39.696,
+      "fim": 39.742
     },
     {
       "cena": 10,
       "palavra": "novecentos",
-      "inicio": 39.754,
-      "fim": 40.369
+      "inicio": 39.742,
+      "fim": 40.323
     },
     {
       "cena": 10,
       "palavra": "e",
-      "inicio": 40.369,
-      "fim": 40.439
+      "inicio": 40.323,
+      "fim": 40.404
     },
     {
       "cena": 10,
       "palavra": "dezoito",
-      "inicio": 40.439,
-      "fim": 40.857
+      "inicio": 40.404,
+      "fim": 40.81
     },
     {
       "cena": 10,
       "palavra": "quilos",
-      "inicio": 40.857,
-      "fim": 41.135
+      "inicio": 40.81,
+      "fim": 41.077
     },
     {
       "cena": 10,
       "palavra": "de",
-      "inicio": 41.135,
-      "fim": 41.286
+      "inicio": 41.077,
+      "fim": 41.217
     },
     {
       "cena": 10,
       "palavra": "força.",
-      "inicio": 41.286,
-      "fim": 42.006
+      "inicio": 41.217,
+      "fim": 41.96
     },
     {
       "cena": 11,
       "palavra": "Segue",
-      "inicio": 42.347,
-      "fim": 42.579
+      "inicio": 42.312,
+      "fim": 42.556
     },
     {
       "cena": 11,
       "palavra": "o",
-      "inicio": 42.579,
-      "fim": 42.625
+      "inicio": 42.556,
+      "fim": 42.602
     },
     {
       "cena": 11,
       "palavra": "Engenharia",
-      "inicio": 42.625,
-      "fim": 43.043
+      "inicio": 42.602,
+      "fim": 43.032
     },
     {
       "cena": 11,
       "palavra": "Invisível",
-      "inicio": 43.043,
-      "fim": 43.45
+      "inicio": 43.032,
+      "fim": 43.473
     },
     {
       "cena": 11,
       "palavra": "pra",
-      "inicio": 43.45,
-      "fim": 43.6
+      "inicio": 43.473,
+      "fim": 43.624
     },
     {
       "cena": 11,
       "palavra": "ver",
-      "inicio": 43.6,
-      "fim": 43.775
+      "inicio": 43.624,
+      "fim": 43.763
     },
     {
       "cena": 11,
       "palavra": "o",
-      "inicio": 43.775,
+      "inicio": 43.763,
       "fim": 43.856
     },
     {
       "cena": 11,
       "palavra": "próximo",
       "inicio": 43.856,
-      "fim": 44.262
+      "fim": 44.239
     },
     {
       "cena": 11,
       "palavra": "raio-x.",
-      "inicio": 44.262,
-      "fim": 45.156
+      "inicio": 44.239,
+      "fim": 45.121
     },
     {
       "cena": 12,
       "palavra": "Correnteza",
       "inicio": 45.346,
-      "fim": 46.008
+      "fim": 45.973
     },
     {
       "cena": 12,
       "palavra": "também",
-      "inicio": 46.008,
-      "fim": 46.321
+      "inicio": 45.973,
+      "fim": 46.286
     },
     {
       "cena": 12,
       "palavra": "cava",
-      "inicio": 46.321,
-      "fim": 46.507
+      "inicio": 46.286,
+      "fim": 46.495
     },
     {
       "cena": 12,
       "palavra": "o",
-      "inicio": 46.507,
-      "fim": 46.588
+      "inicio": 46.495,
+      "fim": 46.577
     },
     {
       "cena": 12,
       "palavra": "solo",
-      "inicio": 46.588,
-      "fim": 46.832
+      "inicio": 46.577,
+      "fim": 46.809
     },
     {
       "cena": 12,
       "palavra": "ao",
-      "inicio": 46.832,
-      "fim": 46.878
+      "inicio": 46.809,
+      "fim": 46.855
     },
     {
       "cena": 12,
       "palavra": "redor",
-      "inicio": 46.878,
-      "fim": 47.157
+      "inicio": 46.855,
+      "fim": 47.134
     },
     {
       "cena": 12,
       "palavra": "do",
-      "inicio": 47.157,
-      "fim": 47.227
+      "inicio": 47.134,
+      "fim": 47.203
     },
     {
       "cena": 12,
       "palavra": "apoio",
-      "inicio": 47.227,
-      "fim": 47.447
+      "inicio": 47.203,
+      "fim": 47.412
     },
     {
       "cena": 12,
       "palavra": "da",
-      "inicio": 47.447,
-      "fim": 47.61
+      "inicio": 47.412,
+      "fim": 47.575
     },
     {
       "cena": 12,
       "palavra": "ponte.",
-      "inicio": 47.61,
-      "fim": 48.248
+      "inicio": 47.575,
+      "fim": 48.237
     },
     {
       "cena": 13,
       "palavra": "Apoio",
-      "inicio": 48.601,
-      "fim": 48.914
+      "inicio": 48.589,
+      "fim": 48.902
     },
     {
       "cena": 13,
       "palavra": "cavado",
-      "inicio": 48.914,
-      "fim": 49.297
+      "inicio": 48.902,
+      "fim": 49.286
     },
     {
       "cena": 13,
       "palavra": "perde",
-      "inicio": 49.297,
-      "fim": 49.553
+      "inicio": 49.286,
+      "fim": 49.529
     },
     {
       "cena": 13,
       "palavra": "contato",
-      "inicio": 49.553,
-      "fim": 49.971
+      "inicio": 49.529,
+      "fim": 49.994
     },
     {
       "cena": 13,
       "palavra": "com",
-      "inicio": 49.971,
-      "fim": 50.098
+      "inicio": 49.994,
+      "fim": 50.11
     },
     {
       "cena": 13,
       "palavra": "o",
-      "inicio": 50.098,
-      "fim": 50.168
+      "inicio": 50.11,
+      "fim": 50.191
     },
     {
       "cena": 13,
       "palavra": "fundo,",
-      "inicio": 50.168,
-      "fim": 50.609
+      "inicio": 50.191,
+      "fim": 50.632
     },
     {
       "cena": 13,
       "palavra": "e",
-      "inicio": 50.609,
-      "fim": 50.76
+      "inicio": 50.632,
+      "fim": 50.795
     },
     {
       "cena": 13,
       "palavra": "a",
-      "inicio": 50.76,
-      "fim": 50.83
+      "inicio": 50.795,
+      "fim": 50.853
     },
     {
       "cena": 13,
       "palavra": "ponte",
-      "inicio": 50.83,
-      "fim": 51.085
+      "inicio": 50.853,
+      "fim": 51.12
     },
     {
       "cena": 13,
       "palavra": "perde",
-      "inicio": 51.085,
-      "fim": 51.399
+      "inicio": 51.12,
+      "fim": 51.422
     },
     {
       "cena": 13,
       "palavra": "chão.",
-      "inicio": 51.399,
-      "fim": 51.967
+      "inicio": 51.422,
+      "fim": 51.979
     },
     {
       "cena": 14,
       "palavra": "Defesa",
-      "inicio": 52.262,
-      "fim": 52.622
+      "inicio": 52.296,
+      "fim": 52.68
     },
     {
       "cena": 14,
       "palavra": "é",
-      "inicio": 52.622,
-      "fim": 52.668
+      "inicio": 52.68,
+      "fim": 52.738
     },
     {
       "cena": 14,
       "palavra": "fundação",
-      "inicio": 52.668,
-      "fim": 53.098
+      "inicio": 52.738,
+      "fim": 53.19
     },
     {
       "cena": 14,
       "palavra": "funda,",
-      "inicio": 53.098,
-      "fim": 53.492
+      "inicio": 53.19,
+      "fim": 53.574
     },
     {
       "cena": 14,
       "palavra": "proteção",
-      "inicio": 53.492,
-      "fim": 53.922
+      "inicio": 53.574,
+      "fim": 54.003
     },
     {
       "cena": 14,
       "palavra": "contra",
-      "inicio": 53.922,
-      "fim": 54.142
+      "inicio": 54.003,
+      "fim": 54.212
     },
     {
       "cena": 14,
       "palavra": "erosão",
-      "inicio": 54.142,
-      "fim": 54.56
+      "inicio": 54.212,
+      "fim": 54.607
     },
     {
       "cena": 14,
       "palavra": "e",
-      "inicio": 54.56,
-      "fim": 54.653
+      "inicio": 54.607,
+      "fim": 54.677
     },
     {
       "cena": 14,
       "palavra": "inspeção",
-      "inicio": 54.653,
-      "fim": 55.094
+      "inicio": 54.677,
+      "fim": 55.071
     },
     {
       "cena": 14,
       "palavra": "depois",
-      "inicio": 55.094,
-      "fim": 55.42
+      "inicio": 55.071,
+      "fim": 55.396
     },
     {
       "cena": 14,
       "palavra": "da",
-      "inicio": 55.42,
-      "fim": 55.559
+      "inicio": 55.396,
+      "fim": 55.524
     },
     {
       "cena": 14,
       "palavra": "cheia.",
-      "inicio": 55.559,
-      "fim": 56.174
+      "inicio": 55.524,
+      "fim": 56.151
     },
     {
       "cena": 15,
       "palavra": "E",
-      "inicio": 56.526,
-      "fim": 56.608
+      "inicio": 56.503,
+      "fim": 56.596
     },
     {
       "cena": 15,
       "palavra": "fechar",
-      "inicio": 56.608,
-      "fim": 56.933
+      "inicio": 56.596,
+      "fim": 56.921
     },
     {
       "cena": 15,
       "palavra": "a",
-      "inicio": 56.933,
-      "fim": 56.991
+      "inicio": 56.921,
+      "fim": 56.979
     },
     {
       "cena": 15,
       "palavra": "estrada",
-      "inicio": 56.991,
-      "fim": 57.374
+      "inicio": 56.979,
+      "fim": 57.351
     },
     {
       "cena": 15,
       "palavra": "antes",
-      "inicio": 57.374,
-      "fim": 57.687
+      "inicio": 57.351,
+      "fim": 57.664
     },
     {
       "cena": 15,
       "palavra": "da",
-      "inicio": 57.687,
-      "fim": 57.85
+      "inicio": 57.664,
+      "fim": 57.803
     },
     {
       "cena": 15,
       "palavra": "água",
-      "inicio": 57.85,
-      "fim": 58.047
+      "inicio": 57.803,
+      "fim": 58.036
     },
     {
       "cena": 15,
       "palavra": "subir",
-      "inicio": 58.047,
-      "fim": 58.372
+      "inicio": 58.036,
+      "fim": 58.326
     },
     {
       "cena": 15,
       "palavra": "sobre",
-      "inicio": 58.372,
-      "fim": 58.628
+      "inicio": 58.326,
+      "fim": 58.605
     },
     {
       "cena": 15,
       "palavra": "a",
-      "inicio": 58.628,
-      "fim": 58.721
+      "inicio": 58.605,
+      "fim": 58.709
     },
     {
       "cena": 15,
       "palavra": "pista.",
-      "inicio": 58.721,
-      "fim": 59.382
+      "inicio": 58.709,
+      "fim": 59.371
     },
     {
       "cena": 16,
@@ -1262,240 +1262,240 @@
       "cena": 16,
       "palavra": "preso",
       "inicio": 60.141,
-      "fim": 60.385
+      "fim": 60.408
     },
     {
       "cena": 16,
       "palavra": "no",
-      "inicio": 60.385,
-      "fim": 60.478
+      "inicio": 60.408,
+      "fim": 60.489
     },
     {
       "cena": 16,
       "palavra": "pilar",
-      "inicio": 60.478,
-      "fim": 60.791
+      "inicio": 60.489,
+      "fim": 60.803
     },
     {
       "cena": 16,
       "palavra": "também",
-      "inicio": 60.791,
+      "inicio": 60.803,
       "fim": 61.093
     },
     {
       "cena": 16,
       "palavra": "aumenta",
       "inicio": 61.093,
-      "fim": 61.418
+      "fim": 61.395
     },
     {
       "cena": 16,
       "palavra": "a",
-      "inicio": 61.418,
-      "fim": 61.488
+      "inicio": 61.395,
+      "fim": 61.476
     },
     {
       "cena": 16,
       "palavra": "área",
-      "inicio": 61.488,
+      "inicio": 61.476,
       "fim": 61.639
     },
     {
       "cena": 16,
       "palavra": "empurrada.",
       "inicio": 61.639,
-      "fim": 62.428
+      "fim": 62.486
     },
     {
       "cena": 17,
       "palavra": "Água",
-      "inicio": 62.757,
-      "fim": 63.001
+      "inicio": 62.815,
+      "fim": 63.047
     },
     {
       "cena": 17,
       "palavra": "sobre",
-      "inicio": 63.001,
-      "fim": 63.21
+      "inicio": 63.047,
+      "fim": 63.245
     },
     {
       "cena": 17,
       "palavra": "a",
-      "inicio": 63.21,
-      "fim": 63.291
+      "inicio": 63.245,
+      "fim": 63.326
     },
     {
       "cena": 17,
       "palavra": "pista",
-      "inicio": 63.291,
-      "fim": 63.616
+      "inicio": 63.326,
+      "fim": 63.651
     },
     {
       "cena": 17,
       "palavra": "já",
-      "inicio": 63.616,
-      "fim": 63.895
+      "inicio": 63.651,
+      "fim": 63.93
     },
     {
       "cena": 17,
       "palavra": "é",
-      "inicio": 63.895,
-      "fim": 63.988
+      "inicio": 63.93,
+      "fim": 64.023
     },
     {
       "cena": 17,
       "palavra": "sinal",
-      "inicio": 63.988,
-      "fim": 64.301
+      "inicio": 64.023,
+      "fim": 64.336
     },
     {
       "cena": 17,
       "palavra": "pra",
-      "inicio": 64.301,
-      "fim": 64.452
+      "inicio": 64.336,
+      "fim": 64.487
     },
     {
       "cena": 17,
       "palavra": "não",
-      "inicio": 64.452,
-      "fim": 64.626
+      "inicio": 64.487,
+      "fim": 64.661
     },
     {
       "cena": 17,
       "palavra": "atravessar.",
-      "inicio": 64.626,
-      "fim": 65.509
+      "inicio": 64.661,
+      "fim": 65.567
     },
     {
       "cena": 18,
       "palavra": "Ressalva:",
-      "inicio": 65.826,
-      "fim": 66.65
+      "inicio": 65.884,
+      "fim": 66.674
     },
     {
       "cena": 18,
       "palavra": "sem",
-      "inicio": 67.123,
-      "fim": 67.32
+      "inicio": 67.146,
+      "fim": 67.343
     },
     {
       "cena": 18,
       "palavra": "laudo",
-      "inicio": 67.32,
-      "fim": 67.541
+      "inicio": 67.343,
+      "fim": 67.575
     },
     {
       "cena": 18,
       "palavra": "daquele",
-      "inicio": 67.541,
-      "fim": 67.877
+      "inicio": 67.575,
+      "fim": 67.924
     },
     {
       "cena": 18,
       "palavra": "caso,",
-      "inicio": 67.877,
-      "fim": 68.26
+      "inicio": 67.924,
+      "fim": 68.295
     },
     {
       "cena": 18,
       "palavra": "nada",
-      "inicio": 68.26,
-      "fim": 68.481
+      "inicio": 68.295,
+      "fim": 68.504
     },
     {
       "cena": 18,
       "palavra": "de",
-      "inicio": 68.481,
-      "fim": 68.574
+      "inicio": 68.504,
+      "fim": 68.597
     },
     {
       "cena": 18,
       "palavra": "veredito",
-      "inicio": 68.574,
-      "fim": 68.992
+      "inicio": 68.597,
+      "fim": 68.969
     },
     {
       "cena": 18,
       "palavra": "aqui.",
-      "inicio": 68.992,
-      "fim": 69.503
+      "inicio": 68.969,
+      "fim": 69.491
     },
     {
       "cena": 19,
       "palavra": "A",
-      "inicio": 69.843,
-      "fim": 69.948
+      "inicio": 69.832,
+      "fim": 69.913
     },
     {
       "cena": 19,
       "palavra": "conta",
-      "inicio": 69.948,
-      "fim": 70.203
+      "inicio": 69.913,
+      "fim": 70.18
     },
     {
       "cena": 19,
       "palavra": "mostra",
-      "inicio": 70.203,
-      "fim": 70.482
+      "inicio": 70.18,
+      "fim": 70.435
     },
     {
       "cena": 19,
       "palavra": "o",
-      "inicio": 70.482,
-      "fim": 70.528
+      "inicio": 70.435,
+      "fim": 70.482
     },
     {
       "cena": 19,
       "palavra": "mecanismo",
-      "inicio": 70.528,
-      "fim": 70.981
+      "inicio": 70.482,
+      "fim": 70.923
     },
     {
       "cena": 19,
       "palavra": "da",
-      "inicio": 70.981,
-      "fim": 71.19
+      "inicio": 70.923,
+      "fim": 71.097
     },
     {
       "cena": 19,
       "palavra": "cheia,",
-      "inicio": 71.19,
-      "fim": 71.631
+      "inicio": 71.097,
+      "fim": 71.573
     },
     {
       "cena": 19,
       "palavra": "não",
-      "inicio": 71.631,
-      "fim": 71.805
+      "inicio": 71.573,
+      "fim": 71.782
     },
     {
       "cena": 19,
       "palavra": "aponta",
-      "inicio": 71.805,
-      "fim": 72.154
+      "inicio": 71.782,
+      "fim": 72.119
     },
     {
       "cena": 19,
       "palavra": "culpado",
-      "inicio": 72.154,
-      "fim": 72.56
+      "inicio": 72.119,
+      "fim": 72.537
     },
     {
       "cena": 19,
       "palavra": "nenhum.",
-      "inicio": 72.56,
-      "fim": 73.164
+      "inicio": 72.537,
+      "fim": 73.14
     },
     {
       "cena": 20,
       "palavra": "E",
-      "inicio": 73.481,
-      "fim": 73.609
+      "inicio": 73.435,
+      "fim": 73.62
     },
     {
       "cena": 20,
       "palavra": "é",
-      "inicio": 73.609,
+      "inicio": 73.62,
       "fim": 73.702
     },
     {
@@ -1508,55 +1508,55 @@
       "cena": 20,
       "palavra": "que",
       "inicio": 73.922,
-      "fim": 74.05
+      "fim": 74.027
     },
     {
       "cena": 20,
       "palavra": "a",
-      "inicio": 74.05,
-      "fim": 74.096
+      "inicio": 74.027,
+      "fim": 74.073
     },
     {
       "cena": 20,
       "palavra": "correnteza",
-      "inicio": 74.096,
-      "fim": 74.63
+      "inicio": 74.073,
+      "fim": 74.596
     },
     {
       "cena": 20,
       "palavra": "faz",
-      "inicio": 74.63,
-      "fim": 74.805
+      "inicio": 74.596,
+      "fim": 74.758
     },
     {
       "cena": 20,
       "palavra": "com",
-      "inicio": 74.805,
-      "fim": 74.921
+      "inicio": 74.758,
+      "fim": 74.874
     },
     {
       "cena": 20,
       "palavra": "uma",
-      "inicio": 74.921,
-      "fim": 75.106
+      "inicio": 74.874,
+      "fim": 75.048
     },
     {
       "cena": 20,
       "palavra": "ponte",
-      "inicio": 75.106,
-      "fim": 75.373
+      "inicio": 75.048,
+      "fim": 75.315
     },
     {
       "cena": 20,
       "palavra": "na",
-      "inicio": 75.373,
-      "fim": 75.548
+      "inicio": 75.315,
+      "fim": 75.478
     },
     {
       "cena": 20,
       "palavra": "cheia.",
-      "inicio": 75.548,
-      "fim": 76.209
+      "inicio": 75.478,
+      "fim": 76.117
     }
   ],
   "procedencia": {
@@ -1573,9 +1573,9 @@
     "fonte_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
     "fotos": []
   },
-  "vtt_sha256": "31daaef68a29381c4bf7bb2fd8686fc1be568458a240efb0ec8c3d1595218dbd",
+  "vtt_sha256": "702c852c136bb754d49419a8756982fb7342660f05260ececc324cd48bb4632e",
   "problemas_de_legenda": [],
-  "segundos_de_render": 78.2,
+  "segundos_de_render": 62.0,
   "rascunho": false,
   "roteiro_sha256": "01cd4a7a32ed02221cd3c2be89486ab0045c10ca4b9c94cd6d540b3ae737c39f"
 }

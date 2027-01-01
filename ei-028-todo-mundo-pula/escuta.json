@@ -1,37 +1,49 @@
 {
  "id": "ei-028-todo-mundo-pula",
- "mp4_sha256": "39e31f5f668de0b8fcfb690c2477144f6dd7b8dbb3103afa7f5959b2bc7b1918",
+ "mp4_sha256": "5ab498c7a1a0c4c596717d0eddb8fd4566b3f71ac517cc6ec2788108b708554d",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 242,
- "iguais": 239,
+ "iguais": 237,
  "aviso": null,
- "com_tempo": 235,
- "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 232,
+ "desvio_mediano_s": 0.068,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 15.9,
    "esperado": "bora",
-   "ouviu": "hora",
+   "ouviu": "fora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 31.5,
+   "aos": 31.3,
    "esperado": "seu",
    "ouviu": "se eu",
    "numero_ou_unidade": false
   },
   {
-   "aos": 37.5,
-   "esperado": "segue",
-   "ouviu": "sede",
+   "aos": 51.9,
+   "esperado": "poe",
+   "ouviu": "um virgula",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 54.8,
+   "esperado": "vira",
+   "ouviu": "ir a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.5,
+   "aos": 62.4,
    "esperado": "",
    "ouviu": "e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 77.0,
+   "esperado": "demora",
+   "ouviu": "demor",
    "numero_ou_unidade": false
   }
  ]

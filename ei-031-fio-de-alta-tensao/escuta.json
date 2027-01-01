@@ -1,25 +1,37 @@
 {
  "id": "ei-031-fio-de-alta-tensao",
- "mp4_sha256": "2c92b6ca3ad912e7f874152dc735dd16f1b01d245fa0647352818e0f7224607b",
+ "mp4_sha256": "e10a9c0f0d9e86703759b3432520775c08a69c54103bc07c121a4422d1c80323",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 235,
- "iguais": 231,
+ "iguais": 226,
  "aviso": null,
- "com_tempo": 218,
- "desvio_mediano_s": 0.067,
+ "com_tempo": 213,
+ "desvio_mediano_s": 0.061,
  "fora_de_meio_segundo": 11,
  "trocas": [
   {
+   "aos": 7.1,
+   "esperado": "da",
+   "ouviu": "a",
+   "numero_ou_unidade": false
+  },
+  {
    "aos": 12.9,
-   "esperado": "esse calor",
-   "ouviu": "",
+   "esperado": "esse",
+   "ouviu": "e se",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 13.3,
+   "esperado": "",
+   "ouviu": "a energia",
    "numero_ou_unidade": false
   },
   {
    "aos": 13.4,
-   "esperado": "",
-   "ouviu": "se calora a",
+   "esperado": "energia",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
@@ -29,10 +41,22 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 48.0,
+   "aos": 47.1,
+   "esperado": "segue",
+   "ouviu": "sede",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 48.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
+  },
+  {
+   "aos": 75.5,
+   "esperado": "sete ou duzentos",
+   "ouviu": "setecentos",
+   "numero_ou_unidade": true
   }
  ]
 }

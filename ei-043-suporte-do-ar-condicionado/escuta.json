@@ -1,23 +1,29 @@
 {
  "id": "ei-043-suporte-do-ar-condicionado",
- "mp4_sha256": "362ec4272c0f9e4296406c35e8e363346ec2b625d35b3061782a2c722c0c8355",
+ "mp4_sha256": "2ecc24b634103cd74b4da2a3c988872e61f7e93026415fd59a54f7682fbd8496",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 222,
  "iguais": 216,
  "aviso": null,
- "com_tempo": 206,
- "desvio_mediano_s": 0.067,
+ "com_tempo": 210,
+ "desvio_mediano_s": 0.068,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 30.9,
+   "aos": 10.8,
+   "esperado": "pausa",
+   "ouviu": "pause",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 31.2,
    "esperado": "ligando",
    "ouviu": "lidando",
    "numero_ou_unidade": false
   },
   {
-   "aos": 54.9,
+   "aos": 55.1,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
@@ -35,15 +41,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 71.4,
+   "aos": 71.3,
    "esperado": "pra",
    "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 74.3,
-   "esperado": "empurra",
-   "ouviu": "empua",
    "numero_ou_unidade": false
   }
  ]

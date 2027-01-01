@@ -1,14 +1,14 @@
 {
  "id": "ei-057-gelo-boia",
- "mp4_sha256": "1f5b3980f51acc9c0b042d0a7403901e4a5ea5dfdde150b36e9109b76480afe0",
+ "mp4_sha256": "047866bb1bc1d946ae8351f0fd1f588fd06ce0dc9aede2d08490ab8149442ef7",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
- "iguais": 194,
+ "iguais": 196,
  "aviso": null,
  "com_tempo": 186,
- "desvio_mediano_s": 0.07,
- "fora_de_meio_segundo": 1,
+ "desvio_mediano_s": 0.069,
+ "fora_de_meio_segundo": 4,
  "trocas": [
   {
    "aos": 3.3,
@@ -17,45 +17,27 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 14.1,
+   "aos": 14.0,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 24.0,
-   "esperado": "granito",
-   "ouviu": "pranito",
+   "aos": 47.4,
+   "esperado": "pra",
+   "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.5,
-   "esperado": "",
-   "ouviu": "por cento",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 46.7,
-   "esperado": "segue o",
-   "ouviu": "sai do",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 66.2,
-   "esperado": "veredito",
-   "ouviu": "beredito",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 70.5,
-   "esperado": "",
-   "ouviu": "um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 72.4,
+   "aos": 71.9,
    "esperado": "manda",
    "ouviu": "nanda",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 75.2,
+   "esperado": "bora",
+   "ouviu": "vai",
    "numero_ou_unidade": false
   }
  ]

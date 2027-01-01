@@ -1,21 +1,15 @@
 {
  "id": "ei-026-guindaste-cresce-sozinho",
- "mp4_sha256": "bdba0fe0dd8ef85a98ff9b751a9ec3ebd52f6668276c5a93ea5cb757ad5b4a8e",
+ "mp4_sha256": "8ebf437c37c1e4472ff4303bae6ae6cd3ca2df48851dcc5dbba765802889ebe7",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 236,
  "iguais": 230,
  "aviso": null,
  "com_tempo": 228,
- "desvio_mediano_s": 0.067,
- "fora_de_meio_segundo": 5,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 1,
  "trocas": [
-  {
-   "aos": 20.8,
-   "esperado": "soltam a",
-   "ouviu": "solta uma",
-   "numero_ou_unidade": true
-  },
   {
    "aos": 28.5,
    "esperado": "o",
@@ -25,7 +19,13 @@
   {
    "aos": 35.1,
    "esperado": "abriu",
-   "ouviu": "abrir",
+   "ouviu": "averia",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 38.7,
+   "esperado": "pescou",
+   "ouviu": "piscou",
    "numero_ou_unidade": false
   },
   {
@@ -35,7 +35,13 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 70.0,
+   "aos": 53.8,
+   "esperado": "torre",
+   "ouviu": "estao em",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 70.2,
    "esperado": "montam",
    "ouviu": "monta",
    "numero_ou_unidade": true

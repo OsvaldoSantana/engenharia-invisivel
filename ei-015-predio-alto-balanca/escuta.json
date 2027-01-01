@@ -1,74 +1,38 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "b1381b6865559bc0700433d6320a28f08bc1a24950be7aa93ec0d067dccd1224",
+ "mp4_sha256": "c11922a844cd826902038aed22327d8847073095b1aa0d1a7765c17772f1dc1d",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 247,
+ "iguais": 253,
  "aviso": null,
- "com_tempo": 246,
- "desvio_mediano_s": 0.064,
+ "com_tempo": 249,
+ "desvio_mediano_s": 0.066,
  "fora_de_meio_segundo": 4,
  "trocas": [
   {
-   "aos": 0.2,
-   "esperado": "",
-   "ouviu": "o",
+   "aos": 0.6,
+   "esperado": "alto",
+   "ouviu": "auto",
    "numero_ou_unidade": false
   },
   {
-   "aos": 0.5,
-   "esperado": "alto balanca",
-   "ouviu": "autobalanca",
+   "aos": 56.9,
+   "esperado": "em taiwan",
+   "ouviu": "entao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 16.8,
-   "esperado": "entorta",
-   "ouviu": "entorna",
+   "aos": 58.1,
+   "esperado": "pendurar",
+   "ouviu": "pinturar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 55.7,
-   "esperado": "enjoo",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 56.8,
-   "esperado": "taiwan",
-   "ouviu": "joe entao",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 60.3,
+   "aos": 60.6,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
-  },
-  {
-   "aos": 62.2,
-   "esperado": "seiscentos",
-   "ouviu": "sessenta",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 77.0,
-   "esperado": "trinca nova",
-   "ouviu": "tem canova",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 78.9,
-   "esperado": "e",
-   "ouviu": "a",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 80.8,
-   "esperado": "um",
-   "ouviu": "o",
-   "numero_ou_unidade": true
   }
  ]
 }

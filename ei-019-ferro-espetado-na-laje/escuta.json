@@ -1,19 +1,25 @@
 {
  "id": "ei-019-ferro-espetado-na-laje",
- "mp4_sha256": "97602fb6badfebbd8e14fe12b10feb8e0f0ed8dd4718bd0e7aefd121de2988dc",
+ "mp4_sha256": "874faec53f15cced29c80fca8d22774631c90ace332d9002b5dff63e5bddd539",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 248,
- "iguais": 236,
+ "iguais": 235,
  "aviso": null,
- "com_tempo": 228,
- "desvio_mediano_s": 0.062,
+ "com_tempo": 229,
+ "desvio_mediano_s": 0.065,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "por que deixam",
-   "ouviu": "porque deixa o",
+   "ouviu": "porque deixa um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 4.2,
+   "esperado": "sobra",
+   "ouviu": "so obra",
    "numero_ou_unidade": false
   },
   {
@@ -23,51 +29,45 @@
    "numero_ou_unidade": true
   },
   {
-   "aos": 19.0,
+   "aos": 18.9,
    "esperado": "puxa",
    "ouviu": "puxe",
    "numero_ou_unidade": false
   },
   {
+   "aos": 21.5,
+   "esperado": "rasga",
+   "ouviu": "rasda",
+   "numero_ou_unidade": false
+  },
+  {
    "aos": 24.6,
-   "esperado": "botam aco",
-   "ouviu": "bota um maco",
+   "esperado": "botam",
+   "ouviu": "bota um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 26.3,
-   "esperado": "no",
-   "ouviu": "o",
-   "numero_ou_unidade": false
-  },
-  {
    "aos": 28.5,
-   "esperado": "vigas",
-   "ouviu": "vidas",
+   "esperado": "vigas entortam ele",
+   "ouviu": "vidas entorpam ai",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.1,
-   "esperado": "com",
+   "aos": 49.4,
+   "esperado": "",
    "ouviu": "um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 59.3,
+   "aos": 59.4,
    "esperado": "pro",
    "ouviu": "para o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 62.4,
-   "esperado": "anos",
-   "ouviu": "danos",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 74.0,
-   "esperado": "",
-   "ouviu": "a",
+   "aos": 66.4,
+   "esperado": "o",
+   "ouviu": "",
    "numero_ou_unidade": false
   }
  ]
