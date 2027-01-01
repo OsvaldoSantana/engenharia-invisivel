@@ -259,7 +259,7 @@ def secao_aberturas(linhas):
                  f"{_fmt(_mediana([o.get('average_watch_time_s') for o in obs]), ' s')} | {sum(o['views'] >= 600 for o in obs)} de {len(obs)} |")
     for nome, obs in grupos.items():
         ultimos = [o['reels_skip_rate_pct'] for o in obs[-SEGUIDOS:]]
-        if len(ultimos) == SEGUIDOS and min(ultimos) >= SAIDA_ALTA:
+        if nome != '–' and len(ultimos) == SEGUIDOS and min(ultimos) >= SAIDA_ALTA:
             L += ['', f'**PARE A ABERTURA "{nome}":** os últimos {SEGUIDOS} posts perderam {_fmt(min(ultimos))}% ou mais nos 3 primeiros '
                   'segundos. Reveja a cena 0 antes de postar outro assim.']
     return L + ['']

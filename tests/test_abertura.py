@@ -25,12 +25,18 @@ class TestRegra(unittest.TestCase):
     def test_roteiros_novos_passam_e_antigos_ficam_de_fora(self):
         for arq in (RAIZ / 'roteiros').glob('ei-*.json'):
             A.validar(json.loads(arq.read_text('utf-8')))
+        nova = dict(ler('010'), id='ei-010-macaneta-nova'); nova['cenas'] = [dict(nova['cenas'][0], fala='Olha só essa porta.')]
+        self.assertEqual(A.validar(nova), [])
+        with self.assertRaises(RoteiroInvalido):
+            A.validar(nova, variante=True)
         self.assertFalse(A.obrigatorio(ler('053'))); self.assertTrue(A.obrigatorio(ler('054')))
 
     def test_reprova_bordao_frase_longa_e_papel(self):
         casos = {'bordão': lambda r: r['cenas'][0].update(fala='Bora fazer a conta! Isso aguenta?'),
                  'oxe': lambda r: r['cenas'][0].update(fala='Oxe, bora fazer a conta! Isso aguenta?'),
                  'longa': lambda r: r['cenas'][0].update(fala='Você já parou para pensar quanto peso uma cadeira branca de plástico aguenta numa festa?'),
+                 'bordão no meio': lambda r: r['cenas'][0].update(fala='Isso aguenta? Bora fazer a conta!'),
+                 'sem pergunta nem número': lambda r: r['cenas'][0].update(fala='Hoje vamos falar de cadeira.'),
                  'papel': lambda r: r['cenas'][0]['visual'].pop('abertura'),
                  'sem título': lambda r: r['cenas'][0]['visual'].pop('titulo_abertura')}
         for nome, estraga in casos.items():
@@ -79,17 +85,17 @@ class TestPainel(unittest.TestCase):
         f = lambda *a, **k: '\n'.join(M.secao_aberturas(self.linhas(*a, **k)))
         self.assertIn('PARE A ABERTURA "papel"', f([30, 50, 56, 66]))
         self.assertNotIn('PARE', f([50, 56, 30])); self.assertNotIn('PARE', f([50, 56]))
-        self.assertEqual(f([50, 56, 66], idade=3), '')
+        self.assertEqual(f([50, 56, 66], idade=3), ''); self.assertNotIn('PARE', f([50, 56, 66], estilo=None))
 
 
 class TestFila(unittest.TestCase):
-    def test_oito_proximos_no_estilo_do_e11(self):
+    def test_antigas_cobrem_o_e11_e_a_leitura_dele(self):
         cfg = P.ler(P.CONFIG); reg = P.ler(P.REGISTRO)
-        k = cfg['fila'].index('ei-053-itaipu-vertedouro') + 1
-        self.assertEqual({A.estilo(ler(i[3:6])) for i in cfg['fila'][k:k + 8]}, {'antiga'})
+        # Vale enquanto posts vão saindo: a primeira abertura limpa só vem depois de 16 antigas contadas do EI-053.
         self.assertEqual(len(cfg['fila']), len(set(cfg['fila'])))
-        ja = {i for i, p in reg['plataformas'].items() if 'instagram' in p}
-        self.assertFalse(ja & set(cfg['fila'][k:]), 'vídeo que já saiu voltou para o fim da fila')
+        depois = cfg['fila'][cfg['fila'].index('ei-053-itaipu-vertedouro') + 1:]
+        self.assertEqual({A.estilo(ler(i[3:6])) for i in depois[:16]}, {'antiga'})
+        self.assertIn('ei-053-itaipu-vertedouro', reg['plataformas'])
 
 
 if __name__ == '__main__':

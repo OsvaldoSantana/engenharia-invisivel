@@ -35,6 +35,14 @@ episódio, é o padrão de desenho do canal daqui em diante.
 4. **Fundo claro quente** (papel), **placas** didáticas legíveis,
    **palavra gigante** de abertura da cena e **cena numerada**.
 
+### Exceção da cena 0 (proposta em 01/01/2027)
+
+Com `abertura: limpa`, a cena 0 não leva papel claro, placa, número de
+cena nem assinatura: só o objeto pela geometria real (regra 1 inteira),
+em fundo escuro, e a pergunta. As regras 2 a 4, e a declaração
+`direcao_arte`, valem da cena 1 em diante. Motivo e medição em
+`docs/DESEMPENHO_2027-01-01.md`.
+
 ## Declaração obrigatória no roteiro (EI-050 em diante)
 
 Campo `direcao_arte` no JSON do roteiro:
@@ -110,7 +118,7 @@ reprovar em um é refazer aquele eixo, não compensar com outro.
 - [ ] `direcao_arte` declarada e verde no `check.py`.
 - [ ] Frame da cena 0 sem texto: objeto identificado em ~1 s por
       quem não leu o título (conferido na homologação).
-- [ ] Assinatura completa e legível em todas as cenas; paleta
+- [ ] Assinatura completa e legível da cena 1 em diante; paleta
       tinta/papel/cor da conta, sem faixa genérica.
 - [ ] Cenas nascem do conteúdo (hero → contexto → mecanismo →
       conta), fundo claro quente, placas, palavra gigante, cena

@@ -12,11 +12,13 @@ desenhando a cena 0 de cada vídeo a partir do código. Nenhuma causa está prov
 | **papel**: direção rigor, papel claro, etiquetas, faixa e mascote (EI-005, 029, 032, 050 a 053) | 7 | 50,0% | 41,6% a 65,7% | 0 de 7 |
 
 1. **A abertura de papel perde mais gente, mesmo com alcance igual.** Entre os vídeos que ficaram em até 201 Views, a
-   antiga (6 posts) perdeu de 23% a 42,9% e a de papel (7 posts) de 41,6% a 65,7% (permutação, p = 0,002). Só no período
-   da queda são 3 contra 7 (p = 0,03).
+   antiga (6 posts) perdeu de 23% a 42,9% e a de papel (7 posts) de 41,6% a 65,7% (permutação bilateral,
+   p = 0,004). Só no período da queda são 3 contra 7 (p = 0,03).
 2. **O problema não é só o bordão.** EI-005, 029 e 032 abrem com a pergunta, sem "Bora fazer a conta!", e perderam 42% a 56%.
-3. **A queda começou antes da abertura nova.** EI-015, de abertura antiga, parou em 201 Views às 18h29 de 29/12, 1h40
-   antes do primeiro Capitão. EI-028 e 010, também antigas, pararam em 147 e 142. Logo, a abertura piorou a retenção, mas
+3. **A queda parece ter começado antes da abertura nova.** EI-015, de abertura antiga, parou em 201 Views às 18h29 de 29/12, 1h40
+   antes do primeiro Capitão. EI-028 e 010, também antigas, pararam em 147 e 142. O sinal é
+   fraco: na fase boa, 3 de 15 também tinham parado em 137 a 148. Três seguidos, com a taxa daquela fase, teriam 0,8% de
+   chance. Logo, a abertura piorou a retenção, mas
    outra coisa também segurou o alcance. O que é, os dados não dizem.
 4. **O intervalo entre posts não separa os dois períodos.** A mediana foi de cerca de 4 h na fase boa (12 de 15 passaram
    de 600) e de cerca de 4 h na ruim (0 de 12).
@@ -32,7 +34,7 @@ Com 3 seguidores, quase todo o alcance vem de recomendação. Só o titular cons
 
 | Mudança | Onde |
 |---|---|
-| Próximos 8 posts de abertura antiga, como estão, sem refazer em papel (E11) | `config/canal.json`, `dados/experimentos.json` |
+| Próximos 16 posts de abertura antiga, sem refazer em papel. Os 8 primeiros são o E11; os outros 8 cobrem as 24 h até a leitura do oitavo | `config/canal.json`, `dados/experimentos.json` |
 | EI-054 a 057 ganham a **abertura limpa**: fundo escuro, objeto em movimento, pergunta no quadro zero. Da cena 1 em diante, direção rigor inteira | `rigor_abertura.py`, cenas e roteiros |
 | Pergunta ou número antes do bordão, conferido em todo roteiro do EI-054 em diante | `abertura.py`, `scripts/check.py` |
 | Painel mostra a saída por estilo e manda parar com 3 posts seguidos do mesmo estilo perdendo 40% ou mais | `metricas.py` |
@@ -55,4 +57,7 @@ Contar quantos dos 8 passam de 600 Views em 24 h.
 - EI-028 mostra 63 s de tempo médio num vídeo de 81 s: leitura anormal, fora das medianas de tempo.
 - A média de tempo assistido depende de para quem o vídeo foi mostrado. Por isso a comparação principal usa só posts com
   alcance parecido.
-- A homologação de EI-054 a 057 não vale mais: o MP4 muda e precisa de revisor diferente do produtor.
+- **Nenhum dos 8 próximos tem homologação.** EI-011, 033, 034, 041 e 045 foram reprovados só pelo pico do áudio, já corrigido
+  na main (PR #161), e estão sendo gerados de novo. Sem o parecer de um revisor diferente do produtor, `pode-postar` recusa.
+- A homologação de EI-054 a 057 não vale mais: o MP4 muda.
+- A direção rigor foi aprovada pelo titular. A exceção da cena 0 só vale se ele mesclar este PR.

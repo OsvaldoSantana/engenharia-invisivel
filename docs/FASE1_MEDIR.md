@@ -1,7 +1,7 @@
 # Fase 1 — Medir (implementação)
 
 Cadência vigente, decidida pelo titular em 27/12/2026: **1 vídeo a cada 1.000 Views ou a cada
-24 horas do vídeo anterior, o que vier primeiro, sem limite diário**. Nada aqui publica em rede social.
+3 horas do vídeo anterior, com piso de 3 h, sem limite diário** (ritmo mantido pelo titular em 01/01/2027). Nada aqui publica em rede social.
 
 ## 1. Coleta de Insights do Instagram
 

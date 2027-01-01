@@ -60,7 +60,7 @@ def validar_roteiros():
             com_direcao += bool(r.get('direcao_arte'))
             # Abertura (regra de 01/01/2027, docs/DESEMPENHO_2027-01-01.md):
             # pergunta ou número antes do bordão, do EI-054 em diante.
-            abertura.validar(r)
+            abertura.validar(r, variante=pasta.endswith('variantes'))
             # QA de roteiro PESQ-36/37 + objeto-documento/fonte
             # (regra de 30/12/2026, docs/PADRAO_PESQ36_37.md):
             # declaração roteiro_qa obrigatória para roteiro novo

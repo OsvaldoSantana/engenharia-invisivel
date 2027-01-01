@@ -5,7 +5,7 @@ Nos 27 Reels lidos em 01/01/2027, a saída nos 3 primeiros segundos foi de 20% a
 fundo escuro com a pergunta dita no quadro zero, e de 37% a 66% quando vinha bordão, mascote, papel claro ou etiqueta.
 
 Regras, para roteiro do EI-054 em diante e variante nova:
-1. a primeira fala é a pergunta ou o número; bordão nunca vem antes;
+1. a primeira frase é a pergunta ou traz um número, e o bordão não aparece na cena 0;
 2. a primeira frase inteira cabe em ``MAX_PERGUNTA_S`` segundos;
 3. roteiro de direção rigor declara ``abertura: limpa`` na cena 0 (EI-058 a 061 e a variante do EI-001 foram
    homologados antes da regra: o painel os marca como ``papel``).
@@ -36,20 +36,30 @@ def estilo(r):
     return 'papel' if r.get('direcao_arte') else 'capitao' if r.get('capitao') else 'antiga'
 
 
-def obrigatorio(r):
+NUMERO = re.compile(r'\d|\b(dois|duas|tr[êe]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|'
+                    r'sessenta|setenta|oitenta|noventa|cem|cento|duzent\w+|trezent\w+|quatrocent\w+|quinhent\w+|seiscent\w+|'
+                    r'setecent\w+|oitocent\w+|novecent\w+|mil|milh\w+|bilh\w+)\b', re.I)
+VARIANTES_ANTES = {'ei-010-macaneta-curto', 'ei-027-torre-de-pisa-curto', 'ei-001-pum-variante'}
+
+
+def obrigatorio(r, variante=False):
+    if variante:
+        return r.get('id') not in VARIANTES_ANTES
     m = re.match(r'ei-(\d+)', r.get('id', ''))
-    return bool(m) and int(m[1]) >= DESDE
+    return bool(m) and DESDE <= int(m[1]) < 900      # EI-900 em diante é demo, não vai ao ar
 
 
-def validar(r):
-    if not obrigatorio(r):
+def validar(r, variante=False):
+    if not obrigatorio(r, variante):
         return []
     def falha(msg):
         raise RoteiroInvalido(f"{r['id']}: abertura {msg}")
     cena = r['cenas'][0]; fala = cena['fala'].strip()
-    if any(fala.lower().startswith(b.rstrip('!').lower()) for b in (BORDAO_FALADO, BORDAO_VOZ_NOVA)):
-        falha('começa pelo bordão: a primeira fala é a pergunta ou o número')
+    if any(b.rstrip('!').lower() in fala.lower() for b in (BORDAO_FALADO, BORDAO_VOZ_NOVA)):
+        falha('tem o bordão na cena 0: ali só cabe a pergunta ou o número')
     primeira = re.split(r'(?<=[?!.])\s', fala)[0]
+    if '?' not in primeira and not NUMERO.search(primeira):
+        falha('não começa por pergunta nem por número')
     dur = len(primeira.split()) / PALAVRAS_POR_S
     if dur > MAX_PERGUNTA_S:
         falha(f'leva ~{dur:.1f} s para terminar a primeira frase (teto {MAX_PERGUNTA_S} s)')

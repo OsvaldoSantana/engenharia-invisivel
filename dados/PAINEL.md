@@ -1,4 +1,4 @@
-# Painel mínimo — Engenharia Invisível (01/01/2027 18:58 BRT)
+# Painel mínimo — Engenharia Invisível (01/01/2027 19:02 BRT)
 
 Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no
 Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.
