@@ -104,8 +104,9 @@ def suporte(ctx, t, dur, v):
         texto(ctx, 'O PESO MORA LONGE DA PAREDE', CX, 300, 56, 'branco', contorno=12) if not v.get('tela') else None
     elif m == 'braco':
         _suporte(ctx, t)
-        fim = 405 if '18' in v.get('valor', '') else 580  # centro do peso = meia profundidade
-        C.cota(ctx, 230, fim, 1245, rotulo=v.get('valor', ''))
+        # a folga fica à esquerda da caixa: 36 cm é a caixa; 28 cm vai da parede ao centro dela
+        ini, fim = (230, 580) if '28' in v.get('valor', '') else (300, 860)
+        C.cota(ctx, ini, fim, 1245, rotulo=v.get('valor', ''))
     elif m == 'conta':
         valores = v.get('valores', ['', ''])
         C.conta_na_tela(ctx, t, [(valores[0], 'ciano'), (valores[1], 'rosa')],
