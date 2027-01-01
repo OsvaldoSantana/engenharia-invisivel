@@ -3,7 +3,9 @@
 Rodada 1 (27/12/2026): o timbre ficou mais firme, mas a voz ainda erra mais palavras que a faber (15% contra 9% em 50 falas).
 Ideia: a própria faber (CC0) entra como mais um falante, lendo cerca de 1 h de texto, com falas do canal fora do teste. Assim o
 modelo não esquece a pronúncia dela, e a voz final pode ser uma mistura: a média dos falantes de PE com um tanto da faber.
-  c = parte da melhor da rodada 1 (b), 3 h de PE + faber       d = igual, com 6 h de PE (ou o que houver)
+  c = parte da melhor da rodada 1 (b), 3 h de PE + faber       d = igual, com as falas de PE limpas antes (eco e ruído)
+A limpeza responde à escuta do titular em 30/12 (som de plenário): WPE (eco) e DPDFNet 48 kHz (ruído e resto do eco).
+Ensaio com eco fabricado sobre voz limpa: a distância para o original caiu de 2,19 para 0,85 (sala média) e de 3,01 para 1,15 (sala grande).
 Cada uma sai em três misturas (100, 70 e 50% de PE) e em dois níveis de ruído na síntese. Modelo final sem vetor individual.
 Saída privada. A voz não entra em vídeo antes de o titular ouvir e aprovar.
 """
@@ -24,7 +26,8 @@ W = os.environ.get('EI_W', '/kaggle/working')
 TMP = os.environ.get('EI_TMP', '/kaggle/temp')
 TESTE = bool(os.environ.get('EI_TESTE'))          # ensaio local, em CPU, com base de mentira
 TETO = 0.12
-VARIANTES = {'c': (3.0, 100), 'd': (6.0, 58)}      # horas de PE e épocas (cabem em ~9 h)
+VARIANTES = {'c': (3.0, 100), 'd': (3.0, 100)}     # horas de PE e épocas (cabem em ~9 h)
+DPDF = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/dpdfnet2_48khz_hr.onnx'
 TEMPO = '00:00:20:00' if TESTE else '00:09:40:00'
 MISTURAS = (100, 70, 50)                            # % da média de PE; o resto é a faber
 RUIDOS = {'n': (0.667, 0.8), 'k': (0.333, 0.4)}     # normal e calma
@@ -138,7 +141,7 @@ def base():
     return wavdir, cand
 
 
-def escolher(x, cand, horas, faladas):
+def escolher(x, cand, horas, faladas, limpa=None):
     """Seleção equilibrada; a faber entra por último, com o código CANAL, e fica com o último número."""
     alvo = horas * 3600; por, sel = {}, []
     cota = alvo / max(len({c[1] for c in cand}), 1) * 1.6
@@ -148,6 +151,8 @@ def escolher(x, cand, horas, faladas):
         if por.get(c[1], 0) + c[3] <= min(cota, max(TETO * alvo, 0.5 * alvo if TESTE else 0)):
             por[c[1]] = por.get(c[1], 0) + c[3]; sel.append(c)
     cod = {f: f'S{n:02d}' for n, f in enumerate(sorted(por))}
+    if limpa:
+        limpar([c[0] for c in sel], *limpa); sel = [(f'{limpa[1]}/{c[0]}', *c[1:]) for c in sel]
     with open(f'{TMP}/metadata_{x}.csv', 'w', encoding='utf-8') as fo:
         for wav, f, texto, _ in sel:
             fo.write(f'{wav}|{cod[f]}|{texto.replace("|", " ").replace(chr(34), "")}\n')
@@ -156,6 +161,34 @@ def escolher(x, cand, horas, faladas):
     v = sorted(por.values())
     return {'frases': len(sel), 'horas': round(sum(v) / 3600, 2), 'falantes': len(v), 'maior_fatia': round(v[-1] / sum(v), 3),
             'horas_faber': round(sum(z[2] for z in faladas) / 3600, 2)}
+
+
+LIMPA = '''
+import json, sys, os, numpy as np, soundfile as sf, sherpa_onnx as so
+from scipy.signal import resample_poly
+from nara_wpe.wpe import wpe
+from nara_wpe.utils import stft, istft
+lista, de, para, modelo, k, n = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6])
+d = so.OfflineSpeechDenoiser(so.OfflineSpeechDenoiserConfig(model=so.OfflineSpeechDenoiserModelConfig(
+    dpdfnet=so.OfflineSpeechDenoiserDpdfNetModelConfig(model=modelo), num_threads=1)))
+for a in lista[k::n]:
+    x, sr = sf.read(f'{de}/{a}', dtype='float32'); m = len(x)
+    Y = stft(x[None], size=512, shift=128)
+    x = istft(wpe(Y.transpose(2, 0, 1), taps=12, delay=3, iterations=3, statistics_mode='full').transpose(1, 2, 0), size=512, shift=128)[0][:m]
+    r = d.run(x.astype('float32'), sr); y = resample_poly(np.array(r.samples), sr, r.sample_rate)[:m]
+    y = np.pad(y, (0, m - len(y))); sf.write(f'{para}/{a}', y / (np.abs(y).max() + 1e-9) * .89, sr, subtype='PCM_16')
+'''
+
+
+def limpar(arqs, de, para, modelo):
+    """Limpa as falas em 4 processos; quem falhar derruba a rodada logo no começo, antes de gastar GPU."""
+    t = time.time(); os.makedirs(para, exist_ok=True); json.dump(arqs, open(f'{para}/lista.json', 'w'))
+    env = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
+    ps = [subprocess.Popen([sys.executable, '-c', LIMPA, f'{para}/lista.json', de, para, modelo, str(k), '4'], env=env,
+                           stdout=subprocess.DEVNULL, stderr=open(f'{W}/limpeza_{k}.log', 'w')) for k in range(4)]
+    assert all(q.wait() == 0 for q in ps), 'limpeza falhou'
+    assert all(os.path.getsize(f'{para}/{a}') > 1000 for a in arqs)
+    print('limpas', len(arqs), 'falas em', round((time.time() - t) / 60, 1), 'min', flush=True)
 
 
 def faber_le(onnx, cand, p):
@@ -269,6 +302,7 @@ def main():
         sh(f'{sys.executable} -m pip install -q -e ".[train]"', cwd=p); sh('bash ./build_monotonic_align.sh', cwd=p)
         sh(f'{sys.executable} setup.py build_ext --inplace', cwd=p)
         sh(f'curl -sSL --retry 5 -f -o {TMP}/faber.ckpt "{FABER}"')
+        sh(f'{sys.executable} -m pip install -q nara_wpe sherpa-onnx'); sh(f'curl -sSL --retry 5 -f -o {TMP}/dpdf.onnx "{DPDF}"')
     faber = os.environ.get('EI_FABER_CKPT', f'{TMP}/faber.ckpt')
     melhor = [g for g in glob.glob(f'{ENT}/**/b.ckpt', recursive=True)][0]
     cfg1 = [g for g in glob.glob(f'{ENT}/**/b/voz.onnx.json', recursive=True)][0]
@@ -276,7 +310,8 @@ def main():
     exportar('faber', faber, p, config=f'{TMP}/cfg_faber.json')
     wavdir, cand = base(); faladas = faber_le(f'{W}/voz/faber/voz.onnx', cand, p)
     for x, (h, _) in VARIANTES.items():
-        rel[x].update(escolher(x, cand, 0.03 if TESTE else h, faladas)); print(x, rel[x], flush=True)
+        rel[x].update(escolher(x, cand, 0.03 if TESTE else h, faladas,
+                               (wavdir, f'{TMP}/limpas', os.environ.get('EI_DPDF', f'{TMP}/dpdf.onnx')) if x == 'd' else None)); print(x, rel[x], flush=True)
     gravar(rel)
     n = rel['c']['falantes']; assert all(rel[x]['falantes'] == n for x in VARIANTES)
     de = partida(melhor, n); ini = time.time(); proc = {}

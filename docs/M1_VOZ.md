@@ -140,4 +140,4 @@ Treino diferente do Version 4 acima: o modelo sabe quem fala, e a voz final é a
 
 - O timbre ficou mais firme. A pronúncia melhorou pouco e ainda perde da faber.
 - **Corrige o PR 91:** com 50 falas, as vozes treinadas ficam acima do que é comum entre duas pessoas diferentes, e bem abaixo de "mesma pessoa". Quase empatam entre vários deputados: lembram o grupo, não uma pessoa.
-- **Rodada 2** (`kaggle/voz-pe-timbre-2`), pronta e não enviada: a faber entra como mais um falante para segurar a pronúncia e a acústica, e a voz final sai em misturas de 100, 70 e 50% de PE.
+- **Rodada 2** (`kaggle/voz-pe-timbre-2`), pedida pelo titular em 01/01/2027 ("Rodar o treino"): a faber entra como mais um falante para segurar a pronúncia, e a voz final sai em misturas de 100, 70 e 50% de PE. São dois treinos iguais, e num deles as falas passam antes por limpeza de eco e ruído, por causa da escuta de 30/12.

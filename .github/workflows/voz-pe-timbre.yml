@@ -9,7 +9,8 @@ on:
 permissions:
   contents: read
 env:
-  ID: osvaldosantana/ei-voz-pe-timbre
+  ID: osvaldosantana/ei-voz-pe-timbre-2      # rodada 2; a rodada 1 é ei-voz-pe-timbre
+  PASTA: kaggle/voz-pe-timbre-2
 jobs:
   enviar:
     runs-on: ubuntu-24.04
@@ -36,15 +37,17 @@ jobs:
           kaggle quota --csv 2>&1 | grep -E '^(resource|GPU)' | tee q.csv
           if [ "$ETAPA" = estado ]; then      # só estado, horas e as linhas de andamento que o caderno imprime
             kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' || echo "sem leitura"
-            for k in ei-voz-pe-treino ei-voz-propria ei-voz-pe-timbre-2; do echo "$k $(kaggle kernels status osvaldosantana/$k 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1)"; done
+            for k in ei-voz-pe-treino ei-voz-propria ei-voz-pe-timbre; do echo "$k $(kaggle kernels status osvaldosantana/$k 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1)"; done
             timeout 120 kaggle kernels logs "$ID" > l.txt 2>&1 || true
-            grep -oE "dados: \{[^}]*\}|treino [ab] na placa [01]|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
+            grep -oE "limpas [0-9]+ falas em [0-9.]+ min|faber leu [0-9]+ textos, [0-9]+ do canal|treino [a-d] na placa [01]|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
           fi
           if [ "$ETAPA" = enviar ]; then
             python -c "import csv;r=[x for x in csv.DictReader(open('q.csv')) if x['resource']=='GPU'][0];assert float(r['remaining'].rstrip('h'))>=11.5,'saldo não cobre a sessão'"
-            S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING' | head -1 || true)
-            if [ -n "$S" ]; then echo "::error::já há uma sessão em andamento"; exit 1; fi
-            mkdir envio && cp kaggle/voz-pe-timbre/treino.py kaggle/voz-pe-timbre/kernel-metadata.json envio/
+            for k in "$ID" osvaldosantana/ei-voz-pe-treino osvaldosantana/ei-voz-pe-timbre; do
+              S=$(kaggle kernels status "$k" 2>/dev/null | grep -oE 'QUEUED|RUNNING' | head -1 || true)
+              if [ -n "$S" ]; then echo "::error::já há uma sessão em andamento"; exit 1; fi; done
+            if [ -n "$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'COMPLETE' || true)" ]; then echo "::error::esta rodada já terminou; não repito"; exit 1; fi
+            mkdir envio && cp $PASTA/treino.py $PASTA/kernel-metadata.json envio/
             kaggle kernels push -p envio --accelerator NvidiaTeslaT4 -t 41400 2>&1 | grep -oiE 'successfully pushed|error[^:]*|maximum[^.]*' || true
             sleep 90; kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*'
           fi
@@ -80,10 +83,26 @@ jobs:
             echo "$(date -u +%H:%M) ${S:-sem leitura}"
             case "$S" in COMPLETE|ERROR|CANCEL*) exit 0;; esac
             sleep 295
+          done
+  espera3:
+    needs: [enviar, espera1, espera2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - name: Esperar o resto
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q "kaggle==2.2.6" six
+          for i in $(seq 1 70); do
+            S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1 || true)
+            echo "$(date -u +%H:%M) ${S:-sem leitura}"
+            case "$S" in COMPLETE|ERROR|CANCEL*) exit 0;; esac
+            sleep 295
           done; echo "::error::ainda rodando"; exit 1
   trazer:
-    needs: [enviar, espera1, espera2]
-    if: ${{ !cancelled() && (needs.espera2.result == 'success' || needs.enviar.outputs.etapa == 'trazer') }}
+    needs: [enviar, espera1, espera2, espera3]
+    if: ${{ !cancelled() && (needs.espera3.result == 'success' || needs.enviar.outputs.etapa == 'trazer') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
@@ -106,7 +125,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           set -e; T=$RUNNER_TEMP; mkdir -p $T/s $T/p
-          kaggle kernels output "$ID" -p $T/s --page-size 200 --file-pattern '^(relatorio\.json|ouvido_[a-z]+\.json|treino_[ab]\.log|amostras/.*\.wav)$' -q >/dev/null 2>&1 || true
+          kaggle kernels output "$ID" -p $T/s --page-size 200 --file-pattern '^(relatorio\.json|ouvido_[a-z0-9]+\.json|treino_[a-d]\.log|amostras/.*\.wav)$' -q >/dev/null 2>&1 || true
           (kaggle kernels logs "$ID" > $T/p/caderno.log 2>&1) || true
           python - "$T" <<'P'
           import glob, json, os, shutil, sys
@@ -143,7 +162,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e; T=$RUNNER_TEMP; cp $T/s/*.json $T/s/*.log $T/p/ 2>/dev/null || true
-          for w in $T/vozes/*/*.wav; do [ -f "$w" ] && ffmpeg -v error -y -i "$w" "$T/p/$(basename "$w" .wav).flac"; done || true
+          for w in $T/vozes/*/*.wav; do [ -f "$w" ] && ffmpeg -v error -y -i "$w" -b:a 128k "$T/p/$(basename "$w" .wav).mp3"; done || true
           mkdir -p $T/g; openssl rand -hex 32 > $T/k
           tar -C $T/p -czf - . | openssl enc -aes-256-cbc -pbkdf2 -pass file:$T/k -out $T/g/pacote.enc
           openssl pkeyutl -encrypt -pubin -inkey kaggle/voz-pe-timbre/transferencia.pub -in $T/k -out $T/g/chave.enc; rm $T/k

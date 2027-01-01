@@ -115,7 +115,8 @@ class TestHomologacao(unittest.TestCase):
             for ruim in ('datasets ', 'upload-artifact', 'kagglehub', 'models ', 'workflow_dispatch', 'pull_request', 'refs/heads/main', 'last.ckpt', '.onnx.json'):
                 self.assertNotIn(ruim, t)
             self.assertIn('branches: [voz/pe-timbre-unico]', t); self.assertEqual(t.count('kernels push'), 1)
-            self.assertTrue(json.loads((RAIZ / 'kaggle/voz-pe-timbre/kernel-metadata.json').read_text(encoding='utf-8'))['is_private'])
+            for d in ('voz-pe-timbre', 'voz-pe-timbre-2'):
+                self.assertTrue(json.loads((RAIZ / f'kaggle/{d}/kernel-metadata.json').read_text(encoding='utf-8'))['is_private'])
         kaggle = {p.name for p in WF.glob('*.y*ml') if p != treino and re.search('kaggle', p.read_text(encoding='utf-8'), re.I)}
         self.assertLessEqual(kaggle, {'voz-propria.yml', 'kaggle-conexao.yml'})
         for p in WF.glob('*.y*ml'):
