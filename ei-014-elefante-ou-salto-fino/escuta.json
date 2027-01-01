@@ -1,26 +1,32 @@
 {
  "id": "ei-014-elefante-ou-salto-fino",
- "mp4_sha256": "6869d2d63c3f574f6202c7d6e93aa540ff49985458c7fa74f658f5bcb328701a",
+ "mp4_sha256": "5989cf55cd83aca52e612028feb5448f2095da15923dacf030bd69dde733d2f2",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 245,
- "iguais": 243,
+ "iguais": 242,
  "aviso": null,
- "com_tempo": 240,
- "desvio_mediano_s": 0.067,
+ "com_tempo": 239,
+ "desvio_mediano_s": 0.063,
  "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 2.6,
+   "aos": 2.7,
    "esperado": "ou",
-   "ouviu": "e",
+   "ouviu": "com",
    "numero_ou_unidade": false
   },
   {
-   "aos": 42.9,
+   "aos": 43.0,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
+  },
+  {
+   "aos": 81.2,
+   "esperado": "no",
+   "ouviu": "um",
+   "numero_ou_unidade": true
   }
  ]
 }

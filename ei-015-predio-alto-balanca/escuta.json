@@ -1,37 +1,49 @@
 {
  "id": "ei-015-predio-alto-balanca",
- "mp4_sha256": "c11922a844cd826902038aed22327d8847073095b1aa0d1a7765c17772f1dc1d",
+ "mp4_sha256": "b797c711b13c8e6be995d3f8e1a761344d33c566321ea3cd1e853efd3378866b",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
- "iguais": 253,
+ "iguais": 250,
  "aviso": null,
  "com_tempo": 249,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 4,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 5,
  "trocas": [
   {
    "aos": 0.6,
-   "esperado": "alto",
-   "ouviu": "auto",
+   "esperado": "alto balanca",
+   "ouviu": "autobalanca",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.9,
+   "aos": 56.8,
    "esperado": "em taiwan",
    "ouviu": "entao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.1,
-   "esperado": "pendurar",
-   "ouviu": "pinturar",
+   "aos": 60.4,
+   "esperado": "bora",
+   "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.6,
-   "esperado": "bora",
-   "ouviu": "hora",
+   "aos": 62.4,
+   "esperado": "seiscentos",
+   "ouviu": "sessenta",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 70.5,
+   "esperado": "contra",
+   "ouviu": "a conta",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 78.9,
+   "esperado": "e",
+   "ouviu": "a",
    "numero_ou_unidade": false
   }
  ]

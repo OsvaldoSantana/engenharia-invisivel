@@ -1,21 +1,15 @@
 {
  "id": "ei-046-rede-de-protecao-aguenta",
- "mp4_sha256": "ec724dfcd1b644c2c16cc1d516a91dddcfa2b8ba44c67d859929e6643a6d6673",
+ "mp4_sha256": "bdea9c233a4ab147deceab9d418f10f3c2377a5b0ec9b2548e174e801473b331",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 206,
- "iguais": 196,
+ "iguais": 195,
  "aviso": null,
- "com_tempo": 182,
- "desvio_mediano_s": 0.063,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 181,
+ "desvio_mediano_s": 0.061,
+ "fora_de_meio_segundo": 0,
  "trocas": [
-  {
-   "aos": 5.3,
-   "esperado": "no achismo",
-   "ouviu": "machismo",
-   "numero_ou_unidade": false
-  },
   {
    "aos": 10.0,
    "esperado": "pausa",
@@ -29,7 +23,7 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 20.4,
+   "aos": 20.3,
    "esperado": "pras",
    "ouviu": "para as",
    "numero_ou_unidade": false
@@ -47,21 +41,39 @@
    "numero_ou_unidade": false
   },
   {
+   "aos": 43.1,
+   "esperado": "e",
+   "ouviu": "da",
+   "numero_ou_unidade": false
+  },
+  {
    "aos": 47.1,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 58.5,
+   "aos": 58.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.8,
+   "aos": 60.7,
    "esperado": "gancho",
-   "ouviu": "dancha",
+   "ouviu": "dancho",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 63.3,
+   "esperado": "trinta",
+   "ouviu": "vinte",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 65.0,
+   "esperado": "ressalva",
+   "ouviu": "e salva",
    "numero_ou_unidade": false
   }
  ]

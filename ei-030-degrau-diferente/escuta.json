@@ -1,21 +1,15 @@
 {
  "id": "ei-030-degrau-diferente",
- "mp4_sha256": "a96f61df5dbf3505dc535f769d488661ca42914fba18abfd6d5bf1b6bb8a6354",
+ "mp4_sha256": "66fde3cd706cbe4662091683f9562313f71a5087a8d315459b1e81eaf32b5751",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 213,
- "iguais": 202,
+ "iguais": 204,
  "aviso": null,
- "com_tempo": 198,
- "desvio_mediano_s": 0.066,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 201,
+ "desvio_mediano_s": 0.064,
+ "fora_de_meio_segundo": 5,
  "trocas": [
-  {
-   "aos": 14.2,
-   "esperado": "a",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
   {
    "aos": 16.4,
    "esperado": "num",
@@ -29,39 +23,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.5,
-   "esperado": "raio",
-   "ouviu": "raios",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 39.7,
+   "aos": 39.6,
    "esperado": "traicoeira",
    "ouviu": "tracoeira",
    "numero_ou_unidade": false
   },
   {
-   "aos": 51.0,
+   "aos": 50.8,
    "esperado": "piso",
-   "ouviu": "iso",
+   "ouviu": "isso",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.5,
-   "esperado": "e meio pra",
-   "ouviu": "virgula cinco para",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 57.4,
+   "aos": 56.3,
    "esperado": "e meio",
    "ouviu": "virgula cinco",
    "numero_ou_unidade": true
   },
   {
-   "aos": 61.4,
+   "aos": 57.2,
+   "esperado": "e meio",
+   "ouviu": "virgula cinco",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 61.3,
    "esperado": "",
    "ouviu": "e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 64.7,
+   "esperado": "a",
+   "ouviu": "",
    "numero_ou_unidade": false
   }
  ]

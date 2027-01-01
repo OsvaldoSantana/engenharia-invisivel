@@ -1,31 +1,31 @@
 {
  "id": "ei-040-muro-e-terra-encharcada",
- "mp4_sha256": "eea61c1dcc9b2a4b797a620c3c8494d1a817dfedc1b6ebd504ae929a648d0a88",
+ "mp4_sha256": "81f45efa7cfe53c22f33e2d640ddda299ec42ead31a2949c3e466c86ddd9e2c7",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 222,
  "iguais": 212,
  "aviso": null,
  "com_tempo": 204,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 0,
+ "desvio_mediano_s": 0.06,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 1.6,
+   "aos": 1.2,
+   "esperado": "derrubam um",
+   "ouviu": "devolvam o",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 3.9,
    "esperado": "um",
    "ouviu": "o",
    "numero_ou_unidade": true
   },
   {
-   "aos": 8.8,
-   "esperado": "encharcada pausa",
-   "ouviu": "enjarcada pause",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 38.6,
-   "esperado": "segue o",
-   "ouviu": "sai do",
+   "aos": 10.0,
+   "esperado": "pausa",
+   "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
@@ -35,31 +35,25 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 46.0,
+   "aos": 50.9,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 56.4,
-   "esperado": "trinca",
-   "ouviu": "inca",
+   "aos": 56.2,
+   "esperado": "trinca nova",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 60.2,
-   "esperado": "ressalva",
-   "ouviu": "essa aula",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 67.5,
+   "aos": 56.9,
    "esperado": "",
-   "ouviu": "e",
+   "ouviu": "canovem",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.0,
+   "aos": 68.9,
    "esperado": "encharcada",
    "ouviu": "enxacada",
    "numero_ou_unidade": false
@@ -68,6 +62,12 @@
    "aos": 71.9,
    "esperado": "encharcada",
    "ouviu": "enxacada",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 72.6,
+   "esperado": "num",
+   "ouviu": "no",
    "numero_ou_unidade": false
   }
  ]

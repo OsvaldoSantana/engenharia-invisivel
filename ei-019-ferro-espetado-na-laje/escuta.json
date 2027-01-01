@@ -1,73 +1,49 @@
 {
  "id": "ei-019-ferro-espetado-na-laje",
- "mp4_sha256": "874faec53f15cced29c80fca8d22774631c90ace332d9002b5dff63e5bddd539",
+ "mp4_sha256": "4449b5ed7f5b30ee23fe97d2c71e15b69ff96715211a5b8082f8084cebb78eb3",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 248,
- "iguais": 235,
+ "iguais": 241,
  "aviso": null,
- "com_tempo": 229,
+ "com_tempo": 237,
  "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 1,
+ "fora_de_meio_segundo": 2,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "por que deixam",
-   "ouviu": "porque deixa um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 4.2,
-   "esperado": "sobra",
-   "ouviu": "so obra",
+   "ouviu": "porque deixa o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 12.9,
-   "esperado": "num",
-   "ouviu": "um",
-   "numero_ou_unidade": true
+   "aos": 6.9,
+   "esperado": "o",
+   "ouviu": "",
+   "numero_ou_unidade": false
   },
   {
-   "aos": 18.9,
+   "aos": 19.1,
    "esperado": "puxa",
    "ouviu": "puxe",
    "numero_ou_unidade": false
   },
   {
-   "aos": 21.5,
-   "esperado": "rasga",
-   "ouviu": "rasda",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 24.6,
+   "aos": 24.8,
    "esperado": "botam",
    "ouviu": "bota um",
    "numero_ou_unidade": true
   },
   {
-   "aos": 28.5,
-   "esperado": "vigas entortam ele",
-   "ouviu": "vidas entorpam ai",
+   "aos": 28.7,
+   "esperado": "vigas",
+   "ouviu": "vidas",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.4,
+   "aos": 49.5,
    "esperado": "",
-   "ouviu": "um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 59.4,
-   "esperado": "pro",
-   "ouviu": "para o",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 66.4,
-   "esperado": "o",
-   "ouviu": "",
+   "ouviu": "o",
    "numero_ou_unidade": false
   }
  ]

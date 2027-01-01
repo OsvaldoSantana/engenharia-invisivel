@@ -1,14 +1,14 @@
 {
  "id": "ei-032-ponte-de-pedra-sem-cola",
- "mp4_sha256": "41843074336fb1c4cd86c5997701aaf1acc2161c36e8e7bc4ff9a7a869699d2f",
+ "mp4_sha256": "7ca61a7ba98a9271d8386dc1f908c8a67b5b80e8cb5c4deb7f441612c7c3e804",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 252,
- "iguais": 245,
+ "iguais": 244,
  "aviso": null,
- "com_tempo": 236,
- "desvio_mediano_s": 0.062,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 237,
+ "desvio_mediano_s": 0.063,
+ "fora_de_meio_segundo": 7,
  "trocas": [
   {
    "aos": 0.2,
@@ -17,33 +17,39 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 29.1,
+   "aos": 6.1,
+   "esperado": "segovia",
+   "ouviu": "sigovia",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 8.1,
+   "esperado": "levava",
+   "ouviu": "devava",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 29.2,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 32.5,
+   "aos": 32.7,
    "esperado": "a",
    "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 34.6,
-   "esperado": "e",
-   "ouviu": "",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 56.9,
+   "aos": 57.0,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 57.6,
-   "esperado": "raio",
-   "ouviu": "rar",
+   "aos": 60.6,
+   "esperado": "faltar",
+   "ouviu": "altar",
    "numero_ou_unidade": false
   }
  ]

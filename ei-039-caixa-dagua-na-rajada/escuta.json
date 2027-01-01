@@ -1,19 +1,25 @@
 {
  "id": "ei-039-caixa-dagua-na-rajada",
- "mp4_sha256": "4a4bc3dd4f1670275f472a914f0a98f18f8d3f0a39e27bf2ec6cc19b793bcf98",
+ "mp4_sha256": "a607c9526171846a90d57206ad82f06500d1f03476a261bb259e6dda425bdbc1",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 215,
- "iguais": 200,
+ "iguais": 201,
  "aviso": null,
- "com_tempo": 193,
- "desvio_mediano_s": 0.065,
- "fora_de_meio_segundo": 1,
+ "com_tempo": 192,
+ "desvio_mediano_s": 0.062,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
-   "aos": 9.4,
-   "esperado": "vento empurrando ou",
-   "ouviu": "tento empuvando o",
+   "aos": 1.4,
+   "esperado": "derrubam",
+   "ouviu": "devolvam",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 9.7,
+   "esperado": "empurrando ou",
+   "ouviu": "empolvando o",
    "numero_ou_unidade": false
   },
   {
@@ -23,67 +29,55 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 22.3,
+   "aos": 19.1,
+   "esperado": "bora",
+   "ouviu": "hora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 22.2,
+   "esperado": "empurrao",
+   "ouviu": "empolvao",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 31.3,
    "esperado": "empurrao",
    "ouviu": "empuvao",
    "numero_ou_unidade": false
   },
   {
-   "aos": 31.4,
-   "esperado": "empurrao",
-   "ouviu": "empuvao",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 37.2,
+   "aos": 37.3,
    "esperado": "vento",
-   "ouviu": "benton",
+   "ouviu": "dentro",
    "numero_ou_unidade": false
   },
   {
-   "aos": 38.1,
-   "esperado": "",
-   "ouviu": "por cento",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 41.4,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 42.2,
+   "aos": 42.4,
    "esperado": "raio",
    "ouviu": "rar",
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.7,
-   "esperado": "ligacao",
-   "ouviu": "migacao",
+   "aos": 48.1,
+   "esperado": "e",
+   "ouviu": "",
    "numero_ou_unidade": false
   },
   {
-   "aos": 55.9,
+   "aos": 56.4,
    "esperado": "parafuso",
-   "ouviu": "parfuso",
+   "ouviu": "paphos o",
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.6,
-   "esperado": "vento",
-   "ouviu": "tenta",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 74.0,
+   "aos": 74.4,
    "esperado": "setenta",
    "ouviu": "se tenta",
    "numero_ou_unidade": true
   },
   {
-   "aos": 74.8,
+   "aos": 75.2,
    "esperado": "fazem numa",
    "ouviu": "fazendo uma",
    "numero_ou_unidade": true

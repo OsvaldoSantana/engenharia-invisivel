@@ -1,49 +1,55 @@
 {
  "id": "ei-043-suporte-do-ar-condicionado",
- "mp4_sha256": "2ecc24b634103cd74b4da2a3c988872e61f7e93026415fd59a54f7682fbd8496",
+ "mp4_sha256": "e07e4b3f50d36740599a68bd2773ea619e6772bfe56adbe4e832d5179734098b",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 222,
- "iguais": 216,
+ "iguais": 215,
  "aviso": null,
- "com_tempo": 210,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 0,
+ "com_tempo": 209,
+ "desvio_mediano_s": 0.069,
+ "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 10.8,
-   "esperado": "pausa",
-   "ouviu": "pause",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 31.2,
+   "aos": 31.5,
    "esperado": "ligando",
    "ouviu": "lidando",
    "numero_ou_unidade": false
   },
   {
-   "aos": 55.1,
+   "aos": 41.7,
+   "esperado": "bora",
+   "ouviu": "mora",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 55.3,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 65.3,
+   "aos": 65.7,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 67.3,
+   "aos": 67.8,
    "esperado": "ressalva",
-   "ouviu": "e salvo ou",
+   "ouviu": "e salvo a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 71.3,
+   "aos": 71.8,
    "esperado": "pra",
    "ouviu": "para",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 74.6,
+   "esperado": "empurra",
+   "ouviu": "impula",
    "numero_ou_unidade": false
   }
  ]

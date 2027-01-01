@@ -1,26 +1,26 @@
 {
  "id": "ei-035-risco-do-pneu",
- "mp4_sha256": "64b27c7b2f0314dd07f561502084c2523869c6bf767af9442a44f624a31f9fab",
+ "mp4_sha256": "2c4a98934fbb9fe0dcf9bcce31d95a883afeea1915f308d30f19768633e87949",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 258,
  "iguais": 252,
  "aviso": null,
  "com_tempo": 246,
- "desvio_mediano_s": 0.06,
- "fora_de_meio_segundo": 1,
+ "desvio_mediano_s": 0.062,
+ "fora_de_meio_segundo": 0,
  "trocas": [
   {
    "aos": 0.2,
    "esperado": "pra",
-   "ouviu": "para",
+   "ouviu": "ah",
    "numero_ou_unidade": false
   },
   {
-   "aos": 6.1,
-   "esperado": "pra",
-   "ouviu": "para a",
-   "numero_ou_unidade": false
+   "aos": 2.3,
+   "esperado": "no",
+   "ouviu": "um",
+   "numero_ou_unidade": true
   },
   {
    "aos": 21.6,
@@ -35,13 +35,19 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 43.3,
+   "aos": 43.1,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.7,
+   "aos": 49.1,
+   "esperado": "",
+   "ouviu": "e",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 49.5,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false

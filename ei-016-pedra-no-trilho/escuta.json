@@ -1,37 +1,49 @@
 {
  "id": "ei-016-pedra-no-trilho",
- "mp4_sha256": "1537cb542c2fc0d284e07b5c45adb8b9963d9394b1b49fc7ef9a634163446c9e",
+ "mp4_sha256": "bb90109495e270ac47c662016a3ebf3b24f35e32dddb8b42f9fa1c43ba895668",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 250,
- "iguais": 246,
+ "iguais": 242,
  "aviso": null,
- "com_tempo": 245,
- "desvio_mediano_s": 0.058,
- "fora_de_meio_segundo": 9,
+ "com_tempo": 241,
+ "desvio_mediano_s": 0.062,
+ "fora_de_meio_segundo": 6,
  "trocas": [
   {
-   "aos": 23.8,
+   "aos": 11.6,
+   "esperado": "o",
+   "ouviu": "um",
+   "numero_ou_unidade": true
+  },
+  {
+   "aos": 23.6,
    "esperado": "bora",
    "ouviu": "hora",
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.6,
-   "esperado": "no",
-   "ouviu": "um",
-   "numero_ou_unidade": true
-  },
-  {
-   "aos": 60.7,
-   "esperado": "bolinha",
-   "ouviu": "a polinha",
+   "aos": 60.3,
+   "esperado": "bolinha lisa",
+   "ouviu": "polinha elisa",
    "numero_ou_unidade": false
   },
   {
-   "aos": 65.4,
+   "aos": 61.9,
+   "esperado": "trilho",
+   "ouviu": "trio",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 65.0,
    "esperado": "pro",
    "ouviu": "para o",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 72.5,
+   "esperado": "a via",
+   "ouviu": "havia",
    "numero_ou_unidade": false
   }
  ]
