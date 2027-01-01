@@ -4,14 +4,12 @@ Atualizado em 30/dez/2026 (auditoria pedida pelo Osvaldo). Item sai daqui
 quando resolvido com PR mergeado; não apagar sem resolver.
 
 ## Qualidade / testes
-- `scripts/check.py` completo não fecha verde localmente: OOM/`/tmp` cheio
-  com renders paralelos e dependências ausentes no venv (`num2words`,
-  `numpy`, `jsonschema`); falhas pré-existentes também vistas no CI.
-  Testes direcionados das frentes de 30/dez verdes. Ação: rodar check
-  completo em ambiente limpo e registrar resultado.
-- Workflows GitHub Actions (Estoque/Publicar Short/Testes) falhando
-  27–30/dez sem causa confirmada; App sem permissão `workflows`.
-  Renderização não é garantida sem checar.
+- As falhas de 28 a 31/dez eram 4 causas lógicas, iguais no CI e em
+  ambiente limpo, e não falta de memória nem de biblioteca. Corrigidas em
+  01/jan/2027: `docs/AUDITORIA_2027-01-01.md`.
+- Estoque fica vermelho quando um vídeo passa do pico de áudio (PR #161) e
+  Publicar fica vermelho porque os segredos `YT_*` estão vazios, de
+  propósito (`docs/M4_PUBLICACAO.md`).
 
 ## Voz
 - Voz pernambucana não adotada: tratamento de áudio e Chatterbox com

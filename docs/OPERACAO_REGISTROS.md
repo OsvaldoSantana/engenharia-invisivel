@@ -16,11 +16,14 @@ local, e a coleta diária falhou no `git pull --ff-only`.
    árvore limpa e `HEAD == origin/main`. Se falhar: preservar o trabalho com
    `git stash push -u -m preserva-<data>-<motivo>` (nunca descartar), voltar
    para `main`, `git pull --ff-only`, reaplicar só os registros.
-2. **Registrar** (postagem ou `PYTHONPATH=src python3 -m ei.producao.metricas`).
-3. **Gravar**: branch `dados/<motivo>-<AAAA-MM-DD>`, commit só dos arquivos de
+2. **Conferir antes de postar**: `PYTHONPATH=src python3 -m
+   ei.producao.publicacao pode-postar ID --plataforma instagram --arquivo
+   X.mp4`. Se sair NÃO POSTAR, parar.
+3. **Registrar** (postagem ou `PYTHONPATH=src python3 -m ei.producao.metricas`).
+4. **Gravar**: branch `dados/<motivo>-<AAAA-MM-DD>`, commit só dos arquivos de
    registro/painel, PR e merge na mesma rodada. Registro não commitado ao fim
    da rodada = rodada incompleta; declarar o impedimento exato.
-4. **Provar**: `git status` limpo em `main` sincronizada após o merge.
+5. **Provar**: `git status` limpo em `main` sincronizada após o merge.
 
 Trabalho de feature (carisma, lote novo) não usa o clone de operação: branch
 própria via PR, sem deixar o clone parado nela entre rodadas.

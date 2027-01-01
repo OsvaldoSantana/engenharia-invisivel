@@ -199,8 +199,10 @@ class TestRegistroMultiplataforma(unittest.TestCase):
               ('ei-001-pum-mundial', 'ei-003-ciclovia-tim-maia', 'ei-014-elefante-ou-salto-fino')}
         self.assertEqual(ig['ei-003-ciclovia-tim-maia']['observacoes_views'][0]['views'], 1501)
         self.assertEqual(ig['ei-014-elefante-ou-salto-fino']['observacoes_views'][0]['views'], 1345)
-        for e in ig.values():      # observação fora de janela conhecida não vira D+1/D+7
-            self.assertIsNone(e['views_d1']); self.assertIsNone(e['views_d7'])
+        for e in ig.values():      # D+1/D+7 só existem se uma observação com a janela vencida os sustenta
+            for campo, horas in (('views_d1', 24), ('views_d7', 168)):
+                vencidas = [o['views'] for o in e.get('observacoes', []) if (o.get('idade_h') or 0) >= horas and o.get('views') is not None]
+                self.assertEqual(e[campo], vencidas[0] if vencidas else None, campo)
         self.assertEqual(reg['videos']['ei-003-ciclovia-tim-maia']['video_id'], 'QJ-M1BNccgE')
         self.assertTrue(P.ja_publicado(reg, 'ei-003-ciclovia-tim-maia', 'youtube'))
         self.assertFalse(P.ja_publicado(reg, 'ei-001-pum-mundial', 'youtube'))

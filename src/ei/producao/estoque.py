@@ -14,11 +14,11 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import homologacao, publicacao as P
+from . import homologacao, publicacao as P, registro
 
 MANIFESTO = P.MANIFESTO
 VALIDADE = homologacao.VALIDADE
-FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py', 'planos.py', 'direcao_arte.py', 'roteiro_qa.py', 'capa_cartaz.py'}  # serie.py/capa_cartaz.py são invólucros de postagem (Fase 2/E5, capa-cartaz) e planos.py/direcao_arte.py/roteiro_qa.py são portões de QA de roteiro: não desenham o vídeo, não refazem vídeo pronto
+FORA = {'publicacao.py', 'aprendizado.py', 'estoque.py', 'youtube.py', 'homologacao.py', 'registro.py', 'serie.py', 'planos.py', 'direcao_arte.py', 'roteiro_qa.py', 'capa_cartaz.py', 'metricas.py', 'radar_f1.py'}  # metricas.py mede, radar_f1.py busca pauta; serie.py/capa_cartaz.py são invólucros de postagem (Fase 2/E5, capa-cartaz) e planos.py/direcao_arte.py/roteiro_qa.py são portões de QA de roteiro: não desenham o vídeo, não refazem vídeo pronto
 
 
 def _sem_hook_entonacao(texto, capitao=False, entonacao=False):
@@ -66,7 +66,7 @@ def versao(i):
     # mascote.py (e vulnerabilidade.py/humor.py/reciprocidade.py
     # importam opiniao.py),
     # então quem usa um deles também depende do mascote (e da opinião).
-    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao', 'rigor', 'rigor_051_053', 'cetico'}  # rigor.py = base da direção prova-rigor EI-054–057 e rigor_051_053.py = desenho do re-render EI-051–053 (30/12/2026): só entram no hash de quem os importa, não refazem estoque alheio
+    OPCIONAIS = {'componentes', 'mascote', 'ritual', 'opiniao', 'vulnerabilidade', 'humor', 'reciprocidade', 'entonacao', 'cetico'} | {p.stem for p in (P.RAIZ / 'src/ei/producao').glob('rigor*.py')}  # todo rigor*.py desenha só os vídeos que o importam. É por nome de arquivo, e não por lista: em 31/12/2026 rigor_005.py e rigor_029.py ficaram fora da lista e invalidaram o estoque inteiro
     fontes_usadas = [(P.RAIZ / 'src/ei/producao' / f'{m}.py').read_text(encoding='utf-8')
                      for m in usados if (P.RAIZ / 'src/ei/producao' / f'{m}.py').exists()]
     usa_opcional = {nome: any(nome in fonte for fonte in fontes_usadas) for nome in OPCIONAIS}
@@ -92,7 +92,7 @@ def versao(i):
 
 def situacao(fila, reg, man, metas=None, agora=None, homs=None, revisores=(), ler_parecer=P.do_disco):
     metas = metas or {'dias_de_roteiro': 14, 'mp4_prontos': 7}; agora = agora or datetime.now(timezone.utc)
-    livres = [i for i in fila if i not in reg['videos']]
+    livres = [i for i in fila if P.livre(reg, i)]
 
     def pronto(i):
         m = man.get(i) or {}
@@ -107,21 +107,37 @@ def situacao(fila, reg, man, metas=None, agora=None, homs=None, revisores=(), le
             'faltam_roteiros': max(0, metas['dias_de_roteiro'] - len(livres)), 'faltam_mp4': max(0, metas['mp4_prontos'] - len(prontos))}
 
 
+def gravar_na_main(novas):
+    """Soma estas entradas ao manifesto da main, qualquer que seja o commit em que ela esteja agora.
+
+    Duas execuções seguidas mexem nos mesmos vídeos, e o rebase de um JSON que os dois lados mudaram dá conflito: em
+    31/12/2026 isso jogou fora 46 renders. Aqui a main é relida e só as entradas desta execução são trocadas. Vídeo
+    homologado na main fica como está."""
+    def muda(m):
+        man = m.json('dados/estoque.json'); homs = m.json('dados/homologacoes.json')
+        rev = ((m.json('config/canal.json').get('publicacao') or {}).get('revisores_independentes')) or []
+        man.update({i: e for i, e in novas.items() if homologacao.motivos(homs.get(i), man.get(i), rev, m.bytes)})
+        return {'dados/estoque.json': registro.texto(man)}
+    return registro.transacao('Estoque de Shorts', muda) if novas else None
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(); p.add_argument('acao', choices=['lista', 'registrar', 'resumo'])
-    p.add_argument('--saida', default='saida'); a = p.parse_args(argv)
-    cfg = P.ler(P.CONFIG); man = P.ler(MANIFESTO, {}); homs = P.ler(P.HOMOLOGACOES, {})
+    p.add_argument('--saida', default='saida'); p.add_argument('--na-main', action='store_true', help='grava direto na main (Actions)')
+    a = p.parse_args(argv); cfg = P.ler(P.CONFIG); man = P.ler(MANIFESTO, {}); homs = P.ler(P.HOMOLOGACOES, {})
     if a.acao == 'registrar':
+        novas = {}
         for i in cfg['fila']:
             rel = Path(a.saida) / i / 'relatorio.json'; r = P.ler(rel)
             if r:
                 mp4 = Path(a.saida) / i / f'{i}.mp4'
-                man[i] = {'versao': versao(i), 'aprovado': r['aprovado'] and not r['rascunho'], 'em': P.iso(datetime.now(timezone.utc)),
-                          'reprovas': [k for k, v in r['qa'].items() if not v], 'medicoes': r['medicoes'], 'duracao_s': r['duracao_s'],
-                          'segundos_de_render': r['segundos_de_render'], 'sha256': P.sha(mp4), 'relatorio_sha256': P.sha(rel), 'vtt_sha256': r.get('vtt_sha256'),
-                          'roteiro_sha256': P.sha(P.RAIZ / 'roteiros' / f'{i}.json'), 'execucao': os.environ.get('GITHUB_RUN_ID', ''),
-                          'artefato': f"estoque-{os.environ.get('GITHUB_RUN_NUMBER', '')}"}
-        return P.gravar(MANIFESTO, man)
+                novas[i] = {'versao': versao(i), 'aprovado': r['aprovado'] and not r['rascunho'], 'em': P.iso(datetime.now(timezone.utc)),
+                            'reprovas': [k for k, v in r['qa'].items() if not v], 'medicoes': r['medicoes'], 'duracao_s': r['duracao_s'],
+                            'segundos_de_render': r['segundos_de_render'], 'sha256': P.sha(mp4), 'relatorio_sha256': P.sha(rel), 'vtt_sha256': r.get('vtt_sha256'),
+                            'roteiro_sha256': P.sha(P.RAIZ / 'roteiros' / f'{i}.json'), 'execucao': os.environ.get('GITHUB_RUN_ID', ''),
+                            'artefato': f"estoque-{os.environ.get('GITHUB_RUN_NUMBER', '')}"}
+        P.gravar(MANIFESTO, {**man, **novas})
+        return gravar_na_main(novas) if a.na_main else None
     s = situacao(cfg['fila'], P.ler(P.REGISTRO, {'videos': {}}), man, cfg['estoque'],
                  homs=homs, revisores=cfg['publicacao']['revisores_independentes'])
     if a.acao == 'lista':

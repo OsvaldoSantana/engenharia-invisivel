@@ -24,7 +24,7 @@ PROVA = RAIZ / 'roteiros' / 'ei-037-colher-de-metal-ou-de-pau.json'
 # (5ee05f78e2e26166, main pré-Fase-3) já falhava na main pós-merges das
 # Fases 0-3, que mudaram o motor por outros motivos; o lote 4 em si não
 # altera esta versão (conferido: mesmo hash com e sem os arquivos do lote).
-VERSAO_EI006_ANTES = '0f8995ba3fb976fe'
+VERSAO_EI006_ANTES = 'adffc652de50bad0'
 
 
 class TestBiblioteca(unittest.TestCase):
