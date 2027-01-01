@@ -116,7 +116,7 @@ class TestNaoRepetir(unittest.TestCase):
 
     def test_quem_produziu_nao_aprova(self):
         for k in ({'produtor': 'r'}, {'revisor': 'P ', 'produtor': 'p'}, {'produtor': ''}, {'produtor': 'R (tarefa de render)'}, {'produtor': 'r/a'},
-                  {'produtor': 'r/a', 'sessao_revisor': 'r/a'}, {'produtor': 'r/a', 'sessao_revisor': 'x/b'}):
+                  {'produtor': 'r/a', 'sessao_revisor': 'r/a'}, {'produtor': 'r/a', 'sessao_revisor': 'x/b'}, {'produtor': 'r', 'sessao_revisor': 'r/b'}, {'produtor': 'r/a', 'sessao_revisor': 'r/B b'}):
             homs, sha, ler_ = self.parecer(**k)
             self.assertIn('produtor não informado ou igual ao revisor', self.motivos(homs, sha, ler_), k)
         homs, sha, ler_ = self.parecer(produtor='r/a', sessao_revisor='r/b')      # mesmo agente, tarefas separadas e nomeadas
@@ -127,7 +127,7 @@ class TestNaoRepetir(unittest.TestCase):
 
 class TestComandoPodePostar(unittest.TestCase):
     """Repositório de verdade: a resposta tem de vir do GitHub, e não da cópia local."""
-    def rodar(self, no_ar_em=None, arquivo=b'mp4'):
+    def rodar(self, no_ar_em=None, arquivo=b'mp4', revogada_em=None):
         homs, sha, _ = TestNaoRepetir.parecer(self); corpo = f'aprovado {sha}'
         with tempfile.TemporaryDirectory() as d:
             d = Path(d); a = d / 'a'
@@ -144,6 +144,9 @@ class TestComandoPodePostar(unittest.TestCase):
             if no_ar_em:
                 git('checkout', '-q', '-B', no_ar_em); grava('dados/publicacoes.json', '{"videos": {}, "plataformas": {"ei-3": {"instagram": {"id": "1", "url": "u"}}}}')
                 git('commit', '-qam', '2'); git('push', '-q', 'origin', no_ar_em); git('checkout', '-q', 'main'); git('reset', '-q', '--hard', 'HEAD' if no_ar_em != 'main' else 'HEAD~1')
+            if revogada_em:
+                git('checkout', '-q', '-B', revogada_em); homs['ei-3']['revogada'] = True; grava('dados/homologacoes.json', json.dumps(homs))
+                git('commit', '-qam', '3'); git('push', '-q', 'origin', revogada_em); git('checkout', '-q', 'main')
             (d / 'v.mp4').write_bytes(arquivo)
             with mock.patch.object(registro, 'RAIZ', a), self.assertRaises(SystemExit) as s, mock.patch('builtins.print'):
                 P.main(['pode-postar', 'ei-3', '--plataforma', 'instagram', '--arquivo', str(d / 'v.mp4')])
@@ -154,6 +157,7 @@ class TestComandoPodePostar(unittest.TestCase):
         self.assertEqual(self.rodar(arquivo=b'outro'), 1)
         self.assertEqual(self.rodar(no_ar_em='main'), 1)                                  # cópia local atrasada
         self.assertEqual(self.rodar(no_ar_em='dados/postagem-ei-3-2027-01-01'), 1)        # postado e ainda fora da main
+        self.assertEqual(self.rodar(revogada_em='dados/revoga-ei-3'), 1)
 
 
 class TestPainel(unittest.TestCase):
@@ -201,9 +205,9 @@ class TestDadosReais(unittest.TestCase):
         fila = ler('config/canal.json')['fila']; self.assertEqual(len(set(fila)), len(fila))
 
     def test_todo_post_usou_um_arquivo_com_parecer(self):
-        """Vale qualquer parecer do repositório: homologar outra versão depois não condena o post antigo."""
-        pareceres = ''.join(p.read_text(encoding='utf-8') for p in (RAIZ / 'dados/pareceres').glob('*.md'))
+        """Vale qualquer parecer do próprio episódio: homologar outra versão depois não condena o post antigo."""
         for ep, pls in ler('dados/publicacoes.json')['plataformas'].items():
+            pareceres = ''.join(p.read_text(encoding='utf-8') for p in (RAIZ / 'dados/pareceres').glob(f'{ep}*.md'))
             for pl, e in pls.items():
                 if (ep, pl) not in self.FORA_DA_REGRA:
                     self.assertTrue(e['mp4_sha256'] and e['mp4_sha256'] in pareceres, f'{ep} em {pl}')

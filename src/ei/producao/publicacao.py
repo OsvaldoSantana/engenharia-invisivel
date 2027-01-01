@@ -441,8 +441,14 @@ def main(argv=None):
         if not (a.id and a.plataforma and a.arquivo):
             p.error('pode-postar pede ID, --plataforma e --arquivo')
         # A main de agora e as branches dados/* ainda não mescladas: outro operador pode ter postado há minutos
-        m = registro.Main(); erros = [f'já consta publicado em {a.plataforma} na branch {r}, ainda fora da main'
-                                      for r in registro.ramos('dados/') if ja_publicado(registro.Main(r).json(REG), a.id, a.plataforma)]
+        # ou revogado a homologação.
+        m = registro.Main(); erros = []
+        for r in registro.ramos('dados/'):
+            b = registro.Main(r)
+            if ja_publicado(b.json(REG), a.id, a.plataforma):
+                erros.append(f'já consta publicado em {a.plataforma} na branch {r}, ainda fora da main')
+            if (b.json('dados/homologacoes.json').get(a.id) or {}).get('revogada', False) is not False:
+                erros.append(f'homologação revogada na branch {r}, ainda fora da main')
         erros += motivos_para_nao_postar(m.json(REG), m.json('dados/homologacoes.json'), m.json('config/canal.json')['publicacao']['revisores_independentes'],
                                         a.id, a.plataforma, sha(Path(a.arquivo)), m.bytes)
         print(f'{a.id} em {a.plataforma}: ' + ('NÃO POSTAR: ' + '; '.join(erros) if erros else 'arquivo homologado, e nenhum registro desta postagem na main nem nas branches dados/*. Falta o sim do titular, se este vídeo ainda não teve.'))
