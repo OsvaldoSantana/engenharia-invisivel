@@ -26,9 +26,20 @@ def planejar(roteiro, voz):
     """Sintetiza a voz de cada cena e calcula a linha do tempo."""
     from ..audiovisual import RATE
     from . import legenda, som
+    # entonacao-opt-in:inicio (item 7; fora do hash de quem não usa)
+    from . import entonacao
+    # entonacao-opt-in:fim
     cenas, t = [], 0.0
     for i, c in enumerate(roteiro['cenas']):
-        pcm, (palavras, aprox) = voz.falar(c['fala'])
+        pcm, (palavras, aprox) = voz.falar(c['fala'], entonacao.cena_efetiva(roteiro, i, c))  # entonacao-opt-in: pcm, (palavras, aprox) = voz.falar(c['fala'])
+        # capitao-opt-in:inicio (entrada ritual: a assinatura sonora toca
+        # e SÓ ENTÃO a voz do bordão entra; o hook visual já está na tela
+        # desde t=0, então o gancho não atrasa — quem espera é a voz)
+        if i == 0 and roteiro.get('capitao'):
+            atraso = 0.55
+            pcm = b'\0\0' * round(atraso * RATE) + pcm
+            palavras = [(p_, a + atraso, b + atraso) for p_, a, b in palavras]
+        # capitao-opt-in:fim
         dur = max(CENA_MIN, len(pcm) / 2 / RATE + FOLGA_CENA)
         cenas.append({'i': i, 'inicio': t, 'dur': dur, 'pcm': pcm, 'palavras': palavras, 'alinhamento_aproximado': aprox,
                       'grupos': legenda.blocos(palavras), 'visual': c['visual'], 'som': c.get('som', [])})
@@ -122,6 +133,60 @@ def preparar_fotos(roteiro, fotos_dir):
     return usados
 
 
+AUDIO_I, AUDIO_TP, AUDIO_LRA = -15, -3, 11   # alvo de loudness e teto de pico real (QA exige pico <= -1.5 dBTP)
+
+
+def filtro_audio(wav, ff=None):
+    """Cadeia de áudio do encode: loudnorm em duas passadas + limiter final já a 48 kHz.
+
+    EI-005/EI-021 reprovaram no QA de estoque com pico de -0.8 dBTP: o loudnorm de passada
+    única (dinâmico, TP=-2) seguido de limiter a 192 kHz e downsample para 48 kHz deixava
+    transiente de efeito (boom/suspense sobre a voz) escapar acima do teto depois do AAC —
+    e o resultado variava com a versão do FFmpeg (local passava, no CI reprovava). Medir o
+    mix antes (1ª passada) e normalizar com os valores medidos (2ª passada, TP=-3) torna o
+    ganho determinístico; o limiter a 48 kHz, depois do resample, segura o overshoot do AAC.
+    O QA (medir) continua medindo o MP4 pronto, depois do encode.
+    """
+    ff = ff or shutil.which('ffmpeg')
+    if not ff:
+        raise RuntimeError('ffmpeg não encontrado')
+    r = subprocess.run([ff, '-hide_banner', '-nostats', '-i', str(wav), '-af',
+                        f'loudnorm=I={AUDIO_I}:TP={AUDIO_TP}:LRA={AUDIO_LRA}:print_format=json', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    try:
+        medido = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
+        params = ':'.join(f'{k}={medido[v]}' for k, v in
+                          [('measured_I', 'input_i'), ('measured_TP', 'input_tp'), ('measured_LRA', 'input_lra'),
+                           ('measured_thresh', 'input_thresh'), ('offset', 'target_offset')])
+    except (ValueError, KeyError) as e:
+        raise RuntimeError(f'medição loudnorm falhou: {r.stderr[-500:]}') from e
+    filtro = (f'loudnorm=I={AUDIO_I}:TP={AUDIO_TP}:LRA={AUDIO_LRA}:{params}:linear=true,'
+              'aresample=48000,alimiter=limit=0.63:attack=1:release=50:level=false,atrim=start_sample=1024')
+    return filtro, {'alvo_lufs': AUDIO_I, 'alvo_pico_dbtp': AUDIO_TP,
+                    'mix_lufs': float(medido['input_i']), 'mix_pico_dbtp': float(medido['input_tp'])}
+
+
+def segurar_pico(mp4, wav, af, ff, alvo=-2.0, tentativas=3):
+    """Mede o pico no MP4 pronto e, se passar do teto, refaz só o áudio com menos volume.
+
+    O AAC devolve picos acima do limiter, e quanto devolve depende da versão do FFmpeg: 23 de 54 vídeos
+    reprovaram no CI entre -0,8 e -1,2 dBTP. Aqui a decisão sai do arquivo final, não do sinal de antes.
+    A imagem é copiada sem recodificar e sem -shortest, que tirava o último quadro. Quem já está dentro do teto não é tocado.
+    """
+    mp4 = Path(mp4); ganho = 0.0
+    for _ in range(tentativas):
+        pico = medir(mp4)['pico_dbtp']
+        if pico is None or pico <= PICO_MAX:
+            break
+        ganho -= round(pico - alvo, 2)
+        novo = mp4.with_suffix('.ajuste.mp4')
+        subprocess.run([ff, '-y', '-v', 'error', '-i', str(mp4), '-i', str(wav), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
+                        '-af', f'{af},volume={ganho:.2f}dB', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+                        '-use_editlist', '0', '-movflags', '+faststart', str(novo)], check=True)
+        novo.replace(mp4)
+    return round(ganho, 2)
+
+
 def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     import cairocffi as cairo
     from ..audiovisual import RATE
@@ -137,6 +202,15 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     blocos = [(c['inicio'], som.reamostrar(c['pcm'], RATE)) for c in cenas]
     efeitos = [e for c in cenas for e in efeitos_da_cena(c)]
     mix = som.mixar(total, blocos, efeitos, estilo=roteiro.get('trilha', 'animada'))
+    # capitao-opt-in:inicio (assinatura sonora do ritual: abertura em
+    # t=0 sob o bordão falado e fechamento na última cena; até aqui a
+    # assinatura existia em ritual.py mas nunca entrava num vídeo)
+    if roteiro.get('capitao', {}).get('assinatura'):
+        from . import ritual as _ritual
+        mix = _ritual.mixar_assinatura(mix, 0.0, 'abertura', ganho=.85)
+        mix = _ritual.mixar_assinatura(mix, cenas[-1]['inicio'], 'fechamento', ganho=.7)
+        mix = mix / max(1.0, float(abs(mix).max()) / .95)
+    # capitao-opt-in:fim
     wav = saida / 'audio_mix.wav'; escrever_wav(wav, mix, som.SR)
     # vídeo
     escala = .5 if rascunho else 1.0
@@ -146,9 +220,10 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     if not ff:
         raise RuntimeError('ffmpeg não encontrado')
     # Sem lista de edição e com áudio a 128 kbps, como o Instagram pede. O atrim deixa o começo do AAC no lugar dos 21 ms cortados: sincronia igual.
+    af, audio_info = filtro_audio(wav, ff)
     cmd = [ff, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{ow}x{oh}', '-r', str(FPS), '-i', '-',
            '-i', str(wav), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
-           '-af', 'loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.68:attack=1:release=50:level=false,aresample=48000,atrim=start_sample=1024', '-bf', '0', '-flags', '+cgop', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+           '-af', af, '-bf', '0', '-flags', '+cgop', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
            '-use_editlist', '0', '-movflags', '+faststart', '-shortest', str(mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, ow, oh)
@@ -174,7 +249,9 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError('ffmpeg falhou')
+    audio_info['ajuste_db'] = segurar_pico(mp4, wav, af, ff)
     relatorio = qa(roteiro, cenas, total, mp4, rascunho)
+    relatorio['audio'] = audio_info
     relatorio['creditos_fotos'] = creditos
     relatorio['linha_do_tempo'] = linha_do_tempo(roteiro, cenas)
     relatorio['palavras'] = palavras_no_tempo(cenas)

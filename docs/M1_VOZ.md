@@ -97,3 +97,21 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 **O que o código confere** (`src/ei/homologacao_voz.py`): registro por pessoa com hash do material e da evidência; o material usado é o registrado (`conferir_entrada`, antes e depois de baixar); 60 frases diferentes; 20 termos dentro delas; semelhança medida para cada pessoa do registro; falantes de teste separados; hash do modelo real.
 
 **O que o código não prova:** que a pessoa existe, é adulta e autorizou. Passar no portão não homologa. Antes de qualquer treino novo faltam: autorização de cada adulto conferida por pessoa e guardada fora do repositório, caderno redesenhado (avaliação por pessoa, modelo final sem vetores individuais, retomada provada) e revisão independente dos dois.
+
+## Adendo 30/dez/2026 — Version 4 concluída, voz em avaliação, não adotada
+
+- Treino Kaggle `ei-voz-pe-treino` Version 4 concluído: época 535, passo
+  137.974, 2.317 frases, 17 falantes, maior fatia 9,4%. Outputs baixados
+  em 30/dez (amostras frase0–4, ONNX `pt_BR-ei_pe-medium`, relatório);
+  checkpoints não extraídos. Modelo e áudios ficam fora do repo
+  (`~/workspace/engenharia-invisivel-post/voz-escuta/`).
+- Análise corrigida: cada amostra tem falante mais parecido DIFERENTE
+  (5 nomes em 5 amostras, cossenos 0,959–0,978) — assinatura de média de
+  grupo, não cópia de indivíduo. Linha de base faber×faber média 0,949:
+  o limiar antigo de 0,90 reprovaria a própria faber. Limite: sem
+  `centroides.npz`, distribuição completa e margem 1º–2º não mensuráveis.
+- Escuta do Osvaldo (30/dez): sotaque presente, mas acústica/captação da
+  Câmara e tom oscilante entre frases. Voz NÃO adotada; produção segue faber.
+- Em avaliação: (1) tratamento do áudio gerado (EQ, redução de
+  reverberação, uniformização de tom); (2) Chatterbox com referência
+  construída da base de treino. Adoção só após escuta e decisão dele.

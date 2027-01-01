@@ -1,0 +1,545 @@
+{
+ "id": "ei-048-varal-roupa-molhada",
+ "formula": "F2",
+ "versao_schema": 2,
+ "titulo": "Isso aguenta? Varal cheio de roupa molhada 👕",
+ "descricao": "Dez quilos de roupa molhada num vão de quatro metros, com flecha de vinte centímetros: pela conta do cabo flexível com carga distribuída, a tração no fio chega a cerca de duzentos e cinquenta newtons, uns vinte e cinco quilos de força, duas vezes e meia o peso. Ressalva: é exemplo calculado com carga espalhada por igual e gravidade arredondada; gancho, parede, nó, vento e roupa concentrada mudam o resultado, e a conta não aprova nenhuma fixação real.",
+ "tags": [
+  "varal",
+  "roupa molhada",
+  "tração",
+  "cabo flexível",
+  "isso aguenta",
+  "engenharia"
+ ],
+ "opiniao": {
+  "texto": "Eu prefiro varal com barriga folgada, porque fio esticado cobra caro.",
+  "alvo": "solucao"
+ },
+ "vulnerabilidade": {
+  "padrao": "aposta_errada",
+  "texto": "Eu apostei que cada ponta sentia só um pedacinho do peso.",
+  "correcao": "A conta me corrigiu: fio quase reto puxa de lado."
+ },
+ "humor": {
+  "reacao": "capacete_gira",
+  "cena_payoff": 10,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-042-prateleira-de-livros",
+   "texto": "Igual à prateleira de livros, o apoio sente mais que o peso."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "foto_ou_pergunta",
+   "texto": "Tem varal sofrendo aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta. Bora fazer a conta de novo?",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "Cada ponta sente metade ou mais que o dobro?",
+   "opcoes": [
+    "Metade do peso",
+    "Mais que o dobro"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "massa_roupa": {
+    "valor": 10,
+    "unidade": "kg",
+    "hipotese": "roupa molhada do exemplo declarado, espalhada pelo vão"
+   },
+   "peso_kgf": {
+    "valor": 10,
+    "unidade": "kgf",
+    "hipotese": "os mesmos dez quilos, parados: dez quilos de força"
+   },
+   "vao": {
+    "valor": 4,
+    "unidade": "m",
+    "hipotese": "vão entre paredes do exemplo declarado"
+   },
+   "flecha": {
+    "valor": 20,
+    "unidade": "cm",
+    "hipotese": "barriga do fio no meio do vão, exemplo declarado"
+   },
+   "gravidade": {
+    "valor": 10,
+    "unidade": "m/s2",
+    "hipotese": "gravidade arredondada para a conta de papel do exemplo"
+   },
+   "coeficiente": {
+    "valor": 8,
+    "unidade": "1",
+    "hipotese": "coeficiente da fórmula do cabo flexível com carga distribuída"
+   }
+  },
+  "resultados": {
+   "peso_n": {
+    "valor": 100,
+    "unidade": "N",
+    "formula": "massa_roupa * gravidade"
+   },
+   "carga_distribuida": {
+    "valor": 25,
+    "unidade": "N/m",
+    "formula": "peso_n / vao"
+   },
+   "vao_quadrado": {
+    "valor": 16,
+    "unidade": "m2",
+    "formula": "vao ** 2"
+   },
+   "produto": {
+    "valor": 400,
+    "unidade": "N.m",
+    "formula": "carga_distribuida * vao_quadrado"
+   },
+   "denominador": {
+    "valor": 1.6,
+    "unidade": "m",
+    "formula": "coeficiente * flecha"
+   },
+   "tracao": {
+    "valor": 250,
+    "unidade": "N",
+    "formula": "produto / denominador"
+   },
+   "tracao_kgf": {
+    "valor": 25,
+    "unidade": "kgf",
+    "formula": "tracao / peso_n * peso_kgf"
+   },
+   "razao": {
+    "valor": 2.5,
+    "unidade": "x",
+    "formula": "tracao / peso_n"
+   },
+   "metade_razao": {
+    "valor": 0.5,
+    "unidade": "x",
+    "formula": "peso_n / peso_n / 2"
+   },
+   "dobro_razao": {
+    "valor": 2,
+    "unidade": "x",
+    "formula": "2 * peso_n / peso_n"
+   }
+  },
+  "nota": "Cabo flexível com carga distribuída por igual, aproximação parabólica: componente horizontal da tração H = w·L²/(8·f). Exemplo: dez quilos com gravidade arredondada são cem newtons; espalhados em quatro metros, w vale vinte e cinco newtons por metro; H = 25·16/(8·0,20) = duzentos e cinquenta newtons, cerca de vinte e cinco quilos de força, duas vezes e meia o peso. A tração junto aos apoios é um pouco maior que a componente horizontal. Roupa concentrada, vento, gancho, parede e nó mudam o resultado real; exemplo calculado não aprova fixação nenhuma.",
+  "fontes": [
+   "Equilíbrio do cabo flexível com carga uniformemente distribuída: componente horizontal da tração H = w·L²/(8·f), com w a carga por metro, L o vão e f a flecha (aproximação parabólica).",
+   "Massa, vão e flecha são hipóteses de exemplo declaradas nas entradas; gravidade arredondada para a conta de papel."
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "metade_razao",
+    "dobro_razao"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "massa_roupa"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "vao"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "flecha"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "peso_n",
+    "vao",
+    "carga_distribuida"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "carga_distribuida",
+    "vao_quadrado",
+    "denominador",
+    "tracao",
+    "coeficiente"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "tracao_kgf",
+    "peso_kgf"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "razao",
+    "peso_kgf",
+    "tracao_kgf"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Bora fazer a conta! Isso aguenta? Varal cheio de roupa molhada.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "abertura",
+    "tela": "ISSO AGUENTA?"
+   },
+   "som": [],
+   "entonacao": {
+    "intencao": "gancho"
+   }
+  },
+  {
+   "fala": "Eu apostei que cada ponta sentia só um pedacinho do peso.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "aposta_capitao"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "contexto"
+   }
+  },
+  {
+   "fala": "Cada ponta sente metade ou mais que o dobro?",
+   "visual": {
+    "tipo": "varal",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ],
+   "entonacao": {
+    "intencao": "pergunta"
+   }
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "suspense"
+   }
+  },
+  {
+   "fala": "Nosso exemplo pendura dez quilos de roupa molhada.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "roupa",
+    "valor": "10 kg"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   }
+  },
+  {
+   "fala": "O vão do exemplo tem quatro metros entre paredes.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "vao",
+    "valor": "4 m"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   }
+  },
+  {
+   "fala": "A barriga do fio desce vinte centímetros da linha reta.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "flecha",
+    "valor": "20 cm"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   }
+  },
+  {
+   "fala": "Espalhado pelo vão, são vinte e cinco por metro.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "conta",
+    "valores": [
+     "100",
+     "4 m"
+    ],
+    "operador": "÷",
+    "resultado": "25",
+    "nota": "newtons por metro de varal, carga espalhada"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   }
+  },
+  {
+   "fala": "Bora de raio-x: fio quase reto puxa de lado.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ],
+   "entonacao": {
+    "intencao": "tensao"
+   }
+  },
+  {
+   "fala": "A conta do cabo flexível mistura carga, vão e flecha.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "formula",
+    "valores": [
+     "25",
+     "16 m²",
+     "1,6"
+    ],
+    "operador": [
+     "×",
+     "÷"
+    ],
+    "resultado": "250",
+    "nota": "T = w·L² ÷ (8·f), w por metro, T em newtons"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   }
+  },
+  {
+   "fala": "A tração no fio chega a vinte e cinco quilos de força.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "barra",
+    "amp": 0.25,
+    "_marca_amp": 0.1,
+    "marca_rotulo": "PESO DA ROUPA: 10 kgf",
+    "valor": "25 kgf",
+    "titulo": "TRAÇÃO NO FIO DO VARAL"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "entonacao": {
+    "intencao": "payoff",
+    "pausa_antes_ms": 450,
+    "texto_tts": "A tração no fio chega, a vinte e cinco quilos de força."
+   }
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "veredito",
+    "texto": "MAIS QUE O DOBRO"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "cta"
+   }
+  },
+  {
+   "fala": "Isso é duas vezes e meia o peso da roupa.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "comparador",
+    "valores": [
+     "10 kgf",
+     "25 kgf"
+    ],
+    "nota": "peso da roupa contra tração no fio"
+   },
+   "som": [
+    "whoosh"
+   ],
+   "entonacao": {
+    "intencao": "payoff"
+   }
+  },
+  {
+   "fala": "Se a barriga encolhe, a tração sobe depressa.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "grafico"
+   },
+   "som": [
+    "suspense"
+   ],
+   "entonacao": {
+    "intencao": "tensao"
+   }
+  },
+  {
+   "fala": "Igual à prateleira de livros, o apoio sente mais que o peso.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "callback"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "ironia"
+   }
+  },
+  {
+   "fala": "A conta me corrigiu: fio quase reto puxa de lado.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "correcao"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "ironia"
+   }
+  },
+  {
+   "fala": "Eu prefiro varal com barriga folgada, porque fio esticado cobra caro.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "opiniao"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "ironia"
+   }
+  },
+  {
+   "fala": "Ressalva honesta, gancho, parede, nó e vento mudam tudo.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "neutro"
+   }
+  },
+  {
+   "fala": "Resumindo: roupa leve, tração pesada puxando as pontas.",
+   "visual": {
+    "tipo": "varal",
+    "modo": "resumo"
+   },
+   "som": [
+    "ding"
+   ],
+   "entonacao": {
+    "intencao": "veredito"
+   }
+  },
+  {
+   "fala": "Tem varal sofrendo aí? Manda a foto ou a pergunta, que ela pode virar a próxima conta. Bora fazer a conta de novo?",
+   "visual": {
+    "tipo": "varal",
+    "modo": "fechamento",
+    "texto": "MAIS QUE O DOBRO"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "cta"
+   }
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Cada ponta sente metade ou mais que o dobro? Comenta: metade do peso ou mais que o dobro. Fonte: conta do cabo flexível com carga distribuída, T = w·L²/(8·f), no exemplo declarado de dez quilos, vão de quatro metros e flecha de vinte centímetros; gancho, parede e nó mudam o resultado real.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
+}

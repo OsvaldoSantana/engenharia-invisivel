@@ -6,7 +6,10 @@
     python -m ei.producao.publicacao enviar ID --saida saida     # relê a main e só envia se nada mudou
 
 O vídeo enviado é o MP4 do estoque que o QA independente homologou, conferido por hash: nada é renderizado aqui.
-Registro: dados/publicacoes.json, gravado só por transação na main (registro.py). Caminho de um envio:
+Registro: dados/publicacoes.json, gravado só por transação na main (registro.py). `videos` é o registro legado
+do pipeline do YouTube (reserva/recibo); `plataformas` é o registro multiplataforma por episódio x plataforma
+{id, url, publicado_em, origem, mp4_sha256, views_d1, views_d7, observacoes_views}. Post em outra plataforma
+não tira o episódio da fila do YouTube, e vice-versa: quem decide repetição é ja_publicado(). Caminho de um envio:
 
     reserva (vaga e escopo presos por hash) -> reivindicação (um só vencedor, antes do primeiro byte) -> recibo
 
@@ -36,6 +39,15 @@ HOMOLOGACOES = RAIZ / 'dados' / 'homologacoes.json'
 FOLGA = timedelta(hours=1)
 RESERVA_VELHA = timedelta(hours=2)
 MARGEM_ENVIO = timedelta(minutes=15)      # com a hora vencida, o YouTube publicaria na hora
+PLATAFORMAS = ('youtube', 'instagram', 'facebook', 'tiktok')
+# Declaração de mídia sintética/IA (pesquisa de 27/dez/2026, seção 1.5; espelho em dados/publicacoes.json
+# e docs/M4_PUBLICACAO.md). Animação procedural não-realista + TTS genérico (Piper, não imita pessoa real).
+# YouTube: animação irrealista é isenta, mas TTS genérico não é endereçado pela política -> decisão
+# conservadora de declarar voluntariamente (custo esperado: rótulo na descrição expandida), além da
+# divulgação na descrição. Instagram/Facebook: áudio que soa real sem selo perde recomendação -> rotular
+# na dúvida. TikTok: provavelmente não obrigatório, mas incentivado e sem custo de distribuição declarado.
+# Ratificação do titular pendente; a publicação automática segue desligada em config/canal.json.
+DECLARACAO_IA = {'youtube': True, 'instagram': True, 'facebook': True, 'tiktok': True}
 
 
 def sha(b):
@@ -135,10 +147,12 @@ def titulos_do_registro(reg):
     return {i: ler(p)['titulo'] for i, p in ps.items() if p.exists()}
 
 
-def proxima_vaga(reg, agora, hora_utc, por_dia=1):
+def proxima_vaga(reg, agora, hora_utc, por_dia=None):
+    # por_dia=None: sem limite diário (cadência do titular, 27/dez/2026: próximo a cada 1.000 Views
+    # do anterior ou 24h após ele, o que vier primeiro). Número positivo volta a ser teto, se um dia houver.
     ocupadas = [e['publicar_em'][:10] for e in reg['videos'].values() if e.get('publicar_em')]
     dia = agora.astimezone(timezone.utc).replace(hour=hora_utc, minute=0, second=0, microsecond=0)
-    while dia < agora + FOLGA or ocupadas.count(dia.strftime('%Y-%m-%d')) >= por_dia:
+    while dia < agora + FOLGA or (por_dia and ocupadas.count(dia.strftime('%Y-%m-%d')) >= por_dia):
         dia += timedelta(days=1)
     return dia
 
@@ -156,7 +170,38 @@ def situacao(e, agora):
     return 'AGENDADO' if datetime.fromisoformat(e['publicar_em'].replace('Z', '+00:00')) > agora else 'A_CONFERIR'
 
 
-def escolher(reg, fila, agora, hora_utc, por_dia=1):
+def ja_publicado(reg, episodio, plataforma):
+    """Já saiu (ou está em envio incerto) nesta plataforma? É a trava contra repetição multiplataforma.
+
+    Consulta `plataformas` e, para o YouTube, também o legado `videos`: reserva em envio ('enviando')
+    conta como publicado para este fim, porque reenviar é exatamente o risco. Outra plataforma não conta."""
+    if plataforma not in PLATAFORMAS:
+        raise ValueError(f'plataforma desconhecida: {plataforma}')
+    e = ((reg.get('plataformas') or {}).get(episodio) or {}).get(plataforma)
+    if isinstance(e, dict) and (e.get('id') or e.get('url')):
+        return True
+    if plataforma == 'youtube':
+        v = (reg.get('videos') or {}).get(episodio) or {}
+        return bool(v.get('video_id')) or v.get('estado') in ('enviado', 'enviando')
+    return False
+
+
+def registrar_plataforma(reg, episodio, plataforma, dados):
+    """Grava no registro (em memória) a publicação de um episódio numa plataforma. Recusa duplicar.
+
+    Só fato datado entra: views_d1/views_d7 ficam None até haver observação na janela; observação fora
+    da janela vai em observacoes_views com data e fonte, sem virar D+1/D+7 por aproximação."""
+    if ja_publicado(reg, episodio, plataforma):
+        raise ReciboDivergente(f'{episodio} já consta publicado em {plataforma}; nada registrado de novo')
+    faltam = [k for k in ('id', 'url', 'publicado_em', 'origem') if not dados.get(k)]
+    if faltam:
+        raise ValueError(f'{episodio}/{plataforma}: faltam {", ".join(faltam)}')
+    entrada = {'mp4_sha256': None, 'views_d1': None, 'views_d7': None, 'observacoes_views': [], **dados}
+    reg.setdefault('plataformas', {}).setdefault(episodio, {})[plataforma] = entrada
+    return entrada
+
+
+def escolher(reg, fila, agora, hora_utc, por_dia=None):
     """Próximo da fila, ou None. Envia no máximo um dia à frente, para o aprendizado ainda poder mudar a fila."""
     if proxima_vaga(reg, agora, hora_utc, por_dia) > agora + timedelta(hours=36):
         return None
@@ -173,9 +218,10 @@ def corpo_do_video(roteiro, creditos, publicar_em):
     return {'snippet': {'title': roteiro['titulo'], 'description': desc[:4900],
                         'tags': [roteiro['id'], *(roteiro.get('tags') or [])], 'categoryId': '27',
                         'defaultLanguage': 'pt-BR', 'defaultAudioLanguage': 'pt-BR'},
-            # Desenho animado não é conteúdo sintético realista; as fotos entram sem alteração do fato.
+            # Declaração conservadora (ver DECLARACAO_IA): animação irrealista é isenta, TTS genérico
+            # não é endereçado pela política; declarar custa no máximo o rótulo na descrição expandida.
             'status': {'privacyStatus': 'private', 'publishAt': iso(publicar_em), 'selfDeclaredMadeForKids': False,
-                       'containsSyntheticMedia': False, 'embeddable': True, 'license': 'youtube'}}
+                       'containsSyntheticMedia': DECLARACAO_IA['youtube'], 'embeddable': True, 'license': 'youtube'}}
 
 
 def _saida(chave, valor):

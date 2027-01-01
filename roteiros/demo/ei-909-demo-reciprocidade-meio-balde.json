@@ -1,0 +1,271 @@
+{
+ "id": "ei-909-demo-reciprocidade-meio-balde",
+ "formula": "F3",
+ "versao_schema": 2,
+ "titulo": "Meio balde resolve a subida da escada? 🪣",
+ "descricao": "Demonstração do formato episódio-resposta (carisma item 6), fora da fila: pauta fictícia de demonstração registrada como pergunta de seguidor anônimo, sem foto e sem crédito com @, respondendo ao demo ei-906. Nenhum seguidor real foi citado. A conta usa um balde de exemplo.",
+ "tags": [
+  "balde",
+  "agua",
+  "resposta",
+  "demo"
+ ],
+ "opiniao": {
+  "texto": "Eu prefiro subir em viagens leves repetidas, porque a escada cobra juros de quem força a barra.",
+  "alvo": "habito"
+ },
+ "calculos": {
+  "entradas": {
+   "volume": {
+    "valor": 5,
+    "unidade": "L",
+    "hipotese": "meio balde comum de limpeza, volume de exemplo"
+   },
+   "densidade": {
+    "valor": 1,
+    "unidade": "kg/L",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "massa": {
+    "valor": 5,
+    "unidade": "kg",
+    "formula": "volume * densidade"
+   }
+  },
+  "nota": "Exemplo: 5 L de água a 1 kg/L são 5 kg só de água, fora o peso do balde. Volume real e material do balde mudam o total.",
+  "fontes": [
+   "Densidade da água de cerca de 1 kg por litro em temperatura ambiente, valor usual de referência física",
+   "Volume do meio balde é hipótese de exemplo declarada nas entradas"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "volume"
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "densidade"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "massa"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Vocês perguntaram se meio balde resolve a subida da escada.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "PAUTA DA COMUNIDADE"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Boa pergunta: a resposta mora no volume que ficou pra trás.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Supõe o mesmo balde de limpeza, agora com cinco litros de água.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "5 L"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Água parece leve no copo, porque o copo esconde o tamanho da conta.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Cada litro de água tem massa de um quilo, sem truque nenhum.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "CADA LITRO: 1 kg"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então meio balde junta litro com litro, só que em menor fila.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "E a alça fina concentra tudo isso num ponto só da mão.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Na conta, são cinco quilos só de água dentro do meio balde.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "surpreso",
+    "acao": "aponta",
+    "tela": "5 kg DE ÁGUA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Fora o peso do próprio balde, que entra de carona na subida.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "É bem menos água que na conta anterior, com a mesma escada comprida.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso meio balde cansa bem menos, e a viagem extra compensa.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O veredito: meio balde corta a carga da subida, e o braço agradece.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "CINCO QUILOS DE ÁGUA",
+    "cor": "amarelo"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Eu prefiro subir em viagens leves repetidas, porque a escada cobra juros de quem força a barra.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ficou outra dúvida dessa conta? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio.",
+   "visual": {
+    "tipo": "boneco",
+    "expressao": "feliz",
+    "acao": "aponta",
+    "tela": "MANDA A PAUTA"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você sobe com o balde cheio ou meio cheio? Comenta: cheio ou meio cheio. Fonte: água tem cerca de 1 kg por litro, valores de exemplo.",
+ "demo": {
+  "nota": "Roteiro de demonstração do item 6 do carisma (episódio-resposta a pauta fictícia, crédito genérico, sem foto). Fora da fila e do estoque; não publicar sem decisão do titular e homologação própria."
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "pergunta",
+   "texto": "Ficou outra dúvida dessa conta? Deixa a pergunta nos comentários, que ela pode virar o próximo episódio."
+  },
+  "comentario_fixado": {
+   "pergunta": "Você sobe com o balde cheio ou meio cheio?",
+   "opcoes": [
+    "Cheio",
+    "Meio cheio"
+   ]
+  },
+  "episodio_resposta": {
+   "origem": {
+    "plataforma": "comunidade",
+    "episodio_origem": "ei-906-demo-humor-balde",
+    "autor_credito": "seguidor anonimo",
+    "pergunta_resumo": "Se meio balde de água resolve o peso na subida da escada."
+   },
+   "consentimento": {
+    "credito_autorizado": false,
+    "foto_autorizada": false,
+    "registrado_em": null
+   },
+   "usa_foto": false
+  }
+ }
+}

@@ -1,0 +1,665 @@
+{
+ "id": "ei-001-pum-variante",
+ "formula": "F6",
+ "versao_schema": 2,
+ "titulo": "Seu pum tem 50 mL. O da humanidade inteira perde pra vaca 💨🐄",
+ "descricao": "Variante de gancho do EI-001 (experimento E9, republicação de vencedor): mesmo fato e mesma conta conferidos, abertura nova pelo número. Um pum de 50 mL vezes 8 bilhões de pessoas dá 400 milhões de litros, um cubo de uns 74 metros de lado; só o metano do gado (dados de 2011) passa de 750 vezes isso por dia. Estimativa honesta: estudo com 10 pessoas mediu 90 mL por pum e a conta usa 50 mL; compara todo o gás humano com só o metano do gado. Fontes: Hasler (2006); Tomlin, Lowis e Read, Gut (1991); FAO, metano entérico; Wolf et al. (2017).",
+ "tags": [
+  "e se",
+  "curiosidades",
+  "ciência",
+  "pum",
+  "metano",
+  "vaca"
+ ],
+ "opiniao": {
+  "texto": "Eu prefiro perder pra vaca do que fingir que a conta é exata.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "espanto_exagerado",
+  "cena_payoff": 7,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600
+ },
+ "calculos": {
+  "entradas": {
+   "pessoas": {
+    "valor": 8000000000.0,
+    "unidade": "pessoas",
+    "hipotese": "população arredondada"
+   },
+   "flatus_dia": {
+    "valor": 700,
+    "unidade": "mL/dia",
+    "fonte": 1
+   },
+   "episodios_dia": {
+    "valor": 14,
+    "unidade": "vezes/dia",
+    "fonte": 1
+   },
+   "metano_enterico": {
+    "valor": 100,
+    "unidade": "Tg/ano",
+    "fonte": 3
+   },
+   "fracao_gado": {
+    "valor": 0.75,
+    "unidade": "fração",
+    "fonte": 2
+   },
+   "dens_metano": {
+    "valor": 0.668,
+    "unidade": "kg/m3",
+    "hipotese": "gás a 20 °C e 1 atm"
+   },
+   "andar": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "altura de um andar"
+   },
+   "andares_predio": {
+    "valor": 20,
+    "unidade": "andares",
+    "hipotese": "prédio de comparação"
+   },
+   "ano_dados": {
+    "valor": 2011,
+    "unidade": "data",
+    "fonte": 3
+   },
+   "pum_tomlin": {
+    "valor": 90,
+    "unidade": "mL",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "pum": {
+    "valor": 50.0,
+    "unidade": "mL/pessoa",
+    "formula": "flatus_dia / episodios_dia"
+   },
+   "litros": {
+    "valor": 400000000.0,
+    "unidade": "L",
+    "formula": "pessoas * pum"
+   },
+   "volume": {
+    "valor": 400000.0,
+    "unidade": "m3",
+    "formula": "litros"
+   },
+   "lado": {
+    "valor": 73.68,
+    "unidade": "m",
+    "formula": "volume ** (1 / 3)"
+   },
+   "andares_cubo": {
+    "valor": 24.56,
+    "unidade": "andares",
+    "formula": "lado / andar"
+   },
+   "metano": {
+    "valor": 307600000.0,
+    "unidade": "m3/dia",
+    "formula": "metano_enterico * fracao_gado / dens_metano"
+   },
+   "razao": {
+    "valor": 769,
+    "unidade": "x/dia",
+    "formula": "metano / volume"
+   }
+  },
+  "fontes": [
+   "Tomlin J, Lowis C, Read NW. Gut 1991;32:665-669 (PubMed 1648028): 10 voluntários em dieta com feijão; volume por pum de 33 a 125 mL, mediana de 90 mL",
+   "Hasler WL. 2006, PMC5350578: de 600 a 700 mL por dia e cerca de 14 episódios por dia, o que dá de 43 a 50 mL por episódio https://pmc.ncbi.nlm.nih.gov/articles/PMC5350578/",
+   "FAO, Enteric methane: o gado bovino responde por cerca de 75% do metano entérico",
+   "Wolf J et al. 2017 (PubMed 28959823): 119,1 ± 18,2 Tg de metano da pecuária em 2011, entérico mais esterco; entérico adotado 100 Tg/ano"
+  ],
+  "nota": "Tudo é ordem de grandeza. 50 mL = 700/14, com o volume e o número de episódios da mesma revisão (Hasler); com os 90 mL medidos por Tomlin, as vacas ainda ganham por mais de 400 vezes por dia. O gado entra só com metano; os humanos, com todos os gases. Entérico de 85 a 115 Tg/ano muda a razão de 650 a 880. A chama é ilustração: a mistura só queima em condições adequadas."
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0
+   ],
+   "diz": [
+    "pum",
+    "pessoas"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "pessoas",
+    "litros"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "lado"
+   ],
+   "compara": "lado",
+   "maior_que": 70,
+   "menor_que": 80
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "andares_predio"
+   ],
+   "compara": "andares_cubo",
+   "maior_que": "andares_predio"
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "pum_tomlin",
+    "pum"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "metano",
+    "ano_dados"
+   ],
+   "fontes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "compara": "razao",
+   "maior_que": 750
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9,
+    10
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    13
+   ],
+   "compara": "metano * duracao_s / volume",
+   "maior_que": 0.3,
+   "menor_que": 1
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Seu pum tem cinquenta mililitros!",
+   "visual": {
+    "tipo": "pum",
+    "modo": "abertura",
+    "palavra": "UM PUM SEU",
+    "rotulo": "o gancho",
+    "mascote": "aposta",
+    "_n": "01",
+    "tela": "UM PUM SEU"
+   },
+   "som": [
+    "pum"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.8
+   ]
+  },
+  {
+   "fala": "Spoiler: vaca ganha.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "spoiler",
+    "palavra": "PERDE PRA VACA",
+    "rotulo": "o veredito",
+    "mascote": "ironia",
+    "_n": "02"
+   },
+   "som": [
+    "muu",
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.7
+   ]
+  },
+  {
+   "fala": "Vezes oito bilhões: quatrocentos milhões de litros.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "conta",
+    "palavra": "400 MILHÕES",
+    "rotulo": "a conta",
+    "mascote": "neutro",
+    "_n": "03"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.2,
+    2.4
+   ]
+  },
+  {
+   "fala": "Isso enche um cubo de setenta e quatro metros de lado.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "cubo",
+    "palavra": "74 METROS",
+    "rotulo": "o cubo",
+    "mascote": "espanto",
+    "_n": "04"
+   },
+   "som": [
+    "whoosh"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.4,
+    2.8
+   ]
+  },
+  {
+   "fala": "Passa de prédio de vinte andares. Segue o Engenharia Invisível.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "predio",
+    "palavra": "20 ANDARES",
+    "rotulo": "a escala",
+    "mascote": "aposta",
+    "_n": "05"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.6,
+    3.2,
+    4.4
+   ]
+  },
+  {
+   "fala": "Estudo mediu noventa mililitros; a conta usa cinquenta por pum.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "ressalva",
+    "palavra": "90 mL MEDIDO",
+    "rotulo": "a ressalva",
+    "mascote": "duvida",
+    "_n": "06"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Em dois mil e onze, só o metano do gado: trezentos milhões de metros cúbicos por dia.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "vaca",
+    "palavra": "300 MILHÕES",
+    "rotulo": "a vaca",
+    "mascote": "neutro",
+    "_n": "07"
+   },
+   "som": [
+    "muu",
+    "tique",
+    "ding"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.8,
+    3.6,
+    5.0
+   ]
+  },
+  {
+   "fala": "É mais de setecentas e cinquenta vezes o pum mundial. Todo dia.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "payoff",
+    "palavra": "750 VEZES",
+    "rotulo": "o payoff",
+    "mascote": "susto",
+    "_n": "08"
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.2,
+    2.6,
+    3.8
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "susto com o papel amassando ao lado da grade de 750 cubinhos"
+   }
+  },
+  {
+   "fala": "E quase tudo sai pela frente: a vaca arrota, não peida.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "arroto",
+    "palavra": "SAI PELA FRENTE",
+    "rotulo": "o detalhe",
+    "mascote": "ironia",
+    "_n": "09"
+   },
+   "som": [
+    "arroto"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.4,
+    2.6
+   ]
+  },
+  {
+   "fala": "Dentro vai hidrogênio, gás carbônico, nitrogênio e, em alguns, metano.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "raiox",
+    "palavra": "RAIO-X",
+    "rotulo": "por dentro",
+    "mascote": "neutro",
+    "_n": "10",
+    "gases": [
+     "H₂",
+     "CO₂",
+     "N₂",
+     "CH₄"
+    ]
+   },
+   "som": [
+    "raiox",
+    "pop"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.2,
+    2.4,
+    3.6
+   ]
+  },
+  {
+   "fala": "Hidrogênio e metano queimam só na mistura certa. Fica no desenho.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "chama",
+    "palavra": "PEGA FOGO?",
+    "rotulo": "o cuidado",
+    "mascote": "duvida",
+    "_n": "11"
+   },
+   "som": [
+    "fogo"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "deformacao_exagerada"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.6,
+    3.2
+   ]
+  },
+  {
+   "fala": "Espalhado no planeta, some no ar: sobra o cheiro do vizinho.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "some",
+    "palavra": "SOME NO AR",
+    "rotulo": "a distância",
+    "mascote": "ironia",
+    "_n": "12"
+   },
+   "som": [
+    "whoosh",
+    "pum"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "troca_de_escala",
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.8,
+    3.6,
+    5.0
+   ]
+  },
+  {
+   "fala": "Eu prefiro perder pra vaca do que fingir que a conta é exata.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "placar",
+    "palavra": "PLACAR FINAL",
+    "rotulo": "o veredito",
+    "mascote": "veredito",
+    "_n": "13"
+   },
+   "som": [
+    "derrota"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Enquanto você assistia, elas soltaram outro pedaço.",
+   "visual": {
+    "tipo": "pum",
+    "modo": "fechamento",
+    "palavra": "ELAS JÁ SOLTARAM",
+    "rotulo": "o loop",
+    "mascote": "vitoria",
+    "_n": "14"
+   },
+   "som": [
+    "muu"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "troca_de_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.6,
+    3.2
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você apostava na humanidade ou nas vacas? Comenta: humanidade ou vacas. Fonte: Hasler (2006), 600 a 700 mL por dia em cerca de 14 episódios; Tomlin, Lowis e Read, Gut (1991), mediana de 90 mL; FAO e Wolf et al. (2017) para o metano do gado de 2011.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "copinho de café de 50 mL, cubo de gás de 74 m e vaca",
+   "geometria_real": [
+    "copinho tronco-cônico de plástico com borda larga, base estreita e nível verde rente à boca",
+    "cubo isométrico de três faces sombreadas com cota vertical de 74 m ao lado de prédio com 20 fileiras de janelas contáveis",
+    "vaca de corpo branco manchado com focinho rosa, chifres, orelhas, quatro pernas e boca aberta no arroto",
+    "recibo de papel pautado com as linhas da multiplicação e carimbo inclinado do veredito"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se copinho de café soltando nuvem verde ao lado da multidão, sem ler etiqueta nenhuma"
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+ "variante": {
+  "de": "ei-001-pum-mundial",
+  "tipo": "gancho-novo-vencedor",
+  "experimento": "E9",
+  "nota": "Republicação de vencedor com gancho novo (PESQ-36): mesmo fato/conta/fontes do EI-001 publicado (calculos idêntico), abertura pelo número (50 mL no frame 1), veredito parcial na cena 1, micro-payoff do cubo em 8-12 s, payoff 750x antes de 60%, sem meta-conversa nem cauda de eco. Arquivo novo; original intacto. Fora da fila e do estoque até decisão do Osvaldo + homologação de revisor independente sobre o hash do MP4. Sem o atraso de 0,55 s do ritual na cena 0 (campo capitao ausente de propósito): o número entra no frame 1 e o veredito parcial fecha até 5 s; a assinatura visual do Capitão segue em todas as cenas."
+ },
+ "roteiro_qa": {
+  "gancho": {
+   "tipo": "numero",
+   "texto": "cinquenta mililitros",
+   "em_s": 1.0
+  },
+  "veredito_parcial": {
+   "texto": "vaca ganha",
+   "em_s": 3.0
+  },
+  "micro_payoffs": [
+   {
+    "cena": 3,
+    "em_s": 5.5,
+    "entrega": "cubo de 74 m de lado"
+   },
+   {
+    "cena": 6,
+    "em_s": 16.7,
+    "entrega": "metano do gado 300 milhões m³/dia"
+   },
+   {
+    "cena": 8,
+    "em_s": 28.3,
+    "entrega": "vaca arrota, não peida"
+   },
+   {
+    "cena": 11,
+    "em_s": 40.0,
+    "entrega": "some no ar, sobra o cheiro"
+   }
+  ],
+  "sem_meta_conversa_inicial": true,
+  "conclusao": "perder pra vaca",
+  "fechamento_sem_cauda_eco": true,
+  "objeto_documento": {
+   "objeto": "cubo de 74 m e recibo da conta",
+   "conta_no_objeto": "50 mL × 8 bilhões = 400 milhões de L; vaca 769×",
+   "cena": 3,
+   "legivel_ao_pausar": true
+  },
+  "fonte": {
+   "bibliografica": "Hasler WL 2006",
+   "na_legenda": true
+  }
+ }
+}

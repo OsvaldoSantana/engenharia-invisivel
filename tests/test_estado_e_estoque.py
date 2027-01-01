@@ -78,9 +78,12 @@ class TestEstado(unittest.TestCase):
             with self.subTest(nome), self.assertRaises(P.ReciboDivergente):
                 roda(*args, **muda)
 
-    def test_recibo_do_studio_ocupa_o_dia(self):
+    def test_recibo_do_studio_ocupa_o_dia_so_com_teto_explicito(self):
+        # Cadência do titular (27/dez/2026): sem limite diário; teto só se por_dia for número.
         reg = {'videos': {'ei-003-x': {'estado': 'enviado', 'video_id': 'v', 'publicar_em': '2026-12-26T22:00:00Z'}}}
-        self.assertEqual(P.iso(P.proxima_vaga(reg, datetime(2026, 12, 26, 4, tzinfo=timezone.utc), 22)), '2026-12-27T22:00:00Z')
+        agora = datetime(2026, 12, 26, 4, tzinfo=timezone.utc)
+        self.assertEqual(P.iso(P.proxima_vaga(reg, agora, 22)), '2026-12-26T22:00:00Z')
+        self.assertEqual(P.iso(P.proxima_vaga(reg, agora, 22, 1)), '2026-12-27T22:00:00Z')
 
     def test_agendado_nao_e_publicado(self):
         e = {'estado': 'enviado', 'video_id': 'v', 'publicar_em': '2026-12-26T22:00:00Z'}

@@ -1,0 +1,1113 @@
+{
+ "id": "ei-059-pilar-do-terreo",
+ "formula": "F2",
+ "versao_schema": 2,
+ "titulo": "Um pilar do térreo carrega quantos carros? 🏢 Parte 2/4",
+ "descricao": "Mini-série do prédio de 20 andares, parte 2: as 3.000 toneladas da parte 1 descem por 20 pilares; um pilar do térreo recebe 196 toneladas, o peso de 130 carros, usando perto de 27% da classe do concreto do exemplo. Ressalva: conta simplificada, sem coeficientes de segurança; não é projeto.",
+ "tags": [
+  "predio",
+  "pilar",
+  "carga",
+  "concreto",
+  "engenharia",
+  "serie"
+ ],
+ "opiniao": {
+  "texto": "Eu acho pilar discreto, mas ele carrega o prédio inteiro.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "prancheta_voa",
+  "cena_payoff": 13,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-058-predio-pesa-quantos-carros",
+   "texto": "Igual na parte passada, o achismo ficou pequeno de novo."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "pergunta",
+   "texto": "Deixa nos comentários quantas toneladas você chuta: pode virar a próxima conta.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "Um pilar carrega mais ou menos de cem toneladas?",
+   "opcoes": [
+    "Mais de cem",
+    "Menos de cem"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "andares": {
+    "valor": 20,
+    "unidade": "andares",
+    "hipotese": "prédio do exemplo da série: 20 andares, pavimento de 20 m × 15 m, pé-direito de 3 m"
+   },
+   "pilares": {
+    "valor": 20,
+    "unidade": "1",
+    "hipotese": "grade de pilares do exemplo, cinco por quatro na planta"
+   },
+   "area_pavimento": {
+    "valor": 300,
+    "unidade": "m2",
+    "hipotese": "pavimento do exemplo, da parte um da série"
+   },
+   "peso_estrutura_andar": {
+    "valor": 150,
+    "unidade": "tf",
+    "hipotese": "estrutura de um andar, resultado da parte um da série"
+   },
+   "carga_uso": {
+    "valor": 153,
+    "unidade": "kgf/m2",
+    "fonte": 0
+   },
+   "carro_forca": {
+    "valor": 1.5,
+    "unidade": "tf",
+    "hipotese": "peso do carro de passeio de exemplo"
+   },
+   "lado_a": {
+    "valor": 40,
+    "unidade": "cm",
+    "hipotese": "seção do pilar do exemplo no térreo"
+   },
+   "lado_b": {
+    "valor": 60,
+    "unidade": "cm",
+    "hipotese": "seção do pilar do exemplo no térreo"
+   },
+   "classe_concreto": {
+    "valor": 306,
+    "unidade": "kgf/cm2",
+    "hipotese": "concreto de classe comum do exemplo, resistência característica convertida"
+   },
+   "peso_total": {
+    "valor": 3000,
+    "unidade": "t",
+    "hipotese": "estrutura do exemplo, resultado da parte um da série"
+   },
+   "chute_achismo": {
+    "valor": 20,
+    "unidade": "t",
+    "hipotese": "aposta do Seu Achismo, intuição declarada"
+   },
+   "limiar": {
+    "valor": 100,
+    "unidade": "t",
+    "hipotese": "limiar redondo da pergunta de decisão"
+   }
+  },
+  "resultados": {
+   "area_influencia": {
+    "valor": 15,
+    "unidade": "m2",
+    "formula": "area_pavimento / pilares"
+   },
+   "carga_uso_andar": {
+    "valor": 45.9,
+    "unidade": "tf",
+    "formula": "carga_uso * area_pavimento"
+   },
+   "carga_andar": {
+    "valor": 195.9,
+    "unidade": "tf",
+    "formula": "peso_estrutura_andar + carga_uso_andar"
+   },
+   "carga_pilar_andar": {
+    "valor": 9.8,
+    "unidade": "tf",
+    "formula": "carga_andar / pilares"
+   },
+   "carga_pilar_terreo": {
+    "valor": 195.9,
+    "unidade": "tf",
+    "formula": "carga_pilar_andar * andares"
+   },
+   "carros_pilar": {
+    "valor": 130.6,
+    "unidade": "carros",
+    "formula": "carga_pilar_terreo / carro_forca"
+   },
+   "area_secao": {
+    "valor": 2400,
+    "unidade": "cm2",
+    "formula": "lado_a * lado_b"
+   },
+   "tensao": {
+    "valor": 81.6,
+    "unidade": "kgf/cm2",
+    "formula": "carga_pilar_terreo / area_secao"
+   },
+   "uso_classe": {
+    "valor": 26.7,
+    "unidade": "%",
+    "formula": "tensao / classe_concreto"
+   }
+  },
+  "nota": "Carga média por pilar do exemplo: estrutura de 150 tf por andar mais carga de uso da NBR 6120 (153 kgf/m² em 300 m², 45,9 tf) somam 195,9 tf por andar; divididas por 20 pilares, 9,8 tf por andar em cada um; no térreo, com 20 andares empilhados, 195,9 tf num pilar médio, 130 carros de 1,5 tf. Na seção de 40 cm × 60 cm são 81,6 kgf/cm², perto de 27% da classe do exemplo. Ressalvas: pilar médio de grade regular, sem parede, sem vento, sem coeficientes de majoração ou minoração; é ordem de grandeza, não projeto nem verificação de segurança. Desenho sem escala.",
+  "fontes": [
+   "ABNT NBR 6120:2019, Ações para o cálculo de estruturas de edificações: concreto armado com peso específico de 25 kN/m³ (cerca de 2.500 kg/m³) e carga de uso residencial de 1,5 kN/m² em dormitórios, salas, cozinhas e banheiros (cerca de 153 kgf/m²). Resumo consultado: https://engbrunomartins.com/blog/nbr-6120-cargas-para-o-calculo-de-estruturas/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A0",
+   "cenas": [
+    0
+   ],
+   "diz": [
+    "peso_total"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    14,
+    23
+   ],
+   "diz": [
+    "carros_pilar"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "chute_achismo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "limiar"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "pilares"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "area_influencia"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "peso_estrutura_andar"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7,
+    8
+   ],
+   "diz": [
+    "carga_uso"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "area_pavimento",
+    "carga_uso_andar"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "peso_estrutura_andar",
+    "carga_uso_andar",
+    "carga_andar"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "carga_pilar_andar"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "andares"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "lado_a",
+    "lado_b"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "carga_pilar_terreo"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "tensao"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    18
+   ],
+   "diz": [
+    "classe_concreto"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A16",
+   "cenas": [
+    19
+   ],
+   "diz": [
+    "uso_classe"
+   ],
+   "fontes": []
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Três mil toneladas descem por quantos pilares?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "predio",
+    "modo": "abertura",
+    "rotulo": "a pergunta",
+    "palavra": "QUANTOS PILARES?",
+    "tela": "Bora fazer a conta!",
+    "mascote": "aposta",
+    "cetico": "duvida",
+    "_destaque": "terreo",
+    "_n": "01",
+    "_parte": 2
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Spoiler da conta: um pilar do térreo carrega cento e trinta carros.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "spoiler",
+    "rotulo": "o spoiler",
+    "palavra": "130 CARROS",
+    "valor": "130 CARROS",
+    "nota": "num pilar só",
+    "cetico": "duvida",
+    "_destaque": "terreo",
+    "_n": "02",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo chutou vinte toneladas num pilar só.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "a aposta",
+    "palavra": "O CHUTE DELE",
+    "valor": "20 t",
+    "cetico": "aposta",
+    "_n": "03",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Você chuta mais ou menos de cem toneladas?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pergunta",
+    "rotulo": "a decisão",
+    "palavra": "MAIS OU MENOS?",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "azul"
+     ]
+    ],
+    "_n": "04",
+    "_parte": 2
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "São vinte no térreo dividindo o peso do prédio.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "o micro-payoff",
+    "palavra": "20 NO TÉRREO",
+    "valor": "20 NO TÉRREO",
+    "nota": "grade de pilares do exemplo",
+    "_destaque": "pilar",
+    "_n": "05",
+    "_parte": 2
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Cada pilar cuida de quinze metros quadrados por andar.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "planta",
+    "rotulo": "a área de influência",
+    "palavra": "15 m²",
+    "valor": "15 m² por pilar",
+    "nota": "área de influência média",
+    "_n": "06",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "A estrutura de um andar pesa cento e cinquenta toneladas de força.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "a estrutura",
+    "palavra": "150 tf",
+    "valor": "150 tf",
+    "nota": "estrutura de um andar",
+    "_destaque": "pilar",
+    "_n": "07",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "A norma conta cento e cinquenta e três quilos de força por metro quadrado.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "a carga de uso",
+    "palavra": "A NORMA MANDA",
+    "valor": "153 kgf/m²",
+    "nota": "carga de uso residencial",
+    "_n": "08",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0,
+    4.5
+   ]
+  },
+  {
+   "fala": "No pavimento inteiro são quase quarenta e seis toneladas de força de uso.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "o uso somado",
+    "palavra": "46 tf DE USO",
+    "valores": [
+     "153 kgf/m²",
+     "300 m²"
+    ],
+    "resultado": "46 tf",
+    "_n": "09",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Somando tudo dá quase cento e noventa e seis toneladas de força por andar.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "o andar inteiro",
+    "palavra": "196 tf POR ANDAR",
+    "valores": [
+     "150 tf",
+     "46 tf"
+    ],
+    "resultado": "196 tf",
+    "_n": "10",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem",
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0,
+    4.5
+   ]
+  },
+  {
+   "fala": "Dividindo pelos pilares são quase dez toneladas de força por andar.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "por pilar e andar",
+    "palavra": "10 tf",
+    "valor": "10 tf",
+    "nota": "por pilar, por andar",
+    "_destaque": "pilar",
+    "_n": "11",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "raio_x",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "E o pilar do térreo recebe os vinte andares empilhados.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "medida",
+    "rotulo": "o empilhamento",
+    "palavra": "20 ANDARES",
+    "valor": "20 ANDARES",
+    "_eixo": "altura",
+    "_n": "12",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O pilar do exemplo tem quarenta por sessenta centímetros.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pilar_zoom",
+    "rotulo": "a seção",
+    "palavra": "A SEÇÃO",
+    "valor": "40 por 60 cm",
+    "nota": "seção do térreo",
+    "cetico": "trava",
+    "_n": "13",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "No térreo são cento e noventa e seis toneladas de força num pilar só.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "payoff",
+    "rotulo": "o payoff",
+    "palavra": "O PAYOFF",
+    "valor": "196 tf NUM PILAR",
+    "mascote": "espanto",
+    "cetico": "espanto",
+    "_destaque": "terreo",
+    "_n": "14",
+    "_parte": 2
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0,
+    4.5
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "papel_amassa_no_susto",
+    "expressao": "espanto"
+   }
+  },
+  {
+   "fala": "Isso é o peso de cento e trinta carros empilhados.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "comparacao",
+    "rotulo": "em carros",
+    "palavra": "130 CARROS",
+    "valor": "130 CARROS",
+    "nota": "empilhados num pilar",
+    "_carros": 6,
+    "_n": "15",
+    "_parte": 2
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Igual na parte passada, o achismo ficou pequeno de novo.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "o retorno",
+    "palavra": "DE NOVO",
+    "valor": "ACHISMO PEQUENO",
+    "cetico": "espanto",
+    "_n": "16",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo travou: e o concreto, quanto ele sente?",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "trava",
+    "rotulo": "a trava",
+    "palavra": "PERAÍ...",
+    "tela": "Quanto ele sente?",
+    "cetico": "trava",
+    "_n": "17",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "São oitenta e dois quilos de força por centímetro quadrado.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pilar_zoom",
+    "rotulo": "a tensão",
+    "palavra": "82 kgf/cm²",
+    "valor": "82 kgf/cm²",
+    "nota": "na seção do pilar",
+    "cetico": "duvida",
+    "_n": "18",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "A classe do exemplo marca trezentos e seis quilos de força por centímetro quadrado.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "o concreto",
+    "palavra": "A CLASSE",
+    "valor": "306 kgf/cm²",
+    "nota": "classe do concreto do exemplo",
+    "_n": "19",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0,
+    4.5
+   ]
+  },
+  {
+   "fala": "Ou seja: usa perto de vinte e sete por cento da classe.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "predio",
+    "modo": "veredito",
+    "rotulo": "o veredito parcial",
+    "palavra": "27% DA CLASSE",
+    "texto": "27% DA CLASSE",
+    "mascote": "veredito",
+    "cetico": "convertido",
+    "_n": "20",
+    "_parte": 2
+   },
+   "som": [
+    "ding"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Ressalva honesta da conta: conta simplificada sem coeficientes não é projeto.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "a ressalva",
+    "palavra": "RESSALVA",
+    "valor": "SEM COEFICIENTES",
+    "nota": "não substitui projeto",
+    "_n": "21",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Eu acho pilar discreto, mas ele carrega o prédio inteiro.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "opiniao",
+    "rotulo": "a opinião",
+    "palavra": "EU ACHO:",
+    "tela": "EU ACHO:",
+    "mascote": "ironia",
+    "cetico": "convertido",
+    "_n": "22",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "E a caixa lá em cima guarda quantas toneladas de água?",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "predio",
+    "modo": "cliffhanger",
+    "rotulo": "o gancho da parte três",
+    "palavra": "E A CAIXA?",
+    "valor": "QUANTAS TONELADAS?",
+    "nota": "na parte três",
+    "tela": "Quantas, hein?",
+    "_destaque": "caixa",
+    "_n": "23",
+    "_parte": 2
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Deixa nos comentários quantas toneladas você chuta: pode virar a próxima conta.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "fechamento",
+    "rotulo": "o fechamento",
+    "palavra": "MANDA O CHUTE",
+    "texto": "130 CARROS",
+    "mascote": "vitoria",
+    "cetico": "convertido",
+    "_n": "24",
+    "_parte": 2
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Parte 2 de 4 · Um pilar carrega mais ou menos de cem toneladas? Comenta: mais de cem ou menos de cem. Fonte: ABNT NBR 6120:2019, carga de uso residencial de 153 kgf/m²; prédio do exemplo com 20 pilares, conta simplificada sem coeficientes.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "prédio residencial de concreto de 20 andares (o mesmo nas 4 partes)",
+   "geometria_real": [
+    "fachada com grade de janelas e varandas com guarda-corpo, faixa de laje a cada andar",
+    "platibanda de tijolo e caixa-d’água cilíndrica com tampa cônica no topo",
+    "térreo com pilotis, portaria envidraçada e marquise",
+    "no corte: lajes empilhadas, pilares alinhados, coluna de água e estacas na fundação",
+    "carro hatch como comparador de escala (cabine envidraçada, rodas, farol)"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se prédio residencial brasileiro pela grade de janelas/varandas, pela caixa cilíndrica no topo e pelo térreo com pilotis — sem ler placa nenhuma."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino)."
+ },
+ "roteiro_qa": {
+  "gancho": {
+   "tipo": "numero",
+   "texto": "Três mil toneladas",
+   "em_s": 0.5
+  },
+  "veredito_parcial": {
+   "texto": "Spoiler da conta",
+   "em_s": 3.0
+  },
+  "micro_payoffs": [
+   {
+    "cena": 4,
+    "em_s": 13.1,
+    "entrega": "São vinte no térreo dividindo o peso do prédio."
+   },
+   {
+    "cena": 7,
+    "em_s": 24.0,
+    "entrega": "A norma conta cento e cinquenta e três quilos de força por metro quadrado."
+   },
+   {
+    "cena": 9,
+    "em_s": 33.8,
+    "entrega": "Somando tudo dá quase cento e noventa e seis toneladas de força por andar."
+   },
+   {
+    "cena": 11,
+    "em_s": 44.9,
+    "entrega": "E o pilar do térreo recebe os vinte andares empilhados."
+   },
+   {
+    "cena": 14,
+    "em_s": 56.0,
+    "entrega": "Isso é o peso de cento e trinta carros empilhados."
+   },
+   {
+    "cena": 17,
+    "em_s": 66.9,
+    "entrega": "São oitenta e dois quilos de força por centímetro quadrado."
+   },
+   {
+    "cena": 19,
+    "em_s": 75.6,
+    "entrega": "Ou seja: usa perto de vinte e sete por cento da classe."
+   },
+   {
+    "cena": 21,
+    "em_s": 84.0,
+    "entrega": "Eu acho pilar discreto, mas ele carrega o prédio inteiro."
+   }
+  ],
+  "sem_meta_conversa_inicial": true,
+  "conclusao": "cento e noventa e seis toneladas de força num pilar só",
+  "fechamento_sem_cauda_eco": true,
+  "objeto_documento": {
+   "objeto": "pilar do térreo",
+   "conta_no_objeto": "196 tf ÷ 1,5 t = 130 carros",
+   "cena": 14,
+   "legivel_ao_pausar": true
+  },
+  "fonte": {
+   "bibliografica": "ABNT NBR 6120:2019",
+   "na_legenda": true
+  }
+ }
+}

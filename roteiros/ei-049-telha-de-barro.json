@@ -1,0 +1,664 @@
+{
+ "id": "ei-049-telha-de-barro",
+ "formula": "F5",
+ "versao_schema": 2,
+ "titulo": "Como a telha de barro não vaza na chuva? 🏠",
+ "descricao": "Montagem passo a passo, esquemática: ripas inclinadas, telhas do beiral pra cumeeira e fileiras sobrepostas como escama guiam a água por cima. Na chuva de exemplo de cinquenta milímetros por hora sobre cem metros quadrados de projeção horizontal, são cinco mil litros por hora escoando. Para telha cerâmica francesa, a declividade citada da NBR 8039 fica entre trinta e dois e quarenta por cento. Ressalva: modelo de telha, ficha do fabricante, telha quebrada, rufo, calha e vento mudam o resultado; desenho sem escala, não é projeto de cobertura.",
+ "tags": [
+  "telha de barro",
+  "telhado",
+  "chuva",
+  "inclinação",
+  "capilaridade",
+  "engenharia"
+ ],
+ "opiniao": {
+  "texto": "Eu desconfio de telhado quase plano com telha de barro.",
+  "alvo": "solucao"
+ },
+ "humor": {
+  "reacao": "prancheta_voa",
+  "cena_payoff": 10,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-048-varal-roupa-molhada",
+   "texto": "Igual ao varal molhado, a água de novo cobra respeito."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "foto_ou_pergunta",
+   "texto": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta. Bora fazer a conta de novo?",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "A água atravessa a telha ou escorre por cima?",
+   "opcoes": [
+    "Atravessa a telha",
+    "Escorre por cima"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "chuva": {
+    "valor": 50,
+    "unidade": "mm/h",
+    "hipotese": "chuva forte do exemplo declarado, intensidade constante"
+   },
+   "area_projecao": {
+    "valor": 100,
+    "unidade": "m2",
+    "hipotese": "projeção horizontal do telhado do exemplo declarado"
+   },
+   "tempo": {
+    "valor": 1,
+    "unidade": "h",
+    "hipotese": "uma hora de chuva no exemplo declarado"
+   },
+   "inclinacao_min": {
+    "valor": 32,
+    "unidade": "%",
+    "fonte": 0
+   },
+   "inclinacao_max": {
+    "valor": 40,
+    "unidade": "%",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "vazao": {
+    "valor": 5000,
+    "unidade": "L/h",
+    "formula": "chuva * area_projecao"
+   },
+   "volume_hora": {
+    "valor": 5000,
+    "unidade": "L",
+    "formula": "vazao * tempo"
+   },
+   "litros_m2": {
+    "valor": 50,
+    "unidade": "L/m2",
+    "formula": "volume_hora / area_projecao"
+   }
+  },
+  "nota": "Exemplo: chuva de cinquenta milímetros por hora sobre cem metros quadrados de projeção horizontal entrega 0,050 m/h × 100 m² = cinco metros cúbicos por hora, ou cinco mil litros por hora; por metro quadrado, cinquenta litros na hora. A água não precisa atravessar a telha: inclinação e sobreposição das fileiras, assentadas do beiral pra cumeeira, guiam o escoamento por cima até a calha. Com caimento abaixo do indicado para o modelo, capilaridade na fresta e vento podem empurrar água pra cima da sobreposição. Para telha cerâmica francesa, a declividade citada da ABNT NBR 8039 fica entre trinta e dois e quarenta por cento, com amarração acima disso; outros modelos seguem a ficha do fabricante. Telha quebrada, rufo, calha e execução reais mudam o desfecho.",
+  "fontes": [
+   "ABNT NBR 8039 (projeto e execução de telhados com telhas cerâmicas tipo francesa), declividade entre 32% e 40% para a telha francesa, conforme tabela de inclinações mínimas que cita a norma: https://listadaobra.com.br/metodologia/",
+   "Blog Telhanorte, inclinação correta para telhados cerâmicos: telhas cerâmicas com inclinação indicada em torno de 30% (francesa à parte) e norma NBR 8039 citada para a faixa de inclinação. https://blog.telhanorte.com.br/inclinacao-telhados-ceramicos/",
+   "Chuva, área de projeção e tempo são hipóteses de exemplo declaradas nas entradas; volume é intensidade vezes área."
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "chuva",
+    "tempo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "area_projecao"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "chuva",
+    "area_projecao",
+    "vazao"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "volume_hora",
+    "vazao",
+    "tempo",
+    "litros_m2"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "litros_m2",
+    "volume_hora"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "inclinacao_min"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "inclinacao_max"
+   ],
+   "fontes": [
+    0
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Bora fazer a conta! Como a telha de barro não vaza na chuva?",
+   "visual": {
+    "tipo": "telha",
+    "modo": "abertura",
+    "tela": "TELHA NÃO VAZA?"
+   },
+   "som": [
+    "boom"
+   ],
+   "entonacao": {
+    "intencao": "gancho"
+   },
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.3,
+    2.0
+   ]
+  },
+  {
+   "fala": "Spoiler, ela não veda sozinha; o telhado guia a água.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "montagem"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "A água atravessa a telha ou escorre por cima?",
+   "visual": {
+    "tipo": "telha",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ],
+   "entonacao": {
+    "intencao": "pergunta"
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "suspense"
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
+  },
+  {
+   "fala": "Primeiro vêm as ripas inclinadas, desenhando a descida da água.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "montagem"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "troca_de_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "As telhas entram do beiral pra cumeeira, fileira sobre fileira.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "fileiras"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "contexto"
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Cada fileira cobre a borda da de baixo, como escama.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "sobreposicao"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Na chuva do exemplo, caem cinquenta milímetros em uma hora.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "chuva",
+    "valor": "50 mm/h"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "A projeção horizontal do telhado soma cem metros quadrados.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "area",
+    "valor": "100 m²"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "Multiplicando chuva por área, sai o volume escoando.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "conta",
+    "valores": [
+     "50 mm/h",
+     "100 m²"
+    ],
+    "operador": "×",
+    "resultado": "5.000",
+    "nota": "litros por hora escoando no exemplo"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.2,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "fala": "São cinco mil litros escoando em uma hora.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "barra",
+    "amp": 1.0,
+    "_marca_amp": 0.01,
+    "marca_rotulo": "POR METRO QUADRADO: 50 L/h",
+    "valor": "5.000 L/h",
+    "titulo": "ÁGUA ESCORRENDO NO TELHADO"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "entonacao": {
+    "intencao": "payoff",
+    "pausa_antes_ms": 450,
+    "texto_tts": "São cinco mil litros, escoando em uma hora."
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.55,
+    1.1,
+    1.8
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "papel_amassa_no_susto",
+    "expressao": "espanto"
+   }
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "veredito",
+    "texto": "ESCORRE POR CIMA"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.45
+   ]
+  },
+  {
+   "fala": "Em cada metro quadrado, são cinquenta litros procurando descida.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "comparador",
+    "valores": [
+     "50 L",
+     "5.000 L"
+    ],
+    "nota": "escala de raiz: por metro quadrado contra telhado inteiro"
+   },
+   "som": [
+    "whoosh"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.1
+   ]
+  },
+  {
+   "fala": "Na telha francesa, a declividade mínima é trinta e dois por cento.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "inclinacao",
+    "valor": "32%"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "conta"
+   },
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "antes_depois",
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Acima de quarenta por cento, a norma pede telha amarrada.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "inclinacao",
+    "valor": "40%"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "antes_depois"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Sem caimento bastante, capilaridade e vento empurram água fresta acima.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "capilaridade"
+   },
+   "som": [
+    "suspense"
+   ],
+   "entonacao": {
+    "intencao": "tensao"
+   },
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "deformacao_exagerada"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Igual ao varal molhado, a água de novo cobra respeito.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "callback"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Eu desconfio de telhado quase plano com telha de barro.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "opiniao"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "ironia"
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Ressalva honesta, telha quebrada, rufo ruim e calha entupida vazam.",
+   "visual": {
+    "tipo": "telha",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ],
+   "entonacao": {
+    "intencao": "neutro"
+   },
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Tem goteira misteriosa aí? Manda foto ou pergunta, que pode virar conta. Bora fazer a conta de novo?",
+   "visual": {
+    "tipo": "telha",
+    "modo": "fechamento",
+    "texto": "ESCORRE POR CIMA"
+   },
+   "som": [
+    "pop"
+   ],
+   "entonacao": {
+    "intencao": "cta"
+   },
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.3,
+    3.0,
+    4.6
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "A água atravessa a telha ou escorre por cima? Comenta: atravessa a telha ou escorre por cima. Fonte: ABNT NBR 8039 citada para telha cerâmica francesa, declividade entre trinta e dois e quarenta por cento (https://listadaobra.com.br/metodologia/); chuva e área são do exemplo calculado.",
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
+}

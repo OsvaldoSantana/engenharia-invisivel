@@ -1,0 +1,946 @@
+{
+ "id": "ei-061-vento-na-fachada",
+ "formula": "F2",
+ "versao_schema": 2,
+ "titulo": "O vento empurra seu prédio com quantas toneladas? 🌬️ Parte 4/4",
+ "descricao": "Mini-série do prédio de 20 andares, parte final: rajada de 30 m/s na fachada de 1.200 m² vira 68 toneladas de força de lado, o empurrão de 45 carros; o peso do prédio segura 11 vezes isso. Ressalva: conta simplificada, sem coeficiente de arrasto da geometria nem fatores da NBR 6123.",
+ "tags": [
+  "predio",
+  "vento",
+  "fachada",
+  "rajada",
+  "engenharia",
+  "serie"
+ ],
+ "opiniao": {
+  "texto": "Eu acho prédio parado, mas ele trabalha o tempo todo.",
+  "alvo": "intuicao"
+ },
+ "humor": {
+  "reacao": "espanto_exagerado",
+  "cena_payoff": 13,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-060-pressao-da-caixa",
+   "texto": "Igual na parte passada, o achismo errou de novo."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "pergunta",
+   "texto": "Deixa nos comentários qual prédio você quer na próxima série: pode virar episódio.",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "O vento empurra mais ou menos de cinquenta toneladas de força?",
+   "opcoes": [
+    "Mais de cinquenta",
+    "Menos de cinquenta"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "largura_fachada": {
+    "valor": 20,
+    "unidade": "m",
+    "hipotese": "prédio do exemplo da série: 20 andares, pavimento de 20 m × 15 m, pé-direito de 3 m"
+   },
+   "altura": {
+    "valor": 60,
+    "unidade": "m",
+    "hipotese": "altura do prédio do exemplo, da parte um da série"
+   },
+   "velocidade": {
+    "valor": 30,
+    "unidade": "m/s",
+    "hipotese": "rajada característica do exemplo, já corrigida; não é a velocidade básica de uma cidade"
+   },
+   "coeficiente": {
+    "valor": 0.613,
+    "unidade": "kg/m3",
+    "fonte": 0
+   },
+   "carro_forca": {
+    "valor": 1.5,
+    "unidade": "tf",
+    "hipotese": "peso do carro de passeio de exemplo"
+   },
+   "peso_predio": {
+    "valor": 3000,
+    "unidade": "tf",
+    "hipotese": "estrutura do exemplo, resultado da parte um da série"
+   },
+   "braco_peso": {
+    "valor": 7.5,
+    "unidade": "m",
+    "hipotese": "metade da profundidade do pavimento do exemplo"
+   },
+   "meia_altura": {
+    "valor": 30,
+    "unidade": "m",
+    "hipotese": "resultante do vento simplificada no meio da altura"
+   },
+   "chute_achismo": {
+    "valor": 5,
+    "unidade": "tf",
+    "hipotese": "aposta do Seu Achismo, intuição declarada"
+   },
+   "limiar": {
+    "valor": 50,
+    "unidade": "tf",
+    "hipotese": "limiar redondo da pergunta de decisão"
+   }
+  },
+  "resultados": {
+   "area_fachada": {
+    "valor": 1200,
+    "unidade": "m2",
+    "formula": "largura_fachada * altura"
+   },
+   "velocidade_kmh": {
+    "valor": 108,
+    "unidade": "km/h",
+    "formula": "velocidade"
+   },
+   "pressao_vento": {
+    "valor": 551.7,
+    "unidade": "Pa",
+    "formula": "coeficiente * velocidade ** 2"
+   },
+   "pressao_kpa": {
+    "valor": 0.55,
+    "unidade": "kPa",
+    "formula": "pressao_vento"
+   },
+   "pressao_kgf": {
+    "valor": 56.3,
+    "unidade": "kgf/m2",
+    "formula": "pressao_vento"
+   },
+   "forca_vento": {
+    "valor": 67.5,
+    "unidade": "tf",
+    "formula": "pressao_vento * area_fachada"
+   },
+   "carros_vento": {
+    "valor": 45,
+    "unidade": "carros",
+    "formula": "forca_vento / carro_forca"
+   },
+   "razao_tombamento": {
+    "valor": 11.1,
+    "unidade": "x",
+    "formula": "peso_predio * braco_peso / (forca_vento * meia_altura)"
+   }
+  },
+  "nota": "Pressão dinâmica da NBR 6123, q = 0,613 · Vk²: com Vk de 30 m/s, q é 551,7 Pa, 56,3 kgf/m²; na fachada de 1.200 m² do exemplo, 67,5 tf de empurrão, 45 carros. Contra o tombamento, o momento do peso da estrutura (3.000 tf a 7,5 m da borda) é 11,1 vezes o momento do vento simplificado (67,5 tf a 30 m). Ressalvas: sem coeficiente de arrasto/pressão da geometria, sem fatores S1/S2/S3 e sem resposta dinâmica; rajada e resultante são hipóteses declaradas do exemplo, não verificação de projeto. Desenho sem escala.",
+  "fontes": [
+   "ABNT NBR 6123, Forças devidas ao vento em edificações: pressão dinâmica q = 0,613 · Vk², com q em N/m² e Vk em m/s, aplicada com coeficientes de pressão/arrasto da geometria. Resumo consultado: https://solucoesmagis.com/blog/nbr-6123/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    10
+   ],
+   "diz": [
+    "forca_vento"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "diz": [
+    "chute_achismo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "diz": [
+    "limiar"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4,
+    10
+   ],
+   "diz": [
+    "area_fachada"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "largura_fachada",
+    "altura"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    6,
+    8
+   ],
+   "diz": [
+    "velocidade"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "velocidade_kmh"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "coeficiente",
+    "pressao_kpa"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    9,
+    10
+   ],
+   "diz": [
+    "pressao_kgf"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "carros_vento"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    13,
+    20
+   ],
+   "diz": [
+    "razao_tombamento"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "braco_peso"
+   ],
+   "fontes": []
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "O vento empurra seu prédio com quantas toneladas?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "predio",
+    "modo": "abertura",
+    "rotulo": "a pergunta",
+    "palavra": "QUANTAS TONELADAS?",
+    "tela": "Bora fazer a conta!",
+    "mascote": "aposta",
+    "cetico": "duvida",
+    "_n": "01",
+    "_parte": 4
+   },
+   "som": [
+    "boom",
+    "whoosh"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Spoiler da conta: quase sessenta e oito toneladas de força de lado.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "vento",
+    "rotulo": "o spoiler",
+    "palavra": "68 tf DE LADO",
+    "valor": "68 tf",
+    "nota": "empurrando de lado",
+    "cetico": "duvida",
+    "_n": "02",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "seta_proporcional",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo chutou cinco toneladas de força no máximo.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "a aposta",
+    "palavra": "O CHUTE DELE",
+    "valor": "5 tf",
+    "cetico": "aposta",
+    "_n": "03",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Você chuta mais ou menos de cinquenta toneladas de força?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "pergunta",
+    "rotulo": "a decisão",
+    "palavra": "MAIS OU MENOS?",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "azul"
+     ]
+    ],
+    "_n": "04",
+    "_parte": 4
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "A fachada tem mil e duzentos metros quadrados.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "vento",
+    "rotulo": "o micro-payoff",
+    "palavra": "1.200 m²",
+    "valor": "1.200 m²",
+    "nota": "fachada do exemplo",
+    "_n": "05",
+    "_parte": 4
+   },
+   "som": [
+    "boom",
+    "whoosh"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "São vinte metros de largura por sessenta de altura.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "medida",
+    "rotulo": "a fachada",
+    "palavra": "20 m × 60 m",
+    "valor": "20 m × 60 m",
+    "nota": "largura por altura",
+    "_eixo": "largura",
+    "_n": "06",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "A rajada chega a trinta metros por segundo.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "vento",
+    "rotulo": "a rajada",
+    "palavra": "30 m/s",
+    "valor": "30 m/s",
+    "nota": "rajada do exemplo",
+    "cetico": "trava",
+    "_n": "07",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "São cento e oito quilômetros por hora.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "vento",
+    "rotulo": "em outra unidade",
+    "palavra": "108 km/h",
+    "valor": "108 km/h",
+    "nota": "a mesma rajada",
+    "_n": "08",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "troca_de_escala",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "A pressão do vento cresce com o quadrado da velocidade.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "a fórmula da norma",
+    "palavra": "AO QUADRADO",
+    "valores": [
+     "0,613",
+     "30 m/s"
+    ],
+    "resultado": "0,55 kPa",
+    "_operador": "×",
+    "nota": "coeficiente em kg/m³",
+    "_n": "09",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Cada metro quadrado recebe cinquenta e seis quilos de força.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "vento",
+    "rotulo": "por metro quadrado",
+    "palavra": "56 kgf/m²",
+    "valor": "56 kgf/m²",
+    "nota": "em cada metro quadrado",
+    "_n": "10",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "seta_proporcional",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Somando tudo dá sessenta e oito toneladas de força.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "conta",
+    "rotulo": "a força total",
+    "palavra": "68 tf",
+    "valores": [
+     "56 kgf/m²",
+     "1.200 m²"
+    ],
+    "resultado": "68 tf",
+    "_n": "11",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "contagem",
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "É o empurrão de quarenta e cinco carros de uma vez.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "comparacao",
+    "rotulo": "em carros",
+    "palavra": "45 CARROS",
+    "valor": "45 CARROS",
+    "nota": "empurrando juntos",
+    "_carros": 6,
+    "_n": "12",
+    "_parte": 4
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "O Seu Achismo travou: então o prédio tomba?",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "predio",
+    "modo": "trava",
+    "rotulo": "a trava",
+    "palavra": "PERAÍ...",
+    "tela": "Tomba ou não?",
+    "cetico": "trava",
+    "_n": "13",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "O peso vence onze vezes esse empurrão de lado.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "predio",
+    "modo": "payoff",
+    "rotulo": "o payoff",
+    "palavra": "O PAYOFF",
+    "valor": "11× O EMPURRÃO",
+    "mascote": "espanto",
+    "cetico": "espanto",
+    "_n": "14",
+    "_parte": 4
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "seta_proporcional"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "carimbo_na_testa",
+    "expressao": "veredito"
+   }
+  },
+  {
+   "fala": "O vento empurra no meio da altura do prédio.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "vento",
+    "rotulo": "o mecanismo",
+    "palavra": "MEIO DA ALTURA",
+    "valor": "MEIO DA ALTURA",
+    "nota": "resultante simplificada",
+    "_n": "15",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "seta_proporcional",
+    "deformacao_exagerada"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "O peso do prédio trabalha a sete metros e meio da borda.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "corte",
+    "rotulo": "o braço do peso",
+    "palavra": "7,5 m",
+    "valor": "7,5 m",
+    "nota": "da borda da base",
+    "_destaque": "pilar",
+    "_n": "16",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Igual na parte passada, o achismo errou de novo.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "aposta",
+    "rotulo": "o retorno",
+    "palavra": "DE NOVO",
+    "valor": "ACHISMO ERRADO",
+    "cetico": "espanto",
+    "_n": "17",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5
+   ]
+  },
+  {
+   "fala": "Ressalva honesta da conta: coeficiente de arrasto, entorno e rajada real mudam esse valor.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "predio",
+    "modo": "ressalva",
+    "rotulo": "a ressalva",
+    "palavra": "RESSALVA",
+    "valor": "CONTA SIMPLIFICADA",
+    "nota": "sem coeficiente da geometria",
+    "_n": "18",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0,
+    4.5
+   ]
+  },
+  {
+   "fala": "Veredito da série: peso pilar água e vento contam a história.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "predio",
+    "modo": "veredito",
+    "rotulo": "o veredito da série",
+    "palavra": "VEREDITO",
+    "texto": "A CONTA APARECE",
+    "mascote": "veredito",
+    "cetico": "convertido",
+    "_n": "19",
+    "_parte": 4
+   },
+   "som": [
+    "ding"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Eu acho prédio parado, mas ele trabalha o tempo todo.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "predio",
+    "modo": "opiniao",
+    "rotulo": "a opinião",
+    "palavra": "EU ACHO:",
+    "tela": "EU ACHO:",
+    "mascote": "ironia",
+    "cetico": "convertido",
+    "_n": "20",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "fala": "Deixa nos comentários qual prédio você quer na próxima série: pode virar episódio.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "predio",
+    "modo": "fechamento",
+    "rotulo": "o fechamento",
+    "palavra": "FIM DA SÉRIE",
+    "texto": "11× O EMPURRÃO",
+    "mascote": "vitoria",
+    "cetico": "convertido",
+    "_n": "21",
+    "_parte": 4
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.5,
+    3.0
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Parte 4 de 4 · O vento empurra mais ou menos de cinquenta toneladas de força? Comenta: mais de cinquenta ou menos de cinquenta. Fonte: ABNT NBR 6123, q = 0,613 · Vk²; rajada de 30 m/s e fachada de 1.200 m² do prédio do exemplo, conta simplificada.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "prédio residencial de concreto de 20 andares (o mesmo nas 4 partes)",
+   "geometria_real": [
+    "fachada com grade de janelas e varandas com guarda-corpo, faixa de laje a cada andar",
+    "platibanda de tijolo e caixa-d’água cilíndrica com tampa cônica no topo",
+    "térreo com pilotis, portaria envidraçada e marquise",
+    "no corte: lajes empilhadas, pilares alinhados, coluna de água e estacas na fundação",
+    "carro hatch como comparador de escala (cabine envidraçada, rodas, farol)"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se prédio residencial brasileiro pela grade de janelas/varandas, pela caixa cilíndrica no topo e pelo térreo com pilotis — sem ler placa nenhuma."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino)."
+ },
+ "roteiro_qa": {
+  "gancho": {
+   "tipo": "numero",
+   "texto": "quantas toneladas",
+   "em_s": 0.5
+  },
+  "veredito_parcial": {
+   "texto": "Spoiler da conta",
+   "em_s": 3.0
+  },
+  "micro_payoffs": [
+   {
+    "cena": 4,
+    "em_s": 14.5,
+    "entrega": "A fachada tem mil e duzentos metros quadrados."
+   },
+   {
+    "cena": 7,
+    "em_s": 23.6,
+    "entrega": "São cento e oito quilômetros por hora."
+   },
+   {
+    "cena": 10,
+    "em_s": 33.5,
+    "entrega": "Somando tudo dá sessenta e oito toneladas de força."
+   },
+   {
+    "cena": 13,
+    "em_s": 43.6,
+    "entrega": "O peso vence onze vezes esse empurrão de lado."
+   },
+   {
+    "cena": 16,
+    "em_s": 55.6,
+    "entrega": "Igual na parte passada, o achismo errou de novo."
+   },
+   {
+    "cena": 18,
+    "em_s": 65.0,
+    "entrega": "Veredito da série: peso pilar água e vento contam a história."
+   }
+  ],
+  "sem_meta_conversa_inicial": true,
+  "conclusao": "peso vence onze vezes esse empurrão",
+  "fechamento_sem_cauda_eco": true,
+  "objeto_documento": {
+   "objeto": "fachada de 1.200 m²",
+   "conta_no_objeto": "q=0,613·30² → 67,5 tf = 45 carros",
+   "cena": 10,
+   "legivel_ao_pausar": true
+  },
+  "fonte": {
+   "bibliografica": "ABNT NBR 6123",
+   "na_legenda": true
+  }
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "id": "ei-043-suporte-do-ar-condicionado",
+ "formula": "F5",
+ "titulo": "Como o suporte do ar-condicionado fica na parede? ❄️",
+ "descricao": "Montagem passo a passo, só no esquema: o técnico escolhe o lugar, marca o nível, fixa os suportes, apoia a condensadora, liga tubulação, dreno e cabos e testa o conjunto. No exemplo calculado, a condensadora de trinta e cinco quilos e seiscentos e cinquenta gramas gera cerca de onze quilos de força de tração no parafuso de cima de cada suporte. Ressalva: instalação é serviço de técnico credenciado; este vídeo não ensina a executar.",
+ "tags": [
+  "ar-condicionado",
+  "split",
+  "condensadora",
+  "suporte",
+  "parede",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "massa": {
+    "valor": 35.65,
+    "unidade": "kg",
+    "fonte": 0
+   },
+   "peso": {
+    "valor": 35.65,
+    "unidade": "kgf",
+    "hipotese": "a mesma massa, parada: trinta e cinco quilos e seiscentos e cinquenta gramas de força"
+   },
+   "profundidade": {
+    "valor": 36,
+    "unidade": "cm",
+    "fonte": 0
+   },
+   "braco": {
+    "valor": 18,
+    "unidade": "cm",
+    "hipotese": "centro do peso a meia profundidade da caixa, sem contar folga até a parede"
+   },
+   "suportes": {
+    "valor": 2,
+    "unidade": "1",
+    "hipotese": "dois suportes dividindo a carga por igual"
+   },
+   "distancia_parafusos": {
+    "valor": 30,
+    "unidade": "cm",
+    "hipotese": "distância vertical entre parafusos do suporte do exemplo esquemático, não é medida de fabricante"
+   }
+  },
+  "resultados": {
+   "peso_por_suporte": {
+    "valor": 17.825,
+    "unidade": "kgf",
+    "formula": "peso / suportes"
+   },
+   "momento": {
+    "valor": 3.2085,
+    "unidade": "kgf.m",
+    "formula": "peso_por_suporte * braco"
+   },
+   "momento_nm": {
+    "valor": 31.47,
+    "unidade": "N.m",
+    "formula": "momento"
+   },
+   "tracao_topo": {
+    "valor": 10.695,
+    "unidade": "kgf",
+    "formula": "momento / distancia_parafusos"
+   }
+  },
+  "nota": "Exemplo declarado: condensadora Elgin Eco de vinte e quatro mil BTU por hora, unidade externa KXFE24C2CA, peso líquido de trinta e cinco quilos e seiscentos e cinquenta gramas e profundidade de trinta e seis centímetros na ficha do produto. Equilíbrio estático simplificado: dois suportes dividindo por igual, centro do peso a meia profundidade, parafusos do suporte separados por trinta centímetros no esquema. Momento por suporte perto de trinta e um newtons vezes metro; o binário transforma o momento em tração de cerca de onze quilos de força no parafuso de cima, enquanto a parte de baixo empurra a parede e o peso desce como cisalhamento. Vibração, vento, folga até a parede, parede e fixação reais mudam o número. Instalação é serviço de técnico credenciado, como pede o manual Agratto citado; o vídeo mostra o esquema e a conta, não um roteiro de execução.",
+  "fontes": [
+   "Elgin Eco Cassete de vinte e quatro mil BTU por hora, ficha do produto na Frigelar: condensadora KXFE24C2CA com peso líquido de 35,65 kg e dimensões de 860 por 695 por 360 milímetros. https://www.frigelar.com.br/ar-condicionado-split-inverter-cassete-24000-btus-elgin-eco-frio-kxzp00n2da-kxfi24c2wa-kxfe24c2ca-220v/p/kit13082",
+   "Manual Agratto de split hi-wall: instalar com técnico especializado e rede credenciada, sem instalar ou remover sozinho. https://images.colombo.com.br/produtos/4612921/4612921_Ar_Condicionado_Split_Hi_Wall_On_Off_Agratto_One_30000_Btus_Frio_220V_Monofasico_ACS30FR4_02_13155889.pdf",
+   "Equilíbrio de momentos: momento igual a força vezes braço; binário de parafusos com força igual a momento dividido pela distância entre eles."
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "massa"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "profundidade"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    13,
+    14
+   ],
+   "diz": [
+    "braco",
+    "peso_por_suporte",
+    "momento_nm"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "distancia_parafusos"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "tracao_topo",
+    "peso_por_suporte"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Como essa caixa pesada fica pendurada na parede?",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "gancho",
+    "tela": "NA PAREDE?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: o parafuso de cima trabalha puxado pra fora.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "peso"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O parafuso de cima é puxado pra fora ou empurrado pra dentro?",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes de continuar a conta.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Primeiro, o técnico escolhe parede firme e lugar bem ventilado.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "passo_local",
+    "valor": "PASSO 1: O LUGAR"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Depois ele marca o nível dos suportes, com calma e trena.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "passo_marca",
+    "valor": "PASSO 2: O NÍVEL"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Os suportes entram na parede, com parafusos em cima e embaixo.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "passo_fixa",
+    "valor": "PASSO 3: OS SUPORTES"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Com os suportes firmes, a condensadora pousa sobre os braços deles.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "passo_apoia",
+    "valor": "PASSO 4: A CAIXA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Depois vêm tubulação, dreno e cabos ligando as duas unidades.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "passo_liga",
+    "valor": "PASSO 5: AS LIGAÇÕES"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "No fim, vácuo, teste de vazamento e aparelho funcionando direitinho.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "passo_testa",
+    "valor": "PASSO 6: O TESTE"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Nosso exemplo é grande: condensadora de trinta e seis quilos.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "peso",
+    "valor": "35,65 kg"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: esse peso mora longe da parede, nos braços.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "A caixa tem trinta e seis centímetros de profundidade total.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "braco",
+    "valor": "36 cm"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O centro do peso fica a dezoito centímetros da parede.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "braco",
+    "valor": "18 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Cada suporte carrega dezoito quilos de força pra baixo, no exemplo.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "conta",
+    "valores": [
+     "18 kgf",
+     "18 cm"
+    ],
+    "resultado": "31 N·m",
+    "nota": "momento por suporte, arredondado"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Parafusos do exemplo ficam a trinta centímetros um do outro.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "corte",
+    "tela": "30 cm"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O momento vira tração: onze quilos de força puxando o topo.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "barra",
+    "amp": 0.6111111111111112,
+    "marca_rotulo": "PESO POR SUPORTE: 18 kgf",
+    "valor": "11 kgf",
+    "titulo": "TRAÇÃO NO PARAFUSO DE CIMA",
+    "_marca_amp": 0.9444444444444444
+   },
+   "som": [
+    "boom",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "veredito",
+    "texto": "TRAÇÃO NO TOPO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Ressalva honesta: instalação é serviço de técnico, não roteiro pra executar.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Resumindo: a caixa empurra embaixo e puxa o parafuso de cima.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "resumo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "E é por isso que essa caixa pesada fica pendurada na parede.",
+   "visual": {
+    "tipo": "suporte",
+    "modo": "gancho",
+    "final": true,
+    "tela": "PUXA O TOPO!"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Na sua casa, a condensadora fica na parede ou no chão? Fontes: ficha Elgin da condensadora de 35,65 kg e manual Agratto pedindo técnico credenciado; a tração de onze quilos de força é do exemplo esquemático e muda com suporte, parede e fixação reais."
+}

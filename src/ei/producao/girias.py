@@ -62,6 +62,19 @@ def checar(roteiro: dict, banco: dict | None = None) -> list[str]:
     sens = [_sem_acento(p) for p in regras['palavras_sensiveis']]
     falas = [c['fala'] for c in roteiro['cenas']]
     n = len(falas)
+    # capitao-opt-in:inicio (bordão declarado é assinatura, não gíria;
+    # fora do hash de quem não declara capitao — ver estoque.py)
+    # Bordão do Capitão declarado em capitao.bordao_falado é assinatura
+    # do canal (abertura/fechamento), não gíria solta: sai da checagem
+    # de distância/forma só nessas duas cenas e só na frase exata.
+    bordao = (roteiro.get('capitao') or {}).get('bordao_falado')
+    if bordao:
+        eco = bordao.rstrip('!') + ' de novo?'
+        if falas and falas[0].startswith(bordao):
+            falas[0] = falas[0][len(bordao):].strip()
+        if n > 1 and falas[-1].endswith(eco):
+            falas[-1] = falas[-1][:-len(eco)].strip()
+    # capitao-opt-in:fim
     tem_morte = [any(re.search(rf'\b{p}\b', _sem_acento(f)) for p in sens) for f in falas]
     zona = {j for i, m in enumerate(tem_morte) if m
             for j in range(i - regras['zona_sensivel_cenas'], i + regras['zona_sensivel_cenas'] + 1)}

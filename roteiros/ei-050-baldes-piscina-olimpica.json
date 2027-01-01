@@ -1,0 +1,832 @@
+{
+ "id": "ei-050-baldes-piscina-olimpica",
+ "formula": "F6",
+ "versao_schema": 2,
+ "titulo": "Quantos baldes enchem uma piscina olímpica? 🏊",
+ "descricao": "Cinquenta por vinte e cinco metros, dois metros de fundura no exemplo clássico: dois milhões e quinhentos mil litros, ou duzentos e cinquenta mil baldes de dez litros. Ressalva: a regra atual da World Aquatics pede dois metros e meio de fundura em Olimpíada e Mundial, e aí a fila cresce; balde e ritmo são hipóteses declaradas do exemplo.",
+ "tags": [
+  "piscina",
+  "balde",
+  "agua",
+  "volume",
+  "engenharia"
+ ],
+ "opiniao": {
+  "texto": "Eu prefiro encher piscina com mangueira, porque balde cobra caro das costas.",
+  "alvo": "habito"
+ },
+ "humor": {
+  "reacao": "capacete_gira",
+  "cena_payoff": 10,
+  "pausa_antes_ms": 450,
+  "pausa_depois_ms": 600,
+  "callback": {
+   "referencia": "ei-049-telha-de-barro",
+   "texto": "Igual na telha de barro, a água de novo aprontou quietinha, sem fazer barulho."
+  }
+ },
+ "reciprocidade": {
+  "fechamento_pauta": {
+   "tipo": "foto_ou_pergunta",
+   "texto": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta. Bora fazer a conta de novo?",
+   "aviso_privacidade": "Se mandar foto: sem rosto, sem placa e sem endereço na imagem. Só uso a foto com a sua autorização, e posso não conseguir responder a todo mundo."
+  },
+  "comentario_fixado": {
+   "pergunta": "Você encheria a piscina de balde ou de mangueira?",
+   "opcoes": [
+    "De balde",
+    "De mangueira"
+   ]
+  }
+ },
+ "calculos": {
+  "entradas": {
+   "comprimento": {
+    "valor": 50,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "largura": {
+    "valor": 25,
+    "unidade": "m",
+    "fonte": 0
+   },
+   "profundidade": {
+    "valor": 2,
+    "unidade": "m",
+    "fonte": 1,
+    "hipotese": "fundura clássica do exemplo, mínimo das Facilities Rules da FINA 2021–2025; a regra atual pede mais em Olimpíada e Mundial"
+   },
+   "profundidade_atual": {
+    "valor": 2.5,
+    "unidade": "m",
+    "fonte": 2
+   },
+   "balde": {
+    "valor": 10,
+    "unidade": "L",
+    "hipotese": "balde comum de limpeza cheio, volume de exemplo"
+   },
+   "chute": {
+    "valor": 100000,
+    "unidade": "baldes",
+    "hipotese": "limiar redondo da pergunta binária, não é resultado"
+   },
+   "ritmo": {
+    "valor": 1,
+    "unidade": "baldes/min",
+    "hipotese": "ritmo hipotético sem parar, só para dimensionar o absurdo"
+   },
+   "minutos_dia": {
+    "valor": 1440,
+    "unidade": "min/dia",
+    "hipotese": "conversão de calendário do dia inteiro, sem pausa"
+   }
+  },
+  "resultados": {
+   "volume": {
+    "valor": 2500,
+    "unidade": "m3",
+    "formula": "comprimento * largura * profundidade"
+   },
+   "volume_litros": {
+    "valor": 2500000,
+    "unidade": "L",
+    "formula": "volume"
+   },
+   "baldes": {
+    "valor": 250000,
+    "unidade": "baldes",
+    "formula": "volume / balde"
+   },
+   "tempo_min": {
+    "valor": 250000,
+    "unidade": "min",
+    "formula": "baldes / ritmo"
+   },
+   "tempo_dias": {
+    "valor": 173.61,
+    "unidade": "dia",
+    "formula": "tempo_min / minutos_dia"
+   },
+   "baldes_atual": {
+    "valor": 312500,
+    "unidade": "baldes",
+    "formula": "comprimento * largura * profundidade_atual / balde"
+   }
+  },
+  "nota": "Volume de caixa retangular: comprimento vezes largura vezes fundura. No exemplo clássico, cinquenta por vinte e cinco por dois metros são dois mil e quinhentos metros cúbicos, dois milhões e quinhentos mil litros; dividido pelo balde de dez litros, duzentos e cinquenta mil baldes. A um balde por minuto sem parar, são duzentos e cinquenta mil minutos, perto de cento e setenta e quatro dias. Ressalva: a fundura de dois metros é o mínimo clássico; a regra atual pede dois metros e meio em Olimpíada e Mundial, o que levaria a trezentos e doze mil e quinhentos baldes no mesmo exemplo. Piscina real tem borda, escada e nível abaixo da borda: o exemplo é a caixa ideal declarada.",
+  "fontes": [
+   "World Aquatics, Competition Regulations (página oficial das regras vigentes): piscina longa de cinquenta metros e largura mínima de vinte e cinco metros em Olimpíada e Mundial. https://www.worldaquatics.com/rules/competition-regulations",
+   "Olympic-size swimming pool (Wikipedia, citando as FINA Facilities Rules 2021–2025): cinquenta por vinte e cinco metros, fundura mínima clássica de dois metros e volume de dois milhões e quinhentos mil litros nessa fundura nominal. https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+   "EWAC Pools, Competition Pool Dimensions (citando os Competition Regulations da World Aquatics vigentes em 2026): fundura mínima atual de dois metros e meio em Olimpíada e Mundial. https://www.ewacpools.com/knowledge-base/competition-pool-dimensions/"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1,
+    2
+   ],
+   "diz": [
+    "chute"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4
+   ],
+   "diz": [
+    "comprimento"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    5
+   ],
+   "diz": [
+    "largura"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "profundidade"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "comprimento",
+    "largura",
+    "volume"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "volume_litros"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "balde"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10,
+    18,
+    20
+   ],
+   "diz": [
+    "baldes"
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "ritmo"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "tempo_dias"
+   ],
+   "fontes": []
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    16
+   ],
+   "diz": [
+    "profundidade_atual"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    17
+   ],
+   "diz": [
+    "baldes_atual"
+   ],
+   "fontes": [
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Bora fazer a conta! Quantos baldes enchem uma piscina olímpica inteira?",
+   "intencao": "gancho",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "abertura",
+    "tela": "QUANTOS BALDES?",
+    "rotulo": "a pergunta",
+    "palavra": "QUANTOS BALDES?"
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.3,
+    2.0
+   ]
+  },
+  {
+   "fala": "Spoiler, passa de cem mil baldes, e ainda sobra troco.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "contexto",
+    "mascote": "neutro",
+    "rotulo": "o spoiler",
+    "palavra": "PASSA DE 100 MIL"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Você chuta mais ou menos de cem mil baldes?",
+   "intencao": "pergunta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "aposta",
+    "mascote": "aposta",
+    "pergunta": "MAIS OU MENOS DE 100 MIL?",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "ciano"
+     ]
+    ],
+    "rotulo": "a aposta",
+    "palavra": "MAIS OU MENOS?"
+   },
+   "som": [
+    "suspense"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute antes da conta.",
+   "intencao": "suspense",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "pausa",
+    "tela": "PAUSA E COMENTA",
+    "opcoes": [
+     [
+      "MAIS",
+      "vermelho"
+     ],
+     [
+      "MENOS",
+      "ciano"
+     ]
+    ],
+    "rotulo": "a pausa",
+    "palavra": "PAUSA E COMENTA"
+   },
+   "som": [
+    "tique"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.15,
+    1.4
+   ]
+  },
+  {
+   "fala": "De comprimento, a piscina olímpica tem cinquenta metros oficiais.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "medida",
+    "valor": "50 m",
+    "nota": "comprimento oficial",
+    "rotulo": "o comprimento",
+    "palavra": "50 METROS"
+   },
+   "som": [
+    "tique"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "De largura, são vinte e cinco metros de parede a parede.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "medida",
+    "valor": "25 m",
+    "nota": "largura oficial",
+    "rotulo": "a largura",
+    "palavra": "25 METROS"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "No exemplo clássico, a fundura fica em dois metros certinhos.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "medida",
+    "valor": "2 m",
+    "nota": "fundura do exemplo clássico",
+    "rotulo": "a fundura",
+    "palavra": "2 METROS"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "zoom_detalhe",
+   "recurso_didatico": [
+    "zoom_ponto_critico",
+    "comparacao_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Multiplicando tudo, cabem dois mil e quinhentos metros cúbicos de água.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "conta",
+    "valores": [
+     "50 m",
+     "25 m"
+    ],
+    "resultado": "2.500 m³",
+    "nota": "vezes a fundura do exemplo",
+    "rotulo": "a conta",
+    "palavra": "2.500 m³"
+   },
+   "som": [
+    "tique"
+   ],
+   "plano": "raio_x",
+   "recurso_didatico": [
+    "contagem",
+    "raio_x"
+   ],
+   "estimulo_em_s": [
+    0,
+    0.2,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "fala": "Isso vira dois milhões e quinhentos mil litros.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "litros",
+    "valor": "2,5 MILHÕES DE LITROS",
+    "rotulo": "os litros",
+    "palavra": "2,5 MILHÕES"
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "contagem",
+    "troca_de_escala"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "Nosso balde de exemplo carrega dez litros cheios.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "balde",
+    "valor": "10 L",
+    "mascote": "neutro",
+    "rotulo": "o balde",
+    "palavra": "BALDE DE 10 L"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "Dividindo tudo, são duzentos e cinquenta mil baldes enfileirados.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "payoff",
+    "valor": "250 MIL BALDES",
+    "mascote": "espanto",
+    "rotulo": "o payoff",
+    "palavra": "250 MIL BALDES"
+   },
+   "som": [
+    "boom",
+    "ding"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.8,
+    3.5
+   ],
+   "reacao_capitao": {
+    "personagem": "capitao_prancheta_viva",
+    "conceito": "C",
+    "gesto": "papel_amassa_no_susto",
+    "expressao": "espanto"
+   }
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "cta",
+    "texto": "SEGUE PRA PRÓXIMA CONTA",
+    "mascote": "aposta",
+    "rotulo": "o convite",
+    "palavra": "SEGUE A CONTA"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "Num ritmo de um balde por minuto, sem parar.",
+   "intencao": "tensao",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "ritmo",
+    "valor": "1 BALDE POR MINUTO",
+    "mascote": "neutro",
+    "rotulo": "o ritmo",
+    "palavra": "1 POR MINUTO"
+   },
+   "som": [
+    "tique"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "contagem",
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "Isso dá cento e setenta e quatro dias de balde atrás de balde.",
+   "intencao": "payoff",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "dias",
+    "valor": "174 DIAS",
+    "nota": "sem parar, dia e noite",
+    "mascote": "espanto",
+    "rotulo": "o tempo",
+    "palavra": "174 DIAS"
+   },
+   "som": [
+    "boom"
+   ],
+   "plano": "antes_depois",
+   "recurso_didatico": [
+    "antes_depois",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Igual na telha de barro, a água de novo aprontou quietinha, sem fazer barulho.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "callback",
+    "tela": "DE NOVO?!",
+    "mascote": "ironia",
+    "rotulo": "o retorno",
+    "palavra": "DE NOVO?!"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_objeto",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Ressalva honesta da conta: a regra atual pede mais fundura.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "contexto",
+    "mascote": "neutro",
+    "rotulo": "a ressalva",
+    "palavra": "RESSALVA HONESTA"
+   },
+   "som": [
+    "tique"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [
+    "objeto_conhecido"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "São dois metros e cinquenta centímetros de fundura mínima.",
+   "intencao": "contexto",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "ressalva",
+    "valor": "2,5 m",
+    "nota": "fundura mínima atual em Olimpíada e Mundial",
+    "rotulo": "a regra atual",
+    "palavra": "2,5 METROS"
+   },
+   "som": [
+    "tique"
+   ],
+   "plano": "diagrama",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "Aí seriam trezentos e doze mil e quinhentos baldes.",
+   "intencao": "conta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "sensibilidade",
+    "valor": "312.500 BALDES",
+    "mascote": "espanto",
+    "rotulo": "e se for mais fundo",
+    "palavra": "312.500 BALDES"
+   },
+   "som": [
+    "whoosh"
+   ],
+   "plano": "comparacao",
+   "recurso_didatico": [
+    "comparacao_escala",
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "fala": "O veredito: piscina olímpica não se enche de balde, nem com paciência.",
+   "intencao": "veredito",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "veredito",
+    "texto": "250 MIL BALDES",
+    "mascote": "veredito",
+    "rotulo": "o veredito",
+    "palavra": "VEREDITO"
+   },
+   "som": [
+    "ding"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [
+    "contagem"
+   ],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Eu prefiro encher piscina com mangueira, porque balde cobra caro das costas.",
+   "intencao": "ironia",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "opiniao",
+    "tela": "EU ACHO:",
+    "mascote": "ironia",
+    "rotulo": "a opinião",
+    "palavra": "MANGUEIRA!"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "geral",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    1.7,
+    3.4
+   ]
+  },
+  {
+   "fala": "Tem gambiarra aí? Manda foto ou pergunta, que pode virar a próxima conta. Bora fazer a conta de novo?",
+   "intencao": "cta",
+   "visual": {
+    "tipo": "piscina",
+    "modo": "fechamento",
+    "texto": "250 MIL BALDES",
+    "tela": "MANDA A PAUTA",
+    "rotulo": "o fechamento",
+    "palavra": "MANDA A PAUTA"
+   },
+   "som": [
+    "pop"
+   ],
+   "plano": "close_personagem",
+   "recurso_didatico": [],
+   "estimulo_em_s": [
+    0,
+    0.8,
+    1.3,
+    3.0,
+    4.6
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você encheria a piscina de balde ou de mangueira? Comenta: de balde ou de mangueira. Fonte: World Aquatics, piscina de cinquenta por vinte e cinco metros; o exemplo clássico usa dois metros de fundura e balde de dez litros, e a regra atual pede dois metros e meio em Olimpíada e Mundial.",
+ "direcao_arte": {
+  "objeto_central": {
+   "nome": "piscina olímpica (balde de 10 L como comparador)",
+   "geometria_real": [
+    "retângulo 2:1 (50 m × 25 m) visto em perspectiva, água azul com linhas de raia no fundo",
+    "10 raias separadas por cordas flutuantes com boias alternadas, bandeirinhas de costas e escada de inox",
+    "blocos de partida inclinados e numerados na cabeceira",
+    "balde tronco-cônico com alça semicircular e borda reforçada, ao lado da borda",
+    "deck e parede de azulejos, linhas de fundo com T"
+   ],
+   "reconhecivel_sem_etiqueta": true,
+   "teste_1s": "Em 1 s lê-se piscina de competição pelas raias e pelos blocos de partida, e o balde pela forma tronco-cônica com alça — sem ler placa nenhuma."
+  },
+  "assinatura_marca": [
+   "faixa_tinta",
+   "grade_projeto",
+   "capitao_prancheta_viva",
+   "carimbo"
+  ],
+  "cena_do_conteudo": true,
+  "fundo_claro_quente": true,
+  "placas": true,
+  "palavra_gigante": true,
+  "cena_numerada": true
+ },
+ "capitao": {
+  "bordao_falado": "Bora fazer a conta!",
+  "bordao_voz_nova": "Oxe, bora fazer a conta!",
+  "assinatura": true,
+  "nota": "Bordão falado na voz faber atual sem o 'oxe' (gíria candidata em config/girias.json: só com voz de sotaque nordestino). Quando a voz pernambucana for aprovada, trocar a fala da cena 0 e do fechamento por bordao_voz_nova e aprovar a gíria — o lugar está marcado aqui e em ritual.BORDAO_VOZ_NOVA."
+ }
+}

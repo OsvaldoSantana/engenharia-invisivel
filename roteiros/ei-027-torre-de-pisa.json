@@ -1,0 +1,520 @@
+{
+ "id": "ei-027-torre-de-pisa",
+ "formula": "F4",
+ "titulo": "Por que a Torre de Pisa não cai? 🗼",
+ "descricao": "O peso passa por dentro da base, mas o chão mole quase derrubou a torre mesmo assim. A saída foi tirar terra do lado alto e deixar ela voltar meio grau. A conta trata a torre como uma vara reta de 55 metros.",
+ "tags": [
+  "torre de pisa",
+  "itália",
+  "solo",
+  "fundação",
+  "equilíbrio",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "altura": {
+    "valor": 55,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "um_grau": {
+    "valor": 1,
+    "unidade": "C",
+    "hipotese": "um grau de inclinação, para a regra de bolso (C = grau)"
+   },
+   "meio_grau": {
+    "valor": 0.5,
+    "unidade": "C",
+    "fonte": 0
+   },
+   "meia_volta": {
+    "valor": 180,
+    "unidade": "C",
+    "hipotese": "meia volta tem 180 graus (pi radianos)"
+   },
+   "inclinacao": {
+    "valor": 5.5,
+    "unidade": "C",
+    "fonte": 1
+   },
+   "desvio": {
+    "valor": 2.3,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "diametro_base": {
+    "valor": 19.6,
+    "unidade": "m",
+    "fonte": 1
+   },
+   "medido": {
+    "valor": 44,
+    "unidade": "cm",
+    "fonte": 1
+   },
+   "fechou": {
+    "valor": 1990,
+    "unidade": "data",
+    "fonte": 2
+   },
+   "obra": {
+    "valor": 848,
+    "unidade": "dia",
+    "fonte": 0
+   },
+   "ano_fechou": {
+    "valor": 1990,
+    "unidade": "ano",
+    "fonte": 2
+   },
+   "ano_cavou": {
+    "valor": 1999,
+    "unidade": "ano",
+    "fonte": 0
+   }
+  },
+  "resultados": {
+   "raio": {
+    "valor": 9.8,
+    "unidade": "m",
+    "formula": "diametro_base / 2"
+   },
+   "topo_um": {
+    "valor": 0.96,
+    "unidade": "m",
+    "formula": "altura * pi * um_grau / meia_volta"
+   },
+   "topo_meio": {
+    "valor": 0.48,
+    "unidade": "m",
+    "formula": "altura * pi * meio_grau / meia_volta"
+   },
+   "obra_anos": {
+    "valor": 2.32,
+    "unidade": "ano",
+    "formula": "obra / 1"
+   },
+   "espera": {
+    "valor": 9,
+    "unidade": "ano",
+    "formula": "ano_cavou - ano_fechou"
+   }
+  },
+  "nota": "Ângulo pequeno: deslocamento = altura × ângulo em radianos. 55 × π × 0,5 / 180 = 0,48 m. O medido publicado é 44 cm (fontes 1 e 5); a Institution of Civil Engineers cita 38 cm. A diferença para 48 cm é esperada: a torre é curva, a altura de referência varia e a vara reta é uma simplificação. A distância de 2,3 m é a excentricidade da carga na base antes da obra. A regra da base vale para corpo rígido em chão firme; em solo mole existe a instabilidade por inclinação, por isso a torre corria risco mesmo com o peso dentro da base. Não se afirma data de queda.",
+  "fontes": [
+   "Burland, Jamiolkowski & Viggiani (2009), Leaning Tower of Pisa: behaviour after stabilization operations (lido): retirada de solo sob o lado norte de 9/2/1999 a 6/6/2001, 41 furos; redução de cerca de 1880 segundos de arco (meio grau, 10%); fundação muito perto da ruína; instabilidade por inclinação vem da pouca rigidez do solo; 10 m de siltes moles e argila marinha mole até 40 m. https://www.geocasehistoriesjournal.org/issues/volume-1-3/leaning-tower-of-pisa-behaviour-after-stabilization-operations/pdf",
+   "Agência ICE, dossiê técnico da obra em Pisa (lido): 55 m acima do chão; base em anel de 19,6 m; 14.500 t; 5,5 graus e excentricidade de 2,3 m em 1993; torre endireitada em 44 cm; cerca de 38 m³ de solo retirados. https://www.ice.it/en/my-home/repository/vetrine/40476/1683720430.2645.pdf",
+   "Ingenia, revista da Royal Academy of Engineering, The stabilisation of the Leaning Tower of Pisa (lida): 5,5 graus em 1990; fechada ao público em 1990; perto de cair; mexer no lado sul podia provocar o colapso. https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/",
+   "Jamiolkowski, Lancellotta & Pepe (1993) (lido): centro de gravidade a 22,6 m, excentricidade 2,3 m, base externa 19,58 m, margem contra tombamento muito baixa (1,09). https://core.ac.uk/download/229071386.pdf",
+   "Institution of Civil Engineers (lida): inclinação começou cinco anos após o início; construtores fizeram os andares de cima com um lado mais curto, e a torre ficou curva; furos inclinados sob o lado norte. https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/stabilising-the-leaning-tower-of-pisa",
+   "Il Post, 21/12/2026 (lido): solo sul com mais silte e argila; objetivo era estabilizar, não endireitar; 44 cm vieram da retirada de terra. https://www.ilpost.it/2026/12/21/torre-pisa-lavori-pendenza/",
+   "PBS NOVA, entrevista com John Burland (lida): correção maior começaria a aparecer e seria inadequada ao monumento. https://www.pbs.org/wgbh/nova/pisa/today.html",
+   "Building, entrevista com John Burland (lida): torre construída sobre 'uma cama de gelatina'; perigo iminente de tombar. https://www.building.co.uk/focus/the-man-who-saved-the-leaning-tower-of-pisa/1455.article",
+   "Vanderbilt University, demonstração 063 (lida): corpo rígido fica estável se o prumo do centro de massa cai dentro da base. https://www.vanderbilt.edu/physicsdemonstration/davesdemos/demonstrations/demo063.htm"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    1
+   ],
+   "fontes": [
+    0,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    2
+   ],
+   "fontes": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    3
+   ],
+   "fontes": [
+    5
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    4
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    5,
+    6,
+    8,
+    17
+   ],
+   "fontes": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "desvio",
+    "raio"
+   ],
+   "fontes": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    9
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "fechou",
+    "inclinacao"
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    11,
+    12
+   ],
+   "fontes": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "meio_grau"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A11",
+   "cenas": [
+    14
+   ],
+   "diz": [
+    "altura",
+    "um_grau",
+    "topo_um"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A12",
+   "cenas": [
+    15
+   ],
+   "diz": [
+    "meio_grau",
+    "topo_meio",
+    "medido"
+   ],
+   "fontes": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "A14",
+   "cenas": [
+    16
+   ],
+   "fontes": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "A13",
+   "cenas": [
+    13
+   ],
+   "compara": "obra_anos",
+   "maior_que": 2,
+   "menor_que": 2.5,
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A15",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "espera"
+   ],
+   "fontes": [
+    0,
+    2
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Por que a Torre de Pisa não cai?",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "praca",
+    "tela": "E NÃO CAI?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Spoiler: ela quase caiu. E foi salva tirando terra debaixo dela.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "cava",
+    "_tira": true,
+    "_z": 2.2
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Ali embaixo é barro mole, quase uma gelatina.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "solo"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E o lado sul afundou mais que o outro.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "solo",
+    "_lado": true,
+    "tela": "AFUNDOU"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Entortou ainda na obra. Compensaram nos andares de cima, e a torre ficou meio banana.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "obra",
+    "tela": "MEIO BANANA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: o peso da torre desce em linha reta até o chão.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "linha"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Se essa linha cai dentro da base, fica em pé. Se cai fora, tomba.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "bloco"
+   },
+   "som": [
+    "ding",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Na torre, a linha passava a dois metros e trinta do centro. A borda tá a quase dez.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "base",
+    "a": "2,3 m",
+    "b": "9,8 m",
+    "tela": "CAI DENTRO"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que essa regra é pra chão duro.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "chao",
+    "tela": "CHÃO DURO?"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "No chão mole, ela inclina e o lado de baixo afunda. Aí inclina mais, e afunda mais.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "bola",
+    "tela": "BOLA DE NEVE"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Em mil novecentos e noventa, com cinco graus e meio, fecharam a torre.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "fechada",
+    "valor": "5,5°"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Nove anos depois, a ideia doida: cavar embaixo dela, só que do lado alto.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "cava",
+    "tela": "CAVAR?!"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Foram tirando terra aos pouquinhos, e o lado alto foi baixando.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "cava",
+    "_tira": true,
+    "_z": 1.5
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Em pouco mais de dois anos, ela voltou só meio grau.",
+   "visual": {
+    "tipo": "veredito",
+    "texto": "SÓ MEIO GRAU",
+    "cor": "amarelo"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Parece nada? Com cinquenta e cinco metros de altura, cada grau vale quase um metro no topo.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "conta",
+    "alt": "55 m",
+    "a": "1 grau =",
+    "b": "quase 1 metro"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Então meio grau dá quase meio metro. O medido foi quarenta e quatro centímetros. Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "topo",
+    "valor": "44 cm"
+   },
+   "som": [
+    "whoosh",
+    "ding"
+   ]
+  },
+  {
+   "fala": "E por que não endireitaram tudo? Porque aí deixava de ser a Torre de Pisa.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "praca",
+    "_g": 0,
+    "_cara": "triste",
+    "tela": "SEM GRAÇA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Então é isso: o peso cai dentro da base, e o chão levou um ajuste.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "base",
+    "_g": 5,
+    "tela": "PESO DENTRO"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "E é assim que a Torre de Pisa continua de pé.",
+   "visual": {
+    "tipo": "pisa",
+    "modo": "praca",
+    "_g": 5,
+    "tela": "PESO DENTRO"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você subiria nela: sim ou não? Fonte: Burland, Jamiolkowski e Viggiani (2009); Institution of Civil Engineers."
+}

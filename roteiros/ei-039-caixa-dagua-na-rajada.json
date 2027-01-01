@@ -1,0 +1,478 @@
+{
+ "id": "ei-039-caixa-dagua-na-rajada",
+ "formula": "F1",
+ "trilha": "sobria",
+ "titulo": "Rajadas de setenta por hora derrubam caixa d'água? 💨",
+ "descricao": "Em Guarulhos (Parque Jandaia), uma caixa d'água caiu durante a ventania de 07/12/2026 e a Defesa Civil interditou oito prédios preventivamente (CNN Brasil, 09/12/2026); rajadas de até 70 km/h foram relatadas pela Prefeitura. A conta: 70 km/h = 19,4 m/s e q = 0,613·V² (NBR 6123) dá cerca de 232 Pa; numa caixa de exemplo (3 m × 3 m de área frontal, coeficiente de pressão 1, centro a 15 m, 10.000 L de água), o momento do vento fica perto de 21% do momento do peso. Ressalvas: dimensões, volume e braços são exemplo declarado, não a caixa daquele condomínio; o vídeo não diz por que aquela caixa caiu — isso é da vistoria.",
+ "tags": [
+  "caixa d'água",
+  "vento",
+  "rajada",
+  "Guarulhos",
+  "tombamento",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "rajada": {
+    "valor": 70,
+    "unidade": "km/h",
+    "fonte": 0
+   },
+   "predios": {
+    "valor": 8,
+    "unidade": "prédios",
+    "fonte": 0
+   },
+   "coef_q": {
+    "valor": 0.613,
+    "unidade": "kg/m3",
+    "fonte": 1
+   },
+   "conversao": {
+    "valor": 3.6,
+    "unidade": "x",
+    "hipotese": "fator de conversão km/h para m/s"
+   },
+   "diametro": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "exemplo declarado de largura da caixa, não a do caso"
+   },
+   "altura_caixa": {
+    "valor": 3,
+    "unidade": "m",
+    "hipotese": "exemplo declarado de altura da caixa"
+   },
+   "braco": {
+    "valor": 15,
+    "unidade": "m",
+    "hipotese": "exemplo declarado: altura do centro da caixa sobre a base"
+   },
+   "volume_caixa": {
+    "valor": 10000,
+    "unidade": "L",
+    "hipotese": "exemplo declarado de volume de água guardada"
+   },
+   "rho": {
+    "valor": 1000,
+    "unidade": "kg/m3",
+    "hipotese": "densidade da água, valor usual"
+   },
+   "g": {
+    "valor": 9.80665,
+    "unidade": "m/s2",
+    "hipotese": "gravidade padrão"
+   },
+   "base_raio": {
+    "valor": 1.5,
+    "unidade": "m",
+    "hipotese": "exemplo declarado: metade da base de apoio no modelo de bloco"
+   },
+   "base_pct": {
+    "valor": 100,
+    "unidade": "%",
+    "hipotese": "referência da comparação de momentos"
+   }
+  },
+  "resultados": {
+   "vel_ms": {
+    "valor": 19.444,
+    "unidade": "m/s",
+    "formula": "rajada"
+   },
+   "q": {
+    "valor": 231.83,
+    "unidade": "Pa",
+    "formula": "coef_q * vel_ms ** 2"
+   },
+   "area": {
+    "valor": 9,
+    "unidade": "m2",
+    "formula": "diametro * altura_caixa"
+   },
+   "forca": {
+    "valor": 2086.5,
+    "unidade": "N",
+    "formula": "q * area"
+   },
+   "forca_kgf": {
+    "valor": 212.76,
+    "unidade": "kgf",
+    "formula": "forca"
+   },
+   "mom_vento": {
+    "valor": 31297,
+    "unidade": "N.m",
+    "formula": "forca * braco"
+   },
+   "massa": {
+    "valor": 10000,
+    "unidade": "kg",
+    "formula": "volume_caixa * rho"
+   },
+   "peso": {
+    "valor": 98066.5,
+    "unidade": "N",
+    "formula": "massa * g"
+   },
+   "mom_peso": {
+    "valor": 147100,
+    "unidade": "N.m",
+    "formula": "peso * base_raio"
+   },
+   "razao_pct": {
+    "valor": 21.277,
+    "unidade": "%",
+    "formula": "mom_vento / mom_peso"
+   }
+  },
+  "nota": "Caso: caixa d'água do Parque Jandaia, Guarulhos, caiu na ventania de 07/12/2026; oito prédios interditados preventivamente após sinais de deterioração em outros reservatórios (CNN Brasil, 09/12/2026); rajadas de até 70 km/h segundo a Prefeitura de Guarulhos. Conta: V = 70/3,6 = 19,4 m/s; q = 0,613·19,4² ≈ 232 Pa (NBR 6123, coeficiente de pressão/arrasto tomado como 1 no exemplo). Exemplo declarado: área frontal 3×3 = 9 m², força ≈ 2.087 N ≈ 213 kgf, centro a 15 m, momento do vento ≈ 31,3 kN·m; água de 10.000 L pesa 98,1 kN e, com metade da base de 1,5 m no modelo simplificado de bloco, o momento do peso é ≈ 147 kN·m; razão ≈ 21%. O modelo ignora torre, ligações, corrosão, nível real e dinâmica da rajada: não explica a queda daquele caso.",
+  "fontes": [
+   "CNN Brasil, \"Prédios são interditados após queda de caixa d'água durante ventania em SP\", 09/12/2026 (Parque Jandaia, Guarulhos; oito prédios e 216 apartamentos interditados; rajadas de até 70 km/h segundo a Prefeitura). URL original da CNN Brasil não retornou na busca; texto republicado acessado em http://portaldasradios.com.br/noticias/predios-sao-interditados-apos-queda-de-caixa-dagua-durante-ventania-em-sp-1796820805262-97",
+   "ABNT NBR 6123, forças devidas ao vento: pressão dinâmica q = 0,613·Vk² (q em N/m², Vk em m/s), conforme material da UFPR sobre a norma. https://estruturas.ufpr.br/wp-content/uploads/MEF/Aulas/Aula24/vento_teoria.pdf"
+  ]
+ },
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    0,
+    4,
+    20
+   ],
+   "diz": [
+    "rajada"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    1
+   ],
+   "diz": [
+    "predios"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    6
+   ],
+   "diz": [
+    "rajada",
+    "conversao",
+    "vel_ms"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    7
+   ],
+   "diz": [
+    "coef_q",
+    "vel_ms",
+    "q"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    8
+   ],
+   "diz": [
+    "q",
+    "area",
+    "forca_kgf"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A6",
+   "cenas": [
+    9
+   ],
+   "diz": [
+    "razao_pct",
+    "base_pct"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A7",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "razao_pct"
+   ],
+   "fontes": [
+    1
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "fala": "Rajadas de setenta por hora derrubam caixa d'água?",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "gancho",
+    "tela": "CAIXA NA RAJADA!"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Em Guarulhos, oito prédios foram interditados preventivamente naquela semana.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Quem ganha no tombamento: vento empurrando ou água guardada?",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "aposta"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Pausa o vídeo e comenta seu chute. Sem espiar a conta.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "pausa",
+    "tela": "COMENTA AÍ"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A rajada relatada na cidade chegou a setenta quilômetros por hora.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "vento",
+    "texto": "70 km/h"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Bora de raio-x: vento vira pressão, pressão vira empurrão na caixa.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "corte"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Setenta por hora viram dezenove metros por segundo.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "conta",
+    "valores": [
+     "70 km/h",
+     "3,6"
+    ],
+    "operador": "÷",
+    "resultado": "19,4 m/s",
+    "nota": "mesma rajada, outra unidade"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Pela norma do vento, a pressão passa de duzentos e trinta.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "conta",
+    "valores": [
+     "0,613",
+     "19,4²"
+    ],
+    "operador": "×",
+    "resultado": "232",
+    "nota": "pascais · ar em kg/m³, velocidade por segundo"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Numa caixa de exemplo, o empurrão passa de duzentos quilos de força.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "conta",
+    "valores": [
+     "232",
+     "9 m²"
+    ],
+    "operador": "×",
+    "resultado": "213 kgf",
+    "nota": "força do vento no exemplo"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Só que a água guardada lá dentro pesa muito mais que isso.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "comparador",
+    "valores": [
+     "21%",
+     "100%"
+    ]
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Vento faz vinte e um por cento do momento do peso.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "barra",
+    "valor": "21%"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Segue o Engenharia Invisível pra ver o próximo raio-x.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "veredito",
+    "texto": "RAJADA"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Então ligação, torre e conservação da estrutura entram na história toda.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "ligacao"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Defesa é inspeção periódica, ancoragem firme e manutenção registrada em documento.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "defesa"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Caixa alta pede vistoria de perto, não só pintura nova por fora.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Parafuso frouxo e ferrugem mudam a conta inteira do conjunto.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "ligacao"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Por isso interdição preventiva protege quem mora embaixo.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "contexto"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ressalva: exemplo não é laudo daquele condomínio.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "ressalva"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "A causa daquele caso quem diz é a vistoria técnica completa.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "contexto"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "Vento empurra de lado; o conjunto inteiro responde junto.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "vento",
+    "texto": "VENTO EMPURRA"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "E é isso que setenta por hora fazem numa caixa alta.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "gancho",
+    "tela": "É A RAJADA!",
+    "final": true
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Quem ganha no tombamento de uma caixa alta: o vento ou a água guardada? Fonte: CNN Brasil (09/12/2026, Guarulhos, rajadas de até 70 km/h segundo a Prefeitura) e NBR 6123 (q = 0,613·V²); dimensões da conta são exemplo declarado, sem veredito sobre o caso."
+}
