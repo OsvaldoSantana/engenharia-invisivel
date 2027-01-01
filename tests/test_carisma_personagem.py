@@ -15,7 +15,7 @@ sys.path.insert(0, str(RAIZ / 'src'))
 
 from ei.producao import H, W, mascote as M  # noqa: E402
 
-VERSAO_EI006_ANTES = 'adffc652de50bad0'   # mesmo pino de test_biblioteca_fase3
+VERSAO_EI006_ANTES = '58bb655ce8e82352'   # mesmo pino de test_biblioteca_fase3
 
 
 def _render(expr='neutro', x=540, y=1180, s=560, t=1.0, vira=1):
