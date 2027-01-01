@@ -43,7 +43,7 @@
    ],
    "nome": "Hook de 3s",
    "posts": [],
-   "status": "planejado",
+   "status": "preparado",
    "variantes": [
     {
      "amostra_minima": 6,
@@ -55,7 +55,8 @@
      "id": "abertura-atual",
      "nome": "abertura atual (controle)"
     }
-   ]
+   ],
+   "nota_2027_01_01": "A variante 'hook-contradicao' passa a ser a abertura limpa (EI-054 a 057, src/ei/producao/rigor_abertura.py) e o controle é a abertura antiga. Começa depois do E11. Faltam 2 vídeos novos para fechar 6."
   },
   {
    "amostra_minima": 8,
@@ -377,7 +378,7 @@
      "variante": "lote5"
     }
    ],
-   "status": "em_coleta",
+   "status": "pausado",
    "variantes": [
     {
      "amostra_minima": 6,
@@ -389,7 +390,8 @@
      "id": "normal",
      "nome": "Fila normal sem personagem"
     }
-   ]
+   ],
+   "motivo_da_pausa": "01/01/2027: a comparação perdeu o controle. Desde 30/12 21h29 a 'fila normal' (EI-032, 005 e 029) também saiu na direção rigor com o Capitão, então os dois lados ficaram iguais na abertura, que é onde o público saiu. Follows: 0 nos 12 posts. Ver docs/DESEMPENHO_2027-01-01.md."
   },
   {
    "amostra_minima": 1,
@@ -446,6 +448,30 @@
      "id": "tema-avulso",
      "nome": "base historica tema avulso",
      "amostra_minima": null
+    }
+   ]
+  },
+  {
+   "amostra_minima": 8,
+   "criterio_decisao": "Contar quantos dos 8 passam de 600 Views em 24 h. Antes de 29/12 às 18h foram 12 de 15; depois, 0 de 12. Com 3 ou mais, o alcance voltou com a abertura antiga: ela vira o padrão. Com 0 ou 1, mesmo com skip mediano abaixo de 35%, a abertura não basta: parar a fila e levar ao titular o Status da Conta e o ritmo. Com 2, repetir com mais 4.",
+   "desenho": "Os 8 próximos da fila, todos de abertura antiga, sem intercalar outro estilo, na cadência de 3 h. Sem mudar legenda, duração ou voz no meio.",
+   "hipotese": "A queda começou a ser agravada pela abertura nova: voltar à abertura que tinha 26% de saída mediana devolve parte do alcance.",
+   "id": "E11",
+   "janela": "D+1 para contar; D+7 para fechar",
+   "metrica_primaria": "posts com mais de 600 Views em 24 h",
+   "metricas_secundarias": [
+    "Reels skip rate",
+    "Average watch time (s)",
+    "follows/1.000 Views"
+   ],
+   "nome": "Volta à abertura antiga",
+   "posts": [],
+   "status": "preparado",
+   "variantes": [
+    {
+     "amostra_minima": 8,
+     "id": "antiga",
+     "nome": "fundo escuro, um objeto, pergunta no quadro zero"
     }
    ]
   }

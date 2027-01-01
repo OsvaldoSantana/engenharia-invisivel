@@ -11,7 +11,7 @@ import random
 
 import cairocffi as cairo
 
-from . import rigor as R
+from . import rigor as R, rigor_abertura as A
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -365,6 +365,12 @@ def _balanca_prato(ctx, t):
 
 def peso_brasil(ctx, t, dur, v):
     m = v.get('modo', 'multidao')
+    if A.limpa(v):
+        A.palco(ctx, v)
+        _multidao(ctx, t, y_base=1160)
+        _balanca(ctx, t, agulha=max(0.0, min(1.0, .62 - .62 * 2.718 ** (-2.4 * t) + A.tranco(t, .3, .12))))
+        A.titulo(ctx, v, t)
+        return
     seq = _seq(v)
     R.cena_base(ctx, t, seq, REGUA, CLARA)
     R.chao(ctx, CHAO)

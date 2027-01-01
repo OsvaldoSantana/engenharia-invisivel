@@ -73,7 +73,7 @@ De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os se
 
 Backfill de 27/12/2026: Instagram @engenhariainvisivelraiox — EI-003 Ciclovia (26/12, 1.501 Views observadas em 27/12 12h43 BRT), EI-014 Elefante vs salto fino (noite de 26/12, 1.345 Views em 27/12 12h43 BRT) e EI-001 Pum mundial (27/12 12h53 BRT); YouTube EI-003 `QJ-M1BNccgE` espelhado do legado. Só fato datado entra: sem hora exata de publicação, a observação não vira `views_d1`; `views_d1`/`views_d7` ficam `null` até haver observação na janela, e `mp4_sha256` fica `null` onde o arquivo postado não foi confirmado (não se presume o hash do estoque).
 
-**Cadência final (titular, 27/12/2026):** postar o próximo a cada 1.000 Views do vídeo anterior ou 24h após ele, o que vier primeiro, **sem limite diário**. Em `config/canal.json`: bloco `cadencia` e `publicacao.por_dia: null` (sem teto no agendamento; número positivo voltaria a ser teto). A publicação automática do YouTube segue desligada pelo bloqueio vigente — cadência editorial não liga o pipeline.
+**Cadência (titular, 29/12/2026, mantida em 01/01/2027):** postar o próximo a cada 1.000 Views do vídeo anterior ou 3h após ele, com piso de 3h, **sem limite diário**. Em `config/canal.json`: bloco `cadencia` e `publicacao.por_dia: null` (sem teto no agendamento; número positivo voltaria a ser teto). A publicação automática do YouTube segue desligada pelo bloqueio vigente — cadência editorial não liga o pipeline.
 
 ## Declaração de mídia sintética/IA (Fase 0, 27/12/2026)
 

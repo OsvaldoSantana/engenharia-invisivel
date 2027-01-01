@@ -1,4 +1,4 @@
-# Painel mínimo — Engenharia Invisível (01/01/2027 01:05 BRT)
+# Painel mínimo — Engenharia Invisível (01/01/2027 18:58 BRT)
 
 Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no
 Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.
@@ -33,6 +33,18 @@ Vídeos têm idades diferentes: comparar taxa, não view bruta.
 | 30/12 17:29 | ei-050-baldes-piscina-olimpica | 129 | 135 | 50% | 10 s |
 | 30/12 21:29 | ei-032-ponte-de-pedra-sem-cola | 104 | 129 | 55.9% | 9 s |
 | 31/12 01:29 | ei-051-panela-de-pressao | 108 | 119 | 65.4% | 5 s |
+
+## Por estilo de abertura
+
+Estilos em `src/ei/producao/abertura.py`. Associação, não prova: os estilos saíram em datas diferentes.
+
+| Abertura | Posts | Skip mediano | Skip mín.–máx. | Watch mediano | Passaram de 600 Views |
+|---|---|---|---|---|---|
+| antiga | 18 | 28.7% | 20.2%–42.9% | 29 s | 12 de 18 |
+| capitao | 2 | 38% | 37%–39.1% | 9.5 s | 0 de 2 |
+| papel | 3 | 55.9% | 50%–65.4% | 9 s | 0 de 3 |
+
+**PARE A ABERTURA "papel":** os últimos 3 posts perderam 50% ou mais nos 3 primeiros segundos. Reveja a cena 0 antes de postar outro assim.
 
 ## Por vídeo
 
@@ -101,7 +113,7 @@ Protocolo e critério pré-escrito em `docs/FASE2_EXPERIMENTOS.md`; registro em 
 
 aguardando amostra (0/12) · métrica primária: share+save/1.000 Views (mediana por post), com Reels skip rate como trava
 
-### E2 — Hook de 3s (planejado)
+### E2 — Hook de 3s (preparado)
 
 aguardando amostra (0/12) · métrica primária: Reels skip rate % (mediana por post)
 
@@ -130,13 +142,13 @@ aguardando amostra (0/6) · métrica primária: follows/1.000 Views (mediana por
 
 aguardando amostra (0/4) · métrica primária: comments/1.000 Views (mediana por post), com Reels skip rate como trava
 
-### E7 — Intercalação lote 5 / Capitão Prancheta (em_coleta)
+### E7 — Intercalação lote 5 / Capitão Prancheta (pausado)
 
-amostra parcial (10/12) — não concluir · métrica primária: follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)
+amostra parcial (11/12) — não concluir · métrica primária: follows/1.000 Views por post (mediana lote 5 × mediana fila normal no mesmo período)
 
 | Variante | Posts | Views (soma) | Share+Save/1k | Follows/1k | Comments/1k | Skip mediano | Watch mediano |
 |---|---|---|---|---|---|---|---|
-| lote5 | 5/6 | 491 | 0 | 0 | 0 | 44.5% | 9.5 s |
+| lote5 | 6/6 | 491 | 0 | 0 | 0 | 44.5% | 9.5 s |
 | normal | 5/6 | 393 | 0 | 0 | 0 | 42.9% | 12 s |
 
 ### E9 — Variante de vencedor (EI-001, gancho novo) (preparado)
@@ -146,6 +158,10 @@ aguardando amostra (0/1) · métrica primária: share+save/1.000 Views e follows
 ### E10 — Mini-serie PARTE n/4 + cetico recorrente (EI-058-061) (preparado)
 
 aguardando amostra (0/4) · métrica primária: follows/1.000 Views agregado das 4 partes vs base 0,25
+
+### E11 — Volta à abertura antiga (preparado)
+
+aguardando amostra (0/8) · métrica primária: posts com mais de 600 Views em 24 h
 
 ## O que ainda não dá para concluir
 

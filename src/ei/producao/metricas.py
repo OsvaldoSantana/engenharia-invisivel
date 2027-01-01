@@ -24,7 +24,7 @@ import subprocess
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from . import publicacao as P
+from . import abertura, publicacao as P
 
 CONTA_INSTAGRAM = '17841445055045296'   # @engenhariainvisivelraiox
 CLI = '/opt/hatch/bin/instagram-cli'
@@ -215,13 +215,13 @@ def etiquetas_erradas(reg, experimentos):
                   for exp, var in _etiquetas((pl or {}).get('instagram') or {}) if exp in validas and var not in validas[exp])
 
 
+SAIDA_ALTA, SEGUIDOS = 40, 3      # 3 posts seguidos do mesmo estilo perdendo 40% ou mais nos 3 primeiros segundos
 JANELA, IDADE_MINIMA_H = 5, 12      # últimos 5 posts contra os anteriores; post com menos de 12 h ainda está subindo
 
 
 def secao_ordem(linhas):
     """Views na ordem em que os posts saíram. Por episódio, uma queda geral fica invisível."""
-    xs = sorted((x for x in linhas if x['obs'].get('views') is not None and (x['obs'].get('idade_h') or 0) >= IDADE_MINIMA_H
-                 and 'T' in str(x['ig'].get('publicado_em'))), key=lambda x: datetime.fromisoformat(x['ig']['publicado_em']))
+    xs = _maduros(linhas)
     views = [x['obs']['views'] for x in xs]; L = ['## Por ordem de publicação', '']
     if len(views) >= 3 * JANELA:
         agora, antes = _mediana(views[-JANELA:]), _mediana(views[:-JANELA])
@@ -236,6 +236,35 @@ def secao_ordem(linhas):
     return L + ['']
 
 
+def _maduros(linhas):
+    """Posts com leitura de 12 h ou mais, na ordem em que saíram."""
+    return sorted((x for x in linhas if x['obs'].get('views') is not None and (x['obs'].get('idade_h') or 0) >= IDADE_MINIMA_H
+                   and 'T' in str(x['ig'].get('publicado_em'))), key=lambda x: datetime.fromisoformat(x['ig']['publicado_em']))
+
+
+def secao_aberturas(linhas):
+    """Saída nos 3 primeiros segundos por estilo de abertura, e o aviso para parar de repetir um estilo que perde."""
+    grupos = {}
+    for x in _maduros(linhas):
+        if x['obs'].get('reels_skip_rate_pct') is not None:
+            grupos.setdefault(x.get('estilo') or '–', []).append(x['obs'])
+    if not grupos:
+        return []
+    L = ['## Por estilo de abertura', '',
+         'Estilos em `src/ei/producao/abertura.py`. Associação, não prova: os estilos saíram em datas diferentes.', '',
+         '| Abertura | Posts | Skip mediano | Skip mín.–máx. | Watch mediano | Passaram de 600 Views |', '|---|---|---|---|---|---|']
+    for nome, obs in grupos.items():
+        s = [o['reels_skip_rate_pct'] for o in obs]
+        L.append(f"| {nome} | {len(obs)} | {_fmt(_mediana(s), '%')} | {_fmt(min(s), '%')}–{_fmt(max(s), '%')} | "
+                 f"{_fmt(_mediana([o.get('average_watch_time_s') for o in obs]), ' s')} | {sum(o['views'] >= 600 for o in obs)} de {len(obs)} |")
+    for nome, obs in grupos.items():
+        ultimos = [o['reels_skip_rate_pct'] for o in obs[-SEGUIDOS:]]
+        if len(ultimos) == SEGUIDOS and min(ultimos) >= SAIDA_ALTA:
+            L += ['', f'**PARE A ABERTURA "{nome}":** os últimos {SEGUIDOS} posts perderam {_fmt(min(ultimos))}% ou mais nos 3 primeiros '
+                  'segundos. Reveja a cena 0 antes de postar outro assim.']
+    return L + ['']
+
+
 def painel(reg, roteiros, agora, experimentos=None):
     """1 página: por vídeo e agregado, taxas por 1.000 Views. Amostra pequena dita em voz alta."""
     linhas = []
@@ -247,11 +276,11 @@ def painel(reg, roteiros, agora, experimentos=None):
         r = roteiros.get(episodio) or {}
         hook = ((r.get('cenas') or [{}])[0].get('fala') or '–')
         linhas.append({'episodio': episodio, 'formula': r.get('formula', '–'), 'hook': hook,
-                       'duracao_s': obs.get('duracao_s'), 'obs': obs, 'ig': ig})
+                       'duracao_s': obs.get('duracao_s'), 'obs': obs, 'ig': ig, 'estilo': abertura.estilo({'id': episodio, **r}) if r else None})
     L = [f'# Painel mínimo — Engenharia Invisível ({agora.astimezone(FUSO):%d/%m/%Y %H:%M} BRT)', '',
          'Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no',
          'Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.',
-         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), '## Por vídeo', '',
+         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), *secao_aberturas(linhas), '## Por vídeo', '',
          '| Vídeo | Fórmula | Dur. | Idade | Views | Likes/1k | Comments/1k | Shares/1k | Saves/1k | Follows/1k | Average watch time | Reels skip rate |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for x in linhas:
