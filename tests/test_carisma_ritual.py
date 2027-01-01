@@ -20,7 +20,7 @@ sys.path.insert(0, str(RAIZ / 'src'))
 
 from ei.producao import H, W, ritual as R  # noqa: E402
 
-VERSAO_EI006_ANTES = '0f8995ba3fb976fe'   # mesmo pino de test_carisma_personagem
+VERSAO_EI006_ANTES = '58bb655ce8e82352'   # mesmo pino de test_carisma_personagem
 
 
 def _render(desenhar):

@@ -208,6 +208,34 @@ def secao_experimentos(reg, experimentos):
     return L
 
 
+def etiquetas_erradas(reg, experimentos):
+    """Posts cuja variante não existe no protocolo do experimento: não entram na amostra e a conta fica errada calada."""
+    validas = {e.get('id'): {v.get('id') for v in e.get('variantes') or []} for e in experimentos or []}
+    return sorted((ep, exp, var) for ep, pl in (reg.get('plataformas') or {}).items()
+                  for exp, var in _etiquetas((pl or {}).get('instagram') or {}) if exp in validas and var not in validas[exp])
+
+
+JANELA, IDADE_MINIMA_H = 5, 12      # últimos 5 posts contra os anteriores; post com menos de 12 h ainda está subindo
+
+
+def secao_ordem(linhas):
+    """Views na ordem em que os posts saíram. Por episódio, uma queda geral fica invisível."""
+    xs = sorted((x for x in linhas if x['obs'].get('views') is not None and (x['obs'].get('idade_h') or 0) >= IDADE_MINIMA_H
+                 and 'T' in str(x['ig'].get('publicado_em'))), key=lambda x: datetime.fromisoformat(x['ig']['publicado_em']))
+    views = [x['obs']['views'] for x in xs]; L = ['## Por ordem de publicação', '']
+    if len(views) >= 3 * JANELA:
+        agora, antes = _mediana(views[-JANELA:]), _mediana(views[:-JANELA])
+        L += [f'**QUEDA:** mediana de {_fmt(agora)} Views nos últimos {JANELA} posts, contra {_fmt(antes)} nos {len(views) - JANELA} '
+              'anteriores. O painel mostra quando caiu, não por quê.' if antes and agora < antes / 2 else
+              f'Mediana dos últimos {JANELA} posts: {_fmt(agora)} Views; dos {len(views) - JANELA} anteriores: {_fmt(antes)}.', '']
+    L += ['| Publicado (BRT) | Vídeo | Views | Mediana dos 5 até aqui | Skip | Watch |', '|---|---|---|---|---|---|']
+    for k, x in enumerate(xs):
+        o = x['obs']; quando = datetime.fromisoformat(x['ig']['publicado_em']).astimezone(FUSO)
+        L.append(f"| {quando:%d/%m %H:%M} | {x['episodio']} | {_fmt(o['views'])} | {_fmt(_mediana(views[max(0, k - JANELA + 1):k + 1]))} | "
+                 f"{_fmt(o.get('reels_skip_rate_pct'), '%')} | {_fmt(o.get('average_watch_time_s'), ' s')} |")
+    return L + ['']
+
+
 def painel(reg, roteiros, agora, experimentos=None):
     """1 página: por vídeo e agregado, taxas por 1.000 Views. Amostra pequena dita em voz alta."""
     linhas = []
@@ -223,7 +251,7 @@ def painel(reg, roteiros, agora, experimentos=None):
     L = [f'# Painel mínimo — Engenharia Invisível ({agora.astimezone(FUSO):%d/%m/%Y %H:%M} BRT)', '',
          'Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no',
          'Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.',
-         'Vídeos têm idades diferentes e Views continuam crescendo: comparar taxa, não view bruta.', '',
+         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), '## Por vídeo', '',
          '| Vídeo | Fórmula | Dur. | Idade | Views | Likes/1k | Comments/1k | Shares/1k | Saves/1k | Follows/1k | Average watch time | Reels skip rate |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for x in linhas:
@@ -242,7 +270,10 @@ def painel(reg, roteiros, agora, experimentos=None):
               for c in agg) + '.', '',
           '## Hooks (primeira fala)', '']
     L += [f"- {x['episodio']} ({x['formula']}): “{x['hook']}”" for x in linhas]
-    L += [''] + secao_experimentos(reg, ler_experimentos() if experimentos is None else experimentos)
+    exps = ler_experimentos() if experimentos is None else experimentos; erradas = etiquetas_erradas(reg, exps)
+    L += [''] + secao_experimentos(reg, exps)
+    if erradas:
+        L += ['**Etiquetas fora do protocolo, não contadas:** ' + '; '.join(f'{ep} ({exp}: {var})' for ep, exp, var in erradas) + '.', '']
     L += ['## O que ainda não dá para concluir', '',
           f'- Amostra de {len(linhas)} vídeo(s): nenhuma fórmula, hook ou duração “venceu”. Comparação por fórmula pede ≥3 posts por fórmula (Fase 2, E4).',
           '- Vídeo com poucas horas no ar tem skip rate e Average watch time imaturos; Insights pode atrasar até ~48 h.',
@@ -266,8 +297,10 @@ def main(argv=None):
     reg = P.ler(P.REGISTRO, {'plataformas': {}})
     agora = datetime.now(timezone.utc)
     if '--painel' not in argv:
-        feitas = coletar(reg, agora)
-        P.gravar(P.REGISTRO, reg)
+        try:
+            feitas = coletar(reg, agora)
+        finally:
+            P.gravar(P.REGISTRO, reg)      # a leitura que caiu no meio não joga fora o que já foi lido
         for ep, o in feitas.items():
             print(f"{ep}: Views {_fmt(o.get('views'))}, Likes {_fmt(o.get('likes'))}, "
                   f"Follows {_fmt(o.get('follows'))}, skip {_fmt(o.get('reels_skip_rate_pct'), '%')}, "

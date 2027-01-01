@@ -28,7 +28,7 @@ from ei.producao import entonacao as EN  # noqa: E402
 from ei.producao.roteiro import RoteiroInvalido, carregar  # noqa: E402
 from ei.producao.voz import Voz, velocidade  # noqa: E402
 
-VERSAO_EI006_ANTES = '0f8995ba3fb976fe'   # mesmo pino dos itens 1–6
+VERSAO_EI006_ANTES = '58bb655ce8e82352'   # mesmo pino dos itens 1–6
 DEMO = RAIZ / 'roteiros' / 'demo' / 'ei-910-demo-entonacao-sacola.json'
 FALA = 'São cinco quilos pendurados numa alça fina só.'
 

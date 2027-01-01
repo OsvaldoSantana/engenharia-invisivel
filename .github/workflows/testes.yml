@@ -1,7 +1,9 @@
 name: Testes
-# A suíte inteira em todo PR, com cairo, FFmpeg e num2words: nada fica pulado por falta de biblioteca.
+# A suíte inteira em todo PR e na main depois do merge (dois PRs verdes podem quebrar juntos), com cairo, FFmpeg e num2words: nada fica pulado por falta de biblioteca.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

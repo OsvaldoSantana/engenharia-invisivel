@@ -323,7 +323,7 @@ class TestSomECenas(unittest.TestCase):
         from ei.producao import H, W
         from ei.producao.cenas import CENAS
         exemplos = {}
-        for arq in sorted((ROOT / 'roteiros').glob('*.json')):
+        for arq in [*sorted((ROOT / 'roteiros').glob('*.json')), *sorted((ROOT / 'roteiros/variantes').glob('*.json'))]:
             for c in json.loads(arq.read_text(encoding='utf-8'))['cenas']:
                 exemplos.setdefault(c['visual']['tipo'], []).append(c['visual'])
         self.assertEqual(set(exemplos), set(CENAS), 'os roteiros devem exercitar toda cena da biblioteca')

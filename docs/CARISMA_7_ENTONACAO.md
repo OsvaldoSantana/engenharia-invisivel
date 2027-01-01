@@ -4,7 +4,7 @@ Autorizado pelo titular em 27/12/2026 ("monte um plano com muita pesquisa e
 implemente item a item individualmente de forma bem embasada"). Nada
 publicado, nenhum roteiro existente alterado: os 47 roteiros atuais
 (ei-001..ei-047), as variantes e os demos dos itens 3–6 ficam como estão,
-sem tocar arquivo nem hash (pino do EI-006 `0f8995ba3fb976fe` intacto). A
+sem tocar arquivo nem hash (pino do EI-006 `58bb655ce8e82352` intacto). A
 entoação é campo **opt-in por cena**: cena sem `intencao`, síntese legada
 idêntica; cena com `intencao`, direção aplicada no Piper.
 
