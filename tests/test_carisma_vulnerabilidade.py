@@ -22,7 +22,7 @@ sys.path.insert(0, str(RAIZ / 'src'))
 from ei.producao import H, W, vulnerabilidade as V  # noqa: E402
 from ei.producao.roteiro import RoteiroInvalido, carregar  # noqa: E402
 
-VERSAO_EI006_ANTES = 'adffc652de50bad0'   # mesmo pino dos itens 1, 2 e 3
+VERSAO_EI006_ANTES = '58bb655ce8e82352'   # mesmo pino dos itens 1, 2 e 3
 DEMOS = sorted((RAIZ / 'roteiros' / 'demo').glob('ei-90[45]-*.json'))
 
 
