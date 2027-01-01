@@ -2,6 +2,7 @@
 
     python -m ei.producao.publicacao planejar            # escreve id=... em GITHUB_OUTPUT (vazio = nada a fazer)
     python -m ei.producao.publicacao conferir            # dry-run: lê o canal e o Analytics, não grava nem envia
+    python -m ei.producao.publicacao pode-postar ID --plataforma instagram --arquivo X.mp4   # trava da postagem manual
     python -m ei.producao.publicacao reservar ID --saida saida   # confere o MP4 homologado e grava a intenção
     python -m ei.producao.publicacao enviar ID --saida saida     # relê a main e só envia se nada mudou
 
@@ -186,6 +187,22 @@ def ja_publicado(reg, episodio, plataforma):
     return False
 
 
+def livre(reg, episodio):
+    """Ainda pode entrar na fila do YouTube: sem reserva no pipeline e sem envio manual registrado em `plataformas`."""
+    return episodio not in reg['videos'] and not ja_publicado(reg, episodio, 'youtube')
+
+
+def motivos_para_nao_postar(reg, homs, revisores, episodio, plataforma, sha_mp4, ler_parecer, agora=None):
+    """Trava da postagem manual (Instagram, Facebook, TikTok): vazio = pode postar este arquivo nesta plataforma.
+
+    O MP4 pode ter sido renderizado fora do Actions; o que importa é ser, byte a byte, o que o parecer aprovou."""
+    erros = [f'já consta publicado em {plataforma}'] if ja_publicado(reg, episodio, plataforma) else []
+    h = homs.get(episodio); erros += homologacao.motivos_parecer(h, revisores, ler_parecer, agora)
+    if isinstance(h, dict) and h.get('sha256') != sha_mp4:
+        erros.append('o arquivo não é o MP4 homologado (hash diferente)')
+    return erros
+
+
 def registrar_plataforma(reg, episodio, plataforma, dados):
     """Grava no registro (em memória) a publicação de um episódio numa plataforma. Recusa duplicar.
 
@@ -205,7 +222,7 @@ def escolher(reg, fila, agora, hora_utc, por_dia=None):
     """Próximo da fila, ou None. Envia no máximo um dia à frente, para o aprendizado ainda poder mudar a fila."""
     if proxima_vaga(reg, agora, hora_utc, por_dia) > agora + timedelta(hours=36):
         return None
-    return next((i for i in fila if i not in reg['videos']), None)
+    return next((i for i in fila if livre(reg, i)), None)
 
 
 def corpo_do_video(roteiro, creditos, publicar_em):
@@ -238,7 +255,7 @@ def do_disco(caminho):
 
 def candidatos(cfg, reg, homologacoes, manifesto, ler_parecer=do_disco):
     """O que falta da fila e, disso, o que o QA independente homologou."""
-    faltam = [i for i in cfg['fila'] if i not in reg['videos']]; revisores = cfg['publicacao']['revisores_independentes']
+    faltam = [i for i in cfg['fila'] if livre(reg, i)]; revisores = cfg['publicacao']['revisores_independentes']
     return faltam, [i for i in faltam if not homologacao.motivos(homologacoes.get(i), manifesto.get(i), revisores, ler_parecer)]
 
 
@@ -283,7 +300,7 @@ def conferir_pacote(i, saida, hashes):
 def reservar(i, saida):
     def muda(m):
         agora = datetime.now(timezone.utc); cfg, reg, hashes = liberado(m, i); pub = cfg['publicacao']
-        if i in reg['videos']:
+        if not livre(reg, i):
             raise Recusado(f'{i} já está no registro')
         conferir_pacote(i, saida, hashes)
         reg['videos'][i] = {'estado': 'enviando', 'reservado_em': iso(agora), 'execucao': execucao(), **hashes,
@@ -414,11 +431,28 @@ def conferir(cfg, reg, agora, homologacoes, manifesto, get=youtube.get):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(); p.add_argument('acao', choices=['planejar', 'conferir', 'reservar', 'enviar'])
+    p = argparse.ArgumentParser(); p.add_argument('acao', choices=['planejar', 'conferir', 'pode-postar', 'reservar', 'enviar'])
     p.add_argument('id', nargs='?'); p.add_argument('--saida', default='saida')
+    p.add_argument('--plataforma', choices=PLATAFORMAS); p.add_argument('--arquivo')
     a = p.parse_args(argv)
     cfg = ler(CONFIG); reg = ler(REGISTRO, {'canal_id': None, 'videos': {}}); pub = cfg['publicacao']
     agora = datetime.now(timezone.utc); homs = ler(HOMOLOGACOES, {}); man = ler(MANIFESTO, {})
+    if a.acao == 'pode-postar':
+        if not (a.id and a.plataforma and a.arquivo):
+            p.error('pode-postar pede ID, --plataforma e --arquivo')
+        # A main de agora e as branches dados/* ainda não mescladas: outro operador pode ter postado há minutos
+        # ou revogado a homologação.
+        m = registro.Main(); erros = []
+        for r in registro.ramos('dados/'):
+            b = registro.Main(r)
+            if ja_publicado(b.json(REG), a.id, a.plataforma):
+                erros.append(f'já consta publicado em {a.plataforma} na branch {r}, ainda fora da main')
+            if (b.json('dados/homologacoes.json').get(a.id) or {}).get('revogada', False) is not False:
+                erros.append(f'homologação revogada na branch {r}, ainda fora da main')
+        erros += motivos_para_nao_postar(m.json(REG), m.json('dados/homologacoes.json'), m.json('config/canal.json')['publicacao']['revisores_independentes'],
+                                        a.id, a.plataforma, sha(Path(a.arquivo)), m.bytes)
+        print(f'{a.id} em {a.plataforma}: ' + ('NÃO POSTAR: ' + '; '.join(erros) if erros else 'arquivo homologado, e nenhum registro desta postagem na main nem nas branches dados/*. Falta o sim do titular, se este vídeo ainda não teve.'))
+        raise SystemExit(1 if erros else 0)
     if a.acao == 'planejar':
         print(f'registro: {len(reg["videos"])} vídeo(s)')      # log público: só totais
         if not youtube.configurado():

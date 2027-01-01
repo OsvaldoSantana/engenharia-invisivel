@@ -5,6 +5,7 @@ regra de QA da variante (45-60 s; o resto igual ao estoque).
 """
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -50,7 +51,9 @@ class TestVariantes(unittest.TestCase):
             r = carregar(arq)
             original = json.loads((RAIZ / 'roteiros' / f"{r['variante']['de']}.json")
                                   .read_text(encoding='utf-8'))
-            self.assertEqual(r['calculos'], original['calculos'])  # entradas, fórmulas, fontes, nota
+            # entradas, fórmulas, resultados, fontes e nota; a variante pode acrescentar o link da mesma fonte
+            sem_link = lambda c: {**c, 'fontes': [re.sub(r'\s+https?://\S+$', '', f) for f in c['fontes']]}
+            self.assertEqual(sem_link(r['calculos']), sem_link(original['calculos']))
             self.assertEqual(r['formula'], original['formula'])
 
     def test_variante_vencedor_ei001_direcao_e_planos(self):

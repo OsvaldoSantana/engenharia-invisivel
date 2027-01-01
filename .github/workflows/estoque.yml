@@ -21,6 +21,8 @@ jobs:
       PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main      # a ponta de agora: se esta execução esperou outra na fila, o commit do evento já está velho
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -55,9 +57,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
       - name: Registrar
-        run: |
-          python -m ei.producao.estoque registrar --saida saida
-          bash scripts/gravar_dados.sh "Estoque de Shorts"
+        run: python -m ei.producao.estoque registrar --saida saida --na-main
       - name: Situação
         run: |
           python -m ei.producao.estoque resumo
