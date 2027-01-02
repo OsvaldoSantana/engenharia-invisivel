@@ -61,3 +61,8 @@ Contar quantos dos 8 passam de 600 Views em 24 h.
   na main (PR #161), e estão sendo gerados de novo. Sem o parecer de um revisor diferente do produtor, `pode-postar` recusa.
 - A homologação de EI-054 a 057 não vale mais: o MP4 muda.
 - A direção rigor foi aprovada pelo titular. A exceção da cena 0 só vale se ele mesclar este PR.
+
+## EI-011
+
+O PR #166 refez o EI-011 na direção de papel depois de este texto ser escrito. O roteiro volta à arte antiga, que é a do
+E11. O parecer do PR #167 é do MP4 de papel (`3a6ebf2f`) e não serve para este vídeo.
