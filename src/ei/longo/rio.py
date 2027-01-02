@@ -305,7 +305,7 @@ def ferve(ctx, t, s):
     for c in (-190, 20, 205):
         h = 46 * k * (1 + .12 * math.sin(t * 7 + c)); ctx.move_to(c - 130, yc + 12); ctx.curve_to(c - 50, yc + 4, c - 40, yc - h, c, yc - h); ctx.curve_to(c + 40, yc - h, c + 50, yc + 4, c + 130, yc + 12); ctx.close_path(); preencher(ctx, '#7F5A46', lw=6)
         for i in range(15):
-            f = (t * 1.25 + i / 15 + c * .01) % 1; x = c + 74 * math.sin(i * 2.4) * f; y = yc - h - 150 * k * math.sin(math.pi * f * .9)
+            f = (t * 1.25 + i / 15 + c * .01) % 1; x = c + 74 * math.sin(i * 2.4) * f; y = yc - h - min(150 * k, max(16, yc - h - 600 * s['nivel'] - 18)) * math.sin(math.pi * f * .9)
             ctx.arc(x, y, 13 * (1 - f) + 4, 0, 7); preencher(ctx, '#C79A5B' if i % 2 else '#BFE9FF', lw=3)
     ctx.restore()
 
@@ -504,7 +504,7 @@ def gente(ctx, t, s):
 def sonda(ctx, t, s):
     """O furo fino que vem antes de tudo: desce em pancadas e, na rocha, traz um cilindro de pedra."""
     k = s['sonda']
-    if k < .02:
+    if k < .02 or s['chapas'] > .25:
         return
     y1 = -60 + (ROCHA + 190 + 60) * k; x = -20; bate = abs(math.sin(t * 5)) if k < .98 else 1
     ctx.rectangle(x - 10, -330, 20, y1 + 330); preencher(ctx, '#E6E9F1', lw=6)
