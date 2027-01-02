@@ -33,6 +33,8 @@ MISTURAS = (100, 70, 50)                            # % da média de PE; o resto
 RUIDOS = {'n': (0.667, 0.8), 'k': (0.333, 0.4)}     # normal e calma
 EI_TAR = 'https://codeload.github.com/OsvaldoSantana/engenharia-invisivel/tar.gz/bcfd53d4c17655a02c2f2abeef5d3414c7d6eee1'
 FALAS_FABER = 12 if TESTE else 900
+# A jsonargparse 5.0.0 (31/12/2026) tirou o que o lightning usa, e o envio de 01/01/2027 caiu por isso. Versões do ensaio, fixas:
+FIXOS = '"lightning==2.6.6" "jsonargparse[signatures]==4.55.0"'
 PIPER = 'https://github.com/OHF-voice/piper1-gpl.git'
 PIPER_SHA = '5c537beb366e6bec94f217a8a8953362d68b9922'
 FABER = ('https://huggingface.co/datasets/rhasspy/piper-checkpoints/resolve/main/'
@@ -238,6 +240,22 @@ def treinar(x, inicio, wavdir, n, gpu, p, epocas):
     return subprocess.Popen(cmd, cwd=p, env=env, stdout=open(f'{W}/treino_{x}.log', 'w'), stderr=subprocess.STDOUT)
 
 
+def prova(de, n, wavdir, p):
+    """Uma época com poucas falas de cada falante, na placa, antes da limpeza: se o treino não roda, a sessão acaba aqui."""
+    linhas = open(f'{TMP}/metadata_c.csv', encoding='utf-8').read().splitlines(); por = {}
+    for l in linhas:
+        por.setdefault(l.split('|')[1], []).append(l)
+    assert len(por) == n, (len(por), n)
+    with open(f'{TMP}/metadata_prova.csv', 'w', encoding='utf-8') as fo:
+        fo.write('\n'.join(l for v in por.values() for l in v[:6]) + '\n')
+    t = time.time(); q = treinar('prova', de, wavdir, n, 0, p, 1).wait()
+    if q or not ultimo('prova'):
+        print(open(f'{W}/treino_prova.log', errors='replace').read()[-3000:], flush=True)
+        raise SystemExit('a prova do treino falhou; parei antes de gastar a sessão')
+    shutil.rmtree(f'{TMP}/treino_prova'); shutil.rmtree(f'{W}/voz/prova')
+    print('prova do treino ok em', round((time.time() - t) / 60, 1), 'min', flush=True)
+
+
 def ultimo(x):
     u = sorted(glob.glob(f'{TMP}/treino_{x}/**/last.ckpt', recursive=True), key=os.path.getmtime)
     return u[-1] if u else None
@@ -299,8 +317,9 @@ def main():
     if not TESTE:
         sh('apt-get -qq update >/dev/null && apt-get -qq install -y build-essential cmake ninja-build >/dev/null')
         sh(f'git clone -q {PIPER} {p} && git -C {p} checkout -q {PIPER_SHA}')
-        sh(f'{sys.executable} -m pip install -q -e ".[train]"', cwd=p); sh('bash ./build_monotonic_align.sh', cwd=p)
+        sh(f'{sys.executable} -m pip install -q -e ".[train]" {FIXOS}', cwd=p); sh('bash ./build_monotonic_align.sh', cwd=p)
         sh(f'{sys.executable} setup.py build_ext --inplace', cwd=p)
+        sh(f'{sys.executable} -c "from lightning.pytorch.cli import LightningArgumentParser as P; P().add_instantiator"')   # cai aqui, no 1º minuto
         sh(f'curl -sSL --retry 5 -f -o {TMP}/faber.ckpt "{FABER}"')
         sh(f'{sys.executable} -m pip install -q nara_wpe sherpa-onnx'); sh(f'curl -sSL --retry 5 -f -o {TMP}/dpdf.onnx "{DPDF}"')
     faber = os.environ.get('EI_FABER_CKPT', f'{TMP}/faber.ckpt')
@@ -309,12 +328,15 @@ def main():
     c = json.load(open(cfg1)); c.update(num_speakers=1, speaker_id_map={}); json.dump(c, open(f'{TMP}/cfg_faber.json', 'w'), ensure_ascii=False)
     exportar('faber', faber, p, config=f'{TMP}/cfg_faber.json')
     wavdir, cand = base(); faladas = faber_le(f'{W}/voz/faber/voz.onnx', cand, p)
+    de = None
     for x, (h, _) in VARIANTES.items():
         rel[x].update(escolher(x, cand, 0.03 if TESTE else h, faladas,
                                (wavdir, f'{TMP}/limpas', os.environ.get('EI_DPDF', f'{TMP}/dpdf.onnx')) if x == 'd' else None)); print(x, rel[x], flush=True)
+        if not de:
+            n = rel[x]['falantes']; de = partida(melhor, n); prova(de, n + 1, wavdir, p)
     gravar(rel)
-    n = rel['c']['falantes']; assert all(rel[x]['falantes'] == n for x in VARIANTES)
-    de = partida(melhor, n); ini = time.time(); proc = {}
+    assert all(rel[x]['falantes'] == n for x in VARIANTES)
+    ini = time.time(); proc = {}
     for gpu, x in enumerate(VARIANTES):
         proc[x] = treinar(x, de, wavdir, n + 1, gpu, p, 1 if TESTE else VARIANTES[x][1])
         time.sleep(5 if TESTE else 240)

@@ -39,7 +39,7 @@ jobs:
             kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' || echo "sem leitura"
             for k in ei-voz-pe-treino ei-voz-propria ei-voz-pe-timbre; do echo "$k $(kaggle kernels status osvaldosantana/$k 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1)"; done
             timeout 120 kaggle kernels logs "$ID" > l.txt 2>&1 || true
-            grep -oE "limpas [0-9]+ falas em [0-9.]+ min|faber leu [0-9]+ textos, [0-9]+ do canal|treino [a-d] na placa [01]|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
+            grep -oE "limpas [0-9]+ falas em [0-9.]+ min|faber leu [0-9]+ textos, [0-9]+ do canal|treino [a-z]+ na placa [01]|prova do treino ok em [0-9.]+ min|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
           fi
           if [ "$ETAPA" = enviar ]; then
             python -c "import csv;r=[x for x in csv.DictReader(open('q.csv')) if x['resource']=='GPU'][0];assert float(r['remaining'].rstrip('h'))>=11.5,'saldo não cobre a sessão'"
