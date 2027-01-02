@@ -80,7 +80,7 @@ def empuxo(ctx, t, dur, v):
     elif m == 'pausa':
         C.pausa_binaria(ctx, t, [('SECA', 'ciano'), ('ENCHARCADA', 'rosa')], y=560)
     elif m == 'chuva':
-        _chuva(ctx, t); _muro(ctx, t, agua=.75)
+        _chuva(ctx, t); _muro(ctx, t, agua=v.get('_agua', .75))
         C.cartao(ctx, CX, 320, 820, 160, v.get('texto', ''), 'ciano', tam=70, t=t)
     elif m == 'corte':
         C.corte_transversal(ctx, t, [
@@ -99,7 +99,7 @@ def empuxo(ctx, t, dur, v):
             nota='empuxo por metro de muro, no exemplo')
     elif m == 'barra':
         C.barra_carga(ctx, t, valor=26.7, maximo=30, marca=12, marca_rotulo='SECO',
-                      rotulo=v.get('valor', ''), titulo='EMPUXO NO EXEMPLO', y=520)
+                      rotulo=v.get('valor', ''), titulo='EMPUXO NO EXEMPLO', y=440)
         C.personagem(ctx, CX, 1210, 330, t, expressao='surpreso')
     elif m == 'dreno':
         _muro(ctx, t, agua=.45, dreno=True, rotulo='BARBACÃ')

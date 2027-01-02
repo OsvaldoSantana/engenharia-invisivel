@@ -12,7 +12,7 @@ import random
 
 import cairocffi as cairo
 
-from . import rigor as R
+from . import rigor as R, rigor_abertura as A, rigor_livre as L
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -401,16 +401,16 @@ def _barras_ensaio(ctx, t, valores, destaque):
     rotulos = ['EXEMPLO', 'CLASSE A', 'CLASSE B']
     cores = [AZUL, '#D9A400', VERDE]
     nums = [float(str(v).split()[0].replace(',', '.')) for v in valores]
-    base, topo = 1180, 560
+    base, topo = 1164, 676
     for i, (rot, c, n) in enumerate(zip(rotulos, cores, nums)):
         x = 270 + i * 270
         h = (base - topo) * n / max(nums) * min(1.0, .25 + t * .9)
         ativo = (i == 0 or i == destaque)
         ret_arredondado(ctx, x - 96, base - h, 192, h, 22)
         preencher(ctx, c if ativo else '#D8CFBB', lw=8)
-        R.placa(ctx, x, base - h - 78, valores[i], tam=54,
+        L.placa(ctx, x, base - h - 70, valores[i], tam=52,
                 cor_fundo='branco' if ativo else '#EFE6D2')
-        texto(ctx, rot, x, base + 58, 42,
+        texto(ctx, rot, x, base + 46, 42,
               R.TINTA if ativo else R.TEXTO_SUAVE, contorno=0)
     ctx.move_to(90, base)
     ctx.line_to(990, base)
@@ -421,6 +421,17 @@ def _barras_ensaio(ctx, t, valores, destaque):
 
 def cadeira(ctx, t, dur, v):
     m = v.get('modo', 'contexto')
+    if A.limpa(v):
+        A.palco(ctx, v)
+        k = A.tranco(t, .05)          # a pessoa acabou de sentar
+        ctx.save()
+        ctx.translate(CX, CHAO)
+        ctx.scale(1 + k * .6, 1 - k)
+        ctx.translate(-CX, -CHAO)
+        _cadeira_frente(ctx, cx=CX, s=.96, pessoa=True, t=t)
+        ctx.restore()
+        A.titulo(ctx, v, t)
+        return
     seq = _seq(v)
     R.cena_base(ctx, t, seq, REGUA, CLARA)
     R.chao(ctx, CHAO)
@@ -434,100 +445,90 @@ def cadeira(ctx, t, dur, v):
         R.etiqueta(ctx, 262, 560, 196, 470,
                    ['encosto vazado', 'monobloco de festa'])
     elif m == 'contexto':
-        _cadeira_lado(ctx, cx=400, s=.94, inclina=.15, t=t)
-        texto(ctx, 'pernas da frente no ar', 680, 1140, 44, VERMELHO,
+        _cadeira_lado(ctx, cx=400, s=.82, inclina=.15, t=t)
+        texto(ctx, 'pernas da frente no ar', CX, 390, 52, VERMELHO,
               contorno=0)
     elif m in ('aposta', 'pausa'):
-        _cadeira_lado(ctx, cx=300, s=.62, inclina=.15, t=t)
-        R.opcoes(ctx, [(o[0], o[1]) for o in v.get('opcoes', [])], y=760)
-        if m == 'pausa':
-            texto(ctx, '⏸ pausa e comenta', CX, 1120, 48, R.TINTA,
-                  contorno=0)
+        fim = L.opcoes(ctx, v.get('opcoes', []), pausa=m == 'pausa')
+        s = (CHAO - fim) / 940
+        _cadeira_lado(ctx, cx=CX - 150 * s, s=s, inclina=.15, t=t)
     elif m == 'vulnerabilidade':
-        _cadeira_frente(ctx, cx=740, s=.66, pessoa=True, t=t)
-        txt = v.get('texto', '') if v.get('fase') == 'texto' \
-            else v.get('correcao', '')
-        palavras, linhas, atual = txt.split(), [], ''
-        for p in palavras:
-            cand = (atual + ' ' + p).strip()
-            if atual and len(cand) > 20:
-                linhas.append(atual)
-                atual = p
-            else:
-                atual = cand
-        if atual:
-            linhas.append(atual)
-        for i, l in enumerate(linhas[:4]):
-            R.placa(ctx, 330, 620 + i * 128, l, tam=46)
+        fim = L.painel(ctx, v.get('texto', '') if v.get('fase') == 'texto'
+                       else v.get('correcao', ''))
+        _cadeira_frente(ctx, cx=CX, s=(CHAO - fim) / 880, pessoa=True, t=t)
     elif m == 'exemplo':
-        _cadeira_frente(ctx, cx=560, s=.9, pessoa=True, t=t)
+        _cadeira_frente(ctx, cx=360, s=.74, pessoa=True, t=t)
         pulso = 1 + .1 * math.sin(t * 6)
-        seta(ctx, 560, 380, 560, 560, VERMELHO, lw=int(26 * pulso))
+        seta(ctx, 360, 380, 360, 570, VERMELHO, lw=int(26 * pulso))
         if v.get('valor'):
-            R.placa(ctx, 838, 452, v['valor'], tam=72,
-                    cor_fundo='#FFD23F', nota='pessoa parada')
+            L.placa(ctx, 770, 450, v['valor'], tam=72, cor_fundo='#FFD23F',
+                    nota='pessoa parada')
     elif m in ('conta', 'inclinada_conta'):
+        fim = L.conta(ctx, v.get('valores', ['', '']),
+                      v.get('operador', '÷'), v.get('resultado', ''),
+                      nota=v.get('nota', ''), t=t,
+                      cor_resultado=VERDE if m == 'conta' else VERMELHO)
         if m == 'conta':
-            _cadeira_frente(ctx, cx=540, s=.52, pessoa=True, t=t)
-            for px in (392, 688):
-                seta(ctx, px, 1030, px, 1180, VERDE, lw=18)
+            s = (CHAO - fim) / 880
+            _cadeira_frente(ctx, cx=CX, s=s, pessoa=True, t=t)
+            for px in (CX - 420 * s, CX + 420 * s):
+                seta(ctx, px, CHAO - 300 * s, px, CHAO - 20, VERDE, lw=18)
         else:
-            _cadeira_lado(ctx, cx=330, s=.56, inclina=.17, t=t)
-        valores = v.get('valores', ['', ''])
-        R.conta(ctx, valores, v.get('operador', '÷'),
-                v.get('resultado', ''), nota=v.get('nota', ''), y=470,
-                cor_resultado=VERDE if m == 'conta' else VERMELHO, t=t)
+            s = (CHAO - fim) / 940
+            _cadeira_lado(ctx, cx=CX - 150 * s, s=s, inclina=.17, t=t)
     elif m == 'resultado':
-        _cadeira_frente(ctx, cx=540, s=.9, pessoa=True, t=t)
-        for px in (268, 812):
-            seta(ctx, px, 820, px, 1150, VERDE, lw=22)
-            R.placa(ctx, px, 760, v.get('valor', ''), tam=48,
-                    cor_fundo='#DFF3E4')
-        texto(ctx, 'reparto perfeito, pessoa parada', CX, 420, 44,
+        _cadeira_frente(ctx, cx=CX, s=.76, pessoa=True, t=t)
+        for lado in (-1, 1):
+            L.placa(ctx, CX + lado * 352, 760, v.get('valor', ''), tam=44,
+                    cor_fundo='#DFF3E4', pad_x=24)
+            seta(ctx, CX + lado * 352, 830, CX + lado * 290, 1180, VERDE,
+                 lw=22)
+        texto(ctx, 'reparto perfeito, pessoa parada', CX, 400, 46,
               R.TEXTO_SUAVE, contorno=0)
     elif m == 'payoff':
-        _cadeira_lado(ctx, cx=470, s=.9, inclina=.18, t=t)
-        seta(ctx, 528, 760, 528, 1150, VERMELHO, lw=30)
         if v.get('valor'):
-            R.placa(ctx, 752, 470, v['valor'] + ' POR PERNA', tam=54,
-                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+            L.placa(ctx, CX, 412, v['valor'] + ' POR PERNA', tam=64,
+                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.02)
+        _cadeira_lado(ctx, cx=330, s=.76, inclina=.18, t=t)
+        seta(ctx, 190, 950, 190, 1200, VERMELHO, lw=30)
         desenhar_reacao(ctx, t, v.get('reacao', 'capacete_cai'),
-                        x=196, y=1470, s=330)
+                        x=900, y=CHAO - 6, s=240)
     elif m == 'cta':
-        _cadeira_frente(ctx, cx=540, s=.88, pessoa=True, t=t)
-        R.placa(ctx, CX, 440, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
+        R.placa(ctx, CX, 412, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
                 cor_texto='branco')
+        _cadeira_frente(ctx, cx=CX, s=.8, pessoa=True, t=t)
     elif m == 'comparador':
         destaque = {'a': 1, 'b': 2}.get(v.get('destaque'), 0)
         _barras_ensaio(ctx, t, v.get('valores', ['0', '0', '0']), destaque)
-        texto(ctx, 'ensaio do Inmetro · cadeira nova em laboratório',
-              CX, 420, 42, R.TEXTO_SUAVE, contorno=0)
+        texto(ctx, 'ensaio do Inmetro em laboratório', CX, 384, 46,
+              R.TINTA, contorno=0)
         if v.get('nota'):
-            texto(ctx, v['nota'], CX, 1296, 40, R.TEXTO_SUAVE, contorno=0)
+            texto(ctx, v['nota'], CX, 446, 42, R.TEXTO_SUAVE, contorno=0)
     elif m == 'flexao':
-        _cadeira_lado(ctx, cx=420, s=.94, inclina=.16, flexao=1.0, t=t)
-        R.etiqueta(ctx, 520, 1010, 820, 900,
-                   ['perna entorta', 'não só aperta'])
+        _cadeira_lado(ctx, cx=500, s=.86, inclina=.16, flexao=1.0, t=t)
+        L.rotulo(ctx, 250, 900, ['perna entorta', 'não só aperta'],
+                 alvo=(520, 1080))
     elif m == 'callback':
-        _cadeira_lado(ctx, cx=420, s=.9, inclina=.14, t=t)
-        R.placa(ctx, 790, 500, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
-                giro=.04)
+        _cadeira_lado(ctx, cx=400, s=.8, inclina=.14, t=t)
+        R.placa(ctx, 720, 410, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
+                giro=.03)
     elif m == 'opiniao':
-        _cadeira_frente(ctx, cx=760, s=.72, pessoa=False, t=t)
-        R.placa(ctx, 360, 640, 'OPINIÃO DO', tam=56, cor_fundo='#FFD23F')
-        R.placa(ctx, 360, 768, 'CAPITÃO', tam=56, cor_fundo='#FFD23F')
-        texto(ctx, 'discorda? conta aí', 360, 920, 46, R.TEXTO_SUAVE,
+        L.placa(ctx, CX, 404, 'OPINIÃO DO CAPITÃO', tam=60,
+                cor_fundo='#FFD23F')
+        texto(ctx, 'discorda? conta aí', CX, 510, 48, R.TEXTO_SUAVE,
               contorno=0)
+        _cadeira_frente(ctx, cx=CX, s=.74, pessoa=False, t=t)
     elif m == 'ressalva':
-        _sol(ctx, t)
-        _cadeira_frente(ctx, cx=500, s=.9, pessoa=False, rachada=True, t=t)
         if v.get('cartao'):
-            R.placa(ctx, CX, 440, v['cartao'], tam=56,
-                    cor_fundo='#FFD23F')
+            L.placa(ctx, CX, 404, v['cartao'], tam=56, cor_fundo='#FFD23F')
+        _sol(ctx, t, x=850, y=650)
+        _cadeira_frente(ctx, cx=430, s=.82, pessoa=False, rachada=True, t=t)
     elif m == 'fechamento':
-        _cadeira_lado(ctx, cx=430, s=.86, inclina=.16, t=t)
-        R.placa(ctx, 706, 520, v.get('veredito', ''), tam=50,
-                cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
-        texto(ctx, 'manda a foto ou a pergunta', 740, 680, 46,
+        L.placa(ctx, CX, 404, v.get('veredito', ''), tam=54,
+                cor_fundo=VERMELHO, cor_texto='branco', giro=-.015)
+        texto(ctx, 'manda a foto ou a pergunta', CX, 510, 48,
               R.TEXTO_SUAVE, contorno=0)
-    R.fechar(ctx, t, seq, REGUA, CLARA)
+        _cadeira_lado(ctx, cx=430, s=.72, inclina=.16, t=t)
+    # no payoff quem pula é o Capitão da cena; o da faixa já começa pousado,
+    # senão o salto dele encosta na legenda falada
+    R.fechar(ctx, t + (.55 if m == 'payoff' else 0), seq, REGUA, CLARA)

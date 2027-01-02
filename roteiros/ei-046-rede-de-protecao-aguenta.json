@@ -2,7 +2,7 @@
  "id": "ei-046-rede-de-protecao-aguenta",
  "formula": "F2",
  "titulo": "Isso aguenta? Rede de janela e criança se apoiando 🪟",
- "descricao": "Isso aguenta? com ensaio, não com achismo: rede de proteção normatizada (ABNT NBR 16046, valores da edição de 2012 nos resumos citados) ensaia tração mínima de 500 N por malha nova e 320 N após envelhecimento acelerado, impacto de 600 J com saco de 40 kg e gancho instalado com mínimo de 30 kgf. Guarda-corpo privativo (ABNT NBR 14718) ensaia 400 N/m no uso e 680 N/m na carga de segurança. Nada disso é convite pra testar em casa: rede é proteção, não brinquedo, e instalação e revisão são profissionais.",
+ "descricao": "Isso aguenta? com ensaio, não com achismo: rede de proteção normatizada (ABNT NBR 16046, valores da edição de 2012 nos resumos citados) ensaia tração mínima de 500 N por malha nova e 320 N após envelhecimento acelerado, impacto de 600 J com saco de 40 kg e gancho instalado com mínimo de 30 kgf. Guarda-corpo privativo (ABNT NBR 14718) ensaia 400 N/m no uso e 680 N/m na carga de segurança. A parte 1 da norma ganhou edição nova em setembro de 2026, e os valores dela não foram conferidos aqui: antes de comprar ou instalar, peça o ensaio pela edição atual. Nada disso é convite pra testar em casa: rede é proteção, não brinquedo, e instalação e revisão são profissionais.",
  "tags": [
   "rede de proteção",
   "janela",
@@ -57,6 +57,16 @@
     "valor": 9.80665,
     "unidade": "N/kgf",
     "hipotese": "conversão padrão entre newton e quilograma-força"
+   },
+   "ano_valores": {
+    "valor": 2012,
+    "unidade": "data",
+    "hipotese": "edição da NBR 16046 a que pertencem os valores citados nos resumos"
+   },
+   "ano_edicao": {
+    "valor": 2026,
+    "unidade": "data",
+    "fonte": 3
    }
   },
   "resultados": {
@@ -79,13 +89,19 @@
     "valor": 69.34,
     "unidade": "kgf/m",
     "formula": "guarda_seguranca / gravidade"
+   },
+   "envelhecida_kgf": {
+    "valor": 32.63,
+    "unidade": "kgf",
+    "formula": "tracao_envelhecida / gravidade"
    }
   },
   "nota": "A conta converte os ensaios normatizados para quilograma-força e mede a queda do envelhecimento: tração por malha de 500 N (rede nova) para 320 N (após envelhecimento acelerado) é queda de 36%; 500 N ≈ 51 kgf por malha. O conjunto instalado também é ensaiado a impacto de 600 J com saco de 40 kg em movimento pendular, e cada elemento de fixação deve resistir a no mínimo 30 kgf verificado com dinamômetro (NBR 16046-1/-3, resumos citados; a parte 1 ganhou edição nova em 2026, cujos valores não foram conferidos aqui). Guarda-corpo é outra barreira e outro ensaio: esforço estático horizontal de 400 N/m (uso privativo, ≈41 kgf/m) e 680 N/m na carga de segurança (≈69 kgf/m), conforme resumo da NBR 14718 via IPT/NBR 15575. Limites: ensaio de laboratório em rede nova e bem instalada não aprova a rede da sua janela; sol, idade, furo errado e gancho frouxo mudam tudo, a força de uma criança se apoiando varia e não foi calculada, e ninguém deve testar em casa. Rede é proteção, não brinquedo; instalação e revisão profissionais.",
   "fontes": [
    "Resumo dos ensaios da ABNT NBR 16046-1 (via IPT): tração mínima de 500 N/malha nova e 320 N/malha após envelhecimento acelerado; impacto de 600 J com saco de 40 kg em movimento pendular. https://www.condominioemordem.com.br/redes/",
    "ABNT NBR 16046-3 (instalação), resumo técnico: cada elemento de fixação resiste a no mínimo 30 kgf, verificado com dinamômetro manual; ganchos a no máximo 35 cm. https://www.telaprotecaofrancasp.com/normas-tecnicas-nbr",
-   "IPT, seminário da norma de desempenho citando a ABNT NBR 14718: esforço estático horizontal de 400 N/m (uso privativo) e 680 N/m (carga de segurança), aplicado na altura do peitoril. https://escriba.ipt.br/pdf/172261.pdf"
+   "IPT, seminário da norma de desempenho citando a ABNT NBR 14718: esforço estático horizontal de 400 N/m (uso privativo) e 680 N/m (carga de segurança), aplicado na altura do peitoril. https://escriba.ipt.br/pdf/172261.pdf",
+   "Target Normas, página que cita a NBR 16046-1 de setembro de dois mil e vinte e seis, edição nova da parte de fabricação da rede; os valores dela não foram lidos aqui. https://normas.com.br/visualizar/genius-faq/14099/conforme-nbr16046-1-de-09-2026-como-e-um-exemplo-de-corte-da-rede"
   ]
  },
  "afirmacoes": [
@@ -106,7 +122,8 @@
     8
    ],
    "diz": [
-    "tracao_malha"
+    "tracao_malha",
+    "ano_valores"
    ],
    "fontes": [
     0
@@ -156,7 +173,8 @@
     11
    ],
    "diz": [
-    "tracao_envelhecida"
+    "tracao_envelhecida",
+    "envelhecida_kgf"
    ],
    "fontes": [
     0
@@ -198,6 +216,18 @@
    ],
    "fontes": [
     1
+   ]
+  },
+  {
+   "id": "A10",
+   "cenas": [
+    18
+   ],
+   "diz": [
+    "ano_edicao"
+   ],
+   "fontes": [
+    3
    ]
   }
  ],
@@ -275,7 +305,7 @@
    ]
   },
   {
-   "fala": "Rede nova: tração mínima de quinhentos por malha, no laboratório.",
+   "fala": "Na norma de dois mil e doze, cada malha é puxada no laboratório.",
    "visual": {
     "tipo": "protecao",
     "modo": "comparador",
@@ -289,7 +319,7 @@
    ]
   },
   {
-   "fala": "Isso dá uns cinquenta e um quilos de força por malha.",
+   "fala": "O mínimo da rede nova: cinquenta e um quilos de força por malha.",
    "visual": {
     "tipo": "protecao",
     "modo": "conta",
@@ -305,7 +335,7 @@
    ]
   },
   {
-   "fala": "O conjunto também ensaia impacto de seiscentos, com saco pendular.",
+   "fala": "O conjunto também passa por ensaio de impacto, com saco pendular.",
    "visual": {
     "tipo": "protecao",
     "modo": "impacto",
@@ -328,11 +358,11 @@
    ]
   },
   {
-   "fala": "Depois do envelhecimento, o mínimo cai pra trezentos e vinte.",
+   "fala": "Depois do envelhecimento, o mínimo cai pra trinta e três quilos de força.",
    "visual": {
     "tipo": "protecao",
     "modo": "barra",
-    "valor": "320"
+    "valor": "33 kgf"
    },
    "som": [
     "tique"
@@ -409,6 +439,17 @@
    ]
   },
   {
+   "fala": "Atenção: essa norma ganhou edição nova em dois mil e vinte e seis.",
+   "visual": {
+    "tipo": "protecao",
+    "modo": "ressalva",
+    "texto": "EDIÇÃO NOVA: 2026"
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
    "fala": "Ressalva forte: rede é proteção, não brinquedo, e instalação é profissional.",
    "visual": {
     "tipo": "protecao",
@@ -433,5 +474,5 @@
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Você chutou no meio ou nos ganchos? Fontes: ABNT NBR 16046, edição de 2012 nos resumos citados (tração de 500 N/malha nova, 320 N envelhecida, impacto de 600 J; gancho com mínimo de 30 kgf) e NBR 14718 via IPT (guarda-corpo privativo 400 N/m, segurança 680 N/m). Ensaio não aprova a sua rede: instalação e revisão são profissionais, e ninguém testa em casa."
+ "comentario_fixado": "Você chutou no meio ou nos ganchos? Fontes: ABNT NBR 16046, edição de 2012 nos resumos citados (tração de 500 N/malha nova, 320 N envelhecida, impacto de 600 J; gancho com mínimo de 30 kgf) e NBR 14718 via IPT (guarda-corpo privativo 400 N/m, segurança 680 N/m). A norma tem edição nova de 2026, com valores não conferidos aqui. Ensaio não aprova a sua rede: instalação e revisão são profissionais, e ninguém testa em casa."
 }

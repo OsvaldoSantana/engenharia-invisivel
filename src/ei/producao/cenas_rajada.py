@@ -64,7 +64,7 @@ def rajada(ctx, t, dur, v):
     elif m == 'pausa':
         C.pausa_binaria(ctx, t, [('VENTO', 'ciano'), ('ÁGUA', 'rosa')], y=560)
     elif m == 'vento':
-        _torre(ctx, t, vento=1.0)
+        _torre(ctx, t, vento=1.0, nivel=v.get('_nivel', .8))
         C.cartao(ctx, CX, 250, 800, 150, v.get('texto', ''), 'ciano', tam=72, t=t)
     elif m == 'corte':
         C.corte_transversal(ctx, t, [
@@ -78,12 +78,12 @@ def rajada(ctx, t, dur, v):
                         y=600, nota=v.get('nota', ''))
     elif m == 'comparador':
         C.comparador_escala(ctx, t, [
-            {'rotulo': 'MOMENTO DO VENTO', 'valor': 21, 'texto': v['valores'][0], 'cor': 'vermelho'},
-            {'rotulo': 'MOMENTO DO PESO', 'valor': 100, 'texto': v['valores'][1], 'cor': 'verde'}],
+            {'rotulo': 'VENTO', 'valor': 21, 'texto': v['valores'][0], 'cor': 'vermelho'},
+            {'rotulo': 'PESO DA ÁGUA', 'valor': 100, 'texto': v['valores'][1], 'cor': 'verde'}],
             nota='momentos do exemplo, mesma escala')
     elif m == 'barra':
         C.barra_carga(ctx, t, valor=21, maximo=100, marca=100, marca_rotulo='MOMENTO DO PESO = 100%',
-                      rotulo=v.get('valor', ''), titulo='TOMBAMENTO DO VENTO NO EXEMPLO', y=520)
+                      rotulo=v.get('valor', ''), titulo='TOMBAMENTO COM A CAIXA CHEIA', y=440)
         C.personagem(ctx, CX, 1210, 330, t, expressao='surpreso')
     elif m == 'ligacao':
         _torre(ctx, t, vento=.5, rotulo='LIGAÇÃO IMPORTA')

@@ -1,0 +1,343 @@
+{
+ "id": "ei-063-tunel-sem-a-rua-afundar",
+ "formula": "F5",
+ "formato": "obra",
+ "titulo": "Como cavam um túnel sem a rua afundar? 🚇",
+ "descricao": "Um túnel de metrô passando embaixo de rua, casa e carro. A obra dá errado três vezes até funcionar: o teto cai, a frente desaba e sobra um vão em volta. E a máquina anda de um jeito que quase ninguém imagina. O vão é um exemplo, e o desenho está fora de escala; cada túnel tem sondagem, projeto e medição da rua o tempo todo. Fontes: Crossrail (Londres), ITA-AITES (associação internacional de túneis), Herrenknecht e Dias e Bezuijen (modelos de pressão em tuneladoras).",
+ "tags": [
+  "engenharia",
+  "túnel",
+  "metrô",
+  "tatuzão",
+  "tuneladora",
+  "como funciona",
+  "construção",
+  "obra"
+ ],
+ "trama": {
+  "viradas": [
+   {
+    "falha": 2,
+    "conserto": 4
+   },
+   {
+    "falha": 5,
+    "conserto": 7
+   },
+   {
+    "falha": 10,
+    "conserto": 12
+   }
+  ],
+  "surpresa": 16
+ },
+ "calculos": {
+  "entradas": {
+   "casca": {
+    "valor": 7.1,
+    "unidade": "m",
+    "fonte": 3
+   },
+   "anel": {
+    "valor": 6.8,
+    "unidade": "m",
+    "hipotese": "diâmetro de fora do anel de concreto do exemplo"
+   }
+  },
+  "resultados": {
+   "vao": {
+    "valor": 15,
+    "unidade": "cm",
+    "formula": "(casca - anel) / 2"
+   }
+  },
+  "nota": "Vão anelar da cauda = (diâmetro da casca − diâmetro externo do anel) ÷ 2 = (7,1 − 6,8) ÷ 2 = 0,15 m. Muda com a máquina. Máquina do tipo EPB (pressão balanceada de terra), usada em solo argiloso; em outros terrenos a frente é contida com lama ou com a própria rocha. Nem toda máquina fica enterrada: muitas saem por um poço no fim do trecho. Há outros métodos de túnel, como escavação em etapas com concreto projetado e vala aberta.",
+  "fontes": [
+   "ITA-AITES, EPBS shield: a terra escavada fica sob pressão na câmara e escora a frente; os macacos apoiam no revestimento. https://tunnel.ita-aites.org/en/how-to-go-underground/construction-methods/mechanized-tunnelling/epbs-shield",
+   "Herrenknecht, EPB Shield: macacos hidráulicos empurram a máquina a partir do último anel montado; a rosca controla a saída da terra. https://www.herrenknecht.com/en/products/productdetail/epb-shield/",
+   "Dias e Bezuijen, TBM Pressure Models: pressão na frente, vão da cauda e injeção de argamassa entre o anel e o terreno. https://core.ac.uk/download/55826434.pdf",
+   "Crossrail Learning Legacy, C300 TBM Shield Burial: duas máquinas EPB de 7,1 m cavaram os túneis do centro de Londres, e as cascas foram enterradas no fim. https://learninglegacy.crossrail.co.uk/documents/c300-western-running-tunnels-caverns-project-tbm-shield-burial-backup-removal-2/"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Como cavam um túnel embaixo da cidade sem a rua afundar?",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "gancho",
+    "tela": "E A RUA?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Vamos pelo jeito errado primeiro: só cavar.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "cavar",
+    "tela": "JEITO ERRADO"
+   },
+   "som": [
+    "pop",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Sem nada escorando o teto, a terra desce. E a rua vem junto.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "desaba"
+   },
+   "som": [
+    "boom",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Volta a fita! Quem cava precisa de um teto que ande com ele.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "volta",
+    "tela": "VOLTA!"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Então cavam por dentro de uma casca de aço, redonda, que escora a terra em volta.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "casca",
+    "tela": "1. A CASCA"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Só que a frente continua aberta. E ela também desaba.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "frente"
+   },
+   "som": [
+    "suspense",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Aí vem a ideia estranha: tapar a frente com a própria terra.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "papa",
+    "tela": "COM TERRA?!"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "A máquina tritura o chão e deixa essa massa apertada, empurrando de volta.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "papa"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Por trás, uma rosca vai tirando a terra, na mesma medida em que entra.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "rosca",
+    "tela": "2. A ROSCA"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "E ela já vai deixando a parede pronta: peças de concreto, anel por anel.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "aneis",
+    "tela": "3. OS ANÉIS"
+   },
+   "som": [
+    "pop",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Só que a casca é mais larga que o anel. Sobra um vão de uns quinze centímetros em volta.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "folga",
+    "valor": "15 cm",
+    "rotulo": "DE VÃO EM VOLTA"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "A terra cai nesse vão, e a rua desce de novo.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "folga"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Por isso, na mesma hora, injetam uma massa de cimento ali.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "argamassa",
+    "tela": "4. TAPA O VÃO"
+   },
+   "som": [
+    "whoosh",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Agora me diz: como essa máquina anda lá embaixo, se ela não tem roda?",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "macacos",
+    "tela": "CADÊ A RODA?"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Ela se empurra no próprio túnel que acabou de construir.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "empurra"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Macacos apertam o último anel, e ela vai pra frente. Monta outro, empurra de novo.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "remonta"
+   },
+   "som": [
+    "tique",
+    "pop"
+   ]
+  },
+  {
+   "fala": "E tem um preço: o túnel pronto é mais apertado que ela. Pra trás, não passa.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "estreito",
+    "tela": "SEM VOLTA"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Tem obra em que a casca de aço fica enterrada lá embaixo.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "estreito"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "E o metrô passa todo dia dentro do túnel que ela deixou.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "pronto"
+   },
+   "som": [
+    "whoosh",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Toda obra esconde um truque. Segue, que eu abro a próxima.",
+   "visual": {
+    "tipo": "tunel",
+    "modo": "gancho",
+    "tela": "E A PRÓXIMA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    10
+   ],
+   "diz": [
+    "vao"
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    6,
+    7,
+    8
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    9,
+    12
+   ],
+   "fontes": [
+    2
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    14,
+    15
+   ],
+   "fontes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "A5",
+   "cenas": [
+    17
+   ],
+   "fontes": [
+    3
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você moraria em cima de um túnel sendo cavado? 🚇 Fonte: Crossrail, ITA-AITES e Herrenknecht (a máquina apoia os macacos no último anel de concreto). Exemplo com casca de 7,1 m e anel de 6,8 m."
+}

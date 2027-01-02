@@ -205,6 +205,11 @@ class TestRegistroMultiplataforma(unittest.TestCase):
                 self.assertEqual(e[campo], vencidas[0] if vencidas else None, campo)
         self.assertEqual(reg['videos']['ei-003-ciclovia-tim-maia']['video_id'], 'QJ-M1BNccgE')
         self.assertTrue(P.ja_publicado(reg, 'ei-003-ciclovia-tim-maia', 'youtube'))
+        # Desde 02/01/2027 o EI-001 está no YouTube e não pode voltar para a fila. Sem esse registro, só o do Instagram
+        # não conta como YouTube: outra plataforma não trava a fila.
+        self.assertTrue(P.ja_publicado(reg, 'ei-001-pum-mundial', 'youtube'))
+        self.assertIsNone(P.escolher(reg, ['ei-001-pum-mundial'], AGORA, 22))
+        reg['plataformas']['ei-001-pum-mundial'].pop('youtube')
         self.assertFalse(P.ja_publicado(reg, 'ei-001-pum-mundial', 'youtube'))
         self.assertEqual(P.escolher(reg, ['ei-001-pum-mundial'], AGORA, 22), 'ei-001-pum-mundial')
 
@@ -218,8 +223,8 @@ class TestRegistroMultiplataforma(unittest.TestCase):
         self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22, None)), '2026-12-22T22:00:00Z')   # sem limite diário
         self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22, 1)), '2026-12-23T22:00:00Z')      # teto explícito segue valendo
         cfg = json.loads((RAIZ / 'config/canal.json').read_text(encoding='utf-8'))
-        self.assertIsNone(cfg['publicacao']['por_dia']); self.assertIsNone(cfg['cadencia']['limite_diario'])
-        self.assertEqual((cfg['cadencia']['views_gatilho'], cfg['cadencia']['horas_maximas']), (1000, 24))
+        self.assertIsNone(cfg['publicacao']['por_dia']); self.assertIsNone(cfg['cadencia']['views_gatilho'])
+        self.assertEqual((cfg['cadencia']['limite_diario'], cfg['cadencia']['horas_minimas']), (3, 3))   # 02/01/2027
 
 
 if __name__ == '__main__':

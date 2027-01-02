@@ -73,7 +73,7 @@ De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os se
 
 Backfill de 27/12/2026: Instagram @engenhariainvisivelraiox — EI-003 Ciclovia (26/12, 1.501 Views observadas em 27/12 12h43 BRT), EI-014 Elefante vs salto fino (noite de 26/12, 1.345 Views em 27/12 12h43 BRT) e EI-001 Pum mundial (27/12 12h53 BRT); YouTube EI-003 `QJ-M1BNccgE` espelhado do legado. Só fato datado entra: sem hora exata de publicação, a observação não vira `views_d1`; `views_d1`/`views_d7` ficam `null` até haver observação na janela, e `mp4_sha256` fica `null` onde o arquivo postado não foi confirmado (não se presume o hash do estoque).
 
-**Cadência final (titular, 27/12/2026):** postar o próximo a cada 1.000 Views do vídeo anterior ou 24h após ele, o que vier primeiro, **sem limite diário**. Em `config/canal.json`: bloco `cadencia` e `publicacao.por_dia: null` (sem teto no agendamento; número positivo voltaria a ser teto). A publicação automática do YouTube segue desligada pelo bloqueio vigente — cadência editorial não liga o pipeline.
+**Cadência (02/01/2027):** no máximo 3 Shorts por dia, com pelo menos 3h entre eles; vídeo longo não conta. Ver `docs/CADENCIA_2027-01-02.md` e o bloco `cadencia` de `config/canal.json`. `publicacao.por_dia` segue `null` e a publicação automática do YouTube segue desligada.
 
 ## Declaração de mídia sintética/IA (Fase 0, 27/12/2026)
 
@@ -85,3 +85,17 @@ Base: pesquisa de 27/12/2026, seção 1.5. O conteúdo é animação procedural 
 | Instagram | Sim, selo de IA (`ai_info`) | Áudio que soa real sem rótulo perde recomendação (descoberta por não seguidores); na dúvida sobre a voz, rotular. Os Reels já saem com `ai_info`; origem (autodeclaração × detecção) a confirmar no app. |
 | Facebook | Sim, selo de IA (`ai_info`) | Mesma regra Meta do Instagram. |
 | TikTok | Sim, rótulo de IA | Provavelmente não obrigatório para animação estilizada + TTS genérico, mas incentivado e sem custo de distribuição declarado. |
+
+## Envio pelo YouTube Studio (em uso desde 01/01/2027)
+
+Enquanto `YT_OAUTH` não existe, o Claude envia pelo Studio, no Chrome do titular já logado no canal. Passos:
+
+1. Conferir `ja_publicado()` e o SHA-256 do MP4 contra `dados/homologacoes.json`.
+2. Enviar em `studio.youtube.com/channel/<canal>/videos/short?d=ud`. O arquivo vai em partes de até 3,6 MB e só é entregue ao formulário se o hash do arquivo remontado bater com o homologado.
+3. Título, descrição e tags de `corpo_do_video`. Marcar: não é para crianças, sem promoção paga, conteúdo alterado ou sintético "Sim", idioma Português (Brasil).
+4. Esperar "Nenhum problema foi encontrado" nas verificações. Conferir o horário na tela antes de clicar em Programar.
+5. Registrar em `plataformas.<episódio>.youtube`. Agendado leva `programado_para` e `publicado_em: null` até a conferência.
+
+Primeira leva: EI-002 no ar em 01/01 às 22h00; EI-008, 025, 022 e 024 programados para 02/01 às 01:15, 04:15, 07:15 e 10:15. País do canal definido como Brasil.
+
+Lições da segunda leva (02/01): depois da meia-noite o Studio sugere o dia seguinte, e o campo de hora ignora a primeira digitação. Conferir data e hora por código antes de clicar em Programar. Capa própria exige telefone verificado no canal (Configurações, Canal, Qualificação para recursos); sem isso o envio da imagem falha sem avisar. Verificado em 02/01/2027. A verificação vale por canal: antes de abrir youtube.com/verify, trocar o perfil ativo em youtube.com/channel_switcher.

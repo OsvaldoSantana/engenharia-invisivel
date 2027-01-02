@@ -150,7 +150,7 @@ def titulos_do_registro(reg):
 
 def proxima_vaga(reg, agora, hora_utc, por_dia=None):
     # por_dia=None: sem limite diário (cadência do titular, 27/dez/2026: próximo a cada 1.000 Views
-    # do anterior ou 24h após ele, o que vier primeiro). Número positivo volta a ser teto, se um dia houver.
+    # do anterior ou 3h após ele, com piso de 3h). Número positivo volta a ser teto, se um dia houver.
     ocupadas = [e['publicar_em'][:10] for e in reg['videos'].values() if e.get('publicar_em')]
     dia = agora.astimezone(timezone.utc).replace(hour=hora_utc, minute=0, second=0, microsecond=0)
     while dia < agora + FOLGA or (por_dia and ocupadas.count(dia.strftime('%Y-%m-%d')) >= por_dia):

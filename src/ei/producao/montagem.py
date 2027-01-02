@@ -35,7 +35,8 @@ def planejar(roteiro, voz):
         # capitao-opt-in:inicio (entrada ritual: a assinatura sonora toca
         # e SÓ ENTÃO a voz do bordão entra; o hook visual já está na tela
         # desde t=0, então o gancho não atrasa — quem espera é a voz)
-        if i == 0 and roteiro.get('capitao'):
+        # Abertura limpa: sem espera, a pergunta é dita no quadro zero.
+        if i == 0 and roteiro.get('capitao') and c['visual'].get('abertura') != 'limpa':
             atraso = 0.55
             pcm = b'\0\0' * round(atraso * RATE) + pcm
             palavras = [(p_, a + atraso, b + atraso) for p_, a, b in palavras]
@@ -188,6 +189,26 @@ def segurar_pico(mp4, wav, af, ff, alvo=-2.0, tentativas=3):
     return round(ganho, 2)
 
 
+# capitao-opt-in:inicio (fica entre marcadores para não refazer o estoque dos vídeos que não usam)
+def trocar_codificador(mp4, wav, af, ff):
+    """Pico acima do teto: refaz só o áudio com o outro codificador AAC do FFmpeg, sem mexer no volume.
+
+    O padrão (twoloop) devolve até 4,6 dB a mais quando o arquivo começa com a batida grave. segurar_pico então
+    abaixava o vídeo inteiro por causa do primeiro décimo de segundo, e EI-054 e EI-057 reprovaram em -18,5 e
+    -18,4 LUFS. Com 'fast', 48 misturas de teste ficaram abaixo do teto (20 passavam dele) e a fidelidade não caiu.
+    Devolve True se trocou. Quem já está dentro do teto não é tocado; quem ainda passar segue para segurar_pico."""
+    mp4 = Path(mp4); pico = medir(mp4)['pico_dbtp']
+    if pico is None or pico <= PICO_MAX:
+        return False
+    fim = sondar(mp4)['duracao_video_s']; novo = mp4.with_suffix('.ajuste.mp4')
+    subprocess.run([ff, '-y', '-v', 'error', '-i', str(mp4), '-i', str(wav), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
+                    '-af', f'{af},apad,atrim=end={fim:.6f}', '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', '128k', '-ar', '48000',
+                    '-use_editlist', '0', '-movflags', '+faststart', str(novo)], check=True)
+    novo.replace(mp4)
+    return True
+
+
+# capitao-opt-in:fim
 def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     import cairocffi as cairo
     from ..audiovisual import RATE
@@ -208,7 +229,8 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     # assinatura existia em ritual.py mas nunca entrava num vídeo)
     if roteiro.get('capitao', {}).get('assinatura'):
         from . import ritual as _ritual
-        mix = _ritual.mixar_assinatura(mix, 0.0, 'abertura', ganho=.85)
+        if roteiro['cenas'][0]['visual'].get('abertura') != 'limpa':
+            mix = _ritual.mixar_assinatura(mix, 0.0, 'abertura', ganho=.85)
         mix = _ritual.mixar_assinatura(mix, cenas[-1]['inicio'], 'fechamento', ganho=.7)
         mix = mix / max(1.0, float(abs(mix).max()) / .95)
     # capitao-opt-in:fim
@@ -250,6 +272,10 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError('ffmpeg falhou')
+    # capitao-opt-in:inicio (o bordão e a batida no começo são desses vídeos)
+    if roteiro.get('capitao'):
+        audio_info['codificador_trocado'] = trocar_codificador(mp4, wav, af, ff)
+    # capitao-opt-in:fim
     audio_info['ajuste_db'] = segurar_pico(mp4, wav, af, ff)
     relatorio = qa(roteiro, cenas, total, mp4, rascunho)
     relatorio['audio'] = audio_info

@@ -11,7 +11,7 @@ import math
 
 import cairocffi as cairo
 
-from . import rigor as R
+from . import W, rigor as R, rigor_abertura as A, rigor_livre as L
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -148,12 +148,13 @@ def _balaustrada(ctx, t, corrimao_destaque=False):
             seta(ctx, x - 34, y + 28, x + 40, y - 32, VERMELHO, lw=16)
 
 
-def _trelica(ctx):
-    """Estrutura sob a banda: treliça metálica."""
+def _trelica(ctx, fundo=176):
+    """Estrutura sob a banda: treliça metálica. ``fundo`` maior guarda
+    dentro dela a fileira de degraus que volta (raio-x)."""
     ctx.move_to(X0 - 130, Y0 + 66)
     ctx.line_to(X1 + 130, Y1 + 66)
-    ctx.line_to(X1 + 130, Y1 + 176)
-    ctx.line_to(X0 - 130, Y0 + 176)
+    ctx.line_to(X1 + 130, Y1 + fundo)
+    ctx.line_to(X0 - 130, Y0 + fundo)
     ctx.close_path()
     preencher(ctx, '#454E6B', lw=8)
     for i in range(9):
@@ -195,7 +196,7 @@ def _balaustrada_longe(ctx):
 def _escada(ctx, t, achata_topo=False, retorno=False, pessoa=False,
             corrimao=False, destaque_u=None):
     _balaustrada_longe(ctx)
-    _trelica(ctx)
+    _trelica(ctx, 352 if retorno else 176)
     if retorno:                                # banda de retorno por baixo
         fase = (t * .5) % 1.0
         for i in range(7):
@@ -204,8 +205,6 @@ def _escada(ctx, t, achata_topo=False, retorno=False, pessoa=False,
             y = Y1 + 236 + (Y0 - Y1) * u
             _degrau(ctx, x, y, s=.92, invertido=True,
                     destaque=(i == 3))
-        texto(ctx, 'retorno escondido na estrutura', CX, 1216, 42,
-              R.TEXTO_SUAVE, contorno=0)
     # degraus subindo (animados), achatando perto do patamar de cima
     fase = (t * .55) % 1.0
     n = 8
@@ -226,10 +225,17 @@ def _escada(ctx, t, achata_topo=False, retorno=False, pessoa=False,
         _pessoa_degrau(ctx, t)
 
 
+def _escada_em(ctx, t, topo, **kw):
+    """A mesma escada, menor, do fim da faixa de texto até o chão."""
+    with L.encaixe(ctx, topo, 345, 1476 if kw.get('retorno') else 1292,
+                   xc=532):
+        _escada(ctx, t, **kw)
+
+
 def _pessoa_degrau(ctx, t):
-    """Passageiro em pé num degrau, mão no corrimão."""
-    u = .33 + .05 * math.sin(t * .8)
-    x = X0 + (X1 - X0) * u
+    """Passageiro em pé num degrau: sobe junto com ele, mão no corrimão."""
+    u = (1 + .55 * t) / 8                      # o mesmo passo de _escada
+    x = X0 + (X1 - X0) * u + 12
     y = Y0 + (Y1 - Y0) * u - 16
     bob = 3 * math.sin(t * 2.4)
     for dx in (-26, 30):                       # pernas
@@ -251,18 +257,16 @@ def _pessoa_degrau(ctx, t):
     ctx.curve_to(x + 62, y - 320, x + 60, y - 260, x + 54, y - 196 + bob)
     ctx.close_path()
     preencher(ctx, '#E63946', lw=8)
-    # braço até o corrimão (acima e atrás)
-    ctx.move_to(x - 40, y - 348 + bob)
-    ctx.curve_to(x - 110, y - 330, x - 150, y - 300, x - 168, y - 252)
-    set_cor(ctx, R.TINTA)
-    ctx.set_line_width(46)
-    ctx.stroke()
-    ctx.move_to(x - 40, y - 348 + bob)
-    ctx.curve_to(x - 110, y - 330, x - 150, y - 300, x - 168, y - 252)
-    set_cor(ctx, '#E63946')
-    ctx.set_line_width(32)
-    ctx.stroke()
-    ctx.arc(x - 170, y - 248, 24, 0, 2 * math.pi)
+    # braço até o corrimão da frente, na altura dele
+    mx = x + 104
+    my = Y0 - 196 + (mx - X0 + 150) * (Y1 - Y0 - 12) / (X1 - X0 + 254)
+    for c, lw in ((R.TINTA, 46), ('#E63946', 32)):
+        ctx.move_to(x + 28, y - 342 + bob)
+        ctx.curve_to(x + 44, y - 286, x + 66, my + 26, mx - 8, my + 2)
+        set_cor(ctx, c)
+        ctx.set_line_width(lw)
+        ctx.stroke()
+    ctx.arc(mx, my, 24, 0, 2 * math.pi)
     preencher(ctx, '#F2C49B', lw=6)
     ctx.arc(x + 6, y - 452 + bob, 56, 0, 2 * math.pi)   # cabeça
     preencher(ctx, '#F2C49B', lw=8)
@@ -317,7 +321,6 @@ def _corrente(ctx, t):
         x = X1 - (X1 - X0) * u - 40
         y = Y1 + 252 + (Y0 - Y1) * u
         _degrau(ctx, x, y, s=.92, invertido=True, destaque=(i == 3))
-    R.etiqueta(ctx, 560, 830, 300, 470, ['corrente fechada', 'sem fim'])
 
 
 def _trilhas(ctx, t):
@@ -334,7 +337,11 @@ def _trilhas(ctx, t):
         set_cor(ctx, METAL_E)
         ctx.set_line_width(22)
         ctx.stroke()
-        texto(ctx, rot, 300, 968 + dy, 42, R.TEXTO_SUAVE, contorno=0)
+        ctx.save()                             # o nome corre junto do trilho
+        ctx.translate(262, 916 + dy)
+        ctx.rotate(-math.atan2(200, 900))
+        texto(ctx, rot, 0, 0, 42, R.TEXTO_SUAVE, contorno=0)
+        ctx.restore()
     # degrau grande com rodinhas
     bx, by = 430, 700
     _degrau(ctx, bx, by, s=2.1, destaque=True)
@@ -355,12 +362,72 @@ def _trilhas(ctx, t):
             set_cor(ctx, METAL)
             ctx.set_line_width(9)
             ctx.stroke()
-    R.etiqueta(ctx, bx + 218, by + 232, 820, 560,
-               ['rodinhas', 'mandam na postura'])
+    L.rotulo(ctx, 800, 500, ['rodinhas', 'mandam na postura'],
+             alvo=(bx + 218, by + 232))
+
+
+def _entra_no_pente(ctx, t):
+    """Zoom no patamar de cima: a escadinha vai ficando plana, todos os pisos
+    na mesma altura, e o degrau laranja passa por baixo da placa e some."""
+    larg, plano, borda = 236, 800, 700
+
+    def altura(x):                             # rampa que vira patamar
+        k = max(0.0, 400 - x)
+        return plano + (k * k / 320 if k < 160 else .5 * k + .0)
+
+    fase = t * 190
+    for i in range(-4, 5):
+        x = 130 + fase - i * larg
+        if not -larg < x < W:
+            continue
+        y = altura(x + larg / 2)
+        laranja = i == 0
+        # corpo de altura fixa: o degrau não encolhe, só alinha com os outros
+        ctx.move_to(x + 6, y)
+        ctx.curve_to(x + 24, y + 50, x + 20, y + 100, x + 4, y + 146)
+        ctx.line_to(x + larg - 8, y + 146)
+        ctx.line_to(x + larg - 8, y)
+        ctx.close_path()
+        preencher(ctx, '#E88A5F' if laranja else METAL_E, lw=7)
+        ret_arredondado(ctx, x, y - 24, larg - 4, 48, 12)
+        preencher(ctx, '#F2A878' if laranja else METAL, lw=7)
+        for j in range(8):                     # ranhuras do piso
+            gx = x + 26 + j * 26
+            ctx.move_to(gx, y - 17)
+            ctx.line_to(gx, y + 17)
+            set_cor(ctx, (0.25, .3, .42, .55))
+            ctx.set_line_width(6)
+            ctx.stroke()
+        for gx in (x + 5, x + larg - 21):
+            ctx.rectangle(gx, y - 18, 12, 36)
+            preencher(ctx, AMARELO, lw=3)
+    # piso do patamar: opaco, o degrau passa por trás dele
+    ctx.rectangle(borda + 44, plano - 46, W - borda, 210)
+    preencher(ctx, '#C9CFDD', lw=8)
+    ctx.move_to(borda + 44, plano - 58)        # placa com os dentes do pente
+    ctx.line_to(W + 20, plano - 58)
+    ctx.line_to(W + 20, plano - 24)
+    ctx.line_to(borda - 30, plano - 24)
+    ctx.close_path()
+    preencher(ctx, METAL_E, lw=7)
+    for j in range(4):
+        gx = borda - 24 + j * 26
+        ctx.move_to(gx, plano - 26)
+        ctx.line_to(gx + 20, plano - 26)
+        ctx.line_to(gx + 8, plano + 4)
+        ctx.close_path()
+        preencher(ctx, METAL_S, lw=4)
+    texto(ctx, 'placa de pente', 800, 530, 50, R.TINTA, contorno=0)
+    seta(ctx, 850, 572, 850, 722, VERMELHO, lw=22)
 
 
 def escada_rolante(ctx, t, dur, v):
     m = v.get('modo', 'contexto')
+    if A.limpa(v):
+        A.palco(ctx, v)
+        _escada(ctx, t * 1.6, pessoa=True, destaque_u=.85)
+        A.titulo(ctx, v, t)
+        return
     seq = SEQ.get(m, SEQ['contexto'])
     R.cena_base(ctx, t, seq, REGUA, CLARA)
     R.chao(ctx, CHAO)
@@ -368,96 +435,94 @@ def escada_rolante(ctx, t, dur, v):
         _escada(ctx, t, pessoa=True, destaque_u=.85)
         R.etiqueta(ctx, 880, 620, 700, 470, ['pente', 'o degrau some aqui'])
     elif m == 'contexto':
-        _escada(ctx, t, achata_topo=True, retorno=True)
+        texto(ctx, 'retorno escondido na estrutura', CX, 384, 46,
+              R.TEXTO_SUAVE, contorno=0)
+        _escada_em(ctx, t, 440, achata_topo=True, retorno=True)
     elif m in ('aposta', 'pausa'):
-        _escada(ctx, t, achata_topo=True)
-        R.opcoes(ctx, [(o[0], o[1]) for o in v.get('opcoes', [])], y=1030,
-                 tam=54)
-        if m == 'pausa':
-            texto(ctx, '⏸ pausa e comenta', CX, 420, 48, R.TINTA,
-                  contorno=0)
+        fim = L.opcoes(ctx, v.get('opcoes', []), pausa=m == 'pausa')
+        _escada_em(ctx, t, fim, achata_topo=True)
     elif m == 'corrente':
-        _corrente(ctx, t)
+        with L.encaixe(ctx, 520, 570, 1375, xc=515):
+            _corrente(ctx, t)
+            alvo = ctx.user_to_device(430, 909)
+        L.rotulo(ctx, 300, 430, ['corrente fechada', 'sem fim'],
+                 alvo=ctx.device_to_user(*alvo))
     elif m == 'trilhas':
         _trilhas(ctx, t)
     elif m == 'velocidade':
-        _escada(ctx, t, pessoa=True)
-        seta(ctx, 330, 1010, 560, 820, VERMELHO, lw=24)
         if v.get('valor'):
-            R.placa(ctx, 800, 470, v['valor'], tam=76,
-                    cor_fundo='#FFD23F', nota='velocidade típica')
+            L.placa(ctx, CX, 424, v['valor'], tam=72, cor_fundo='#FFD23F',
+                    nota='velocidade típica')
+        with L.encaixe(ctx, 530, 345, 1292, xc=532):
+            _escada(ctx, t, pessoa=True)
+            seta(ctx, 640, 1200, 880, 1002, VERMELHO, lw=28)
     elif m == 'passo':
-        _escada(ctx, t)
-        # cota entre dois degraus vizinhos
-        x1, y1, x2, y2 = 470, 930, 588, 862
-        ctx.move_to(x1, y1 - 90)
-        ctx.line_to(x2, y2 - 90)
-        set_cor(ctx, VERMELHO)
-        ctx.set_line_width(8)
-        ctx.stroke()
-        for x, y in ((x1, y1 - 90), (x2, y2 - 90)):
-            ctx.move_to(x, y - 26)
-            ctx.line_to(x, y + 26)
+        if v.get('valor'):
+            L.placa(ctx, CX, 424, v['valor'], tam=72, cor_fundo='#FFD23F',
+                    nota='de degrau pra degrau')
+        with L.encaixe(ctx, 530, 345, 1292, xc=532):
+            _escada(ctx, t)
+            # cota entre dois degraus vizinhos
+            x1, y1, x2, y2 = 470, 840, 588, 772
+            ctx.move_to(x1, y1)
+            ctx.line_to(x2, y2)
+            set_cor(ctx, VERMELHO)
+            ctx.set_line_width(13)
             ctx.stroke()
-        if v.get('valor'):
-            R.placa(ctx, 800, 470, v['valor'], tam=76,
-                    cor_fundo='#FFD23F', nota='de degrau pra degrau')
+            for x, y in ((x1, y1), (x2, y2)):
+                ctx.move_to(x, y - 30)
+                ctx.line_to(x, y + 30)
+                ctx.stroke()
     elif m == 'conta':
-        _escada(ctx, t, achata_topo=True, destaque_u=.9)
-        valores = v.get('valores', ['', ''])
-        R.conta(ctx, valores, v.get('operador', '÷'),
-                v.get('resultado', ''), nota=v.get('nota', ''), y=440,
-                cor_resultado=VERMELHO, t=t)
+        fim = L.conta(ctx, v.get('valores', ['', '']),
+                      v.get('operador', '÷'), v.get('resultado', ''),
+                      nota=v.get('nota', ''), cor_resultado=VERMELHO, t=t)
+        _escada_em(ctx, t, fim, achata_topo=True, destaque_u=.9)
     elif m == 'payoff':
-        _escada(ctx, t, achata_topo=True, pessoa=True, destaque_u=.9)
         if v.get('valor'):
-            R.placa(ctx, 540, 460, v['valor'], tam=84,
-                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+            L.placa(ctx, CX, 416, v['valor'], tam=80, cor_fundo=VERMELHO,
+                    cor_texto='branco', giro=-.02)
+        _escada_em(ctx, t, 530, achata_topo=True, pessoa=True,
+                   destaque_u=.9)
         desenhar_reacao(ctx, t, v.get('reacao', 'olho_arregalado'),
-                        x=180, y=1470, s=320)
+                        x=850, y=CHAO - 6, s=230)
     elif m == 'cta':
-        _escada(ctx, t, pessoa=True)
-        R.placa(ctx, CX, 440, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
+        R.placa(ctx, CX, 404, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
                 cor_texto='branco')
+        _escada_em(ctx, t, 500, pessoa=True)
     elif m == 'achata':
-        _escada(ctx, t, achata_topo=True, destaque_u=.95)
-        R.etiqueta(ctx, 830, 640, 640, 470,
-                   ['trilhas se aproximam', 'o degrau achata'])
+        with L.encaixe(ctx, 500, 345, 1292, xc=532) as s:
+            _escada(ctx, t, achata_topo=True, destaque_u=.95)
+            alvo = ctx.user_to_device(830, 640)
+        L.rotulo(ctx, 700, 384, ['trilhas se aproximam', 'o degrau achata'],
+                 alvo=ctx.device_to_user(*alvo))
     elif m == 'pente':
-        # zoom no patamar de cima: degraus achatados entrando no pente
-        fase = (t * .8) % 1.0
-        for i in range(5):
-            u = (i + fase) / 5
-            x = 60 + 560 * u
-            y = 920 - 170 * u
-            _degrau(ctx, x, y, s=2.0, achatado=max(0.0, (u - .35) / .65),
-                    destaque=(i == 3))
-        _pente(ctx, 700, 780, s=1.7)
-        ret_arredondado(ctx, 700, 742, 340, 28, 10)
-        preencher(ctx, METAL_E, lw=7)
-        texto(ctx, 'placa de pente', 850, 660, 46, R.TINTA, contorno=0)
-        seta(ctx, 560, 640, 780, 720, VERMELHO, lw=22)
+        _entra_no_pente(ctx, t)
     elif m == 'retorno':
-        _escada(ctx, t, retorno=True, achata_topo=True)
-    elif m == 'callback':
-        _escada(ctx, t, achata_topo=True, retorno=True)
-        R.placa(ctx, 800, 470, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
-                giro=.04)
-    elif m == 'corrimao':
-        _escada(ctx, t, pessoa=True, corrimao=True)
-        texto(ctx, 'mão e pé na mesma velocidade', CX, 440, 46,
+        texto(ctx, 'retorno escondido na estrutura', CX, 384, 46,
               R.TEXTO_SUAVE, contorno=0)
+        _escada_em(ctx, t, 440, retorno=True, achata_topo=True)
+    elif m == 'callback':
+        R.placa(ctx, 720, 410, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
+                giro=.03)
+        _escada_em(ctx, t, 510, achata_topo=True, retorno=True)
+    elif m == 'corrimao':
+        texto(ctx, 'mão e pé na mesma velocidade', CX, 384, 46,
+              R.TEXTO_SUAVE, contorno=0)
+        _escada_em(ctx, t, 440, pessoa=True, corrimao=True)
     elif m == 'opiniao':
-        _escada(ctx, t, pessoa=True)
-        R.placa(ctx, 330, 470, 'OPINIÃO DO CAPITÃO', tam=52,
+        L.placa(ctx, CX, 404, 'OPINIÃO DO CAPITÃO', tam=60,
                 cor_fundo='#FFD23F')
+        _escada_em(ctx, t, 500, pessoa=True)
     elif m == 'ressalva':
-        _escada(ctx, t)
         if v.get('cartao'):
-            R.placa(ctx, CX, 460, v['cartao'], tam=60,
-                    cor_fundo='#FFD23F', nota='velocidade e passo variam')
+            L.placa(ctx, CX, 424, v['cartao'], tam=60, cor_fundo='#FFD23F',
+                    nota='velocidade e passo variam')
+        _escada_em(ctx, t, 540)
     elif m == 'fechamento':
-        _escada(ctx, t, achata_topo=True, retorno=True, pessoa=True)
-        R.placa(ctx, 700, 470, v.get('veredito', ''), tam=54,
-                cor_fundo=VERDE, cor_texto='branco', giro=-.03)
-    R.fechar(ctx, t, seq, REGUA, CLARA)
+        L.placa(ctx, CX, 408, v.get('veredito', ''), tam=62,
+                cor_fundo=VERDE, cor_texto='branco', giro=-.015)
+        _escada_em(ctx, t, 510, achata_topo=True, retorno=True, pessoa=True)
+    # no payoff quem pula é o Capitão da cena; o da faixa já começa pousado,
+    # senão o salto dele encosta na legenda falada
+    R.fechar(ctx, t + (.55 if m == 'payoff' else 0), seq, REGUA, CLARA)

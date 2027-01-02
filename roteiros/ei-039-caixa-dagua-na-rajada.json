@@ -3,7 +3,7 @@
  "formula": "F1",
  "trilha": "sobria",
  "titulo": "Rajadas de setenta por hora derrubam caixa d'água? 💨",
- "descricao": "Em Guarulhos (Parque Jandaia), uma caixa d'água caiu durante a ventania de 07/12/2026 e a Defesa Civil interditou oito prédios preventivamente (CNN Brasil, 09/12/2026); rajadas de até 70 km/h foram relatadas pela Prefeitura. A conta: 70 km/h = 19,4 m/s e q = 0,613·V² (NBR 6123) dá cerca de 232 Pa; numa caixa de exemplo (3 m × 3 m de área frontal, coeficiente de pressão 1, centro a 15 m, 10.000 L de água), o momento do vento fica perto de 21% do momento do peso. Ressalvas: dimensões, volume e braços são exemplo declarado, não a caixa daquele condomínio; o vídeo não diz por que aquela caixa caiu — isso é da vistoria.",
+ "descricao": "Em Guarulhos (Parque Jandaia), uma caixa d'água caiu durante a ventania de 07/12/2026 e a Defesa Civil interditou oito prédios preventivamente (CNN Brasil, 09/12/2026); rajadas de até 70 km/h foram relatadas pela Prefeitura. A conta: 70 km/h = 19,4 m/s e q = 0,613·V² (NBR 6123) dá cerca de 232 Pa; numa caixa de exemplo (3 m × 3 m de área frontal, coeficiente de pressão 1, centro a 15 m, 10.000 L de água), o momento do vento fica perto de 21% do momento do peso da água: cheia, a água ganha. Quase vazia, a conta vira: abaixo de uns 2.100 L, o vento passa o peso da água. Ressalvas: a conta deixa de fora o peso da própria caixa, a torre e a ancoragem; dimensões, volume e braços são exemplo declarado, não a caixa daquele condomínio; o vídeo não diz por que aquela caixa caiu — isso é da vistoria.",
  "tags": [
   "caixa d'água",
   "vento",
@@ -125,9 +125,24 @@
     "valor": 21.277,
     "unidade": "%",
     "formula": "mom_vento / mom_peso"
+   },
+   "q_kgf": {
+    "valor": 23.64,
+    "unidade": "kgf/m2",
+    "formula": "q"
+   },
+   "massa_t": {
+    "valor": 10,
+    "unidade": "t",
+    "formula": "massa"
+   },
+   "volume_virada": {
+    "valor": 2127.7,
+    "unidade": "L",
+    "formula": "mom_vento / (base_raio * g * rho)"
    }
   },
-  "nota": "Caso: caixa d'água do Parque Jandaia, Guarulhos, caiu na ventania de 07/12/2026; oito prédios interditados preventivamente após sinais de deterioração em outros reservatórios (CNN Brasil, 09/12/2026); rajadas de até 70 km/h segundo a Prefeitura de Guarulhos. Conta: V = 70/3,6 = 19,4 m/s; q = 0,613·19,4² ≈ 232 Pa (NBR 6123, coeficiente de pressão/arrasto tomado como 1 no exemplo). Exemplo declarado: área frontal 3×3 = 9 m², força ≈ 2.087 N ≈ 213 kgf, centro a 15 m, momento do vento ≈ 31,3 kN·m; água de 10.000 L pesa 98,1 kN e, com metade da base de 1,5 m no modelo simplificado de bloco, o momento do peso é ≈ 147 kN·m; razão ≈ 21%. O modelo ignora torre, ligações, corrosão, nível real e dinâmica da rajada: não explica a queda daquele caso.",
+  "nota": "Caso: caixa d'água do Parque Jandaia, Guarulhos, caiu na ventania de 07/12/2026; oito prédios interditados preventivamente após sinais de deterioração em outros reservatórios (CNN Brasil, 09/12/2026); rajadas de até 70 km/h segundo a Prefeitura de Guarulhos. Conta: V = 70/3,6 = 19,4 m/s; q = 0,613·19,4² ≈ 232 Pa (NBR 6123, coeficiente de pressão/arrasto tomado como 1 no exemplo). Exemplo declarado: área frontal 3×3 = 9 m², força ≈ 2.087 N ≈ 213 kgf, centro a 15 m, momento do vento ≈ 31,3 kN·m; água de 10.000 L pesa 98,1 kN e, com metade da base de 1,5 m no modelo simplificado de bloco, o momento do peso é ≈ 147 kN·m; razão ≈ 21%. Os dois momentos empatam com 31,3 kN·m ÷ (1,5 m × 9,81 m/s² × 1.000 kg/m³) ≈ 2.128 L de água: abaixo disso, no mesmo modelo, o vento ganha da água. O modelo ignora o peso próprio da caixa, torre, ligações, corrosão, nível real e dinâmica da rajada: não explica a queda daquele caso.",
   "fontes": [
    "CNN Brasil, \"Prédios são interditados após queda de caixa d'água durante ventania em SP\", 09/12/2026 (Parque Jandaia, Guarulhos; oito prédios e 216 apartamentos interditados; rajadas de até 70 km/h segundo a Prefeitura). URL original da CNN Brasil não retornou na busca; texto republicado acessado em http://portaldasradios.com.br/noticias/predios-sao-interditados-apos-queda-de-caixa-dagua-durante-ventania-em-sp-1796820805262-97",
    "ABNT NBR 6123, forças devidas ao vento: pressão dinâmica q = 0,613·Vk² (q em N/m², Vk em m/s), conforme material da UFPR sobre a norma. https://estruturas.ufpr.br/wp-content/uploads/MEF/Aulas/Aula24/vento_teoria.pdf"
@@ -180,9 +195,8 @@
     7
    ],
    "diz": [
-    "coef_q",
     "vel_ms",
-    "q"
+    "q_kgf"
    ],
    "fontes": [
     1
@@ -194,7 +208,7 @@
     8
    ],
    "diz": [
-    "q",
+    "q_kgf",
     "area",
     "forca_kgf"
    ],
@@ -208,6 +222,7 @@
     9
    ],
    "diz": [
+    "massa_t",
     "razao_pct",
     "base_pct"
    ],
@@ -222,6 +237,18 @@
    ],
    "diz": [
     "razao_pct"
+   ],
+   "fontes": [
+    1
+   ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "volume_virada"
    ],
    "fontes": [
     1
@@ -310,17 +337,17 @@
    ]
   },
   {
-   "fala": "Pela norma do vento, a pressão passa de duzentos e trinta.",
+   "fala": "Pela norma, são quase vinte e quatro quilos de força por metro quadrado.",
    "visual": {
     "tipo": "rajada",
     "modo": "conta",
     "valores": [
-     "0,613",
-     "19,4²"
+     "19,4 m/s",
+     "NORMA"
     ],
-    "operador": "×",
-    "resultado": "232",
-    "nota": "pascais · ar em kg/m³, velocidade por segundo"
+    "operador": "→",
+    "resultado": "23,6 kgf/m²",
+    "nota": "pressão do vento pela norma"
    },
    "som": [
     "pop"
@@ -332,7 +359,7 @@
     "tipo": "rajada",
     "modo": "conta",
     "valores": [
-     "232",
+     "23,6 kgf/m²",
      "9 m²"
     ],
     "operador": "×",
@@ -344,7 +371,7 @@
    ]
   },
   {
-   "fala": "Só que a água guardada lá dentro pesa muito mais que isso.",
+   "fala": "Cheia, a água ganha: são dez toneladas firmando a caixa no lugar.",
    "visual": {
     "tipo": "rajada",
     "modo": "comparador",
@@ -358,7 +385,7 @@
    ]
   },
   {
-   "fala": "Vento faz vinte e um por cento do momento do peso.",
+   "fala": "Com ela cheia, o vento chega a vinte e um por cento do necessário.",
    "visual": {
     "tipo": "rajada",
     "modo": "barra",
@@ -373,14 +400,26 @@
    "visual": {
     "tipo": "rajada",
     "modo": "veredito",
-    "texto": "RAJADA"
+    "texto": "DEPENDE DA ÁGUA"
    },
    "som": [
     "pop"
    ]
   },
   {
-   "fala": "Então ligação, torre e conservação da estrutura entram na história toda.",
+   "fala": "Quase vazia, o jogo vira: abaixo de dois mil litros, o vento ganha.",
+   "visual": {
+    "tipo": "rajada",
+    "modo": "vento",
+    "texto": "ABAIXO DE 2.000 L",
+    "_nivel": 0.18
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Por isso ligação, torre e conservação da estrutura entram na história toda.",
    "visual": {
     "tipo": "rajada",
     "modo": "ligacao"
@@ -420,7 +459,7 @@
    ]
   },
   {
-   "fala": "Por isso interdição preventiva protege quem mora embaixo.",
+   "fala": "Interdição preventiva existe pra proteger quem mora embaixo.",
    "visual": {
     "tipo": "rajada",
     "modo": "contexto"
@@ -430,7 +469,7 @@
    ]
   },
   {
-   "fala": "Ressalva: exemplo não é laudo daquele condomínio.",
+   "fala": "Ressalva: o exemplo não tem torre nem ancoragem, e não é laudo.",
    "visual": {
     "tipo": "rajada",
     "modo": "ressalva"
@@ -450,17 +489,6 @@
    ]
   },
   {
-   "fala": "Vento empurra de lado; o conjunto inteiro responde junto.",
-   "visual": {
-    "tipo": "rajada",
-    "modo": "vento",
-    "texto": "VENTO EMPURRA"
-   },
-   "som": [
-    "whoosh"
-   ]
-  },
-  {
    "fala": "E é isso que setenta por hora fazem numa caixa alta.",
    "visual": {
     "tipo": "rajada",
@@ -474,5 +502,5 @@
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Quem ganha no tombamento de uma caixa alta: o vento ou a água guardada? Fonte: CNN Brasil (09/12/2026, Guarulhos, rajadas de até 70 km/h segundo a Prefeitura) e NBR 6123 (q = 0,613·V²); dimensões da conta são exemplo declarado, sem veredito sobre o caso."
+ "comentario_fixado": "Quem ganha no tombamento de uma caixa alta: o vento ou a água guardada? No exemplo, depende do nível: cheia, ganha a água; abaixo de uns 2.100 L, ganha o vento. Fonte: CNN Brasil (09/12/2026, Guarulhos, rajadas de até 70 km/h segundo a Prefeitura) e NBR 6123 (q = 0,613·V²); dimensões da conta são exemplo declarado, sem veredito sobre o caso."
 }

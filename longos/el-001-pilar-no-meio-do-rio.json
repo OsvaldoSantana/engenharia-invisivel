@@ -1,0 +1,1601 @@
+{
+ "id": "el-001-pilar-no-meio-do-rio",
+ "formato": "longo",
+ "titulo": "Como se constrói o pilar de uma ponte no meio do rio? 🌉",
+ "descricao": "A gente constrói um pilar com dez metros de água em cima, errando tudo no caminho: o concreto some na água, a caixa de aço amassa, o fundo ferve e a tampa quer boiar. Cada erro explica uma peça da obra de verdade.\n\nExemplo didático com medidas redondas (10 m de água, caixa de 11 × 11 m, tampa de 3 m), sem contar o atrito da tampa com as chapas. Obra de verdade tem projeto, sondagem e equipe especializada.",
+ "tags": [
+  "ponte",
+  "pilar de ponte",
+  "como se constrói",
+  "ensecadeira",
+  "fundação",
+  "engenharia civil",
+  "construção de ponte",
+  "concreto debaixo d'água",
+  "Ponte do Brooklyn",
+  "engenharia"
+ ],
+ "calculos": {
+  "entradas": {
+   "agua": 10,
+   "lado": 11,
+   "tampa": 3,
+   "gama_agua": 1.0,
+   "gama_concreto": 2.4,
+   "estacas": 8,
+   "diametro": 1.5
+  },
+  "resultados": {
+   "volume_m3": "lado*lado*agua",
+   "pressao_fundo_tf_m2": "gama_agua*agua",
+   "empuxo_parede_tf_m": "gama_agua*agua**2/2",
+   "subpressao_tf_m2": "gama_agua*(agua+tampa)",
+   "peso_tampa_tf_m2": "gama_concreto*tampa",
+   "sobra_tf": "(gama_agua*(agua+tampa)-gama_concreto*tampa)*lado**2",
+   "tampa_so_peso_m": "gama_agua*agua/(gama_concreto-gama_agua)",
+   "aderencia_tf_m2": "(gama_agua*(agua+tampa)-gama_concreto*tampa)*lado**2/(estacas*3.14159*diametro*tampa)"
+  },
+  "nota": "Empuxo na parede contado da superfície até o leito (10 m), com a caixa seca por dentro até o leito e sem o empuxo do solo. Subpressão na base da tampa, a 13 m da superfície, sem contar o atrito com as chapas nem o peso delas. Aderência média pedida nas estacas: cerca de 6 tf/m² (9 psi), dentro da faixa de 7 a 15 psi citada por Garlich/WSDOT. Coeficientes de segurança não aparecem no exemplo. Camadas do solo e número de quadros são esquemáticos; o desenho mostra 4 das 8 estacas (a outra fila fica atrás).",
+  "fontes": [
+   "Caltrans, Bridge Design Memo 10.3, Foundations with Seal Course (2024): tampa por tremonha; peso e aderência com chapas e estacas resistem à subpressão. https://dot.ca.gov/-/media/dot-media/programs/engineering/documents/bridgedesignmemos/10/202402-bdm1003foundationwithsealcourse-a11y.pdf",
+   "Caltrans, Foundation Manual, cap. 12, Cofferdams and Seal Courses. https://dot.ca.gov/-/media/dot-media/programs/engineering/documents/structureconstruction/foundation/sc-foundation-chapt12-a11y.pdf",
+   "Garlich, WBES 2017 (WSDOT): sequência cravar, escavar, escorar, tampa, esgotar, construir, inundar, arrancar; aderência de 7 a 15 psi. https://wsdot.wa.gov/eesc/bridge/WBES/2017/Session6/6A2-Garlich.pdf",
+   "FHWA: a erosão em torno da fundação é a causa mais comum de queda de ponte nos EUA. https://www.fhwa.dot.gov/federal-aidessentials/companionresources/111riskbasedscour.pdf",
+   "ABNT NBR 6484, sondagem SPT: número de golpes para cravar os 30 cm finais do amostrador. Os valores de 2, 30 e 50 são exemplos.",
+   "HISTORY, Brooklyn Bridge: caixões, 78 pés do lado de Manhattan, abertura em 24/05/1883. https://www.history.com/topics/landmarks/brooklyn-bridge",
+   "HISTORY, Brooklyn Bridge Construction Deaths: três mortes pela doença da descompressão e a decisão de parar antes da rocha. https://www.history.com/articles/brooklyn-bridge-construction-deaths"
+  ]
+ },
+ "capa": {
+  "cam": [
+   0,
+   265,
+   0.86
+  ],
+  "eixo": 0.66,
+  "set": {
+   "chapas": 1,
+   "nivel": 1,
+   "escoras": 1,
+   "tampao": 1,
+   "escavado": 1,
+   "estacas": 1,
+   "corrente": 0.6
+  },
+  "gente": [
+   [
+    -120,
+    598,
+    330,
+    "surpreso",
+    "laranja",
+    1
+   ],
+   [
+    140,
+    598,
+    300,
+    "falando",
+    "verde",
+    -1
+   ]
+  ],
+  "setas": [
+   [
+    300,
+    400,
+    520,
+    400
+   ],
+   [
+    210,
+    520,
+    520,
+    520
+   ],
+   [
+    1262,
+    400,
+    1178,
+    400
+   ]
+  ],
+  "textos": [
+   [
+    "CHÃO SECO",
+    262,
+    120,
+    84,
+    "branco"
+   ],
+   [
+    "NO RIO?!",
+    262,
+    232,
+    116,
+    "amarelo"
+   ]
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Olha esse pilar. Ele nasceu aqui, no meio do rio, com dez metros de água em cima do pé dele.",
+   "capitulo": "A pergunta",
+   "cam": [
+    0,
+    -120,
+    0.62
+   ],
+   "som": [
+    "boom"
+   ],
+   "corte": true,
+   "set": {
+    "ponte": 1,
+    "pilar": 1,
+    "bloco": 1,
+    "estacas": 1,
+    "tampao": 1,
+    "escavado": 1,
+    "corrente": 0.5,
+    "navio": 0.15
+   }
+  },
+  {
+   "fala": "Ninguém desviou o rio. E o concreto desse pilar foi feito no seco. No seco!",
+   "cam": [
+    0,
+    330,
+    1.0
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "tela": "NO SECO?!",
+   "set": {
+    "navio": 0.3
+   }
+  },
+  {
+   "fala": "Como? Dando errado. Várias vezes, até sobrar um jeito que funciona.",
+   "cam": [
+    0,
+    420,
+    1.25
+   ],
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Bora apagar tudo e construir de novo, errando tudo o que dá para errar.",
+   "cam": [
+    0,
+    120,
+    0.72
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "volta": true,
+   "set": {
+    "ponte": 0,
+    "pilar": 0,
+    "bloco": 0,
+    "estacas": 0,
+    "tampao": 0,
+    "escavado": 0,
+    "navio": 1.2
+   }
+  },
+  {
+   "fala": "Primeira ideia, a mais preguiçosa: encosta uma balsa e despeja o concreto na água.",
+   "capitulo": "O concreto que some",
+   "cam": [
+    -120,
+    170,
+    0.8
+   ],
+   "som": [
+    "pop"
+   ],
+   "set": {
+    "balsa": 1,
+    "despejo": 1
+   }
+  },
+  {
+   "fala": "Concreto é mais pesado que água, então ele afunda. Até aí, beleza.",
+   "cam": [
+    -60,
+    330,
+    1.05
+   ],
+   "set": {
+    "lavado": 0.25
+   }
+  },
+  {
+   "fala": "Só que, na descida, a água lava o cimento. A cola vai embora, e no fundo chega areia e brita solta.",
+   "cam": [
+    0,
+    420,
+    1.5
+   ],
+   "som": [
+    "suspense"
+   ],
+   "tela": "O CIMENTO FOI EMBORA",
+   "set": {
+    "lavado": 0.8
+   }
+  },
+  {
+   "fala": "O que era para virar pedra virou um monte de cascalho.",
+   "cam": [
+    0,
+    500,
+    1.7
+   ],
+   "som": [
+    "derrota"
+   ],
+   "set": {
+    "despejo": 0,
+    "lavado": 1
+   }
+  },
+  {
+   "fala": "O conserto é um tubo. Ele vai até o fundo, e o concreto desce por dentro, sem encostar na água.",
+   "cam": [
+    0,
+    260,
+    0.95
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "tela": "UM TUBO",
+   "set": {
+    "lavado": 0,
+    "tubo": 1
+   }
+  },
+  {
+   "fala": "O segredo está na ponta: ela fica sempre enterrada no concreto que já saiu.",
+   "cam": [
+    0,
+    500,
+    1.9
+   ],
+   "som": [
+    "ding"
+   ],
+   "rotulos": [
+    [
+     "a ponta fica enterrada",
+     40,
+     560,
+     260,
+     -150
+    ]
+   ],
+   "set": {
+    "monte": 0.55,
+    "fluxo": 1
+   }
+  },
+  {
+   "fala": "O novo empurra o velho por baixo, e só a casquinha de cima toca na água.",
+   "cam": [
+    0,
+    490,
+    1.8
+   ],
+   "rotulos": [
+    [
+     "só esta casca molha",
+     150,
+     520,
+     230,
+     -140
+    ]
+   ],
+   "set": {
+    "monte": 1
+   }
+  },
+  {
+   "fala": "Esse tubo se chama tremonha. Guarda esse nome, porque ele vai salvar a obra daqui a pouco.",
+   "cam": [
+    0,
+    250,
+    0.95
+   ],
+   "som": [
+    "ding"
+   ],
+   "tela": "TREMONHA",
+   "set": {
+    "fluxo": 0
+   }
+  },
+  {
+   "fala": "E guarda também uma pergunta: como é que o concreto endurece dentro da água, se ali ele nunca seca?",
+   "cam": [
+    0,
+    470,
+    1.5
+   ],
+   "som": [
+    "suspense"
+   ],
+   "tela": "ELE NUNCA SECA..."
+  },
+  {
+   "fala": "A resposta vem no final.",
+   "cam": [
+    0,
+    300,
+    1.1
+   ]
+  },
+  {
+   "fala": "Dá para fazer o pilar inteiro assim? Não dá. Ele precisa de ferro amarrado, de forma no lugar, de gente conferindo.",
+   "capitulo": "A caixa de aço",
+   "cam": [
+    260,
+    220,
+    0.85
+   ],
+   "som": [
+    "pop",
+    "tique"
+   ],
+   "inset": "conferencia",
+   "set": {
+    "monte": 0,
+    "tubo": 0
+   }
+  },
+  {
+   "fala": "Então vamos fazer uma coisa bem mais abusada: abrir um buraco seco no meio do rio.",
+   "cam": [
+    0,
+    280,
+    0.95
+   ],
+   "som": [
+    "boom"
+   ],
+   "tela": "UM BURACO SECO",
+   "set": {
+    "fantasma": 1
+   }
+  },
+  {
+   "fala": "O guindaste pega uma chapa de aço comprida e crava no fundo. Um martelo que vibra faz ela descer na lama.",
+   "cam": [
+    -180,
+    260,
+    0.8
+   ],
+   "som": [
+    "fogo"
+   ],
+   "rotulos": [
+    [
+     "a chapa desce vibrando",
+     -318,
+     330,
+     -230,
+     -60,
+     2.6
+    ]
+   ],
+   "set": {
+    "chapa_e": 1,
+    "fantasma": 0
+   }
+  },
+  {
+   "fala": "Do lado, outra. Elas se encaixam uma na outra, igual zíper.",
+   "cam": [
+    -180,
+    260,
+    0.85
+   ],
+   "som": [
+    "tique",
+    "tique"
+   ],
+   "inset": "encaixe"
+  },
+  {
+   "fala": "Fecha a volta inteira, e você tem uma caixa sem fundo e sem tampa, com onze metros de lado.",
+   "cam": [
+    0,
+    330,
+    0.85
+   ],
+   "som": [
+    "tique",
+    "tique",
+    "ding"
+   ],
+   "cota": [
+    -330,
+    330,
+    300,
+    "11 metros"
+   ],
+   "set": {
+    "chapas": 1,
+    "balsa": 0.75
+   }
+  },
+  {
+   "fala": "O nome disso é ensecadeira. Serve para secar.",
+   "cam": [
+    0,
+    330,
+    0.9
+   ],
+   "tela": "ENSECADEIRA"
+  },
+  {
+   "fala": "Agora liga a bomba e tira a água. É mais de um milhão de litros.",
+   "cam": [
+    0,
+    300,
+    0.95
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "numero": "1,2 milhão",
+   "rotulo": "DE LITROS",
+   "set": {
+    "bomba": 1,
+    "nivel": 0.3
+   }
+  },
+  {
+   "fala": "O nível desce aqui dentro. Lá fora, o rio continua na mesma altura.",
+   "capitulo": "A caixa que amassa",
+   "cam": [
+    0,
+    300,
+    1.0
+   ],
+   "set": {
+    "nivel": 0.55
+   }
+  },
+  {
+   "fala": "E aí mora o problema. Antes, tinha água dos dois lados, e um lado segurava o outro. Agora só tem de fora.",
+   "cam": [
+    0,
+    360,
+    1.1
+   ],
+   "som": [
+    "suspense"
+   ],
+   "set": {
+    "nivel": 0.8,
+    "setas": 1
+   }
+  },
+  {
+   "fala": "Lá embaixo, a dez metros, cada metro quadrado de chapa leva dez toneladas de empurrão.",
+   "cam": [
+    -330,
+    500,
+    1.7
+   ],
+   "som": [
+    "boom"
+   ],
+   "numero": "10 t",
+   "rotulo": "DE EMPURRÃO POR M²",
+   "set": {
+    "nivel": 0.88
+   }
+  },
+  {
+   "fala": "É tipo dez carros pequenos empilhados num quadradinho de um metro.",
+   "cam": [
+    -330,
+    500,
+    1.75
+   ],
+   "som": [
+    "pop",
+    "pop"
+   ],
+   "inset": "carros"
+  },
+  {
+   "fala": "Somando de cima até embaixo, são cinquenta toneladas em cada metro de parede.",
+   "cam": [
+    0,
+    330,
+    1.0
+   ],
+   "som": [
+    "boom"
+   ],
+   "numero": "50 t",
+   "rotulo": "POR METRO DE PAREDE",
+   "set": {
+    "setas": 1.4
+   }
+  },
+  {
+   "fala": "A chapa entorta para dentro, e a caixa fecha que nem latinha pisada.",
+   "cam": [
+    0,
+    330,
+    1.05
+   ],
+   "som": [
+    "boom",
+    "derrota"
+   ],
+   "set": {
+    "amassa": 1,
+    "bomba": 0
+   }
+  },
+  {
+   "fala": "Volta a fita! Antes de secar, entra um quadro de aço por dentro, escorando um lado no outro.",
+   "cam": [
+    0,
+    240,
+    1.0
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "volta": true,
+   "set": {
+    "amassa": 0,
+    "nivel": 0.15,
+    "setas": 0.4,
+    "escoras": 1
+   }
+  },
+  {
+   "fala": "Desce a água mais um pouco, outro quadro. Desce mais, outro.",
+   "cam": [
+    0,
+    300,
+    1.05
+   ],
+   "som": [
+    "tique",
+    "tique"
+   ],
+   "set": {
+    "nivel": 0.68,
+    "escoras": 3,
+    "setas": 1,
+    "bomba": 1
+   }
+  },
+  {
+   "fala": "Quanto mais fundo, mais perto um do outro, porque lá embaixo o empurrão é maior.",
+   "cam": [
+    0,
+    340,
+    1.15
+   ],
+   "som": [
+    "ding"
+   ],
+   "rotulos": [
+    [
+     "perto",
+     350,
+     345,
+     150,
+     0
+    ],
+    [
+     "longe",
+     350,
+     180,
+     150,
+     -10
+    ]
+   ],
+   "set": {
+    "nivel": 0.74
+   }
+  },
+  {
+   "fala": "Agora a parede aguenta. Pode secar o resto.",
+   "cam": [
+    0,
+    350,
+    1.05
+   ],
+   "som": [
+    "ding"
+   ],
+   "tela": "SECOU!",
+   "set": {
+    "nivel": 1,
+    "setas": 0.7
+   }
+  },
+  {
+   "fala": "Só que o rio não desiste. Não passou pela parede? Ele vai por baixo.",
+   "capitulo": "O fundo que ferve",
+   "cam": [
+    0,
+    760,
+    1.0
+   ],
+   "som": [
+    "suspense"
+   ],
+   "set": {
+    "percola": 1,
+    "setas": 0
+   }
+  },
+  {
+   "fala": "A água desce por fora, faz a curva na ponta da chapa e sobe aqui dentro.",
+   "cam": [
+    180,
+    820,
+    1.25
+   ],
+   "rotulos": [
+    [
+     "ponta da chapa",
+     330,
+     1080,
+     190,
+     60
+    ]
+   ]
+  },
+  {
+   "fala": "Subindo, ela carrega os grãos de areia. O chão fica mole e começa a borbulhar. Parece que está fervendo.",
+   "cam": [
+    0,
+    600,
+    1.6
+   ],
+   "som": [
+    "fogo"
+   ],
+   "set": {
+    "ferve": 1,
+    "nivel": 0.66
+   }
+  },
+  {
+   "fala": "Isso dá medo de verdade. Areia boiando não segura mais nada, e a caixa perde o apoio do pé.",
+   "cam": [
+    0,
+    620,
+    1.15
+   ],
+   "som": [
+    "suspense"
+   ],
+   "tela": "PERDEU O PÉ",
+   "set": {
+    "ferve": 1.4,
+    "nivel": 0.62
+   }
+  },
+  {
+   "fala": "E olha a ironia: quanto mais você bombeia, mais o rio empurra por baixo.",
+   "cam": [
+    0,
+    560,
+    0.95
+   ],
+   "som": [
+    "derrota"
+   ],
+   "set": {
+    "nivel": 0.74,
+    "percola": 1.6
+   }
+  },
+  {
+   "fala": "O conserto é parar de brigar. Desliga a bomba e deixa a água voltar.",
+   "cam": [
+    0,
+    360,
+    0.95
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "tela": "DEIXA ENCHER",
+   "set": {
+    "bomba": 0,
+    "nivel": 0
+   }
+  },
+  {
+   "fala": "Com a caixa cheia, o empurrão de dentro empata com o de fora, e o fundo sossega.",
+   "cam": [
+    0,
+    560,
+    1.0
+   ],
+   "som": [
+    "ding"
+   ],
+   "set": {
+    "ferve": 0,
+    "percola": 0
+   }
+  },
+  {
+   "fala": "E agora volta quem? O tubo!",
+   "cam": [
+    0,
+    180,
+    0.9
+   ],
+   "som": [
+    "ding"
+   ],
+   "tela": "A TREMONHA!",
+   "set": {
+    "tubo": 1
+   }
+  },
+  {
+   "fala": "Debaixo da água mesmo, a gente cava três metros desse fundo mole e enche esse vão de concreto.",
+   "cam": [
+    0,
+    600,
+    1.35
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "set": {
+    "escavado": 1,
+    "tampao": 1,
+    "fluxo": 1
+   }
+  },
+  {
+   "fala": "Isso vira uma tampa. Espera endurecer, e só depois liga a bomba. Agora o rio não tem por onde entrar.",
+   "cam": [
+    0,
+    420,
+    0.95
+   ],
+   "som": [
+    "ding"
+   ],
+   "rotulos": [
+    [
+     "tampa de 3 metros",
+     200,
+     690,
+     330,
+     40
+    ]
+   ],
+   "set": {
+    "tubo": 0,
+    "fluxo": 0,
+    "nivel": 0.6,
+    "bomba": 1
+   }
+  },
+  {
+   "fala": "Acabou? Nada. Seca tudo, e a tampa começa a subir.",
+   "capitulo": "A tampa que quer boiar",
+   "cam": [
+    0,
+    520,
+    1.2
+   ],
+   "som": [
+    "suspense",
+    "boom"
+   ],
+   "set": {
+    "nivel": 1,
+    "sub": 0.8,
+    "flutua": 0.6
+   }
+  },
+  {
+   "fala": "É que tem água embaixo dela, empurrando para cima com treze toneladas por metro quadrado.",
+   "cam": [
+    0,
+    700,
+    1.5
+   ],
+   "som": [
+    "boom"
+   ],
+   "numero": "13 t",
+   "rotulo": "PARA CIMA, POR M²",
+   "set": {
+    "sub": 1
+   }
+  },
+  {
+   "fala": "E a tampa, com três metros de grossura, pesa umas sete.",
+   "cam": [
+    0,
+    700,
+    1.5
+   ],
+   "som": [
+    "derrota"
+   ],
+   "inset": "pesos"
+  },
+  {
+   "fala": "Na caixa toda, sobram setecentas toneladas querendo levantar o fundo.",
+   "cam": [
+    0,
+    560,
+    1.05
+   ],
+   "som": [
+    "boom"
+   ],
+   "numero": "700 t",
+   "rotulo": "SOBRANDO PARA CIMA",
+   "set": {
+    "flutua": 1
+   }
+  },
+  {
+   "fala": "Dava para resolver na grossura: precisaria de mais de sete metros de concreto, só para fazer peso.",
+   "cam": [
+    0,
+    760,
+    0.95
+   ],
+   "som": [
+    "tique"
+   ],
+   "inset": "grossa"
+  },
+  {
+   "fala": "Ou dava para amarrar a tampa em alguma coisa que não sai do lugar.",
+   "cam": [
+    0,
+    800,
+    0.85
+   ],
+   "som": [
+    "ding"
+   ],
+   "tela": "AMARRAR... EM QUÊ?"
+  },
+  {
+   "fala": "Volta a fita mais uma vez, para antes da tampa. O fundo desse rio é mole: lama com areia fofa. Pilar nenhum fica de pé nisso.",
+   "capitulo": "Os pés na rocha",
+   "cam": [
+    0,
+    930,
+    0.64
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "rotulos": [
+    [
+     "lama e areia fofa",
+     -560,
+     800,
+     -170,
+     0
+    ],
+    [
+     "areia firme",
+     -560,
+     1230,
+     -170,
+     0
+    ],
+    [
+     "rocha",
+     -560,
+     1530,
+     -170,
+     0
+    ]
+   ],
+   "volta": true,
+   "set": {
+    "nivel": 0,
+    "tampao": 0,
+    "flutua": 0,
+    "sub": 0,
+    "bomba": 0,
+    "escavado": 1
+   }
+  },
+  {
+   "fala": "E como se sabe onde está a rocha, se ninguém enxerga lá embaixo? Furando, antes de começar a obra.",
+   "cam": [
+    60,
+    560,
+    0.58
+   ],
+   "som": [
+    "tique",
+    "tique"
+   ],
+   "tela": "A SONDAGEM",
+   "set": {
+    "sonda": 0.55,
+    "escavado": 0,
+    "chapas": 0,
+    "chapa_e": 0,
+    "escoras": 0,
+    "balsa": 0.7
+   }
+  },
+  {
+   "fala": "Um tubo fininho desce na base da pancada, e a equipe conta quantas ele precisa para entrar trinta centímetros.",
+   "cam": [
+    420,
+    760,
+    0.72
+   ],
+   "som": [
+    "tique",
+    "tique",
+    "tique"
+   ],
+   "inset": "pancadas",
+   "set": {
+    "sonda": 0.8
+   }
+  },
+  {
+   "fala": "Na lama, uma ou duas resolvem. Na areia firme, umas trinta. Quando ele quase não anda mais, tem coisa dura ali.",
+   "cam": [
+    420,
+    960,
+    0.8
+   ],
+   "som": [
+    "tique",
+    "tique",
+    "boom"
+   ],
+   "inset": "pancadas",
+   "set": {
+    "sonda": 0.96
+   }
+  },
+  {
+   "fala": "Aí a broca entra e traz um cilindro de pedra, para ter certeza de que é rocha, e não só uma pedra solta no caminho.",
+   "cam": [
+    0,
+    1180,
+    0.95
+   ],
+   "som": [
+    "whoosh",
+    "ding"
+   ],
+   "rotulos": [
+    [
+     "amostra da rocha",
+     102,
+     1175,
+     240,
+     -90,
+     5.2
+    ]
+   ],
+   "set": {
+    "sonda": 1,
+    "testemunho": 0.55
+   }
+  },
+  {
+   "fala": "É um furo fininho, e é ele que decide o tamanho de tudo o que vem depois.",
+   "cam": [
+    0,
+    760,
+    0.62
+   ],
+   "som": [
+    "ding"
+   ],
+   "set": {
+    "testemunho": 1
+   }
+  },
+  {
+   "fala": "Então desce um tubo de aço grosso, que atravessa o fundo mole, atravessa a areia firme e só para na rocha.",
+   "cam": [
+    -60,
+    900,
+    0.8
+   ],
+   "som": [
+    "fogo",
+    "boom"
+   ],
+   "set": {
+    "camisa": 1,
+    "sonda": 0,
+    "testemunho": 0,
+    "escavado": 1,
+    "chapas": 1,
+    "chapa_e": 1,
+    "escoras": 3,
+    "balsa": 0.75
+   }
+  },
+  {
+   "fala": "Tira a terra de dentro, desce a gaiola de ferro e enche de concreto. De novo de baixo para cima.",
+   "cam": [
+    -160,
+    1000,
+    1.0
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "set": {
+    "gaiola": 1,
+    "enche": 1
+   }
+  },
+  {
+   "fala": "Isso é uma estaca. E essa caixa ganha oito delas.",
+   "cam": [
+    0,
+    900,
+    0.75
+   ],
+   "som": [
+    "pop",
+    "pop",
+    "pop"
+   ],
+   "numero": "8",
+   "rotulo": "ESTACAS ATÉ A ROCHA",
+   "set": {
+    "estacas": 1
+   }
+  },
+  {
+   "fala": "Agora sim, a tampa. O concreto abraça as estacas e gruda nelas.",
+   "cam": [
+    0,
+    680,
+    1.5
+   ],
+   "som": [
+    "ding"
+   ],
+   "rotulos": [
+    [
+     "gruda aqui",
+     -125,
+     690,
+     -300,
+     -110
+    ]
+   ],
+   "set": {
+    "tampao": 1
+   }
+  },
+  {
+   "fala": "A estaca que um dia vai carregar a ponte agora trabalha ao contrário: segura a tampa para ela não subir.",
+   "cam": [
+    0,
+    900,
+    0.9
+   ],
+   "som": [
+    "raiox"
+   ],
+   "set": {
+    "sub": 1,
+    "puxa": 1
+   }
+  },
+  {
+   "fala": "Liga a bomba. A parede aguenta. O fundo aguenta. E a tampa não sai do lugar.",
+   "cam": [
+    0,
+    420,
+    0.95
+   ],
+   "som": [
+    "ding"
+   ],
+   "set": {
+    "bomba": 1,
+    "nivel": 1,
+    "setas": 0.7,
+    "puxa": 0.5
+   }
+  },
+  {
+   "fala": "E aparece um lugar que não existia: um chão seco, dez metros abaixo do rio.",
+   "cam": [
+    0,
+    430,
+    1.25
+   ],
+   "som": [
+    "boom"
+   ],
+   "tela": "CHÃO SECO",
+   "set": {
+    "gente": 1,
+    "bomba": 0,
+    "setas": 0,
+    "sub": 0,
+    "puxa": 0
+   }
+  },
+  {
+   "fala": "Hoje tem aço, bomba e cálculo. Em mil oitocentos e setenta, na Ponte do Brooklyn, em Nova York, o jeito era outro.",
+   "capitulo": "Quando o jeito era ar",
+   "cam": [
+    0,
+    0,
+    0.8
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "corte": true,
+   "mundo": "brooklyn",
+   "set": {
+    "torre": 0.25,
+    "afunda": 0.2
+   }
+  },
+  {
+   "fala": "Afundaram uma caixa gigante de madeira, de boca para baixo, igual copo virado na pia.",
+   "cam": [
+    0,
+    260,
+    1.0
+   ],
+   "som": [
+    "boom"
+   ],
+   "set": {
+    "afunda": 0.55,
+    "torre": 0.45
+   }
+  },
+  {
+   "fala": "E sopraram ar comprimido lá dentro, com força suficiente para empurrar a água para fora. Os operários cavavam ali, no fundo do rio.",
+   "cam": [
+    0,
+    470,
+    1.5
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "rotulos": [
+    [
+     "ar comprimido",
+     0,
+     420,
+     -380,
+     -130
+    ]
+   ],
+   "set": {
+    "ar": 1
+   }
+  },
+  {
+   "fala": "O problema era a volta. Quem saía rápido demais daquela pressão passava mal.",
+   "cam": [
+    0,
+    300,
+    1.1
+   ],
+   "som": [
+    "suspense"
+   ],
+   "set": {
+    "sobe": 1
+   }
+  },
+  {
+   "fala": "O nitrogênio que estava dissolvido no sangue virava bolha, igual quando você abre um refrigerante.",
+   "cam": [
+    0,
+    300,
+    1.15
+   ],
+   "som": [
+    "suspense"
+   ],
+   "inset": "sangue"
+  },
+  {
+   "fala": "Três trabalhadores morreram disso em sequência. O engenheiro-chefe, Washington Roebling, também adoeceu.",
+   "cam": [
+    0,
+    120,
+    0.85
+   ],
+   "som": [
+    "derrota"
+   ],
+   "set": {
+    "luto": 1,
+    "sobe": 0,
+    "ar": 0
+   }
+  },
+  {
+   "fala": "Do lado de Manhattan, com vinte e quatro metros de fundura, ele mandou parar antes da rocha, com medo de perder muito mais gente.",
+   "cam": [
+    0,
+    420,
+    0.95
+   ],
+   "som": [
+    "boom"
+   ],
+   "numero": "24 m",
+   "rotulo": "E PAROU ALI",
+   "set": {
+    "afunda": 1,
+    "torre": 0.6,
+    "luto": 0.4
+   }
+  },
+  {
+   "fala": "Doente, ele comandou a obra de dentro de casa. Quem levava as ordens e cuidava do dia a dia era a esposa dele, Emily Roebling.",
+   "cam": [
+    0,
+    40,
+    0.9
+   ],
+   "som": [
+    "ding"
+   ],
+   "inset": "emily",
+   "set": {
+    "luto": 0
+   }
+  },
+  {
+   "fala": "A ponte abriu em mil oitocentos e oitenta e três, e está de pé até hoje.",
+   "cam": [
+    0,
+    -60,
+    0.72
+   ],
+   "som": [
+    "ding"
+   ],
+   "tela": "1883",
+   "set": {
+    "torre": 1,
+    "cabos": 1
+   }
+  },
+  {
+   "fala": "Voltando para o nosso buraco. Agora é obra normal, só que no fundo do rio.",
+   "capitulo": "Obra normal, no fundo do rio",
+   "cam": [
+    0,
+    430,
+    1.25
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "corte": true,
+   "mundo": "rio",
+   "set": {
+    "gente": 1
+   }
+  },
+  {
+   "fala": "Em cima das estacas vai o bloco: um tijolão de concreto que junta as oito numa coisa só.",
+   "cam": [
+    0,
+    480,
+    1.45
+   ],
+   "som": [
+    "boom"
+   ],
+   "rotulos": [
+    [
+     "bloco",
+     240,
+     540,
+     330,
+     -60
+    ]
+   ],
+   "set": {
+    "bloco": 1
+   }
+  },
+  {
+   "fala": "Do bloco sobe o pilar. Ferro, forma, concreto. Sobe a forma e repete.",
+   "cam": [
+    0,
+    240,
+    1.05
+   ],
+   "som": [
+    "tique",
+    "boom"
+   ],
+   "set": {
+    "pilar": 0.62,
+    "forma": 1
+   }
+  },
+  {
+   "fala": "Passou da linha da água? Então a caixa acabou de perder o emprego.",
+   "cam": [
+    0,
+    40,
+    0.85
+   ],
+   "som": [
+    "ding"
+   ],
+   "set": {
+    "pilar": 0.8
+   }
+  },
+  {
+   "fala": "A água volta, os quadros saem, e as chapas são arrancadas. Muitas vezes, vão servir no próximo pilar.",
+   "cam": [
+    0,
+    260,
+    0.8
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "set": {
+    "nivel": 0,
+    "escoras": 0,
+    "chapas": 0,
+    "chapa_e": 0,
+    "gente": 0,
+    "forma": 0,
+    "pilar": 1,
+    "balsa": 0.75
+   }
+  },
+  {
+   "fala": "A tampa fica lá embaixo para sempre. Quem passa de carro nem imagina.",
+   "cam": [
+    0,
+    420,
+    1.0
+   ],
+   "som": [
+    "ding"
+   ],
+   "rotulos": [
+    [
+     "a tampa",
+     200,
+     690,
+     330,
+     30
+    ]
+   ],
+   "set": {
+    "ponte": 1,
+    "balsa": 0,
+    "carros": 1
+   }
+  },
+  {
+   "fala": "Pilar pronto, ponte em cima, acabou. Certo? O rio ainda tem uma carta na manga.",
+   "capitulo": "O rio se vinga",
+   "cam": [
+    0,
+    200,
+    0.72
+   ],
+   "som": [
+    "suspense"
+   ],
+   "set": {
+    "corrente": 1.5
+   }
+  },
+  {
+   "fala": "A água bate no pilar, mergulha e gira no pé dele. Esse redemoinho vai cavando a areia em volta.",
+   "cam": [
+    0,
+    560,
+    1.4
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "set": {
+    "redemoinho": 1,
+    "cova": 0.55
+   }
+  },
+  {
+   "fala": "Ninguém vê, porque é tudo debaixo da água. E piora justamente na enchente.",
+   "cam": [
+    0,
+    520,
+    1.15
+   ],
+   "som": [
+    "suspense"
+   ],
+   "set": {
+    "cova": 1,
+    "enchente": 1,
+    "corrente": 2.4
+   }
+  },
+  {
+   "fala": "Nos Estados Unidos, essa é a causa mais comum de queda de ponte. Não é caminhão, não é terremoto: é o rio cavando o pé da fundação.",
+   "cam": [
+    0,
+    420,
+    0.85
+   ],
+   "som": [
+    "boom",
+    "derrota"
+   ],
+   "tela": "CAUSA Nº 1"
+  },
+  {
+   "fala": "Por isso a estaca foi até a rocha. Se a correnteza levar a areia de cima, o peso da ponte continua apoiado lá embaixo.",
+   "cam": [
+    0,
+    900,
+    0.8
+   ],
+   "som": [
+    "raiox"
+   ],
+   "rotulos": [
+    [
+     "apoio de verdade",
+     240,
+     1500,
+     330,
+     -60
+    ]
+   ],
+   "set": {
+    "puxa": 0.6
+   }
+  },
+  {
+   "fala": "Mas deixar a cova crescer é pedir problema. Então muita ponte ganha, em volta, um tapete de pedra grande, pesada demais para o rio levar.",
+   "cam": [
+    0,
+    560,
+    1.2
+   ],
+   "som": [
+    "boom",
+    "boom"
+   ],
+   "set": {
+    "pedras": 1,
+    "cova": 0.35,
+    "redemoinho": 0.4,
+    "puxa": 0
+   }
+  },
+  {
+   "fala": "Falta a pergunta do começo. Como o concreto endureceu dentro da água?",
+   "capitulo": "A resposta",
+   "cam": [
+    0,
+    660,
+    1.5
+   ],
+   "som": [
+    "suspense"
+   ],
+   "tela": "E O CONCRETO?",
+   "set": {
+    "corrente": 0.6,
+    "enchente": 0,
+    "redemoinho": 0
+   }
+  },
+  {
+   "fala": "É que concreto não endurece secando. O cimento reage com a água e forma cristais, que agarram a areia e a brita.",
+   "cam": [
+    0,
+    680,
+    1.6
+   ],
+   "som": [
+    "raiox"
+   ],
+   "inset": "cristal"
+  },
+  {
+   "fala": "Água não atrapalha. Água é ingrediente. Aquela tampa, no fundo do rio, está num lugar ótimo para continuar endurecendo.",
+   "cam": [
+    0,
+    680,
+    1.35
+   ],
+   "som": [
+    "ding"
+   ],
+   "tela": "ÁGUA É INGREDIENTE"
+  },
+  {
+   "fala": "Ou seja: o rio tentou entrar pelo lado, por baixo e pelo pé. E, no fim, ainda ajudou a endurecer a fundação.",
+   "cam": [
+    0,
+    420,
+    0.72
+   ],
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Da próxima vez que você cruzar uma ponte, lembra: embaixo de você já existiu, por um tempo, um chão seco no fundo do rio.",
+   "cam": [
+    0,
+    -60,
+    0.6
+   ],
+   "som": [
+    "whoosh"
+   ],
+   "set": {
+    "carros": 1,
+    "navio": 0.4
+   }
+  },
+  {
+   "fala": "Toda obra tem uma história de tudo que deu errado antes. Se inscreve, que a próxima já está sendo cavada: um túnel, com a rua em cima.",
+   "cam": [
+    0,
+    60,
+    0.62
+   ],
+   "som": [
+    "pop"
+   ],
+   "tela": "PRÓXIMA: O TÚNEL",
+   "set": {
+    "navio": 0.7
+   }
+  }
+ ]
+}

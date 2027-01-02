@@ -1,0 +1,362 @@
+{
+ "id": "ei-062-garagem-sem-derrubar-o-vizinho",
+ "formula": "F5",
+ "formato": "obra",
+ "titulo": "Como cavam a garagem sem o prédio do lado cair? 🏗️",
+ "descricao": "Uma garagem de três andares para baixo, colada no vizinho. A obra dá errado três vezes até ficar de pé: o barranco escorrega, a vala fecha e a parede deita. No fim, quem segura a terra é uma coisa que você pisa todo dia. Números de exemplo, para um terreno simples e seco; obra de verdade tem projeto, sondagem e vistoria no vizinho. Fontes: 9/11 Memorial & Museum (parede de lama e os mais de 1.400 cabos do World Trade Center), Instituto de Engenharia e Revista Obras Civis da Marinha.",
+ "tags": [
+  "engenharia",
+  "construção civil",
+  "subsolo",
+  "parede diafragma",
+  "garagem",
+  "prédio",
+  "como funciona",
+  "obra"
+ ],
+ "trama": {
+  "viradas": [
+   {
+    "falha": 2,
+    "conserto": 4
+   },
+   {
+    "falha": 5,
+    "conserto": 7
+   },
+   {
+    "falha": 11,
+    "conserto": 14
+   }
+  ],
+  "surpresa": 17
+ },
+ "calculos": {
+  "entradas": {
+   "fundura": {
+    "valor": 9,
+    "unidade": "m",
+    "hipotese": "três andares de garagem com três metros cada"
+   },
+   "peso_terra": {
+    "valor": 1.8,
+    "unidade": "tf/m3",
+    "hipotese": "peso da terra seca do exemplo"
+   },
+   "ka": {
+    "valor": 0.3333,
+    "unidade": "1",
+    "hipotese": "coeficiente de empuxo ativo para ângulo de atrito de 30 graus"
+   }
+  },
+  "resultados": {
+   "empurrao": {
+    "valor": 24.3,
+    "unidade": "tf/m",
+    "formula": "ka * peso_terra * fundura ** 2 / 2"
+   }
+  },
+  "nota": "Empuxo ativo de Rankine: E = Ka·γ·h²/2 = 0,333 × 1,8 × 81 ÷ 2 ≈ 24,3 tf por metro de parede, arredondado na fala para umas vinte e quatro. Terreno horizontal, sem água, sem coesão e sem contar o peso do vizinho, que aumenta o empurrão. Parede diafragma com tirantes provisórios é um dos métodos; há obras com estacas, escoras metálicas ou lajes construídas de cima para baixo. Passar cabo por baixo do terreno do vizinho depende de projeto e autorização. Os cabos provisórios são desativados depois que a estrutura definitiva assume; em outras obras eles são permanentes. Ângulos, espessuras e número de cabos do desenho são esquemáticos.",
+  "fontes": [
+   "9/11 Memorial & Museum, Slurry Wall: vala aberta com garra, lama de argila que segura as paredes, gaiola de aço e concreto pelo fundo expulsando a lama. https://911memorial.org/connect/blog/slurry-wall-behind-engineering-feat-made-wtc-possible",
+   "9/11 Memorial & Museum, acervo, Tieback Tool: mais de 1.400 cabos provisórios; depois o próprio prédio assumiu o apoio e os cabos foram cortados. https://collection.911memorial.org/Detail/objects/19676",
+   "Instituto de Engenharia, sequência executiva de subsolo: parede diafragma, linhas de tirantes, escavação por etapas e lajes dos subsolos. https://www.institutodeengenharia.org.br/site/wp-content/uploads/2017/10/arqnot6978.pdf",
+   "Revista Obras Civis (Marinha do Brasil): a lama estabiliza a vala e o concreto, mais denso, expulsa a lama. https://portaldeperiodicos.marinha.mil.br/index.php/obrascivis/article/download/1653/1600",
+   "Empuxo ativo de Rankine: E = Ka·γ·h²/2"
+  ]
+ },
+ "cenas": [
+  {
+   "fala": "Como cavam um buraco desses sem o prédio do lado cair dentro?",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "gancho",
+    "tela": "E O VIZINHO?"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
+   "fala": "Vamos pelo jeito errado primeiro: só cavar.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "cavar",
+    "tela": "JEITO ERRADO"
+   },
+   "som": [
+    "pop"
+   ]
+  },
+  {
+   "fala": "O barranco perde o apoio, escorrega, e leva o vizinho junto.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "desaba"
+   },
+   "som": [
+    "boom",
+    "derrota"
+   ]
+  },
+  {
+   "fala": "Volta a fita! A parede tem que nascer antes do buraco.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "volta",
+    "tela": "VOLTA!"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Então, na beirada, uma garra abre uma vala fininha, até bem lá embaixo.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "garra",
+    "tela": "1. A VALA"
+   },
+   "som": [
+    "pop",
+    "boom"
+   ]
+  },
+  {
+   "fala": "Só que a vala também quer fechar.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "fecha"
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "Aí vem a parte que parece piada: enchem ela de lama.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "lama",
+    "tela": "LAMA?!"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "É lama de argila, pesada. Ela empurra os dois lados, e a vala fica aberta.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "empurra"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "A gaiola de ferro desce ali mesmo, dentro da lama.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "gaiola",
+    "tela": "2. O FERRO"
+   },
+   "som": [
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "O concreto entra por um tubo, lá no fundo. Mais pesado, ele expulsa a lama por cima.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "concreto",
+    "tela": "3. O CONCRETO"
+   },
+   "som": [
+    "whoosh"
+   ]
+  },
+  {
+   "fala": "Pronto: uma parede enterrada, e nenhum buraco ainda. Agora sim, cava.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "cavar2"
+   },
+   "som": [
+    "ding",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Só que, com nove metros de fundura, a terra empurra com vinte e quatro toneladas de força por metro de parede.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "tomba",
+    "valor": "24 tf",
+    "rotulo": "POR METRO DE PAREDE"
+   },
+   "som": [
+    "suspense",
+    "boom"
+   ]
+  },
+  {
+   "fala": "E ela tá só espetada no chão, igual régua na areia. Vai deitando.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "tomba",
+    "tela": "VAI CAIR!"
+   },
+   "som": [
+    "derrota"
+   ]
+  },
+  {
+   "fala": "O conserto passa por baixo do vizinho: furam a parede e enfiam um cabo de aço.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "furar",
+    "tela": "POR BAIXO DELE"
+   },
+   "som": [
+    "fogo"
+   ]
+  },
+  {
+   "fala": "A ponta fica presa com cimento. Esticam o cabo, e a parede para quieta.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "esticar"
+   },
+   "som": [
+    "tique",
+    "ding"
+   ]
+  },
+  {
+   "fala": "Cava mais um pouco, outra fileira. Cava, estica.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "fileiras"
+   },
+   "som": [
+    "pop",
+    "pop",
+    "pop"
+   ]
+  },
+  {
+   "fala": "Chegou no fundo? A garagem sobe, laje por laje.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "lajes"
+   },
+   "som": [
+    "boom",
+    "boom"
+   ]
+  },
+  {
+   "fala": "E olha o truque: cada laje encosta na parede e vira uma escora.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "segura",
+    "tela": "LAJE = ESCORA"
+   },
+   "som": [
+    "raiox"
+   ]
+  },
+  {
+   "fala": "Em muita obra, os cabos até são soltos no final.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "solta"
+   },
+   "som": [
+    "tique",
+    "tique",
+    "tique"
+   ]
+  },
+  {
+   "fala": "Ou seja: o piso onde você estaciona tá escorando a rua.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "garagem",
+    "tela": "OLHA O PISO!"
+   },
+   "som": [
+    "ding"
+   ]
+  },
+  {
+   "fala": "Toda obra esconde um truque. Segue, que eu abro a próxima.",
+   "visual": {
+    "tipo": "subsolo",
+    "modo": "gancho",
+    "tela": "E A PRÓXIMA?"
+   },
+   "som": [
+    "pop"
+   ]
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "A1",
+   "cenas": [
+    11
+   ],
+   "diz": [
+    "fundura",
+    "empurrao"
+   ],
+   "fontes": [
+    4
+   ]
+  },
+  {
+   "id": "A2",
+   "cenas": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "fontes": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "A3",
+   "cenas": [
+    13,
+    14,
+    15
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "A4",
+   "cenas": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "fontes": [
+    1,
+    2
+   ]
+  }
+ ],
+ "frases_sensiveis": {},
+ "comentario_fixado": "Você deixaria passarem um cabo por baixo da sua casa? 👀 Fonte: 9/11 Memorial & Museum (mais de 1.400 cabos seguraram o subsolo do World Trade Center até o prédio assumir) e Instituto de Engenharia. Exemplo de 9 m, terra seca."
+}
