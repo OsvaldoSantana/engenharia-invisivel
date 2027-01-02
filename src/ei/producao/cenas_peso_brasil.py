@@ -11,7 +11,7 @@ import random
 
 import cairocffi as cairo
 
-from . import rigor as R, rigor_abertura as A
+from . import rigor as R, rigor_abertura as A, rigor_livre as L
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -55,7 +55,8 @@ def _seq(v):
     return SEQ.get(m, SEQ['abertura'])
 
 
-def _pessoa(ctx, x, y, s, roupa, pele, t, fase=0.0, braco=False):
+def _pessoa(ctx, x, y, s, roupa, pele, t, fase=0.0, braco=False,
+            rosto=False):
     """Pessoa em pé: cabeça, tronco, pernas; pulinho dessincronizado."""
     bob = abs(math.sin(t * 3.4 + fase)) * .05 * s
     y -= bob
@@ -98,6 +99,15 @@ def _pessoa(ctx, x, y, s, roupa, pele, t, fase=0.0, braco=False):
     ctx.close_path()
     preencher(ctx, '#3A2A1E', lw=0)
     ctx.restore()
+    if rosto:                                  # pessoa grande tem cara
+        for dx in (-.06, .06):
+            ctx.arc(x + dx * s, y - 1.005 * s, .016 * s, 0, 2 * math.pi)
+            set_cor(ctx, R.TINTA)
+            ctx.fill()
+        ctx.arc(x, y - .95 * s, .05 * s, math.pi * .15, math.pi * .85)
+        set_cor(ctx, R.TINTA)
+        ctx.set_line_width(.016 * s)
+        ctx.stroke()
 
 
 def _multidao(ctx, t, y_base=1130, linhas=4, x0=120, x1=960, s0=210):
@@ -316,7 +326,7 @@ def _mapa_brasil(ctx, cx=500, cy=790, w=900, h=840):
 
 def _balanca_prato(ctx, t):
     """Balança de prato: pessoa num prato, pesos de 70 kg no outro."""
-    cx, topo = 540, 560
+    cx, topo = 540, 690
     ctx.move_to(cx, topo)
     ctx.line_to(cx, 1160)
     set_cor(ctx, R.TINTA)
@@ -349,8 +359,8 @@ def _balanca_prato(ctx, t):
         ctx.close_path()
         preencher(ctx, '#FFD23F', lw=8)
         if lado < 0:
-            _pessoa(ctx, px, py + 6, 430, '#2456C8', '#C98A5E', t,
-                    braco=True)
+            _pessoa(ctx, px, py + 6, 300, '#2456C8', '#C98A5E', t,
+                    braco=True, rosto=True)
         else:
             for i, (dx, dy, rotulo) in enumerate(
                     ((-70, 0, '50'), (66, 0, '20'), (0, -86, ''))):
@@ -361,6 +371,12 @@ def _balanca_prato(ctx, t):
                           contorno=0)
     ctx.arc(cx, topo, 30, 0, 2 * math.pi)
     preencher(ctx, '#FFD23F', lw=8)
+
+
+def _gente_e_barragem(ctx, t):
+    """Lado a lado, abaixo da faixa de texto: a multidão e Itaipu."""
+    _multidao(ctx, t, y_base=1220, linhas=4, x0=70, x1=500, s0=200)
+    _itaipu(ctx, t, s=.5, cx=770, base=1236)
 
 
 def peso_brasil(ctx, t, dur, v):
@@ -380,80 +396,76 @@ def peso_brasil(ctx, t, dur, v):
         _balanca(ctx, t, agulha=.55)
         R.etiqueta(ctx, 912, 560, 700, 440, ['balança', 'de plataforma'])
     elif m == 'multidao':
-        _mapa_brasil(ctx)
-        _multidao(ctx, t, y_base=1160, linhas=5, s0=230)
-        _balanca(ctx, t, agulha=.72)
+        with L.encaixe(ctx, 490 if v.get('tela') else 400, 400, 1274):
+            _mapa_brasil(ctx)
+            _multidao(ctx, t, y_base=1160, linhas=5, s0=230)
+            _balanca(ctx, t, agulha=.72)
         if v.get('tela'):
-            R.placa(ctx, CX, 440, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
+            R.placa(ctx, CX, 404, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
                     cor_texto='branco')
     elif m in ('aposta', 'pausa'):
-        _multidao(ctx, t, y_base=820, linhas=3, s0=180)
-        _itaipu(ctx, t, s=.52, cx=760, base=1240)
-        R.opcoes(ctx, [('MAIS QUE METADE', 'verde'),
-                       ('MENOS QUE METADE', 'vermelho')], y=980, tam=54)
-        if m == 'pausa':
-            texto(ctx, '⏸ pausa e comenta', CX, 420, 48, R.TINTA,
-                  contorno=0)
+        L.opcoes(ctx, [('MAIS QUE METADE', 'verde'),
+                       ('MENOS QUE METADE', 'vermelho')], pausa=m == 'pausa')
+        _gente_e_barragem(ctx, t)
     elif m == 'populacao':
-        _mapa_brasil(ctx)
-        _multidao(ctx, t, y_base=1160, linhas=5, s0=230)
+        _mapa_brasil(ctx, cy=870, h=720)
+        _multidao(ctx, t, y_base=1190, linhas=5, s0=230)
         if v.get('valor'):
-            R.placa(ctx, CX, 460, v['valor'], tam=84,
-                    cor_fundo=VERDE, cor_texto='branco',
-                    nota=v.get('nota', ''))
+            L.placa(ctx, CX, 428, v['valor'], tam=80, cor_fundo=VERDE,
+                    cor_texto='branco', nota=v.get('nota', ''))
     elif m == 'exemplo':
         _balanca_prato(ctx, t)
         if v.get('valor'):
-            R.placa(ctx, CX, 440, v['valor'], tam=84,
-                    cor_fundo='#FFD23F', nota=v.get('nota', ''))
+            L.placa(ctx, CX, 428, v['valor'], tam=80, cor_fundo='#FFD23F',
+                    nota=v.get('nota', ''))
     elif m == 'ressalva':
-        _pessoa(ctx, 400, 1180, 520, '#E63946', '#8A5A3B', t)
-        R.placa(ctx, 720, 620, v.get('texto', ''), tam=58,
-                cor_fundo='#FFD23F', giro=-.03)
-        texto(ctx, 'hipótese declarada da conta', 720, 760, 44,
+        L.placa(ctx, CX, 408, v.get('texto', ''), tam=62,
+                cor_fundo='#FFD23F', giro=-.015)
+        texto(ctx, 'hipótese declarada da conta', CX, 516, 46,
               R.TEXTO_SUAVE, contorno=0)
+        _pessoa(ctx, CX, 1210, 510, '#E63946', '#8A5A3B', t, rosto=True)
     elif m == 'conta':
-        _multidao(ctx, t, y_base=1240, linhas=3, s0=190)
-        valores = v.get('valores', ['', ''])
-        R.conta(ctx, valores, '×', v.get('resultado', ''),
-                nota=v.get('nota', ''), y=440, cor_resultado=VERDE, t=t)
+        L.conta(ctx, v.get('valores', ['', '']), '×', v.get('resultado', ''),
+                nota=v.get('nota', ''), cor_resultado=VERDE, t=t)
+        _multidao(ctx, t, y_base=1230, linhas=4, s0=190)
     elif m == 'payoff':
-        _mapa_brasil(ctx)
-        _multidao(ctx, t, y_base=1160, linhas=5, s0=240)
-        _balanca(ctx, t, agulha=.96)
         if v.get('valor'):
-            R.placa(ctx, CX, 450, v['valor'], tam=88,
-                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+            L.placa(ctx, CX, 412, v['valor'], tam=80, cor_fundo=VERMELHO,
+                    cor_texto='branco', giro=-.02)
+        with L.encaixe(ctx, 520, 400, 1274, cx=590):
+            _mapa_brasil(ctx)
+            _multidao(ctx, t, y_base=1160, linhas=5, s0=240)
+            _balanca(ctx, t, agulha=.96)
         desenhar_reacao(ctx, t, v.get('reacao', 'capacete_cai'),
-                        x=170, y=1470, s=320)
+                        x=180, y=CHAO - 6, s=250)
     elif m == 'itaipu':
         _itaipu(ctx, t, s=1.0)
         if v.get('valor'):
-            R.placa(ctx, CX, 450, v['valor'], tam=76,
-                    cor_fundo=AZUL, cor_texto='branco',
-                    nota=v.get('nota', ''))
+            L.placa(ctx, CX, 440, v['valor'], tam=72, cor_fundo=AZUL,
+                    cor_texto='branco', nota=v.get('nota', ''))
     elif m == 'densidade':
-        _cubo_concreto(ctx, 460, 1180, lado=400)
         if v.get('valor'):
-            R.placa(ctx, 780, 560, v['valor'], tam=68,
-                    cor_fundo='#FFD23F', nota=v.get('nota', ''))
-        texto(ctx, 'cada metro cúbico de concreto', 560, 460, 46,
+            L.placa(ctx, CX, 428, v['valor'], tam=72, cor_fundo='#FFD23F',
+                    nota=v.get('nota', ''))
+        texto(ctx, 'cada metro cúbico de concreto', CX, 570, 48,
               R.TEXTO_SUAVE, contorno=0)
+        _cubo_concreto(ctx, 580, 1210, lado=430)
     elif m == 'comparador':
         valores = v.get('valores', ['', ''])
-        _multidao(ctx, t, y_base=1080, linhas=3, x0=60, x1=480, s0=190)
-        _itaipu(ctx, t, s=.62, cx=790, base=1240)
-        R.placa(ctx, 270, 520, valores[0], tam=48, cor_fundo=VERDE,
-                cor_texto='branco', nota='gente de exemplo')
-        if len(valores) > 1:
-            R.placa(ctx, 790, 520, valores[1], tam=48, cor_fundo=AZUL,
-                    cor_texto='branco', nota='concreto convertido')
-        texto(ctx, v.get('nota', ''), CX, 420, 42, R.TEXTO_SUAVE,
+        texto(ctx, v.get('nota', ''), CX, 376, 42, R.TEXTO_SUAVE,
               contorno=0)
+        L.placa(ctx, 290, 500, valores[0], tam=42, cor_fundo=VERDE,
+                cor_texto='branco', nota='gente de exemplo', pad_x=24)
+        if len(valores) > 1:
+            L.placa(ctx, 790, 500, valores[1], tam=42, cor_fundo=AZUL,
+                    cor_texto='branco', nota='concreto convertido', pad_x=24)
+        _gente_e_barragem(ctx, t)
     elif m == 'barra':
-        _itaipu(ctx, t, s=.8, base=1080)
+        texto(ctx, v.get('titulo', ''), CX, 384, 46, R.TEXTO_SUAVE,
+              contorno=0)
+        _itaipu(ctx, t, s=.84, base=980)
         amp = v.get('amp', .492)
-        x0, x1, y = 120, 960, 1160
+        x0, x1, y = 120, 960, 1140
         ret_arredondado(ctx, x0, y, x1 - x0, 74, 30)
         preencher(ctx, '#D8CFBB', lw=8)
         k = min(1.0, .2 + t * .8)
@@ -461,30 +473,30 @@ def peso_brasil(ctx, t, dur, v):
         preencher(ctx, VERDE, lw=0)
         xm = x0 + (x1 - x0) * v.get('_marca_amp', .5)
         ctx.move_to(xm, y - 34)
-        ctx.line_to(xm, y + 108)
+        ctx.line_to(xm, y + 96)
         set_cor(ctx, VERMELHO)
         ctx.set_line_width(8)
         ctx.stroke()
-        texto(ctx, v.get('marca_rotulo', 'METADE'), xm, y - 72, 46,
+        texto(ctx, v.get('marca_rotulo', 'METADE'), xm, y - 70, 50,
               VERMELHO, contorno=0)
-        R.placa(ctx, x0 + (x1 - x0) * amp / 2, y + 37, v.get('valor', ''),
-                tam=54, cor_fundo='branco')
-        texto(ctx, v.get('titulo', ''), CX, 440, 46, R.TEXTO_SUAVE,
-              contorno=0)
+        L.placa(ctx, x0 + (x1 - x0) * amp / 2, y + 37, v.get('valor', ''),
+                tam=54, pad_y=18)
     elif m == 'callback':
-        _itaipu(ctx, t, s=.92)
-        R.placa(ctx, 800, 470, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
-                giro=.04)
+        _itaipu(ctx, t, s=.96)
+        R.placa(ctx, 720, 430, 'DE NOVO?!', tam=72, cor_fundo='#FFD23F',
+                giro=.03)
     elif m == 'opiniao':
-        _multidao(ctx, t, y_base=1160, linhas=4, s0=220)
-        R.placa(ctx, 340, 470, 'OPINIÃO DO CAPITÃO', tam=52,
+        L.placa(ctx, CX, 420, 'OPINIÃO DO CAPITÃO', tam=60,
                 cor_fundo='#FFD23F')
+        _multidao(ctx, t, y_base=1200, linhas=5, s0=230)
     elif m in ('veredito', 'fechamento'):
-        _multidao(ctx, t, y_base=1080, linhas=3, x0=60, x1=480, s0=190)
-        _itaipu(ctx, t, s=.62, cx=790, base=1240)
-        R.placa(ctx, CX, 470, v.get('texto', 'QUASE METADE'), tam=72 if len(v.get('texto','')) <= 14 else 56,
-                cor_fundo=VERDE, cor_texto='branco', giro=-.03)
+        L.placa(ctx, CX, 416, v.get('texto', 'QUASE METADE'),
+                tam=76 if len(v.get('texto', '')) <= 14 else 58,
+                cor_fundo=VERDE, cor_texto='branco', giro=-.015)
         if v.get('cta'):
-            texto(ctx, 'manda a conta absurda aí', CX, 620, 48,
+            texto(ctx, 'manda a conta absurda aí', CX, 540, 50,
                   R.TEXTO_SUAVE, contorno=0)
-    R.fechar(ctx, t, seq, REGUA, CLARA)
+        _gente_e_barragem(ctx, t)
+    # no payoff quem pula é o Capitão da cena; o da faixa já começa pousado,
+    # senão o salto dele encosta na legenda falada
+    R.fechar(ctx, t + (.55 if m == 'payoff' else 0), seq, REGUA, CLARA)
