@@ -1,5 +1,5 @@
 name: Entrega para conferência
-# Gera de novo os vídeos pedidos em config/entrega.json, passa no QA técnico, escuta e grava só o kit, sem MP4, na branch "entrega".
+# Gera de novo os vídeos pedidos em config/entrega.json, passa no QA técnico, escuta e grava o kit na branch "entrega" (com MP4 só quando o pedido diz "mp4": true).
 # É para a conferência final antes do sim do titular. Não publica em rede nenhuma e não homologa.
 on:
   push:
@@ -53,5 +53,7 @@ jobs:
         run: |
           mv kit /tmp/kit; cp config/entrega.json /tmp/kit/pedido.json; echo "$GITHUB_SHA" > /tmp/kit/commit.txt; rm -rf /tmp/g; mkdir /tmp/g; cd /tmp/g; git init -q -b entrega; cp -r /tmp/kit/. .
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # com "mp4": true o vídeo vai junto: é o mesmo arquivo que o titular vê e que sobe para as redes
+          if grep -q '"mp4": true' pedido.json; then find "$GITHUB_WORKSPACE/saida" -name '*.mp4' -exec cp {} . \; ; fi
           git add -A; git commit -qm "Entrega para conferência"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" entrega
