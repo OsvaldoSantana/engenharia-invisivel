@@ -219,7 +219,7 @@ class TestRegistroMultiplataforma(unittest.TestCase):
         self.assertEqual(P.iso(P.proxima_vaga(reg, AGORA, 22, 1)), '2026-12-23T22:00:00Z')      # teto explícito segue valendo
         cfg = json.loads((RAIZ / 'config/canal.json').read_text(encoding='utf-8'))
         self.assertIsNone(cfg['publicacao']['por_dia']); self.assertIsNone(cfg['cadencia']['limite_diario'])
-        self.assertEqual((cfg['cadencia']['views_gatilho'], cfg['cadencia']['horas_maximas']), (1000, 24))
+        self.assertEqual((cfg['cadencia']['views_gatilho'], cfg['cadencia']['horas_maximas']), (1000, 3))
 
 
 if __name__ == '__main__':

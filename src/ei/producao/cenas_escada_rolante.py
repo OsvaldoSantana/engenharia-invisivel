@@ -11,7 +11,7 @@ import math
 
 import cairocffi as cairo
 
-from . import rigor as R
+from . import rigor as R, rigor_abertura as A
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -361,6 +361,11 @@ def _trilhas(ctx, t):
 
 def escada_rolante(ctx, t, dur, v):
     m = v.get('modo', 'contexto')
+    if A.limpa(v):
+        A.palco(ctx, v)
+        _escada(ctx, t * 1.6, pessoa=True, destaque_u=.85)
+        A.titulo(ctx, v, t)
+        return
     seq = SEQ.get(m, SEQ['contexto'])
     R.cena_base(ctx, t, seq, REGUA, CLARA)
     R.chao(ctx, CHAO)

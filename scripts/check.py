@@ -16,7 +16,7 @@ def validar_roteiros():
     # obrigatório em roteiro novo, aviso em legado. Mora aqui e não em
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
-    from ei.producao import (direcao_arte, entonacao, humor, opiniao, planos,
+    from ei.producao import (abertura, direcao_arte, entonacao, humor, opiniao, planos,
                              reciprocidade, roteiro_qa, vulnerabilidade)
     from ei.producao.roteiro import carregar
     avisos, total, com_vuln, com_humor, com_rec, episodios, ids = [], 0, 0, 0, 0, [], set()
@@ -58,6 +58,9 @@ def validar_roteiros():
             # silêncio, declaração parcial ou inválida é erro.
             direcao_arte.validar(r)
             com_direcao += bool(r.get('direcao_arte'))
+            # Abertura (regra de 01/01/2027, docs/DESEMPENHO_2027-01-01.md):
+            # pergunta ou número antes do bordão, do EI-054 em diante.
+            abertura.validar(r, variante=pasta.endswith('variantes'))
             # QA de roteiro PESQ-36/37 + objeto-documento/fonte
             # (regra de 30/12/2026, docs/PADRAO_PESQ36_37.md):
             # declaração roteiro_qa obrigatória para roteiro novo

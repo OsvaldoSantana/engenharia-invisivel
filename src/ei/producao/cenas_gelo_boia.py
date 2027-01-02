@@ -11,7 +11,7 @@ import random
 
 import cairocffi as cairo
 
-from . import rigor as R
+from . import rigor as R, rigor_abertura as A
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -278,6 +278,13 @@ def _iceberg(ctx, t, cx=540, y_agua=760, s=1.0, fracao_fora=.083):
 
 def gelo_boia(ctx, t, dur, v):
     m = v.get('modo', 'abertura')
+    if A.limpa(v):
+        A.palco(ctx, v)
+        cai = min(1.0, max(0.0, t - .1) / .9) ** 2      # a pedra afunda enquanto o gelo fica
+        _copo(ctx, t * 1.8, cx=CX, w=620, h=720)
+        _pedra(ctx, CX + 20, 480 + 630 * cai, 210, giro=.4 + cai)
+        A.titulo(ctx, v, t)
+        return
     seq = _seq(v)
     R.cena_base(ctx, t, seq, REGUA, CLARA)
     R.chao(ctx, CHAO)
