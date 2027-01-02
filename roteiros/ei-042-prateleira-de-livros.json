@@ -2,7 +2,7 @@
  "id": "ei-042-prateleira-de-livros",
  "formula": "F2",
  "titulo": "Isso aguenta? Prateleira de livros na parede 📚",
- "descricao": "Trinta livros de oitocentos gramas pesam vinte e quatro quilos, mas o parafuso de cima da mão francesa sente quinze quilos de força de arrancamento no exemplo calculado. Ressalva: parede, bucha, furo e aperto mudam o resultado; a carga recomendada citada é da tabela do fabricante da bucha Fischer SX de seis milímetros, por ponto, e não aprova nenhuma instalação real.",
+ "descricao": "Trinta livros de oitocentos gramas pesam vinte e quatro quilos, mas o parafuso de cima da mão francesa sente quinze quilos de força de arrancamento no exemplo calculado. É mais que o dobro dos 7 kgf que o fabricante da bucha recomenda no tijolo oco: ali, essa prateleira não passa. No concreto, fica dentro dos 65 kgf recomendados. Ressalva: parede, bucha, furo e aperto mudam o resultado; a carga recomendada citada é da tabela do fabricante da bucha Fischer SX de seis milímetros, por ponto, e não aprova nenhuma instalação real.",
  "tags": [
   "prateleira",
   "livros",
@@ -91,7 +91,7 @@
     "formula": "peso_por_mao * profundidade / distancia_parafusos"
    }
   },
-  "nota": "Equilíbrio estático simplificado: carga uniforme, centro do peso a meia profundidade da tábua de vinte e cinco centímetros, duas mãos francesas dividindo por igual. Momento por mão: doze quilos de força vezes doze centímetros e meio, igual a um e meio quilo de força vezes metro, ou cerca de quinze newtons vezes metro. O binário de parafusos separados por dez centímetros transforma o momento em arrancamento de quinze quilos de força no parafuso de cima; o de baixo empurra a parede. Com o peso concentrado na ponta, o braço dobra e o arrancamento vai a trinta. A carga recomendada da bucha Fischer SX de seis milímetros é sete quilos em tijolo oco e sessenta e cinco em concreto, na tabela de tração centralizada do fabricante (a ficha de loja citada antes dizia dez no tijolo oco), tratada aqui como quilos de força por ponto; catálogo não substitui avaliação da parede, da bucha, do furo e do aperto reais.",
+  "nota": "Equilíbrio estático simplificado: carga uniforme, centro do peso a meia profundidade da tábua de vinte e cinco centímetros, duas mãos francesas dividindo por igual. Momento por mão: doze quilos de força vezes doze centímetros e meio, igual a um e meio quilo de força vezes metro, ou cerca de quinze newtons vezes metro. O binário de parafusos separados por dez centímetros transforma o momento em arrancamento de quinze quilos de força no parafuso de cima; o de baixo empurra a parede. Com o peso concentrado na ponta, o braço dobra e o arrancamento vai a trinta. A carga recomendada da bucha Fischer SX de seis milímetros é sete quilos em tijolo oco e sessenta e cinco em concreto, na tabela de tração centralizada do fabricante (a ficha de loja citada antes dizia dez no tijolo oco), tratada aqui como quilos de força por ponto: quinze passam do dobro de sete, então o exemplo é reprovado no tijolo oco e fica dentro do recomendado no concreto (passar do recomendado não quer dizer que cai na hora, porque a recomendação já tem folga); catálogo não substitui avaliação da parede, da bucha, do furo e do aperto reais.",
   "fontes": [
    "Fischer, catálogo da bucha SX: tabela de carga em tração centralizada, SX 6 com carga recomendada de sessenta e cinco quilos de força em concreto e sete em tijolo oco. http://api.aecweb.com.br/cls/catalogos/fischer/bucha-SX.pdf",
    "Equilíbrio de momentos: momento igual a força vezes braço; binário de parafusos com força igual a momento dividido pela distância entre eles."
@@ -367,7 +367,7 @@
    ]
   },
   {
-   "fala": "No tijolo oco, a carga recomendada dessa bucha fica em sete.",
+   "fala": "No tijolo oco, reprovado: o fabricante da bucha recomenda só sete.",
    "visual": {
     "tipo": "prateleira",
     "modo": "comparador",
@@ -382,7 +382,7 @@
    ]
   },
   {
-   "fala": "Já no concreto, a mesma bucha salta pra sessenta e cinco.",
+   "fala": "Já no concreto, cabe: a mesma bucha vai a sessenta e cinco.",
    "visual": {
     "tipo": "prateleira",
     "modo": "comparador",
@@ -418,10 +418,11 @@
    ]
   },
   {
-   "fala": "Resumindo: o de cima é puxado; o de baixo empurra.",
+   "fala": "Veredito do exemplo: tijolo oco, não; concreto, dentro do recomendado.",
    "visual": {
     "tipo": "prateleira",
-    "modo": "resumo"
+    "modo": "resumo",
+    "valor": "TIJOLO OCO: NÃO"
    },
    "som": [
     "ding"
@@ -441,5 +442,5 @@
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Na sua casa, quem é puxado pra fora: o parafuso de cima ou o de baixo? Fonte: catálogo Fischer da bucha SX de seis milímetros (carga recomendada de sete quilos em tijolo oco e sessenta e cinco em concreto); o arrancamento de quinze é do exemplo calculado e muda com parede, bucha, furo e aperto."
+ "comentario_fixado": "Na sua casa, quem é puxado pra fora: o parafuso de cima ou o de baixo? Fonte: catálogo Fischer da bucha SX de seis milímetros (carga recomendada de sete quilos em tijolo oco e sessenta e cinco em concreto); o arrancamento de quinze é do exemplo calculado, passa do recomendado no tijolo oco e muda com parede, bucha, furo e aperto."
 }

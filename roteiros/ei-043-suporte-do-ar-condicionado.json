@@ -2,7 +2,7 @@
  "id": "ei-043-suporte-do-ar-condicionado",
  "formula": "F5",
  "titulo": "Como o suporte do ar-condicionado fica na parede? ❄️",
- "descricao": "Montagem passo a passo, só no esquema: o técnico escolhe o lugar, marca o nível, fixa os suportes, apoia a condensadora, liga tubulação, dreno e cabos e testa o conjunto. No exemplo calculado, a condensadora de trinta e cinco quilos e seiscentos e cinquenta gramas gera cerca de onze quilos de força de tração no parafuso de cima de cada suporte. Ressalva: instalação é serviço de técnico credenciado; este vídeo não ensina a executar.",
+ "descricao": "Montagem passo a passo, só no esquema: o técnico escolhe o lugar, marca o nível, fixa os suportes, apoia a condensadora, liga tubulação, dreno e cabos e testa o conjunto. No exemplo calculado, a condensadora de trinta e cinco quilos e seiscentos e cinquenta gramas com dez centímetros de folga até a parede, gera cerca de dezessete quilos de força de tração no parafuso de cima de cada suporte. Ressalva: instalação é serviço de técnico credenciado; este vídeo não ensina a executar.",
  "tags": [
   "ar-condicionado",
   "split",
@@ -28,11 +28,6 @@
     "unidade": "cm",
     "fonte": 0
    },
-   "braco": {
-    "valor": 18,
-    "unidade": "cm",
-    "hipotese": "centro do peso a meia profundidade da caixa, sem contar folga até a parede"
-   },
    "suportes": {
     "valor": 2,
     "unidade": "1",
@@ -42,6 +37,11 @@
     "valor": 30,
     "unidade": "cm",
     "hipotese": "distância vertical entre parafusos do suporte do exemplo esquemático, não é medida de fabricante"
+   },
+   "folga": {
+    "valor": 10,
+    "unidade": "cm",
+    "hipotese": "espaço entre a parede e a traseira da caixa no exemplo; cada manual pede o seu"
    }
   },
   "resultados": {
@@ -50,27 +50,33 @@
     "unidade": "kgf",
     "formula": "peso / suportes"
    },
+   "braco": {
+    "valor": 28,
+    "unidade": "cm",
+    "formula": "folga + profundidade / 2"
+   },
    "momento": {
-    "valor": 3.2085,
+    "valor": 4.991,
     "unidade": "kgf.m",
     "formula": "peso_por_suporte * braco"
    },
    "momento_nm": {
-    "valor": 31.47,
+    "valor": 48.945,
     "unidade": "N.m",
     "formula": "momento"
    },
    "tracao_topo": {
-    "valor": 10.695,
+    "valor": 16.637,
     "unidade": "kgf",
     "formula": "momento / distancia_parafusos"
    }
   },
-  "nota": "Exemplo declarado: condensadora Elgin Eco de vinte e quatro mil BTU por hora, unidade externa KXFE24C2CA, peso líquido de trinta e cinco quilos e seiscentos e cinquenta gramas e profundidade de trinta e seis centímetros na ficha do produto. Equilíbrio estático simplificado: dois suportes dividindo por igual, centro do peso a meia profundidade, parafusos do suporte separados por trinta centímetros no esquema. Momento por suporte perto de trinta e um newtons vezes metro; o binário transforma o momento em tração de cerca de onze quilos de força no parafuso de cima, enquanto a parte de baixo empurra a parede e o peso desce como cisalhamento. Vibração, vento, folga até a parede, parede e fixação reais mudam o número. Instalação é serviço de técnico credenciado, como pede o manual Agratto citado; o vídeo mostra o esquema e a conta, não um roteiro de execução.",
+  "nota": "Exemplo declarado: condensadora Elgin Eco de vinte e quatro mil BTU por hora, unidade externa KXFE24C2CA, peso líquido de trinta e cinco quilos e seiscentos e cinquenta gramas e profundidade de trinta e seis centímetros na ficha do produto. Equilíbrio estático simplificado: dois suportes dividindo por igual, dez centímetros de folga entre a parede e a caixa, centro do peso a meia profundidade da caixa (vinte e oito centímetros da parede), parafusos do suporte separados por trinta centímetros no esquema. Momento por suporte perto de quarenta e nove newtons vezes metro; o binário transforma o momento em tração de cerca de dezessete quilos de força no parafuso de cima, enquanto a parte de baixo empurra a parede e o peso desce como cisalhamento. A folga pesa na conta: encostada na parede daria onze quilos de força, e com os trinta centímetros que o manual da LG citado pede, perto de vinte e nove. Vibração, vento, parede e fixação reais mudam o número. Instalação é serviço de técnico credenciado, como pede o manual Agratto citado; o vídeo mostra o esquema e a conta, não um roteiro de execução.",
   "fontes": [
    "Elgin Eco Cassete de vinte e quatro mil BTU por hora, ficha do produto na Frigelar: condensadora KXFE24C2CA com peso líquido de 35,65 kg e dimensões de 860 por 695 por 360 milímetros. https://www.frigelar.com.br/ar-condicionado-split-inverter-cassete-24000-btus-elgin-eco-frio-kxzp00n2da-kxfi24c2wa-kxfe24c2ca-220v/p/kit13082",
    "Manual Agratto de split hi-wall: instalar com técnico especializado e rede credenciada, sem instalar ou remover sozinho. https://images.colombo.com.br/produtos/4612921/4612921_Ar_Condicionado_Split_Hi_Wall_On_Off_Agratto_One_30000_Btus_Frio_220V_Monofasico_ACS30FR4_02_13155889.pdf",
-   "Equilíbrio de momentos: momento igual a força vezes braço; binário de parafusos com força igual a momento dividido pela distância entre eles."
+   "Equilíbrio de momentos: momento igual a força vezes braço; binário de parafusos com força igual a momento dividido pela distância entre eles.",
+   "LG, manual de instalação de split de 30 a 36 mil BTU por hora: folga de 300 mm atrás da unidade externa, na entrada de ar (a folga muda com a marca e o modelo). https://www.lg.com/content/dam/subsidiary/latam/brazil/suporte/shared/manuais/30-36K%20Btus_R410A_Installation%20Manual.pdf"
   ]
  },
  "afirmacoes": [
@@ -105,6 +111,7 @@
     14
    ],
    "diz": [
+    "folga",
     "braco",
     "peso_por_suporte",
     "momento_nm"
@@ -280,11 +287,11 @@
    ]
   },
   {
-   "fala": "O centro do peso fica a dezoito centímetros da parede.",
+   "fala": "Com dez centímetros de folga, o centro do peso fica a vinte e oito.",
    "visual": {
     "tipo": "suporte",
     "modo": "braco",
-    "valor": "18 cm"
+    "valor": "28 cm"
    },
    "som": [
     "pop"
@@ -297,9 +304,9 @@
     "modo": "conta",
     "valores": [
      "18 kgf",
-     "18 cm"
+     "28 cm"
     ],
-    "resultado": "31 N·m",
+    "resultado": "49 N·m",
     "nota": "momento por suporte, arredondado"
    },
    "som": [
@@ -318,13 +325,13 @@
    ]
   },
   {
-   "fala": "O momento vira tração: onze quilos de força puxando o topo.",
+   "fala": "O momento vira tração: dezessete quilos de força puxando o topo.",
    "visual": {
     "tipo": "suporte",
     "modo": "barra",
-    "amp": 0.6111111111111112,
+    "amp": 0.8815,
     "marca_rotulo": "PESO POR SUPORTE: 18 kgf",
-    "valor": "11 kgf",
+    "valor": "17 kgf",
     "titulo": "TRAÇÃO NO PARAFUSO DE CIMA",
     "_marca_amp": 0.9444444444444444
    },
@@ -355,7 +362,7 @@
    ]
   },
   {
-   "fala": "Resumindo: a caixa empurra embaixo e puxa o parafuso de cima.",
+   "fala": "Resumindo: quanto mais longe da parede, mais puxa o parafuso de cima.",
    "visual": {
     "tipo": "suporte",
     "modo": "resumo"
@@ -378,5 +385,5 @@
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Na sua casa, a condensadora fica na parede ou no chão? Fontes: ficha Elgin da condensadora de 35,65 kg e manual Agratto pedindo técnico credenciado; a tração de onze quilos de força é do exemplo esquemático e muda com suporte, parede e fixação reais."
+ "comentario_fixado": "Na sua casa, a condensadora fica na parede ou no chão? Fontes: ficha Elgin da condensadora de 35,65 kg e manual Agratto pedindo técnico credenciado; a tração de dezessete quilos de força é do exemplo esquemático, com dez centímetros de folga, e muda com folga, suporte, parede e fixação reais."
 }
