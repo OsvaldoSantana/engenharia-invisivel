@@ -1,44 +1,56 @@
 {
  "id": "ei-057-gelo-boia",
- "mp4_sha256": "b059ab983410a805d25453a1d58957bf26f9813e2b9e0e1bbfcbd265b9358ebd",
+ "mp4_sha256": "54be93031ae4058c24b70607232ea176a4bbe233578fbb14ca8994e89689c810",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
- "palavras": 201,
- "iguais": 197,
+ "palavras": 197,
+ "iguais": 190,
  "aviso": null,
- "com_tempo": 189,
- "desvio_mediano_s": 0.068,
- "fora_de_meio_segundo": 2,
+ "com_tempo": 182,
+ "desvio_mediano_s": 0.069,
+ "fora_de_meio_segundo": 3,
  "trocas": [
   {
-   "aos": 3.3,
+   "aos": 0.9,
    "esperado": "afunda",
    "ouviu": "funda",
    "numero_ou_unidade": false
   },
   {
-   "aos": 14.0,
+   "aos": 11.6,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 33.3,
+   "aos": 30.7,
    "esperado": "",
    "ouviu": "por cento",
    "numero_ou_unidade": true
   },
   {
-   "aos": 58.8,
-   "esperado": "bolha",
-   "ouviu": "boilha",
+   "aos": 43.6,
+   "esperado": "segue",
+   "ouviu": "sabe",
    "numero_ou_unidade": false
   },
   {
-   "aos": 66.0,
-   "esperado": "veredito",
-   "ouviu": "peredito",
+   "aos": 54.0,
+   "esperado": "pontinha",
+   "ouviu": "continha",
    "numero_ou_unidade": false
+  },
+  {
+   "aos": 63.0,
+   "esperado": "veredito gelo boia",
+   "ouviu": "verde dito geloboeia",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 67.4,
+   "esperado": "",
+   "ouviu": "um",
+   "numero_ou_unidade": true
   }
  ]
 }
