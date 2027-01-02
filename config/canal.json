@@ -73,15 +73,21 @@
     "ei-039-caixa-dagua-na-rajada"
   ],
   "cadencia": {
-    "regra": "postar o próximo a cada 1.000 Views do vídeo anterior ou 3h após ele, o que vier primeiro, com piso de 3h; sem limite diário",
-    "views_gatilho": 1000,
-    "horas_maximas": 3,
-    "limite_diario": null,
-    "decidido_em": "2027-01-01",
-    "por": "titular",
-    "nota": "Titular, 01/01/2027: 'Manter a cada 3 horas' (regra de 29/12/2026, linha 029 de docs/adr/0003). Antes disso, titular, 27/12/2026: sem limite diário (mínimo de 1/dia pelo prazo de 24h; vários/dia se bater 1.000 Views). por_dia null em publicacao = sem teto diário no agendamento; publicação automática do YouTube segue desligada (bloqueio vigente) e ainda não implementa esta cadência — ver docs/FASE0_HOMOLOGACAO_FILA_CTA.md.",
-    "views_para_o_proximo": 1000,
-    "horas_maximas_entre_posts": 3
+    "regra": "no máximo 3 Shorts por dia, com pelo menos 3h entre eles; vídeo longo não conta no limite. Vale a partir de 03/01/2027, 16h (o que já estava programado até 13h15 fica)",
+    "views_gatilho": null,
+    "horas_maximas": null,
+    "limite_diario": 3,
+    "decidido_em": "2027-01-02",
+    "por": "claude-gestor, a pedido do titular",
+    "nota": "Titular, 02/01/2027: pediu que o gestor definisse se o canal precisa de mais volume; as 3h vinham de uma sugestão do Muse. Motivos, teste E13 e critério de volta em docs/CADENCIA_2027-01-02.md. publicacao.por_dia segue null: o agendador automático está desligado e usa uma hora única por dia.",
+    "views_para_o_proximo": null,
+    "horas_maximas_entre_posts": null,
+    "horas_minimas": 3,
+    "anterior": {
+      "regra": "postar o próximo a cada 1.000 Views do vídeo anterior ou 3h após ele, o que vier primeiro, com piso de 3h; sem limite diário",
+      "decidido_em": "2027-01-01",
+      "por": "titular"
+    }
   },
   "metricas_publicas": false,
   "estoque": {
