@@ -98,6 +98,16 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 
 **O que o código não prova:** que a pessoa existe, é adulta e autorizou. Passar no portão não homologa. Antes de qualquer treino novo faltam: autorização de cada adulto conferida por pessoa e guardada fora do repositório, caderno redesenhado (avaliação por pessoa, modelo final sem vetores individuais, retomada provada) e revisão independente dos dois.
 
+### Treino retomado pelo titular (26/12/2026, à noite)
+
+O titular viu a medição do PR 91 e mandou retomar o treino, para esta voz narrar o Engenharia Invisível. Vale sobre as suspensões acima só para este caderno, neste ramo.
+
+- **Medição (PR 91):** o limite de 0,90 no WavLM reprovaria 89% das falas de quem é de fora e 4 de 5 frases da própria faber. Em duas medidas melhores, a voz de 14/12 fica, no conjunto, tão longe do deputado mais parecido quanto duas pessoas diferentes ficam entre si. Falha real: o timbre muda de frase para frase.
+- **Método** (`kaggle/voz-pe-timbre`): a mesma base de 3 h, agora com o modelo sabendo quem fala. No fim, todos os vetores viram a média; o modelo final não guarda vetor individual. Dois pontos de partida na mesma sessão: faber e sessão 2.
+- **Avaliação:** 50 falas do canal, erro de transcrição contra a faber e a voz antiga, semelhança em três medidas e estabilidade do timbre.
+- **O que a licença não resolve:** a CC BY da Câmara cobre o áudio, não o direito de voz de cada pessoa. A voz só entra em vídeo depois de ouvida e aprovada pelo titular, com o crédito "Arquivo da Câmara dos Deputados".
+- **Falha de `ei-voz-propria`:** o caderno passava `--data.num_speakers`, que o Piper já liga a `--model.num_speakers`, e parava antes de treinar. Gastou 0,29 h.
+
 ## Adendo 30/dez/2026 — Version 4 concluída, voz em avaliação, não adotada
 
 - Treino Kaggle `ei-voz-pe-treino` Version 4 concluído: época 535, passo
@@ -115,3 +125,20 @@ O titular determinou retomar o treino de uma voz do canal. A base com deputados 
 - Em avaliação: (1) tratamento do áudio gerado (EQ, redução de
   reverberação, uniformização de tom); (2) Chatterbox com referência
   construída da base de treino. Adoção só após escuta e decisão dele.
+
+### Rodada 1 do timbre único: resultado (27/12/2026, lido em 01/01/2027)
+
+Treino diferente do Version 4 acima: o modelo sabe quem fala, e a voz final é a média dos falantes. 9,57 h de sessão, 50 falas do canal.
+
+| Voz | Palavras erradas (transcritor) | Timbre estável, ResNet293 / TitaNet | Deputado mais parecido, no conjunto |
+|---|---|---|---|
+| a (parte da faber) | 20,7% | 0,843 / 0,828 | 0,505 / 0,555 |
+| b (parte da sessão 2) | 15,0% | 0,818 / 0,809 | 0,533 / 0,563 |
+| de 14/12 | 17,9% | 0,770 / 0,767 | 0,481 / 0,545 |
+| faber | 9,0% | 0,908 / 0,921 | 0,373 / 0,328 |
+| pessoas reais | | 0,867 / 0,845 | mesma pessoa 0,832 / 0,798; outra pessoa 0,419 / 0,425 |
+
+- O timbre ficou mais firme. A pronúncia melhorou pouco e ainda perde da faber.
+- **Corrige o PR 91:** com 50 falas, as vozes treinadas ficam acima do que é comum entre duas pessoas diferentes, e bem abaixo de "mesma pessoa". Quase empatam entre vários deputados: lembram o grupo, não uma pessoa.
+- **Rodada 2** (`kaggle/voz-pe-timbre-2`), pedida pelo titular em 01/01/2027 ("Rodar o treino"): a faber entra como mais um falante para segurar a pronúncia, e a voz final sai em misturas de 100, 70 e 50% de PE. São dois treinos iguais, e num deles as falas passam antes por limpeza de eco e ruído, por causa da escuta de 30/12.
+  - Primeiro envio (01/01/2027, 21h12): caiu antes de treinar, com 1 h de cota gasta. A `jsonargparse` 5.0.0, de 31/12/2026, tirou uma função que o `lightning` usa, e a instalação pegou a versão nova. Correção: versões fixas, conferência no primeiro minuto e uma prova de uma época antes da limpeza. Ensaio completo em CPU passou, e a falha imitada para na prova. A mesma sessão mediu a síntese mais calma: não melhora a pronúncia (voz `b`: 15,3% contra 15,8% de erro de palavra; faber: 10,4% contra 9,7%).

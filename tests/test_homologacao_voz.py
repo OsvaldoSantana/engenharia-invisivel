@@ -107,9 +107,21 @@ class TestHomologacao(unittest.TestCase):
 
     def test_nenhum_workflow_leva_ou_traz_voz(self):
         """Lista fechada: quem fala com o Kaggle só consulta; ninguém envia caderno, base ou checkpoint, nem publica saída."""
-        kaggle = {p.name for p in WF.glob('*.y*ml') if re.search('kaggle', p.read_text(encoding='utf-8'), re.I)}
+        # exceção só do ramo voz/pe-timbre-unico: o titular mandou retomar o treino em 26/12/2026. Envia UM caderno privado,
+        # não publica base, modelo ou ponto salvo, e o áudio só sai cifrado.
+        treino = WF / 'voz-pe-timbre.yml'
+        if treino.exists():
+            t = treino.read_text(encoding='utf-8')
+            for ruim in ('datasets ', 'upload-artifact', 'kagglehub', 'models ', 'workflow_dispatch', 'pull_request', 'refs/heads/main', 'last.ckpt', '.onnx.json'):
+                self.assertNotIn(ruim, t)
+            self.assertIn('branches: [voz/pe-timbre-unico]', t); self.assertEqual(t.count('kernels push'), 1)
+            for d in ('voz-pe-timbre', 'voz-pe-timbre-2'):
+                self.assertTrue(json.loads((RAIZ / f'kaggle/{d}/kernel-metadata.json').read_text(encoding='utf-8'))['is_private'])
+        kaggle = {p.name for p in WF.glob('*.y*ml') if p != treino and re.search('kaggle', p.read_text(encoding='utf-8'), re.I)}
         self.assertLessEqual(kaggle, {'voz-propria.yml', 'kaggle-conexao.yml'})
         for p in WF.glob('*.y*ml'):
+            if p == treino:
+                continue
             s = p.read_text(encoding='utf-8')
             for ruim in ('kernels push', 'datasets create', 'datasets version', 'datasets download', 'models ', 'kagglehub.dataset', 'kagglehub.model',
                          'scripts/voz/', 'last.ckpt', 'amostras', 'run_id', 'run-id', '.wav', '.onnx'):

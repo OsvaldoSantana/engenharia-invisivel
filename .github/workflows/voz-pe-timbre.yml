@@ -1,0 +1,174 @@
+name: Voz PE com timbre único
+# Ramo de trabalho, para NÃO mesclar enquanto a voz não for ouvida e aprovada. Pedido do titular em 26/12/2026 ("Retomar o treino"),
+# para o Engenharia Invisível. A etapa vem de kaggle/voz-pe-timbre/etapa.txt: estado | enviar | esperar | trazer.
+# O registro é público: só saem saldo, estado e números. O áudio volta num arquivo cifrado, que só a tarefa abre.
+on:
+  push:
+    branches: [voz/pe-timbre-unico]
+    paths: ['kaggle/voz-pe-timbre/etapa.txt']
+permissions:
+  contents: read
+env:
+  ID: osvaldosantana/ei-voz-pe-timbre-2      # rodada 2; a rodada 1 é ei-voz-pe-timbre
+  PASTA: kaggle/voz-pe-timbre-2
+jobs:
+  enviar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      etapa: ${{ steps.e.outputs.etapa }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: e
+        run: |
+          pip install -q "kaggle==2.2.6" six
+          echo "etapa=$(head -1 kaggle/voz-pe-timbre/etapa.txt | tr -cd 'a-z')" >> "$GITHUB_OUTPUT"
+      - name: Saldo de GPU e envio
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          ETAPA: ${{ steps.e.outputs.etapa }}
+        run: |
+          set -e
+          kaggle quota --csv 2>&1 | grep -E '^(resource|GPU)' | tee q.csv
+          if [ "$ETAPA" = estado ]; then      # só estado, horas e as linhas de andamento que o caderno imprime
+            kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' || echo "sem leitura"
+            for k in ei-voz-pe-treino ei-voz-propria ei-voz-pe-timbre; do echo "$k $(kaggle kernels status osvaldosantana/$k 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1)"; done
+            timeout 120 kaggle kernels logs "$ID" > l.txt 2>&1 || true
+            grep -oE "limpas [0-9]+ falas em [0-9.]+ min|faber leu [0-9]+ textos, [0-9]+ do canal|treino [a-z]+ na placa [01]|prova do treino ok em [0-9.]+ min|[0-9.]+ h \{[^}]*\}|cópia falhou|OutOfMemory" l.txt | tail -20 || true
+          fi
+          if [ "$ETAPA" = enviar ]; then
+            python -c "import csv;r=[x for x in csv.DictReader(open('q.csv')) if x['resource']=='GPU'][0];assert float(r['remaining'].rstrip('h'))>=11.5,'saldo não cobre a sessão'"
+            for k in "$ID" osvaldosantana/ei-voz-pe-treino osvaldosantana/ei-voz-pe-timbre; do
+              S=$(kaggle kernels status "$k" 2>/dev/null | grep -oE 'QUEUED|RUNNING' | head -1 || true)
+              if [ -n "$S" ]; then echo "::error::já há uma sessão em andamento"; exit 1; fi; done
+            if [ -n "$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'COMPLETE' || true)" ]; then echo "::error::esta rodada já terminou; não repito"; exit 1; fi
+            mkdir envio && cp $PASTA/treino.py $PASTA/kernel-metadata.json envio/
+            kaggle kernels push -p envio --accelerator NvidiaTeslaT4 -t 41400 2>&1 | grep -oiE 'successfully pushed|error[^:]*|maximum[^.]*' || true
+            sleep 90; kaggle kernels status "$ID" 2>&1 | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*'
+          fi
+  espera1:
+    needs: enviar
+    if: needs.enviar.outputs.etapa == 'enviar' || needs.enviar.outputs.etapa == 'esperar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - name: Esperar o caderno (até 5h50 por vez)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q "kaggle==2.2.6" six
+          for i in $(seq 1 70); do
+            S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1 || true)
+            echo "$(date -u +%H:%M) ${S:-sem leitura}"
+            case "$S" in COMPLETE|ERROR|CANCEL*) exit 0;; esac
+            sleep 295
+          done
+  espera2:
+    needs: [enviar, espera1]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - name: Esperar o resto
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q "kaggle==2.2.6" six
+          for i in $(seq 1 70); do
+            S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1 || true)
+            echo "$(date -u +%H:%M) ${S:-sem leitura}"
+            case "$S" in COMPLETE|ERROR|CANCEL*) exit 0;; esac
+            sleep 295
+          done
+  espera3:
+    needs: [enviar, espera1, espera2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - name: Esperar o resto
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q "kaggle==2.2.6" six
+          for i in $(seq 1 70); do
+            S=$(kaggle kernels status "$ID" 2>/dev/null | grep -oE 'QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*' | head -1 || true)
+            echo "$(date -u +%H:%M) ${S:-sem leitura}"
+            case "$S" in COMPLETE|ERROR|CANCEL*) exit 0;; esac
+            sleep 295
+          done; echo "::error::ainda rodando"; exit 1
+  trazer:
+    needs: [enviar, espera1, espera2, espera3]
+    if: ${{ !cancelled() && (needs.espera3.result == 'success' || needs.enviar.outputs.etapa == 'trazer') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ferramentas
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers sherpa-onnx numpy "kaggle==2.2.6" six
+      - name: Trazer a saída para o disco temporário
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -e; T=$RUNNER_TEMP; mkdir -p $T/s $T/p
+          kaggle kernels output "$ID" -p $T/s --page-size 200 --file-pattern '^(relatorio\.json|ouvido_[a-z0-9]+\.json|treino_[a-d]\.log|amostras/.*\.wav)$' -q >/dev/null 2>&1 || true
+          (kaggle kernels logs "$ID" > $T/p/caderno.log 2>&1) || true
+          python - "$T" <<'P'
+          import glob, json, os, shutil, sys
+          T = sys.argv[1]; r = f'{T}/s/relatorio.json'
+          if os.path.exists(r):      # só número e nome de campo; texto de erro fica no pacote cifrado
+              for k, v in json.load(open(r)).items():
+                  print(k, {a: b for a, b in v.items() if isinstance(b, (int, float))} if isinstance(v, dict) else v if isinstance(v, (int, float)) else '(texto)')
+          for w in sorted(glob.glob(f'{T}/s/amostras/*.wav')):
+              v = os.path.basename(w).split('_')[0]; os.makedirs(f'{T}/vozes/{v}', exist_ok=True); shutil.copy(w, f'{T}/vozes/{v}/')
+          print('amostras:', {os.path.basename(d): len(os.listdir(d)) for d in glob.glob(f'{T}/vozes/*')})
+          P
+      - name: Medir contra a base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T=$RUNNER_TEMP; [ -d $T/vozes ] || exit 0; set -e; mkdir -p $T/falas $T/m
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16635784603/zip" > $T/a.zip; unzip -q -o $T/a.zip -d $T/falas; rm $T/a.zip
+          B=https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models
+          for m in wespeaker_en_voxceleb_resnet293_LM.onnx nemo_en_titanet_large.onnx; do curl -sSLf --retry 3 -o $T/m/$m $B/$m; done
+          python - "$T" <<'P'
+          import json, sys, urllib.request
+          def api(u):
+              return json.load(urllib.request.urlopen('https://dadosabertos.camara.leg.br/api/v2' + u, timeout=40))['dados']
+          try:
+              h = [d['nome'] for d in api('/deputados?siglaUf=PE&itens=100') if api(f"/deputados/{d['id']}").get('sexo') == 'M']
+              json.dump(h, open(f'{sys.argv[1]}/m/homens.json', 'w'))
+          except Exception as e:
+              print('sem filtro por sexo:', type(e).__name__)
+          P
+          python -W ignore scripts/pd/medir_voz_pe.py $T/falas $T/vozes $T/m
+      - name: Devolver o áudio cifrado
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e; T=$RUNNER_TEMP; cp $T/s/*.json $T/s/*.log $T/p/ 2>/dev/null || true
+          for w in $T/vozes/*/*.wav; do [ -f "$w" ] && ffmpeg -v error -y -i "$w" -b:a 128k "$T/p/$(basename "$w" .wav).mp3"; done || true
+          mkdir -p $T/g; openssl rand -hex 32 > $T/k
+          tar -C $T/p -czf - . | openssl enc -aes-256-cbc -pbkdf2 -pass file:$T/k -out $T/g/pacote.enc
+          openssl pkeyutl -encrypt -pubin -inkey kaggle/voz-pe-timbre/transferencia.pub -in $T/k -out $T/g/chave.enc; rm $T/k
+          cd $T/g; ls -l | awk '{print $5,$9}'; git init -q -b voz/pe-saida-$GITHUB_RUN_NUMBER; git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Saída cifrada da voz (temporária)"
+          git push -q "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD 2>/dev/null; echo devolvido
+      - name: Apagar do executor
+        if: always()
+        run: rm -rf "$RUNNER_TEMP"/falas "$RUNNER_TEMP"/vozes "$RUNNER_TEMP"/s "$RUNNER_TEMP"/p
