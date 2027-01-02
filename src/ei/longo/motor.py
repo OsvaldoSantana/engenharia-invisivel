@@ -24,6 +24,7 @@ FOLGA, FOLGA_CAP, CY = .30, .85, 470      # respiro entre falas, respiro ao abri
 ZERO = dict.fromkeys(('ponte pilar bloco estacas tampao escavado corrente navio enchente cova redemoinho pedras balsa despejo lavado tubo monte fluxo chapa_e chapas '
                       'bomba nivel setas amassa escoras percola ferve sub puxa flutua camisa gaiola enche gente forma carros fantasma sonda testemunho torre afunda ar sobe luto cabos').split(), 0.0)
 ZERO['corrente'] = .5
+RECOLHE = {'escoras', 'sonda', 'testemunho'}      # saem de cena depressa
 LENTOS = {'nivel', 'lavado', 'monte', 'tampao', 'estacas', 'camisa', 'pilar', 'ponte', 'cova', 'afunda', 'navio', 'torre', 'chapa_e', 'gaiola', 'enche', 'pedras', 'escoras', 'cabos', 'sonda', 'testemunho'}
 
 
@@ -75,7 +76,7 @@ def estado(c, t):
     """Estado e câmera no instante t da cena. O que é obra anda devagar; o que é efeito entra logo."""
     d = max(.1, c['dur'] - c['pre']); u = max(0, t - c['pre'])
     lento, rapido = ease_in_out(clamp(u / (d * .82))), ease_in_out(clamp(u / min(.9, d * .5)))
-    s = {k: a + (b - a) * (lento if k in LENTOS and not (k == 'escoras' and b < a) else rapido) for k, a, b in ((k, c['de'][k], c['para'][k]) for k in ZERO)}
+    s = {k: a + (b - a) * (lento if k in LENTOS and not (k in RECOLHE and b < a) else rapido) for k, a, b in ((k, c['de'][k], c['para'][k]) for k in ZERO)}
     q = ease_in_out(clamp(t / max(1.1, min(2.6, d * .6)))); a, b = c['cam0'], c['cam1']; deriva = .035 * clamp(t / c['dur'])
     return s, (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, math.exp(math.log(a[2]) + (math.log(b[2]) - math.log(a[2])) * q) * (1 + deriva))
 
@@ -109,8 +110,8 @@ def quadro(ctx, c, t, cap):
     ctx.save(); ctx.translate(W / 2, CY + tremor); ctx.scale(z, z); ctx.translate(-cx, -cy); (brooklyn if c['mundo'] == 'brooklyn' else rio).desenhar(ctx, t + c['inicio'], s)
     u = t - c['pre'] - .5
     ctx.restore()
-    for k, (rot, x, y, dx, dy) in enumerate(v.get('rotulos', [])):
-        q = clamp((u - k * .3) / .35)
+    for k, (rot, x, y, dx, dy, *espera) in enumerate(v.get('rotulos', [])):
+        q = clamp((u - k * .3 - sum(espera)) / .35)
         if q > 0:
             px, py = W / 2 + (x - cx) * z, CY + (y - cy) * z; qx, qy = px + dx * .9 * q, py + dy * .9 * q; lw = largura_texto(ctx, rot, 42) + 48
             if abs(dx) + abs(dy) > 60:
