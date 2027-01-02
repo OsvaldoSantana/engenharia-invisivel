@@ -97,3 +97,5 @@ Enquanto `YT_OAUTH` não existe, o Claude envia pelo Studio, no Chrome do titula
 5. Registrar em `plataformas.<episódio>.youtube`. Agendado leva `programado_para` e `publicado_em: null` até a conferência.
 
 Primeira leva: EI-002 no ar em 01/01 às 22h00; EI-008, 025, 022 e 024 programados para 02/01 às 01:15, 04:15, 07:15 e 10:15. País do canal definido como Brasil.
+
+Lições da segunda leva (02/01): depois da meia-noite o Studio sugere o dia seguinte, e o campo de hora ignora a primeira digitação. Conferir data e hora por código antes de clicar em Programar. Capa própria exige telefone verificado no canal (Configurações, Canal, Qualificação para recursos); sem isso o envio da imagem falha sem avisar.
