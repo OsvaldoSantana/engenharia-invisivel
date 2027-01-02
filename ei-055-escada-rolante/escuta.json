@@ -1,23 +1,29 @@
 {
  "id": "ei-055-escada-rolante",
- "mp4_sha256": "4bf4bebd24b094ad5ed3da8a8396d5dacfd1829d7da122b110c4c5f5a0c28129",
+ "mp4_sha256": "17c47e067399ffb04b54d0b9832a9e50e14f43229fc4800b0e27cb1c1c3db92f",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 197,
- "iguais": 191,
+ "iguais": 187,
  "aviso": null,
- "com_tempo": 188,
- "desvio_mediano_s": 0.068,
+ "com_tempo": 184,
+ "desvio_mediano_s": 0.064,
  "fora_de_meio_segundo": 1,
  "trocas": [
   {
-   "aos": 23.9,
-   "esperado": "pra",
-   "ouviu": "para",
+   "aos": 9.2,
+   "esperado": "pausa",
+   "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 28.1,
+   "aos": 10.3,
+   "esperado": "seu chute",
+   "ouviu": "seus chutes",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 28.2,
    "esperado": "",
    "ouviu": "o",
    "numero_ou_unidade": false
@@ -29,25 +35,31 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 49.2,
+   "aos": 49.0,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
-   "aos": 59.9,
-   "esperado": "achata",
-   "ouviu": "chata",
+   "aos": 49.6,
+   "esperado": "",
+   "ouviu": "e",
    "numero_ou_unidade": false
   },
   {
-   "aos": 61.9,
+   "aos": 59.2,
+   "esperado": "escada boa achata",
+   "ouviu": "o scadable chata",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 61.8,
    "esperado": "ressalva",
-   "ouviu": "e salvo",
+   "ouviu": "ressalvo",
    "numero_ou_unidade": false
   },
   {
-   "aos": 68.6,
+   "aos": 68.4,
    "esperado": "deixa",
    "ouviu": "deixe",
    "numero_ou_unidade": false
