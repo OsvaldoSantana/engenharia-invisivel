@@ -24,7 +24,7 @@ import subprocess
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from . import publicacao as P
+from . import abertura, publicacao as P
 
 CONTA_INSTAGRAM = '17841445055045296'   # @engenhariainvisivelraiox
 CLI = '/opt/hatch/bin/instagram-cli'
@@ -215,13 +215,13 @@ def etiquetas_erradas(reg, experimentos):
                   for exp, var in _etiquetas((pl or {}).get('instagram') or {}) if exp in validas and var not in validas[exp])
 
 
+SAIDA_ALTA, SEGUIDOS = 40, 3      # 3 posts seguidos do mesmo estilo perdendo 40% ou mais nos 3 primeiros segundos
 JANELA, IDADE_MINIMA_H = 5, 12      # últimos 5 posts contra os anteriores; post com menos de 12 h ainda está subindo
 
 
 def secao_ordem(linhas):
     """Views na ordem em que os posts saíram. Por episódio, uma queda geral fica invisível."""
-    xs = sorted((x for x in linhas if x['obs'].get('views') is not None and (x['obs'].get('idade_h') or 0) >= IDADE_MINIMA_H
-                 and 'T' in str(x['ig'].get('publicado_em'))), key=lambda x: datetime.fromisoformat(x['ig']['publicado_em']))
+    xs = _maduros(linhas)
     views = [x['obs']['views'] for x in xs]; L = ['## Por ordem de publicação', '']
     if len(views) >= 3 * JANELA:
         agora, antes = _mediana(views[-JANELA:]), _mediana(views[:-JANELA])
@@ -236,6 +236,61 @@ def secao_ordem(linhas):
     return L + ['']
 
 
+def _maduros(linhas):
+    """Posts com leitura de 12 h ou mais, na ordem em que saíram."""
+    return sorted((x for x in linhas if x['obs'].get('views') is not None and (x['obs'].get('idade_h') or 0) >= IDADE_MINIMA_H
+                   and 'T' in str(x['ig'].get('publicado_em'))), key=lambda x: datetime.fromisoformat(x['ig']['publicado_em']))
+
+
+def secao_aberturas(linhas):
+    """Saída nos 3 primeiros segundos por estilo de abertura, e o aviso para parar de repetir um estilo que perde."""
+    grupos = {}
+    for x in _maduros(linhas):
+        if x['obs'].get('reels_skip_rate_pct') is not None:
+            grupos.setdefault(x.get('estilo') or '–', []).append(x['obs'])
+    if not grupos:
+        return []
+    L = ['## Por estilo de abertura', '',
+         'Estilos em `src/ei/producao/abertura.py`. Associação, não prova: os estilos saíram em datas diferentes.', '',
+         '| Abertura | Posts | Skip mediano | Skip mín.–máx. | Watch mediano | Passaram de 600 Views |', '|---|---|---|---|---|---|']
+    for nome, obs in grupos.items():
+        s = [o['reels_skip_rate_pct'] for o in obs]
+        L.append(f"| {nome} | {len(obs)} | {_fmt(_mediana(s), '%')} | {_fmt(min(s), '%')}–{_fmt(max(s), '%')} | "
+                 f"{_fmt(_mediana([o.get('average_watch_time_s') for o in obs]), ' s')} | {sum(o['views'] >= 600 for o in obs)} de {len(obs)} |")
+    for nome, obs in grupos.items():
+        ultimos = [o['reels_skip_rate_pct'] for o in obs[-SEGUIDOS:]]
+        if nome != '–' and len(ultimos) == SEGUIDOS and min(ultimos) >= SAIDA_ALTA:
+            L += ['', f'**PARE A ABERTURA "{nome}":** os últimos {SEGUIDOS} posts perderam {_fmt(min(ultimos))}% ou mais nos 3 primeiros '
+                  'segundos. Reveja a cena 0 antes de postar outro assim.']
+    return L + ['']
+
+
+TEMPO_MINIMO_S = 20      # docs/DESEMPENHO_2027-01-01.md: o tempo médio assistido separou 25 de 26 posts
+META_SEGUIDORES = 500    # primeiro degrau: YPP antecipado no YouTube e presentes no Instagram
+
+
+def secao_tempo(linhas):
+    """Tempo médio assistido, o sinal que melhor separou quem foi distribuído, e quanto falta para o primeiro degrau."""
+    xs = [x for x in _maduros(linhas) if x['obs'].get('average_watch_time_s') is not None]
+    if not xs:
+        return []
+    alto = lambda x: x['obs']['average_watch_time_s'] >= TEMPO_MINIMO_S
+    grupos = [[x['obs']['views'] for x in xs if alto(x)], [x['obs']['views'] for x in xs if not alto(x)]]
+    L = ['## Tempo médio assistido', '',
+         f'Regra: {TEMPO_MINIMO_S} s ou mais. Associação medida depois do fato; quem foi distribuído também foi visto por outro público.', '',
+         '| Tempo médio | Posts | Views (mediana) | Passaram de 600 Views |', '|---|---|---|---|']
+    for nome, vs in zip((f'{TEMPO_MINIMO_S} s ou mais', f'menos de {TEMPO_MINIMO_S} s'), grupos):
+        L.append(f'| {nome} | {len(vs)} | {_fmt(_mediana(vs))} | {sum(v >= 600 for v in vs)} de {len(vs)} |')
+    if len(xs) >= SEGUIDOS and not any(alto(x) for x in xs[-SEGUIDOS:]):
+        L += ['', f'**PARE A FILA:** os últimos {SEGUIDOS} posts ficaram abaixo de {TEMPO_MINIMO_S} s. Troque o formato antes do próximo.']
+    com = [x['obs'] for x in _maduros(linhas) if x['obs'].get('follows') is not None]
+    views, novos = sum(o['views'] for o in com), sum(o['follows'] for o in com)
+    if views and novos:
+        L += ['', f'Seguidores: {_fmt(round(1000 * novos / views, 2))} por 1.000 Views. Neste ritmo, {META_SEGUIDORES} seguidores pedem '
+              f'cerca de {round(META_SEGUIDORES * views / novos / 1e5) / 10:g} milhão(ões) de Views.']
+    return L + ['']
+
+
 def painel(reg, roteiros, agora, experimentos=None):
     """1 página: por vídeo e agregado, taxas por 1.000 Views. Amostra pequena dita em voz alta."""
     linhas = []
@@ -247,11 +302,11 @@ def painel(reg, roteiros, agora, experimentos=None):
         r = roteiros.get(episodio) or {}
         hook = ((r.get('cenas') or [{}])[0].get('fala') or '–')
         linhas.append({'episodio': episodio, 'formula': r.get('formula', '–'), 'hook': hook,
-                       'duracao_s': obs.get('duracao_s'), 'obs': obs, 'ig': ig})
+                       'duracao_s': obs.get('duracao_s'), 'obs': obs, 'ig': ig, 'estilo': abertura.estilo({'id': episodio, **r}) if r else None})
     L = [f'# Painel mínimo — Engenharia Invisível ({agora.astimezone(FUSO):%d/%m/%Y %H:%M} BRT)', '',
          'Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no',
          'Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.',
-         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), '## Por vídeo', '',
+         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), *secao_tempo(linhas), *secao_aberturas(linhas), '## Por vídeo', '',
          '| Vídeo | Fórmula | Dur. | Idade | Views | Likes/1k | Comments/1k | Shares/1k | Saves/1k | Follows/1k | Average watch time | Reels skip rate |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for x in linhas:

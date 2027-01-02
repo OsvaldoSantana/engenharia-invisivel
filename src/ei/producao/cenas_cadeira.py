@@ -12,7 +12,7 @@ import random
 
 import cairocffi as cairo
 
-from . import rigor as R
+from . import rigor as R, rigor_abertura as A
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -421,6 +421,17 @@ def _barras_ensaio(ctx, t, valores, destaque):
 
 def cadeira(ctx, t, dur, v):
     m = v.get('modo', 'contexto')
+    if A.limpa(v):
+        A.palco(ctx, v)
+        k = A.tranco(t, .05)          # a pessoa acabou de sentar
+        ctx.save()
+        ctx.translate(CX, CHAO)
+        ctx.scale(1 + k * .6, 1 - k)
+        ctx.translate(-CX, -CHAO)
+        _cadeira_frente(ctx, cx=CX, s=.96, pessoa=True, t=t)
+        ctx.restore()
+        A.titulo(ctx, v, t)
+        return
     seq = _seq(v)
     R.cena_base(ctx, t, seq, REGUA, CLARA)
     R.chao(ctx, CHAO)

@@ -115,8 +115,10 @@ class TestPranchetaViva(unittest.TestCase):
             r = json.loads(arq.read_text(encoding='utf-8'))
             self.assertEqual(r['capitao']['bordao_falado'],
                              'Bora fazer a conta!', arq.name)
-            self.assertTrue(r['cenas'][0]['fala'].startswith(
-                'Bora fazer a conta! '), arq.name)
+            # EI-054 em diante: a pergunta vem primeiro (abertura.py);
+            # o bordão ficou só no fechamento.
+            self.assertEqual(r['cenas'][0]['fala'].startswith(
+                'Bora fazer a conta! '), n < 54, arq.name)
             self.assertTrue(r['cenas'][-1]['fala'].endswith(
                 'Bora fazer a conta de novo?'), arq.name)
             self.assertEqual(checar(r), [], arq.name)

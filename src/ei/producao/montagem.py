@@ -35,7 +35,8 @@ def planejar(roteiro, voz):
         # capitao-opt-in:inicio (entrada ritual: a assinatura sonora toca
         # e SÓ ENTÃO a voz do bordão entra; o hook visual já está na tela
         # desde t=0, então o gancho não atrasa — quem espera é a voz)
-        if i == 0 and roteiro.get('capitao'):
+        # Abertura limpa: sem espera, a pergunta é dita no quadro zero.
+        if i == 0 and roteiro.get('capitao') and c['visual'].get('abertura') != 'limpa':
             atraso = 0.55
             pcm = b'\0\0' * round(atraso * RATE) + pcm
             palavras = [(p_, a + atraso, b + atraso) for p_, a, b in palavras]
@@ -208,7 +209,8 @@ def render(roteiro, saida, rascunho=False, voz=None, fotos_dir=None):
     # assinatura existia em ritual.py mas nunca entrava num vídeo)
     if roteiro.get('capitao', {}).get('assinatura'):
         from . import ritual as _ritual
-        mix = _ritual.mixar_assinatura(mix, 0.0, 'abertura', ganho=.85)
+        if roteiro['cenas'][0]['visual'].get('abertura') != 'limpa':
+            mix = _ritual.mixar_assinatura(mix, 0.0, 'abertura', ganho=.85)
         mix = _ritual.mixar_assinatura(mix, cenas[-1]['inicio'], 'fechamento', ganho=.7)
         mix = mix / max(1.0, float(abs(mix).max()) / .95)
     # capitao-opt-in:fim
