@@ -35,9 +35,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: true
-      max-parallel: 16
+      max-parallel: 20
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,7 +46,7 @@ jobs:
       - run: pip install -q bpy==5.3.1
       - uses: actions/download-artifact@v4
         with: {name: plano, path: saida3d}
-      - run: python src/ei/tresd/cena.py saida3d/plano.json --saida quadros --parte ${{ matrix.k }}/16 --escala 1 --amostras 16 | grep -v Saved
+      - run: python src/ei/tresd/cena.py saida3d/plano.json --saida quadros --parte ${{ matrix.k }}/20 --escala 0.667 --amostras 12 | grep -v Saved
       - uses: actions/upload-artifact@v4
         with: {name: "quadros-${{ matrix.k }}", path: quadros, retention-days: 3}
   video:
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip, cache-dependency-path: 'requirements*.txt'}
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
-      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
+      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt pillow
       - uses: actions/download-artifact@v4
         with: {name: plano, path: saida3d}
       - uses: actions/download-artifact@v4

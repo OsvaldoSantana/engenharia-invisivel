@@ -21,7 +21,9 @@ def _tag(ctx, s, t):
 def _marca(ctx, s, p, t):
     if not (0 < p[0] < 1 and 0 < p[1] < 1 and p[2] > 0):
         return
-    k = ease_out_back(clamp((t - .12) / .28)); T = 62; lg = largura_texto(ctx, s, T) + 76; x = min(W - lg / 2 - 30, max(lg / 2 + 30, p[0] * W)); y = (1 - p[1]) * H
+    k = ease_out_back(clamp((t - .12) / .28)); T = 62; lg = largura_texto(ctx, s, T) + 76; x = min(W - lg / 2 - 30, max(lg / 2 + 30, p[0] * W)); y = min((1 - p[1]) * H, H - 260)
+    if 1260 < y < 1530:        # a faixa da legenda é da legenda
+        y = 1260 if y < 1440 else 1530
     if k <= 0:
         return
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ret_arredondado(ctx, -lg / 2 + 5, -50 + 7, lg, 100, 50); set_cor(ctx, (.05, .06, .14, .45)); ctx.fill(); ret_arredondado(ctx, -lg / 2, -50, lg, 100, 50); set_cor(ctx, (1, 1, 1, 1)); ctx.fill(); texto(ctx, s, 0, 0, T, '#14182A', contorno=0); ctx.restore()
