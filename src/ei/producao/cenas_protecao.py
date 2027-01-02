@@ -115,6 +115,6 @@ def protecao(ctx, t, dur, v):
         C.veredito(ctx, t, v.get('texto', 'PROTEÇÃO'), y=640)
     elif m == 'ressalva':
         _janela(ctx, t, flecha=0, ganchos=True)
-        C.cartao(ctx, CX, 430, 860, 170, 'NÃO É BRINQUEDO', 'vermelho', tam=72, t=t)
+        C.cartao(ctx, CX, 540, 860, 170, v.get('texto', 'NÃO É BRINQUEDO'), 'vermelho', tam=72, t=t)
         C.personagem(ctx, 905, 1180, 330, t, expressao='surpreso', vira=-1, epi=True)
     C.tela(ctx, v, t, y=290)

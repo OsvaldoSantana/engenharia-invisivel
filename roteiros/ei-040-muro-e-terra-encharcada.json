@@ -3,7 +3,7 @@
  "formula": "F1",
  "trilha": "sobria",
  "titulo": "Vinte e nove milímetros derrubam um muro? 🧱",
- "descricao": "Em Visconde do Rio Branco (MG), choveu 29 mm em 20 minutos na noite de 17/12/2026 (Cemaden, via g1 Zona da Mata) e um muro caiu atingindo uma casa; a família ficou desalojada. A conta, num muro de exemplo com 2 m de terra: empuxo ativo seco de Rankine ≈ 12.000 N/m; com a terra saturada e poropressão sem drenagem, ≈ 26.700 N/m, mais que o dobro. Ressalvas: altura, solo e nível de água são exemplo declarado, não medição daquele muro; o vídeo explica a física do empuxo e da drenagem (barbacã), não a causa daquele caso, que depende de vistoria.",
+ "descricao": "Em Visconde do Rio Branco (MG), choveu 29 mm em 20 minutos na noite de 17/12/2026 (Cemaden, via g1 Zona da Mata) e um muro caiu atingindo uma casa; a família ficou desalojada. A conta, num muro de exemplo com 2 m de terra: empuxo ativo seco de Rankine ≈ 12.000 N/m; com a terra saturada e poropressão sem drenagem, ≈ 26.700 N/m, mais que o dobro. Essa chuva sozinha não chega a esse cenário: com 10% de ar na terra, 29 mm enchem só uns 29 cm. Para encharcar os 2 m, a terra já vinha molhada ou a água se acumulou atrás do muro sem dreno. Ressalvas: altura, solo e nível de água são exemplo declarado, não medição daquele muro; o vídeo explica a física do empuxo e da drenagem (barbacã), não a causa daquele caso, que depende de vistoria.",
  "tags": [
   "muro",
   "empuxo",
@@ -48,6 +48,11 @@
     "valor": 10000,
     "unidade": "N/m3",
     "hipotese": "peso específico da água, arredondado"
+   },
+   "vazios": {
+    "valor": 0.1,
+    "unidade": "fração",
+    "hipotese": "parte do volume da terra do exemplo ainda com ar, que a água precisa preencher para encharcar"
    }
   },
   "resultados": {
@@ -90,9 +95,14 @@
     "valor": 2.719,
     "unidade": "tf/m",
     "formula": "total"
+   },
+   "faixa": {
+    "valor": 29,
+    "unidade": "cm",
+    "formula": "chuva / vazios"
    }
   },
-  "nota": "Caso: 29 mm em 20 minutos em Visconde do Rio Branco na noite de 17/12/2026 (Cemaden), muro entre a casa e o Cemitério Municipal caiu e três moradores ficaram desalojados (g1 Zona da Mata, 18/12/2026). Intensidade média do intervalo: 29 mm em 1/3 h = 87 mm/h. Exemplo declarado (Rankine, parede vertical, terra horizontal, sem coesão nem sobrecarga): h = 2 m, Ka = 1/3, γ = 18 kN/m³ drenado dá Ea = ½·Ka·γ·h² ≈ 12,0 kN/m; saturado sem drenagem, com γsat = 20 e γw = 10 kN/m³, o empuxo efetivo do solo é ½·Ka·(γsat−γw)·h² ≈ 6,7 kN/m e a poropressão soma ½·γw·h² = 20 kN/m, total ≈ 26,7 kN/m (≈ 2,7 tf/m), 2,22 vezes o seco. Solo, altura e nível de água reais mudam o número; a causa do caso é da vistoria.",
+  "nota": "Caso: 29 mm em 20 minutos em Visconde do Rio Branco na noite de 17/12/2026 (Cemaden), muro entre a casa e o Cemitério Municipal caiu e três moradores ficaram desalojados (g1 Zona da Mata, 18/12/2026). Intensidade média do intervalo: 29 mm em 1/3 h = 87 mm/h. Exemplo declarado (Rankine, parede vertical, terra horizontal, sem coesão nem sobrecarga): h = 2 m, Ka = 1/3, γ = 18 kN/m³ drenado dá Ea = ½·Ka·γ·h² ≈ 12,0 kN/m; saturado sem drenagem, com γsat = 20 e γw = 10 kN/m³, o empuxo efetivo do solo é ½·Ka·(γsat−γw)·h² ≈ 6,7 kN/m e a poropressão soma ½·γw·h² = 20 kN/m, total ≈ 26,7 kN/m (≈ 2,7 tf/m), 2,22 vezes o seco. O cenário encharcado é o pior caso do exemplo, e não o resultado dessa chuva: se os 29 mm entrassem todos na terra e 10% do volume ainda fosse ar, encheriam 29 mm ÷ 0,10 = 29 cm, não 2 m; com a terra já mais úmida enchem mais, com a terra mais seca ou com água correndo por cima enchem menos. Solo, altura e nível de água reais mudam o número; a causa do caso é da vistoria.",
   "fontes": [
    "g1 Zona da Mata, \"Temporal deixa família desalojada e provoca alagamentos em cidades da Zona da Mata\", 18/12/2026 (29 mm em 20 minutos em Visconde do Rio Branco, segundo o Cemaden; muro atingiu a casa e a família ficou desalojada). URL original do g1 não retornou na busca (domínio bloqueado na ferramenta); texto republicado acessado em https://radiovox3lagoas.aovivo.top/news/viewAuto/video-temporal-deixa-familia-desalojada-e-provoca-alagamentos-em-cidades-da-zona-da-mata",
    "Empuxo ativo de Rankine Ea = ½·γ·H²·Ka, com Ka = (1−sen φ)/(1+sen φ). https://wpcalc.com/pt/engenharia/empuxo-ativo-do-solo/",
@@ -194,6 +204,29 @@
     1,
     2
    ]
+  },
+  {
+   "id": "A8",
+   "cenas": [
+    12
+   ],
+   "diz": [
+    "chuva",
+    "altura"
+   ],
+   "fontes": [
+    0
+   ]
+  },
+  {
+   "id": "A9",
+   "cenas": [
+    13
+   ],
+   "diz": [
+    "faixa"
+   ],
+   "hipotese": "toda a chuva entra na terra e dez por cento do volume ainda é ar"
   }
  ],
  "cenas": [
@@ -295,7 +328,7 @@
    ]
   },
   {
-   "fala": "Saturado sem dreno, o mesmo exemplo recebe empurrão bem maior.",
+   "fala": "Com ela encharcada até em cima e sem dreno, o empurrão cresce.",
    "visual": {
     "tipo": "empuxo",
     "modo": "conta",
@@ -348,6 +381,40 @@
    ]
   },
   {
+   "fala": "Só que essa chuva, sozinha, não encharca dois metros de terra.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "chuva",
+    "texto": "29 mm × 2 m DE TERRA",
+    "_agua": 0.15
+   },
+   "som": [
+    "suspense"
+   ]
+  },
+  {
+   "fala": "No exemplo, entrando toda na terra, ela enche uns trinta centímetros.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "chuva",
+    "texto": "SÓ 29 cm",
+    "_agua": 0.15
+   },
+   "som": [
+    "tique"
+   ]
+  },
+  {
+   "fala": "O perigo é água acumulada de antes, sem ter por onde sair.",
+   "visual": {
+    "tipo": "empuxo",
+    "modo": "contexto"
+   },
+   "som": [
+    "boom"
+   ]
+  },
+  {
    "fala": "Barbacã é o furinho na parede que deixa a água sair.",
    "visual": {
     "tipo": "empuxo",
@@ -365,26 +432,6 @@
    },
    "som": [
     "tique"
-   ]
-  },
-  {
-   "fala": "Muro de arrimo pede drenagem funcionando, não só parede grossa e pesada.",
-   "visual": {
-    "tipo": "empuxo",
-    "modo": "contexto"
-   },
-   "som": [
-    "pop"
-   ]
-  },
-  {
-   "fala": "Água saindo pelo barbacã é sinal de dreno trabalhando direito.",
-   "visual": {
-    "tipo": "empuxo",
-    "modo": "dreno"
-   },
-   "som": [
-    "pop"
    ]
   },
   {
@@ -418,16 +465,6 @@
    ]
   },
   {
-   "fala": "Terra seca empurra de um jeito; encharcada empurra junto com a água.",
-   "visual": {
-    "tipo": "empuxo",
-    "modo": "dreno"
-   },
-   "som": [
-    "ding"
-   ]
-  },
-  {
    "fala": "E é isso que terra encharcada faz num muro de arrimo.",
    "visual": {
     "tipo": "empuxo",
@@ -441,5 +478,5 @@
   }
  ],
  "frases_sensiveis": {},
- "comentario_fixado": "Qual terra empurra mais o muro: a seca ou a encharcada? Fonte: g1 Zona da Mata (18/12/2026, 29 mm em 20 minutos segundo o Cemaden); empuxo de Rankine com poropressão no exemplo declarado de 2 m, sem veredito sobre o caso."
+ "comentario_fixado": "Qual terra empurra mais o muro: a seca ou a encharcada? E 29 mm sozinhos não encharcam 2 m de terra: o perigo é a água acumulada sem dreno. Fonte: g1 Zona da Mata (18/12/2026, 29 mm em 20 minutos segundo o Cemaden); empuxo de Rankine com poropressão no exemplo declarado de 2 m, sem veredito sobre o caso."
 }
