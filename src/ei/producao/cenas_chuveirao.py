@@ -91,10 +91,17 @@ def chuveirao(ctx, t, dur, v):
         valores = v.get('valores', ['0', '0'])
         def num(s):
             return float(str(s).replace('.', '').replace(',', '.').split()[0])
+        # Unidade comprida igual nas duas barras ('199 MILHÕES DE kW') faz um
+        # texto passar por cima do outro: ela sai do topo e abre a nota.
+        textos, nota = list(valores), v.get('nota', '')
+        unidades = [str(x).partition(' ')[2] for x in valores]
+        if unidades[0] and unidades[0] == unidades[1]:
+            textos = [str(x).split()[0] for x in valores]
+            nota = ' · '.join(x for x in ('em ' + unidades[0].replace('MILHÕES DE', 'milhões de'), nota) if x)
         C.comparador_escala(ctx, t, [
-            {'rotulo': 'CHUVEIROS', 'valor': num(valores[0]), 'texto': valores[0], 'cor': 'vermelho'},
-            {'rotulo': 'CAPACIDADE', 'valor': num(valores[1]), 'texto': valores[1], 'cor': 'verde'}],
-            nota=v.get('nota', ''))
+            {'rotulo': 'CHUVEIROS', 'valor': num(valores[0]), 'texto': textos[0], 'cor': 'vermelho'},
+            {'rotulo': 'CAPACIDADE', 'valor': num(valores[1]), 'texto': textos[1], 'cor': 'verde'}],
+            nota=nota)
     elif m == 'barra':
         C.barra_carga(ctx, t, valor=v.get('amp', 0) * 100, maximo=100,
                       marca=v.get('_marca_amp', 0) * 100,
