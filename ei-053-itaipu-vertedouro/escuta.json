@@ -1,14 +1,14 @@
 {
  "id": "ei-053-itaipu-vertedouro",
- "mp4_sha256": "8fefb547e3de143faf4ad824ad4a30901a06bfd9f4b36acf30e890a924020e22",
+ "mp4_sha256": "13ba01560a114c3a5687b089f8a576de22c85d73f585ade49a917f587f232de5",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 219,
  "iguais": 205,
  "aviso": null,
  "com_tempo": 194,
- "desvio_mediano_s": 0.072,
- "fora_de_meio_segundo": 6,
+ "desvio_mediano_s": 0.074,
+ "fora_de_meio_segundo": 3,
  "trocas": [
   {
    "aos": 2.4,
@@ -23,21 +23,27 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 9.3,
+   "aos": 9.2,
    "esperado": "",
    "ouviu": "a",
    "numero_ou_unidade": false
   },
   {
-   "aos": 11.9,
+   "aos": 11.8,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 14.9,
-   "esperado": "vertedouro escoa a agua",
-   "ouviu": "ver que e douro escoagua",
+   "aos": 14.8,
+   "esperado": "vertedouro escoa a",
+   "ouviu": "ver que dou isso com",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 23.6,
+   "esperado": "vazao",
+   "ouviu": "basao",
    "numero_ou_unidade": false
   },
   {
@@ -47,39 +53,33 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 44.7,
+   "aos": 36.1,
+   "esperado": "vazao",
+   "ouviu": "basao",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 44.6,
    "esperado": "pra",
    "ouviu": "para",
    "numero_ou_unidade": false
   },
   {
    "aos": 61.0,
-   "esperado": "ressalva",
-   "ouviu": "ressalvo",
+   "esperado": "ressalva honesta",
+   "ouviu": "e salvou nesta",
    "numero_ou_unidade": false
   },
   {
-   "aos": 70.8,
-   "esperado": "itaipu",
-   "ouviu": "e tempo",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 71.6,
-   "esperado": "",
-   "ouviu": "a",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 74.0,
-   "esperado": "tem gambiarra",
-   "ouviu": "engambiar",
+   "aos": 74.2,
+   "esperado": "gambiarra",
+   "ouviu": "gambia",
    "numero_ou_unidade": false
   },
   {
    "aos": 75.7,
    "esperado": "manda",
-   "ouviu": "nanda",
+   "ouviu": "nada",
    "numero_ou_unidade": false
   }
  ]
