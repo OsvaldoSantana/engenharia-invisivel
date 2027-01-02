@@ -70,6 +70,8 @@ da pesquisa é adiar para depois da Fase 2: não é gargalo de retenção hoje.
 
 ## 2. Monetização (3.7) — limiares, sem promessa
 
+> Ordem de prioridade atualizada em 01/01/2027: `docs/MONETIZACAO_2027-01-01.md`.
+
 Com ~1 seguidor e ~2,8 mil views em 27/12/2026, **nenhum limiar está
 perto**. Monetização é consequência de retenção + seguidor, não decisão
 deste trimestre. Qualquer número de receita hoje seria invenção — por isso
