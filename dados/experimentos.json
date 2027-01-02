@@ -474,6 +474,35 @@
      "nome": "fundo escuro, um objeto, pergunta no quadro zero"
     }
    ]
+  },
+  {
+   "id": "E12",
+   "nome": "Formato obra que dá errado",
+   "status": "preparado",
+   "amostra_minima": 8,
+   "hipotese": "Falha, conserto, nova falha e surpresa no fim seguram mais tempo do que pergunta, resposta e conta.",
+   "desenho": "Alternar 4 vídeos do formato obra (EI-062 em diante) com 4 de pergunta e conta, todos com a mesma abertura: fundo escuro, um objeto, pergunta no quadro zero. Mesma voz, mesma faixa de duração. Medir nas duas redes, sem somar uma com a outra.",
+   "metrica_primaria": "Average watch time (s) por post no Instagram e % médio assistido no YouTube (medianas)",
+   "metricas_secundarias": [
+    "follows/1.000 Views",
+    "Reels skip rate %",
+    "posts com mais de 600 Views em 24 h"
+   ],
+   "criterio_decisao": "Adotar o formato obra se a mediana de tempo assistido dele passar a do outro em 20% ou mais e pelo menos 3 dos 4 ficarem em 20 s ou mais no Instagram. Se ficar entre empate e 20%, repetir com mais 4 de cada. Se ficar abaixo, parar o formato.",
+   "janela": "D+1 leitura operacional; D+7 decisão",
+   "variantes": [
+    {
+     "id": "obra",
+     "nome": "Falha, conserto e surpresa no fim",
+     "amostra_minima": 4
+    },
+    {
+     "id": "pergunta",
+     "nome": "Pergunta, resposta e conta",
+     "amostra_minima": 4
+    }
+   ],
+   "posts": []
   }
  ],
  "nota": "Protocolo em docs/FASE2_EXPERIMENTOS.md. O painel (dados/PAINEL.md) agrupa a partir das etiquetas experimento/variante em dados/publicacoes.json; posts[] aqui é espelho de conferência, não fonte de métrica. amostra_minima é o total de posts etiquetados para poder decidir; variante com amostra_minima null é base/controle/observação e não conta para o total.",

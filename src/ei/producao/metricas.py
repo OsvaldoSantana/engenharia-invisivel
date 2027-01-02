@@ -265,6 +265,32 @@ def secao_aberturas(linhas):
     return L + ['']
 
 
+TEMPO_MINIMO_S = 20      # docs/DESEMPENHO_2027-01-01.md: o tempo médio assistido separou 25 de 26 posts
+META_SEGUIDORES = 500    # primeiro degrau: YPP antecipado no YouTube e presentes no Instagram
+
+
+def secao_tempo(linhas):
+    """Tempo médio assistido, o sinal que melhor separou quem foi distribuído, e quanto falta para o primeiro degrau."""
+    xs = [x for x in _maduros(linhas) if x['obs'].get('average_watch_time_s') is not None]
+    if not xs:
+        return []
+    alto = lambda x: x['obs']['average_watch_time_s'] >= TEMPO_MINIMO_S
+    grupos = [[x['obs']['views'] for x in xs if alto(x)], [x['obs']['views'] for x in xs if not alto(x)]]
+    L = ['## Tempo médio assistido', '',
+         f'Regra: {TEMPO_MINIMO_S} s ou mais. Associação medida depois do fato; quem foi distribuído também foi visto por outro público.', '',
+         '| Tempo médio | Posts | Views (mediana) | Passaram de 600 Views |', '|---|---|---|---|']
+    for nome, vs in zip((f'{TEMPO_MINIMO_S} s ou mais', f'menos de {TEMPO_MINIMO_S} s'), grupos):
+        L.append(f'| {nome} | {len(vs)} | {_fmt(_mediana(vs))} | {sum(v >= 600 for v in vs)} de {len(vs)} |')
+    if len(xs) >= SEGUIDOS and not any(alto(x) for x in xs[-SEGUIDOS:]):
+        L += ['', f'**PARE A FILA:** os últimos {SEGUIDOS} posts ficaram abaixo de {TEMPO_MINIMO_S} s. Troque o formato antes do próximo.']
+    com = [x['obs'] for x in _maduros(linhas) if x['obs'].get('follows') is not None]
+    views, novos = sum(o['views'] for o in com), sum(o['follows'] for o in com)
+    if views and novos:
+        L += ['', f'Seguidores: {_fmt(round(1000 * novos / views, 2))} por 1.000 Views. Neste ritmo, {META_SEGUIDORES} seguidores pedem '
+              f'cerca de {round(META_SEGUIDORES * views / novos / 1e5) / 10:g} milhão(ões) de Views.']
+    return L + ['']
+
+
 def painel(reg, roteiros, agora, experimentos=None):
     """1 página: por vídeo e agregado, taxas por 1.000 Views. Amostra pequena dita em voz alta."""
     linhas = []
@@ -280,7 +306,7 @@ def painel(reg, roteiros, agora, experimentos=None):
     L = [f'# Painel mínimo — Engenharia Invisível ({agora.astimezone(FUSO):%d/%m/%Y %H:%M} BRT)', '',
          'Gerado por `python -m ei.producao.metricas` a partir da última observação de cada Reel no',
          'Instagram (`dados/publicacoes.json`). Taxas por 1.000 Views; `–` = métrica indisponível, não zero.',
-         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), *secao_aberturas(linhas), '## Por vídeo', '',
+         'Vídeos têm idades diferentes: comparar taxa, não view bruta.', '', *secao_ordem(linhas), *secao_tempo(linhas), *secao_aberturas(linhas), '## Por vídeo', '',
          '| Vídeo | Fórmula | Dur. | Idade | Views | Likes/1k | Comments/1k | Shares/1k | Saves/1k | Follows/1k | Average watch time | Reels skip rate |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for x in linhas:
