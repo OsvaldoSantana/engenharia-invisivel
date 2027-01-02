@@ -205,6 +205,11 @@ class TestRegistroMultiplataforma(unittest.TestCase):
                 self.assertEqual(e[campo], vencidas[0] if vencidas else None, campo)
         self.assertEqual(reg['videos']['ei-003-ciclovia-tim-maia']['video_id'], 'QJ-M1BNccgE')
         self.assertTrue(P.ja_publicado(reg, 'ei-003-ciclovia-tim-maia', 'youtube'))
+        # Desde 02/01/2027 o EI-001 está no YouTube e não pode voltar para a fila. Sem esse registro, só o do Instagram
+        # não conta como YouTube: outra plataforma não trava a fila.
+        self.assertTrue(P.ja_publicado(reg, 'ei-001-pum-mundial', 'youtube'))
+        self.assertIsNone(P.escolher(reg, ['ei-001-pum-mundial'], AGORA, 22))
+        reg['plataformas']['ei-001-pum-mundial'].pop('youtube')
         self.assertFalse(P.ja_publicado(reg, 'ei-001-pum-mundial', 'youtube'))
         self.assertEqual(P.escolher(reg, ['ei-001-pum-mundial'], AGORA, 22), 'ei-001-pum-mundial')
 
