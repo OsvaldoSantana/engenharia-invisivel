@@ -1,47 +1,35 @@
 {
  "id": "ei-056-peso-dos-brasileiros",
- "mp4_sha256": "26504fe237d7bca310177e76213acfae65f1ae8d3f03ba226ea99ff284f86678",
+ "mp4_sha256": "18e47d10897d396b4374cf716c46e3396cefb062f489f1d5e1ddc6cc45bd4778",
  "modelo": "deepdml/faster-whisper-large-v3-turbo-ct2@4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
  "situacao": "não é homologação",
  "palavras": 201,
  "iguais": 187,
  "aviso": null,
  "com_tempo": 179,
- "desvio_mediano_s": 0.074,
- "fora_de_meio_segundo": 1,
+ "desvio_mediano_s": 0.072,
+ "fora_de_meio_segundo": 8,
  "trocas": [
   {
-   "aos": 5.5,
-   "esperado": "itaipu",
-   "ouviu": "itapu",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 10.3,
+   "aos": 10.2,
    "esperado": "pausa",
    "ouviu": "pause",
    "numero_ou_unidade": false
   },
   {
-   "aos": 15.7,
+   "aos": 15.6,
    "esperado": "quatorze",
    "ouviu": "catorze",
    "numero_ou_unidade": true
   },
   {
-   "aos": 16.8,
+   "aos": 16.7,
    "esperado": "duzentas",
    "ouviu": "duzentos",
    "numero_ou_unidade": true
   },
   {
-   "aos": 22.5,
-   "esperado": "",
-   "ouviu": "a",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 23.9,
+   "aos": 23.8,
    "esperado": "media",
    "ouviu": "mede a",
    "numero_ou_unidade": false
@@ -53,21 +41,9 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 48.0,
-   "esperado": "pra",
-   "ouviu": "para",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 48.8,
-   "esperado": "raio",
-   "ouviu": "rar",
-   "numero_ou_unidade": false
-  },
-  {
-   "aos": 55.2,
-   "esperado": "itaipu",
-   "ouviu": "itapu",
+   "aos": 54.8,
+   "esperado": "igual a itaipu",
+   "ouviu": "o aua itapu",
    "numero_ou_unidade": false
   },
   {
@@ -77,15 +53,21 @@
    "numero_ou_unidade": false
   },
   {
-   "aos": 69.1,
+   "aos": 69.0,
    "esperado": "itaipu em gente tem",
-   "ouviu": "itapu ingente quem",
+   "ouviu": "itapu ingente vem",
    "numero_ou_unidade": false
   },
   {
    "aos": 72.7,
    "esperado": "deixa",
    "ouviu": "deixe",
+   "numero_ou_unidade": false
+  },
+  {
+   "aos": 75.6,
+   "esperado": "bora",
+   "ouviu": "qual e",
    "numero_ou_unidade": false
   }
  ]
