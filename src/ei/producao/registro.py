@@ -34,13 +34,13 @@ def _git(*a, entrada=None, ok=True, **amb):
 
 
 class Main:
-    """Fotografia da main num commit. Cada uma usa referência própria, para processos simultâneos não se atrapalharem."""
+    """Fotografia da main (ou de outra branch) num commit. Cada uma usa referência própria, para processos simultâneos não se atrapalharem."""
 
-    def __init__(self):
+    def __init__(self, ramo='main'):
         ref = f'refs/ei/{uuid.uuid4().hex}'
         for n in range(4):
             try:      # --refmap= vazio: sem ele o Git também atualiza refs/remotes/origin/main, e dois processos brigam pela trava
-                _git('fetch', '-q', '--refmap=', '--no-write-fetch-head', 'origin', f'+refs/heads/main:{ref}'); break
+                _git('fetch', '-q', '--refmap=', '--no-write-fetch-head', 'origin', f'+refs/heads/{ramo}:{ref}'); break
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 if n == 3:
                     raise
@@ -54,6 +54,12 @@ class Main:
     def json(self, caminho):
         b = self.bytes(caminho)
         return json.loads(b) if b else {}
+
+
+def ramos(prefixo):
+    """Branches do GitHub que começam por `prefixo`, lidas agora."""
+    linhas = _git('ls-remote', '--heads', 'origin', f'refs/heads/{prefixo}*').stdout.decode().splitlines()
+    return [x.split('\trefs/heads/', 1)[1] for x in linhas if '\trefs/heads/' in x]
 
 
 def _commit(base, arquivos, mensagem):

@@ -45,7 +45,7 @@ Mesma API e comportamento da prova de dinamismo:
 - Assinatura sonora mixada via hook opt-in `capitao-opt-in` em
   `montagem.py` (abertura t=0, fechamento na última cena, voz da cena
   0 atrasada 0,55 s). Quem não declara `capitao` não muda de hash
-  (pino EI-006 `0f8995ba3fb976fe` conferido em teste).
+  (pino EI-006 `58bb655ce8e82352` conferido em teste).
 
 ## QA de planos (`src/ei/producao/planos.py`, `docs/QA_PLANOS.md`)
 

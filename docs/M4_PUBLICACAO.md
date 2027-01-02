@@ -30,12 +30,12 @@ O vídeo sobe privado e agendado: até a hora marcada, o cancelamento é no Stud
 O QA técnico verde não libera envio. Quem revisa (`revisores_independentes` em `config/canal.json`, nunca o produtor) escreve o parecer em `dados/pareceres/`, citando o hash do MP4, e os dois entram por PR:
 
 ```json
-{"ei-NNN-slug": {"revisor": "dot", "em": "2026-12-26T15:00:00Z",
+{"ei-NNN-slug": {"produtor": "muse", "revisor": "dot", "em": "2026-12-26T15:00:00Z",
   "parecer": "dados/pareceres/ei-NNN.md", "parecer_sha256": "…",
   "sha256": "…", "roteiro_sha256": "…", "relatorio_sha256": "…",
   "itens": {"fatos": "aprovado", "audiovisual": "aprovado", "direitos": "aprovado"}}}
 ```
-Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O código confere que o parecer existe, tem o hash informado e fala daquele MP4, e que o arquivo ainda está na validade (80 dias). **Não prova quem escreveu:** a autoria se confere no PR. **Falta uma cópia de reserva** do MP4 homologado fora do artefato, que vence em 90 dias; até existir, publicar dentro da validade.
+`produtor` (`agente` ou `agente/sessao`) é obrigatório desde 02/01/2027 e não pode ser o revisor. Se o mesmo agente produz e revisa em tarefas separadas, nomear as duas: `"produtor": "muse/render-1"` e `"sessao_revisor": "muse/revisao-1"`; não é revisão independente, e o parecer diz isso. Os três hashes do vídeo estão em `dados/estoque.json`. `"revogada": true` cancela. O código confere que o parecer existe, tem o hash informado e fala daquele MP4, e que o arquivo ainda está na validade (80 dias). **Não prova quem escreveu:** a autoria se confere no PR. **Falta uma cópia de reserva** do MP4 homologado fora do artefato, que vence em 90 dias; até existir, publicar dentro da validade.
 
 O `config/policy.json` continua valendo para gasto (R$ 0) e para a cadeia antiga EI-01 a EI-08, que não publica. A publicação tem chave própria em `config/canal.json`.
 
@@ -69,7 +69,7 @@ De 22 a 25/12 o Publicar terminou verde sem publicar nada, porque faltavam os se
 
 ## Registro multiplataforma (Fase 0, 27/12/2026)
 
-`dados/publicacoes.json` tem três blocos: `videos` (legado do pipeline do YouTube: reserva, reivindicação e recibo — continua sendo a fonte dele), `retidos` e, desde a Fase 0, `plataformas`: por episódio × plataforma, `{id, url, publicado_em, origem, mp4_sha256, views_d1, views_d7, observacoes_views, declaracao_ia, notas}`. Post numa plataforma não tira o episódio da fila de outra. Antes de postar, a trava é `ja_publicado(registro, episodio, plataforma)` em `src/ei/producao/publicacao.py` (para o YouTube ela também consulta o legado `videos`, e envio incerto conta como publicado). `registrar_plataforma()` recusa duplicar e exige id, url, publicado_em e origem.
+`dados/publicacoes.json` tem três blocos: `videos` (legado do pipeline do YouTube: reserva, reivindicação e recibo — continua sendo a fonte dele), `retidos` e, desde a Fase 0, `plataformas`: por episódio × plataforma, `{id, url, publicado_em, origem, mp4_sha256, views_d1, views_d7, observacoes_views, declaracao_ia, notas}`. Post numa plataforma não tira o episódio da fila de outra. **Antes de postar à mão em qualquer rede**, rodar `PYTHONPATH=src python -m ei.producao.publicacao pode-postar ID --plataforma instagram --arquivo X.mp4`: lê a main de agora e as branches `dados/*` e recusa vídeo repetido, sem parecer válido ou com arquivo diferente do homologado. Por baixo, a trava é `ja_publicado(registro, episodio, plataforma)` em `src/ei/producao/publicacao.py` (para o YouTube ela também consulta o legado `videos`, e envio incerto conta como publicado). `registrar_plataforma()` recusa duplicar e exige id, url, publicado_em e origem.
 
 Backfill de 27/12/2026: Instagram @engenhariainvisivelraiox — EI-003 Ciclovia (26/12, 1.501 Views observadas em 27/12 12h43 BRT), EI-014 Elefante vs salto fino (noite de 26/12, 1.345 Views em 27/12 12h43 BRT) e EI-001 Pum mundial (27/12 12h53 BRT); YouTube EI-003 `QJ-M1BNccgE` espelhado do legado. Só fato datado entra: sem hora exata de publicação, a observação não vira `views_d1`; `views_d1`/`views_d7` ficam `null` até haver observação na janela, e `mp4_sha256` fica `null` onde o arquivo postado não foi confirmado (não se presume o hash do estoque).
 

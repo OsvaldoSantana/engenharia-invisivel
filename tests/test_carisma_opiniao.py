@@ -20,7 +20,7 @@ sys.path.insert(0, str(RAIZ / 'src'))
 from ei.producao import H, W, opiniao as O  # noqa: E402
 from ei.producao.roteiro import RoteiroInvalido, carregar  # noqa: E402
 
-VERSAO_EI006_ANTES = '0f8995ba3fb976fe'   # mesmo pino dos itens 1 e 2
+VERSAO_EI006_ANTES = '58bb655ce8e82352'   # mesmo pino dos itens 1 e 2
 # só os demos do item 3 (ei-904/905 são do item 4, teste próprio)
 DEMOS = sorted((RAIZ / 'roteiros' / 'demo').glob('ei-90[123]-*.json'))
 
