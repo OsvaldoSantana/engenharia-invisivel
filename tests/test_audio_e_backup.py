@@ -76,6 +76,37 @@ class TestSegurarPico(unittest.TestCase):
             self.assertEqual(M.segurar_pico(mp4, wav, 'volume=10dB', ff), 0)
             self.assertEqual(mp4.read_bytes(), antes)
 
+    def test_batida_no_comeco_nao_abaixa_o_video_inteiro(self):
+        """EI-054 e EI-057, 02/01/2027: 2,3 dB a menos no vídeo todo por causa do primeiro décimo de segundo."""
+        import numpy as np
+        from ei.producao import som
+        t = np.arange(6 * som.SR) / som.SR
+        fase = 2 * np.pi * 140 * t + 2 * np.sin(2 * np.pi * 2.5 * t)
+        voz = .2 * sum(np.sin(fase * k) / k for k in range(1, 18)) * np.clip(np.sin(2 * np.pi * 3 * t) * 1.5 + .5, 0, 1)
+        with tempfile.TemporaryDirectory() as d:
+            ff, wav, mp4 = shutil.which('ffmpeg'), Path(d) / 'a.wav', Path(d) / 'v.mp4'
+            M.escrever_wav(wav, som.mixar(6, [(0, voz)], [(.02, 'boom')]), som.SR); af, _ = M.filtro_audio(wav, ff)
+            subprocess.run([ff, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=90x160:rate=30:duration=6', '-i', str(wav), '-af', af, '-bf', '0',
+                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-use_editlist', '0', '-shortest', str(mp4)], check=True)
+            antes, quadros = M.medir(mp4), self.quadros(mp4)
+            if antes['pico_dbtp'] <= M.PICO_MAX:
+                self.skipTest('este FFmpeg não devolve o pico a mais no começo')
+            self.assertTrue(M.trocar_codificador(mp4, wav, af, ff))
+            self.assertEqual(M.segurar_pico(mp4, wav, af, ff), 0)          # não sobrou nada para abaixar
+            depois = M.medir(mp4); s = M.sondar(mp4)
+            self.assertLessEqual(depois['pico_dbtp'], M.PICO_MAX)
+            self.assertAlmostEqual(depois['lufs_integrado'], antes['lufs_integrado'], delta=.3)
+            self.assertEqual(self.quadros(mp4), quadros)
+            self.assertLessEqual(abs(s['duracao_video_s'] - s['duracao_audio_s']), 1.5 / M.FPS)
+            pronto = mp4.read_bytes()
+            self.assertFalse(M.trocar_codificador(mp4, wav, af, ff))       # dentro do teto: não toca
+            self.assertEqual(mp4.read_bytes(), pronto)
+
+    def test_render_troca_o_codificador_antes_de_abaixar(self):
+        fonte = (RAIZ / 'src/ei/producao/montagem.py').read_text(encoding='utf-8')
+        chama = fonte.index("= trocar_codificador(mp4, wav, af, ff)")
+        self.assertLess(chama, fonte.index("audio_info['ajuste_db'] = segurar_pico("))
+
 
 class TestBackupMp4(unittest.TestCase):
     def cenario(self, d):
