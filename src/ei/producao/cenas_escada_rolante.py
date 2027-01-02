@@ -11,7 +11,7 @@ import math
 
 import cairocffi as cairo
 
-from . import rigor as R, rigor_abertura as A, rigor_livre as L
+from . import W, rigor as R, rigor_abertura as A, rigor_livre as L
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -148,12 +148,13 @@ def _balaustrada(ctx, t, corrimao_destaque=False):
             seta(ctx, x - 34, y + 28, x + 40, y - 32, VERMELHO, lw=16)
 
 
-def _trelica(ctx):
-    """Estrutura sob a banda: treliça metálica."""
+def _trelica(ctx, fundo=176):
+    """Estrutura sob a banda: treliça metálica. ``fundo`` maior guarda
+    dentro dela a fileira de degraus que volta (raio-x)."""
     ctx.move_to(X0 - 130, Y0 + 66)
     ctx.line_to(X1 + 130, Y1 + 66)
-    ctx.line_to(X1 + 130, Y1 + 176)
-    ctx.line_to(X0 - 130, Y0 + 176)
+    ctx.line_to(X1 + 130, Y1 + fundo)
+    ctx.line_to(X0 - 130, Y0 + fundo)
     ctx.close_path()
     preencher(ctx, '#454E6B', lw=8)
     for i in range(9):
@@ -195,7 +196,7 @@ def _balaustrada_longe(ctx):
 def _escada(ctx, t, achata_topo=False, retorno=False, pessoa=False,
             corrimao=False, destaque_u=None):
     _balaustrada_longe(ctx)
-    _trelica(ctx)
+    _trelica(ctx, 352 if retorno else 176)
     if retorno:                                # banda de retorno por baixo
         fase = (t * .5) % 1.0
         for i in range(7):
@@ -226,7 +227,7 @@ def _escada(ctx, t, achata_topo=False, retorno=False, pessoa=False,
 
 def _escada_em(ctx, t, topo, **kw):
     """A mesma escada, menor, do fim da faixa de texto até o chão."""
-    with L.encaixe(ctx, topo, 345, 1350 if kw.get('retorno') else 1292,
+    with L.encaixe(ctx, topo, 345, 1476 if kw.get('retorno') else 1292,
                    xc=532):
         _escada(ctx, t, **kw)
 
@@ -367,6 +368,62 @@ def _trilhas(ctx, t):
              alvo=(bx + 218, by + 232))
 
 
+def _entra_no_pente(ctx, t):
+    """Zoom no patamar de cima: a escadinha vai ficando plana, todos os pisos
+    na mesma altura, e o degrau laranja passa por baixo da placa e some."""
+    larg, plano, borda = 236, 800, 700
+
+    def altura(x):                             # rampa que vira patamar
+        k = max(0.0, 400 - x)
+        return plano + (k * k / 320 if k < 160 else .5 * k + .0)
+
+    fase = t * 190
+    for i in range(-4, 5):
+        x = 130 + fase - i * larg
+        if not -larg < x < W:
+            continue
+        y, antes = altura(x + larg / 2), altura(x - larg / 2)
+        laranja = i == 0
+        # espelho: desce do piso até o piso do degrau de trás
+        ctx.move_to(x + 6, y)
+        ctx.curve_to(x + 26, y + (antes - y) * .4, x + 20,
+                     y + (antes - y) * .8, x + 4, max(antes, y + 2) + 24)
+        ctx.line_to(x + larg - 4, max(antes, y + 2) + 24)
+        ctx.line_to(x + larg - 4, y)
+        ctx.close_path()
+        preencher(ctx, '#E88A5F' if laranja else METAL_E, lw=7)
+        ret_arredondado(ctx, x, y - 24, larg - 4, 48, 12)
+        preencher(ctx, '#F2A878' if laranja else METAL, lw=7)
+        for j in range(8):                     # ranhuras do piso
+            gx = x + 26 + j * 26
+            ctx.move_to(gx, y - 17)
+            ctx.line_to(gx, y + 17)
+            set_cor(ctx, (0.25, .3, .42, .55))
+            ctx.set_line_width(6)
+            ctx.stroke()
+        for gx in (x + 5, x + larg - 21):
+            ctx.rectangle(gx, y - 18, 12, 36)
+            preencher(ctx, AMARELO, lw=3)
+    # piso do patamar: opaco, o degrau passa por trás dele
+    ctx.rectangle(borda + 44, plano - 46, W - borda, 210)
+    preencher(ctx, '#C9CFDD', lw=8)
+    ctx.move_to(borda + 44, plano - 58)        # placa com os dentes do pente
+    ctx.line_to(W + 20, plano - 58)
+    ctx.line_to(W + 20, plano - 24)
+    ctx.line_to(borda - 30, plano - 24)
+    ctx.close_path()
+    preencher(ctx, METAL_E, lw=7)
+    for j in range(4):
+        gx = borda - 24 + j * 26
+        ctx.move_to(gx, plano - 26)
+        ctx.line_to(gx + 20, plano - 26)
+        ctx.line_to(gx + 8, plano + 4)
+        ctx.close_path()
+        preencher(ctx, METAL_S, lw=4)
+    texto(ctx, 'placa de pente', 800, 530, 50, R.TINTA, contorno=0)
+    seta(ctx, 850, 572, 850, 722, VERMELHO, lw=22)
+
+
 def escada_rolante(ctx, t, dur, v):
     m = v.get('modo', 'contexto')
     if A.limpa(v):
@@ -443,19 +500,7 @@ def escada_rolante(ctx, t, dur, v):
         L.rotulo(ctx, 700, 384, ['trilhas se aproximam', 'o degrau achata'],
                  alvo=ctx.device_to_user(*alvo))
     elif m == 'pente':
-        # zoom no patamar de cima: degraus achatados entrando no pente
-        fase = (t * .8) % 1.0
-        for i in range(5):
-            u = (i + fase) / 5
-            x = 60 + 560 * u
-            y = 920 - 170 * u
-            _degrau(ctx, x, y, s=2.0, achatado=max(0.0, (u - .35) / .65),
-                    destaque=(i == 3))
-        _pente(ctx, 700, 780, s=1.7)
-        ret_arredondado(ctx, 700, 742, 340, 28, 10)
-        preencher(ctx, METAL_E, lw=7)
-        texto(ctx, 'placa de pente', 760, 520, 50, R.TINTA, contorno=0)
-        seta(ctx, 850, 566, 850, 724, VERMELHO, lw=22)
+        _entra_no_pente(ctx, t)
     elif m == 'retorno':
         texto(ctx, 'retorno escondido na estrutura', CX, 384, 46,
               R.TEXTO_SUAVE, contorno=0)

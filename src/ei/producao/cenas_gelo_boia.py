@@ -23,7 +23,7 @@ AGUA, AGUA_E = '#2FA8E0', '#1668A0'
 
 SEQ = {
     'abertura': (1, 'a pergunta', 'GELO BOIA?', VERMELHO, 'aposta'),
-    'confissao': (2, 'confesso', 'ACHEI LEVEZA', AZUL, 'duvida'),
+    'confissao': (2, 'eu apostei', 'ACHEI LEVEZA', AZUL, 'duvida'),
     'aposta': (3, 'a aposta', 'DENTRO OU FORA?', AZUL, 'aposta'),
     'pausa': (4, 'pausa e comenta', 'SEU CHUTE?', AZUL, 'aposta'),
     'agua': (6, 'a tabela', 'ÁGUA: 1.000', AZUL, 'neutro'),
@@ -49,6 +49,42 @@ def _seq(v):
                 if v.get('tela') else
                 (5, 'a tabela', 'GELO: 917', AZUL, 'neutro'))
     return SEQ.get(m, SEQ['abertura'])
+
+
+def _area(pts):
+    return abs(sum(a[0] * b[1] - b[0] * a[1]
+                   for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+
+
+def _acima(pts, y):
+    """Parte do contorno acima da linha y (y cresce para baixo)."""
+    out = []
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        if a[1] <= y:
+            out.append(a)
+        if (a[1] - y) * (b[1] - y) < 0:
+            k = (y - a[1]) / (b[1] - a[1])
+            out.append((a[0] + k * (b[0] - a[0]), y))
+    return out
+
+
+def _mergulho(lado, giro, fora=.083):
+    """Quanto o centro do cubo fica abaixo da água para ``fora`` da
+    silhueta desenhada aparecer: o desenho obedece ao número falado."""
+    m, d = lado / 2, lado * .22
+    c, s = math.cos(giro), math.sin(giro)
+    cont = [(x * c - y * s, x * s + y * c) for x, y in
+            ((-m, m), (-m, -m), (-m + d, -m - d), (m + d, -m - d),
+             (m + d, m - d), (m, m))]
+    topo, fundo = min(p[1] for p in cont), max(p[1] for p in cont)
+    total = _area(cont)
+    for _ in range(30):
+        y = (topo + fundo) / 2
+        if _area(_acima(cont, y)) > fora * total:
+            fundo = y
+        else:
+            topo = y
+    return -y
 
 
 def _cubo_gelo(ctx, cx, cy, lado, giro=0.0, alfa=1.0, seed=3):
@@ -114,12 +150,12 @@ def _copo(ctx, t, cx=540, base=1240, w=560, h=680, gelo=True,
         _pedra(ctx, cx + 90, base - 130, 210, giro=.4)
         _bolhas(ctx, t, cx + 90, base - 240, n=7)
     if gelo:
-        bob = 6 * math.sin(t * 1.8)
-        # cubo cruzando a superfície: só a pontinha (8,3%) fora
+        bob = 2 * math.sin(t * 1.8)
+        # cubos cruzando a superfície: só a pontinha (8,3%) fora
         k = k_gelo or .8 * w / 560             # o gelo cabe no copo
-        _cubo_gelo(ctx, cx - 60 * k, agua_y + 138 * k + bob, 300 * k,
+        _cubo_gelo(ctx, cx - 82 * k, agua_y + _mergulho(300 * k, -.06) + bob, 300 * k,
                    giro=-.06)
-        _cubo_gelo(ctx, cx + 150 * k, agua_y + 162 * k - bob, 210 * k,
+        _cubo_gelo(ctx, cx + 142 * k, agua_y + _mergulho(180 * k, .14) - bob, 180 * k,
                    giro=.14, seed=9)
         # água translúcida por cima da parte submersa do gelo
         ctx.move_to(cx - w / 2 + 26, agua_y)
@@ -239,28 +275,39 @@ def _mar(ctx, t, y=760, cor_mar=AGUA):
 W_ = 1080
 
 
+# contorno do iceberg: a parte de baixo é fixa e a de cima tem a altura que
+# faz a área de fora ser a fração falada (8,3% na água doce, 10,5% no mar)
+BAIXO = [(-150, 0), (-310, 95), (-290, 250), (-170, 370), (20, 440),
+         (190, 340), (300, 190), (270, 70), (150, 0)]
+CIMA = [(-150, 0), (-96, .62), (-30, 1), (48, .74), (150, 0)]
+
+
 def _iceberg(ctx, t, cx=540, y_agua=760, s=1.0, fracao_fora=.083):
     """Iceberg: pontinha facetada fora, massa enorme submersa (raio-x)."""
-    bob = 7 * math.sin(t * 1.4)
-    altura_fora = 190 * s
-    altura_dentro = altura_fora * (1 - fracao_fora) / max(fracao_fora, .01)
-    altura_dentro = min(altura_dentro, 430 * s)   # desenho, não escala
-    # parte submersa (mais escura, sob o mar desenhado depois com alfa)
-    ctx.move_to(cx - 300 * s, y_agua + bob)
-    ctx.line_to(cx + 300 * s, y_agua + bob)
-    ctx.line_to(cx + 150 * s, y_agua + altura_dentro * .72 + bob)
-    ctx.line_to(cx + 30 * s, y_agua + altura_dentro + bob)
-    ctx.line_to(cx - 170 * s, y_agua + altura_dentro * .8 + bob)
+    bob = 3 * math.sin(t * 1.4)
+    alt = (_area(BAIXO) * fracao_fora / (1 - fracao_fora)
+           / _area(CIMA))
+    ctx.save()
+    ctx.translate(cx, y_agua + bob)
+    ctx.scale(s, s)
+    ctx.move_to(*BAIXO[0])
+    for p in BAIXO[1:]:
+        ctx.line_to(*p)
     ctx.close_path()
     preencher(ctx, '#A8D8F0', lw=8)
-    # parte fora: pico facetado com neve
-    ctx.move_to(cx - 300 * s, y_agua + bob)
-    ctx.line_to(cx - 170 * s, y_agua - altura_fora * .72 + bob)
-    ctx.line_to(cx - 40 * s, y_agua - altura_fora + bob)
-    ctx.line_to(cx + 110 * s, y_agua - altura_fora * .8 + bob)
-    ctx.line_to(cx + 300 * s, y_agua + bob)
+    for a, b in (((-150, 0), (-60, 200)), ((-60, 200), (20, 440)),
+                 ((-60, 200), (-290, 250)), ((150, 0), (110, 210)),
+                 ((110, 210), (20, 440)), ((110, 210), (300, 190))):
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+        set_cor(ctx, (0.35, .62, .85, .5))
+        ctx.set_line_width(5)
+        ctx.stroke()
+    ctx.move_to(*CIMA[0])
+    for x, y in CIMA[1:]:
+        ctx.line_to(x, -y * alt)
     ctx.close_path()
-    g = cairo.LinearGradient(cx - 300 * s, 0, cx + 300 * s, 0)
+    g = cairo.LinearGradient(-150, 0, 150, 0)
     g.add_color_stop_rgb(0, *cor('#DFF2FC'))
     g.add_color_stop_rgb(.55, *cor('#FFFFFF'))
     g.add_color_stop_rgb(1, *cor('#BFE3F5'))
@@ -268,14 +315,14 @@ def _iceberg(ctx, t, cx=540, y_agua=760, s=1.0, fracao_fora=.083):
     ctx.fill_preserve()
     set_cor(ctx, R.TINTA)
     ctx.set_line_width(8)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.stroke()
-    for a, b in (((-170, -.72), (-60, 0)), ((-40, -1), (30, 0)),
-                 ((110, -.8), (150, 0))):
-        ctx.move_to(cx + a[0] * s, y_agua + a[1] * altura_fora + bob)
-        ctx.line_to(cx + b[0] * s, y_agua + bob)
-        set_cor(ctx, (0.35, .62, .85, .6))
-        ctx.set_line_width(5)
-        ctx.stroke()
+    ctx.move_to(-30, -alt)
+    ctx.line_to(10, 0)
+    set_cor(ctx, (0.35, .62, .85, .6))
+    ctx.set_line_width(5)
+    ctx.stroke()
+    ctx.restore()
 
 
 def gelo_boia(ctx, t, dur, v):
@@ -295,8 +342,8 @@ def gelo_boia(ctx, t, dur, v):
         R.etiqueta(ctx, 370, 640, 220, 470,
                    ['gelo na linha d’água', 'pedra no fundo'])
     elif m == 'confissao':
-        R.placa(ctx, CX, 408, 'CONFESSO:', tam=64, cor_fundo='#FFD23F')
-        texto(ctx, 'história inventada', CX, 516, 50, R.TEXTO_SUAVE,
+        R.placa(ctx, CX, 408, 'EU APOSTEI:', tam=64, cor_fundo='#FFD23F')
+        texto(ctx, 'gelo é leve, e pronto', CX, 516, 50, R.TEXTO_SUAVE,
               contorno=0)
         _copo(ctx, t, cx=CX, w=540, h=650, base=1236)
     elif m in ('aposta', 'pausa'):
@@ -343,7 +390,7 @@ def gelo_boia(ctx, t, dur, v):
         agua_y = _copo(ctx, t, cx=340, w=540, h=660, base=1236)
         # régua da fração fora × dentro
         x = 680
-        ctx.rectangle(x, agua_y - 36, 54, 36)
+        ctx.rectangle(x, agua_y - 36, 54, 36)       # 36 de 434 = 8,3%
         preencher(ctx, '#FFFFFF', lw=6)
         ctx.rectangle(x, agua_y, 54, 398)
         preencher(ctx, AGUA, lw=6)
@@ -356,7 +403,7 @@ def gelo_boia(ctx, t, dur, v):
         _iceberg(ctx, t, fracao_fora=.105 if m == 'mar' else .083)
         _mar(ctx, t, y=760, cor_mar='#1E7FB8' if m == 'mar' else AGUA)
         if m == 'iceberg':
-            L.rotulo(ctx, 830, 1120, ['a maior parte', 'escondida embaixo'],
+            L.rotulo(ctx, 838, 1186, ['a maior parte', 'escondida embaixo'],
                      alvo=(600, 960), claro=True)
         elif m == 'mar':
             L.placa(ctx, CX, 400, '10,5% FORA NO MAR', tam=62,
