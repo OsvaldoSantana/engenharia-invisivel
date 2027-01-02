@@ -380,14 +380,13 @@ def _entra_no_pente(ctx, t):
         x = 130 + fase - i * larg
         if not -larg < x < W:
             continue
-        y, antes = altura(x + larg / 2), altura(x - larg / 2)
+        y = altura(x + larg / 2)
         laranja = i == 0
-        # espelho: desce do piso até o piso do degrau de trás
+        # corpo de altura fixa: o degrau não encolhe, só alinha com os outros
         ctx.move_to(x + 6, y)
-        ctx.curve_to(x + 26, y + (antes - y) * .4, x + 20,
-                     y + (antes - y) * .8, x + 4, max(antes, y + 2) + 24)
-        ctx.line_to(x + larg - 4, max(antes, y + 2) + 24)
-        ctx.line_to(x + larg - 4, y)
+        ctx.curve_to(x + 24, y + 50, x + 20, y + 100, x + 4, y + 146)
+        ctx.line_to(x + larg - 8, y + 146)
+        ctx.line_to(x + larg - 8, y)
         ctx.close_path()
         preencher(ctx, '#E88A5F' if laranja else METAL_E, lw=7)
         ret_arredondado(ctx, x, y - 24, larg - 4, 48, 12)
