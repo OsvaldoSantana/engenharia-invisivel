@@ -85,3 +85,15 @@ Base: pesquisa de 27/12/2026, seção 1.5. O conteúdo é animação procedural 
 | Instagram | Sim, selo de IA (`ai_info`) | Áudio que soa real sem rótulo perde recomendação (descoberta por não seguidores); na dúvida sobre a voz, rotular. Os Reels já saem com `ai_info`; origem (autodeclaração × detecção) a confirmar no app. |
 | Facebook | Sim, selo de IA (`ai_info`) | Mesma regra Meta do Instagram. |
 | TikTok | Sim, rótulo de IA | Provavelmente não obrigatório para animação estilizada + TTS genérico, mas incentivado e sem custo de distribuição declarado. |
+
+## Envio pelo YouTube Studio (em uso desde 01/01/2027)
+
+Enquanto `YT_OAUTH` não existe, o Claude envia pelo Studio, no Chrome do titular já logado no canal. Passos:
+
+1. Conferir `ja_publicado()` e o SHA-256 do MP4 contra `dados/homologacoes.json`.
+2. Enviar em `studio.youtube.com/channel/<canal>/videos/short?d=ud`. O arquivo vai em partes de até 3,6 MB e só é entregue ao formulário se o hash do arquivo remontado bater com o homologado.
+3. Título, descrição e tags de `corpo_do_video`. Marcar: não é para crianças, sem promoção paga, conteúdo alterado ou sintético "Sim", idioma Português (Brasil).
+4. Esperar "Nenhum problema foi encontrado" nas verificações. Conferir o horário na tela antes de clicar em Programar.
+5. Registrar em `plataformas.<episódio>.youtube`. Agendado leva `programado_para` e `publicado_em: null` até a conferência.
+
+Primeira leva: EI-002 no ar em 01/01 às 22h00; EI-008, 025, 022 e 024 programados para 02/01 às 01:15, 04:15, 07:15 e 10:15. País do canal definido como Brasil.
