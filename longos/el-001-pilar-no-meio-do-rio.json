@@ -2,7 +2,7 @@
  "id": "el-001-pilar-no-meio-do-rio",
  "formato": "longo",
  "titulo": "Como se constrói o pilar de uma ponte no meio do rio? 🌉",
- "descricao": "A gente constrói um pilar com dez metros de água em cima, errando tudo no caminho: o concreto some na água, a caixa de aço amassa, o fundo ferve e a tampa quer boiar. Cada erro explica uma peça da obra de verdade.\n\nExemplo didático com medidas redondas (10 m de água, caixa de 11 × 11 m, tampa de 3 m). Obra de verdade tem projeto, sondagem e equipe especializada.",
+ "descricao": "A gente constrói um pilar com dez metros de água em cima, errando tudo no caminho: o concreto some na água, a caixa de aço amassa, o fundo ferve e a tampa quer boiar. Cada erro explica uma peça da obra de verdade.\n\nExemplo didático com medidas redondas (10 m de água, caixa de 11 × 11 m, tampa de 3 m), sem contar o atrito da tampa com as chapas. Obra de verdade tem projeto, sondagem e equipe especializada.",
  "tags": [
   "ponte",
   "pilar de ponte",
@@ -296,9 +296,9 @@
     [
      "só esta casca molha",
      150,
-     500,
+     520,
      230,
-     -120
+     -140
     ]
    ],
    "set": {
@@ -389,7 +389,8 @@
      -318,
      330,
      -230,
-     -60
+     -60,
+     2.6
     ]
    ],
    "set": {
@@ -674,7 +675,7 @@
    ],
    "set": {
     "ferve": 1,
-    "nivel": 0.9
+    "nivel": 0.66
    }
   },
   {
@@ -689,7 +690,8 @@
    ],
    "tela": "PERDEU O PÉ",
    "set": {
-    "ferve": 1.4
+    "ferve": 1.4,
+    "nivel": 0.62
    }
   },
   {
@@ -703,7 +705,7 @@
     "derrota"
    ],
    "set": {
-    "nivel": 0.94,
+    "nivel": 0.74,
     "percola": 1.6
    }
   },
@@ -994,10 +996,11 @@
    "rotulos": [
     [
      "amostra da rocha",
-     100,
-     1290,
-     260,
-     -90
+     102,
+     1175,
+     240,
+     -90,
+     5.2
     ]
    ],
    "set": {
@@ -1458,7 +1461,7 @@
    }
   },
   {
-   "fala": "Nos Estados Unidos, essa é a causa mais comum de queda de ponte. Não é caminhão, não é terremoto: é buraco no pé do pilar.",
+   "fala": "Nos Estados Unidos, essa é a causa mais comum de queda de ponte. Não é caminhão, não é terremoto: é o rio cavando o pé da fundação.",
    "cam": [
     0,
     420,
@@ -1471,7 +1474,7 @@
    "tela": "CAUSA Nº 1"
   },
   {
-   "fala": "Por isso a estaca foi até a rocha. O rio pode cavar a areia, que o pilar não está apoiado nela.",
+   "fala": "Por isso a estaca foi até a rocha. Se a correnteza levar a areia de cima, o peso da ponte continua apoiado lá embaixo.",
    "cam": [
     0,
     900,
@@ -1494,7 +1497,7 @@
    }
   },
   {
-   "fala": "E, em volta, muita ponte ganha um tapete de pedra grande, pesada demais para a correnteza levar.",
+   "fala": "Mas deixar a cova crescer é pedir problema. Então muita ponte ganha, em volta, um tapete de pedra grande, pesada demais para o rio levar.",
    "cam": [
     0,
     560,
