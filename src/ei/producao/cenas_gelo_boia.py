@@ -11,7 +11,7 @@ import random
 
 import cairocffi as cairo
 
-from . import rigor as R, rigor_abertura as A
+from . import rigor as R, rigor_abertura as A, rigor_livre as L
 from .desenho import cor, preencher, ret_arredondado, set_cor, seta, texto
 from .humor import desenhar_reacao
 
@@ -92,7 +92,7 @@ def _cubo_gelo(ctx, cx, cy, lado, giro=0.0, alfa=1.0, seed=3):
 
 
 def _copo(ctx, t, cx=540, base=1240, w=560, h=680, gelo=True,
-          pedra=False, nivel=.78):
+          pedra=False, nivel=.78, k_gelo=None):
     """Copo de vidro: parede dupla, água com superfície ondulada, gelo
     na linha d'água (8,3% fora) e/ou pedra no fundo."""
     topo = base - h
@@ -116,9 +116,11 @@ def _copo(ctx, t, cx=540, base=1240, w=560, h=680, gelo=True,
     if gelo:
         bob = 6 * math.sin(t * 1.8)
         # cubo cruzando a superfície: só a pontinha (8,3%) fora
-        _cubo_gelo(ctx, cx - 60, agua_y + 138 + bob, 300, giro=-.06)
-        _cubo_gelo(ctx, cx + 150, agua_y + 162 - bob, 210, giro=.14,
-                   seed=9)
+        k = k_gelo or .8 * w / 560             # o gelo cabe no copo
+        _cubo_gelo(ctx, cx - 60 * k, agua_y + 138 * k + bob, 300 * k,
+                   giro=-.06)
+        _cubo_gelo(ctx, cx + 150 * k, agua_y + 162 * k - bob, 210 * k,
+                   giro=.14, seed=9)
         # água translúcida por cima da parte submersa do gelo
         ctx.move_to(cx - w / 2 + 26, agua_y)
         for i in range(13):
@@ -281,7 +283,7 @@ def gelo_boia(ctx, t, dur, v):
     if A.limpa(v):
         A.palco(ctx, v)
         cai = min(1.0, max(0.0, t - .1) / .9) ** 2      # a pedra afunda enquanto o gelo fica
-        _copo(ctx, t * 1.8, cx=CX, w=620, h=720)
+        _copo(ctx, t * 1.8, cx=CX, w=620, h=720, k_gelo=1.0)
         _pedra(ctx, CX + 20, 480 + 630 * cai, 210, giro=.4 + cai)
         A.titulo(ctx, v, t)
         return
@@ -293,104 +295,99 @@ def gelo_boia(ctx, t, dur, v):
         R.etiqueta(ctx, 370, 640, 220, 470,
                    ['gelo na linha d’água', 'pedra no fundo'])
     elif m == 'confissao':
-        _copo(ctx, t, cx=720, w=480, h=600)
-        R.placa(ctx, 320, 600, 'CONFESSO:', tam=60, cor_fundo='#FFD23F')
-        texto(ctx, 'história inventada', 320, 720, 46, R.TEXTO_SUAVE,
+        R.placa(ctx, CX, 408, 'CONFESSO:', tam=64, cor_fundo='#FFD23F')
+        texto(ctx, 'história inventada', CX, 516, 50, R.TEXTO_SUAVE,
               contorno=0)
+        _copo(ctx, t, cx=CX, w=540, h=650, base=1236)
     elif m in ('aposta', 'pausa'):
-        _copo(ctx, t, cx=540, w=520, h=560, base=900)
-        R.opcoes(ctx, [('QUASE TUDO DENTRO', 'ciano'),
-                       ('QUASE TUDO FORA', 'vermelho')], y=1020, tam=52)
-        if m == 'pausa':
-            texto(ctx, '⏸ pausa e comenta', CX, 420, 48, R.TINTA,
-                  contorno=0)
+        fim = L.opcoes(ctx, [('QUASE TUDO DENTRO', 'ciano'),
+                             ('QUASE TUDO FORA', 'vermelho')],
+                       pausa=m == 'pausa')
+        _copo(ctx, t, cx=CX, w=500, h=1236 - fim - 10, base=1236)
     elif m == 'gelo':
-        _copo(ctx, t, cx=460, pedra=False)
+        _copo(ctx, t, cx=CX, pedra=False, base=1236)
         if v.get('tela'):
-            R.placa(ctx, CX, 440, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
+            R.placa(ctx, CX, 412, 'SEGUE AÍ →', tam=64, cor_fundo=AZUL,
                     cor_texto='branco')
         elif v.get('valor'):
-            R.placa(ctx, 800, 520, v['valor'], tam=68,
-                    cor_fundo='#DFF2FC', nota=v.get('nota', ''))
+            L.placa(ctx, CX, 428, v['valor'], tam=72, cor_fundo='#DFF2FC',
+                    nota=v.get('nota', ''))
     elif m == 'agua':
-        _copo(ctx, t, cx=460, gelo=False, pedra=False)
-        _bolhas(ctx, t, 460, 1080, n=6, altura=420)
+        _copo(ctx, t, cx=CX, gelo=False, pedra=False, base=1236)
+        _bolhas(ctx, t, CX, 1120, n=6, altura=400)
         if v.get('valor'):
-            R.placa(ctx, 800, 520, v['valor'], tam=64,
-                    cor_fundo=AZUL, cor_texto='branco',
-                    nota=v.get('nota', ''))
+            L.placa(ctx, CX, 428, v['valor'], tam=72, cor_fundo=AZUL,
+                    cor_texto='branco', nota=v.get('nota', ''))
     elif m == 'pedra':
-        _copo(ctx, t, cx=460, gelo=False, pedra=True)
-        seta(ctx, 760, 620, 760, 880, VERMELHO, lw=26)
+        _copo(ctx, t, cx=470, gelo=False, pedra=True, base=1236)
+        seta(ctx, 860, 640, 860, 1000, VERMELHO, lw=26)
         if v.get('valor'):
-            R.placa(ctx, 790, 500, v['valor'], tam=64,
-                    cor_fundo='#4A4E63', cor_texto='branco',
-                    nota=v.get('nota', ''))
+            L.placa(ctx, CX, 428, v['valor'], tam=72, cor_fundo='#4A4E63',
+                    cor_texto='branco', nota=v.get('nota', ''))
     elif m == 'mecanismo':
-        _copo(ctx, t, cx=360, w=460, h=620, pedra=True)
-        seta(ctx, 300, 900, 300, 660, VERDE, lw=24)     # empuxo sobe
-        texto(ctx, 'menos denso sobe', 300, 600, 44, VERDE, contorno=0)
-        seta(ctx, 800, 620, 800, 900, VERMELHO, lw=24)  # peso desce
-        _pedra(ctx, 800, 560, 170, giro=.3)
-        texto(ctx, 'mais denso desce', 800, 1000, 44, VERMELHO,
-              contorno=0)
+        texto(ctx, 'menos denso sobe', 320, 520, 46, VERDE, contorno=0)
+        _copo(ctx, t, cx=320, w=460, h=640, base=1236, pedra=True)
+        seta(ctx, 300, 960, 300, 710, VERDE, lw=24)     # empuxo sobe
+        _pedra(ctx, 800, 620, 170, giro=.3)
+        seta(ctx, 800, 730, 800, 980, VERMELHO, lw=24)  # peso desce
+        texto(ctx, 'mais denso desce', 790, 1050, 46, VERMELHO, contorno=0)
     elif m == 'conta':
-        _copo(ctx, t, cx=540, w=520, h=520, base=1240)
-        valores = v.get('valores', ['', ''])
-        R.conta(ctx, valores, '÷', v.get('resultado', ''),
-                nota=v.get('nota', ''), y=440, cor_resultado=AZUL, t=t)
+        fim = L.conta(ctx, v.get('valores', ['', '']), '÷',
+                      v.get('resultado', ''), nota=v.get('nota', ''),
+                      cor_resultado=AZUL, t=t)
+        _copo(ctx, t, cx=CX, w=460, h=1236 - fim - 14, base=1236)
     elif m == 'payoff':
-        agua_y = _copo(ctx, t, cx=500, w=640, h=760)
-        # régua da fração fora × dentro
-        x = 880
-        ctx.rectangle(x, agua_y - 42, 54, 42)
-        preencher(ctx, '#FFFFFF', lw=6)
-        ctx.rectangle(x, agua_y, 54, 460)
-        preencher(ctx, AGUA, lw=6)
-        texto(ctx, 'fora', x + 27, agua_y - 84, 42, R.TINTA, contorno=0)
-        texto(ctx, 'dentro', x + 27, agua_y + 520, 42, R.TEXTO_SUAVE,
-              contorno=0)
         if v.get('valor'):
-            R.placa(ctx, CX, 450, v['valor'], tam=88,
-                    cor_fundo=VERMELHO, cor_texto='branco', giro=-.03)
+            L.placa(ctx, CX, 416, v['valor'], tam=84, cor_fundo=VERMELHO,
+                    cor_texto='branco', giro=-.02)
+        agua_y = _copo(ctx, t, cx=340, w=540, h=660, base=1236)
+        # régua da fração fora × dentro
+        x = 680
+        ctx.rectangle(x, agua_y - 36, 54, 36)
+        preencher(ctx, '#FFFFFF', lw=6)
+        ctx.rectangle(x, agua_y, 54, 398)
+        preencher(ctx, AGUA, lw=6)
+        texto(ctx, 'fora', x + 27, agua_y - 76, 44, R.TINTA, contorno=0)
+        texto(ctx, 'dentro', x + 27, agua_y + 444, 44, R.TEXTO_SUAVE,
+              contorno=0)
         desenhar_reacao(ctx, t, v.get('reacao', 'freeze'),
-                        x=170, y=1470, s=320)
+                        x=900, y=CHAO - 6, s=250)
     elif m in ('iceberg', 'mar', 'callback'):
         _iceberg(ctx, t, fracao_fora=.105 if m == 'mar' else .083)
         _mar(ctx, t, y=760, cor_mar='#1E7FB8' if m == 'mar' else AGUA)
         if m == 'iceberg':
-            R.etiqueta(ctx, 540, 1020, 350, 1120,
-                       ['a maior parte', 'escondida embaixo'])
+            L.rotulo(ctx, 830, 1120, ['a maior parte', 'escondida embaixo'],
+                     alvo=(600, 960), claro=True)
         elif m == 'mar':
-            R.placa(ctx, CX, 470, '10,5% FORA NO MAR', tam=64,
+            L.placa(ctx, CX, 400, '10,5% FORA NO MAR', tam=62,
                     cor_fundo=VERDE, cor_texto='branco')
-            texto(ctx, 'água do mar é mais densa: 1.025 kg/m³', CX, 580,
+            texto(ctx, 'água do mar é mais densa: 1.025 kg/m³', CX, 504,
                   44, R.TEXTO_SUAVE, contorno=0)
         else:
-            R.placa(ctx, 800, 470, 'DE NOVO?!', tam=72,
-                    cor_fundo='#FFD23F', giro=.04)
+            R.placa(ctx, 720, 420, 'DE NOVO?!', tam=72,
+                    cor_fundo='#FFD23F', giro=.03)
     elif m == 'correcao':
-        _copo(ctx, t, cx=720, w=480, h=600)
-        R.placa(ctx, 330, 600, 'QUASE TUDO', tam=58, cor_fundo=VERDE,
-                cor_texto='branco')
-        R.placa(ctx, 330, 724, 'SUBMERSO', tam=58, cor_fundo=VERDE,
-                cor_texto='branco')
+        L.placa(ctx, CX, 420, 'QUASE TUDO SUBMERSO', tam=60,
+                cor_fundo=VERDE, cor_texto='branco')
+        _copo(ctx, t, cx=CX, base=1236)
     elif m == 'ressalva':
-        _copo(ctx, t, cx=460, pedra=False)
-        R.placa(ctx, 760, 560, v.get('texto', ''), tam=56,
-                cor_fundo='#FFD23F', giro=-.03)
-        texto(ctx, 'bolha e temperatura mexem', 760, 690, 44,
-              R.TEXTO_SUAVE, contorno=0)
+        L.placa(ctx, CX, 408, v.get('texto', ''), tam=62,
+                cor_fundo='#FFD23F', giro=-.015)
+        texto(ctx, 'bolha e temperatura mexem', CX, 516, 48, R.TEXTO_SUAVE,
+              contorno=0)
+        _copo(ctx, t, cx=CX, w=540, h=650, base=1236, pedra=False)
     elif m == 'opiniao':
-        _copo(ctx, t, cx=720, w=480, h=600, pedra=True)
-        R.placa(ctx, 330, 600, 'OPINIÃO DO', tam=56, cor_fundo='#FFD23F')
-        R.placa(ctx, 330, 724, 'CAPITÃO', tam=56, cor_fundo='#FFD23F')
+        L.placa(ctx, CX, 420, 'OPINIÃO DO CAPITÃO', tam=60,
+                cor_fundo='#FFD23F')
+        _copo(ctx, t, cx=CX, base=1236, pedra=True)
     elif m in ('veredito', 'fechamento'):
-        _iceberg(ctx, t, cx=680, s=.92)
+        _iceberg(ctx, t, cx=CX, s=.92)
         _mar(ctx, t, y=760)
-        R.placa(ctx, 400, 500, v.get('texto', 'MENOS DENSO, BOIA'),
-                tam=56, cor_fundo=VERDE, cor_texto='branco', giro=-.03)
+        L.placa(ctx, CX, 400, v.get('texto', 'MENOS DENSO, BOIA'), tam=60,
+                cor_fundo=VERDE, cor_texto='branco', giro=-.015)
         if v.get('cta'):
-            texto(ctx, 'manda foto ou pergunta', 400, 640, 46,
+            texto(ctx, 'manda foto ou pergunta', CX, 514, 48,
                   R.TEXTO_SUAVE, contorno=0)
-    R.fechar(ctx, t, seq, REGUA, CLARA)
+    # no payoff quem pula é o Capitão da cena; o da faixa já começa pousado,
+    # senão o salto dele encosta na legenda falada
+    R.fechar(ctx, t + (.55 if m == 'payoff' else 0), seq, REGUA, CLARA)
