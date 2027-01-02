@@ -43,7 +43,7 @@ class TestCorrida(unittest.TestCase):
         cfg = json.loads(P.CONFIG.read_text(encoding='utf-8')); cfg['fila'] = [ID]; cfg['publicacao']['ligada'] = True; cfg['publicacao'].pop('bloqueio', None)
         h = {'sha256': P.sha(self.mp4), 'relatorio_sha256': P.sha(self.saida / ID / 'relatorio.json'), 'roteiro_sha256': P.sha(o / 'roteiros' / f'{ID}.json')}
         agora = datetime.now(timezone.utc); parecer = o / f'dados/pareceres/{ID}.md'; parecer.write_text(f"MP4 {h['sha256']}: aprovado")
-        self.hom = {**h, 'revisor': 'dot', 'em': P.iso(agora), 'parecer': f'dados/pareceres/{ID}.md', 'parecer_sha256': P.sha(parecer), 'itens': ITENS}
+        self.hom = {**h, 'revisor': 'dot', 'produtor': 'claude-gestor', 'em': P.iso(agora), 'parecer': f'dados/pareceres/{ID}.md', 'parecer_sha256': P.sha(parecer), 'itens': ITENS}
         for nome, x in (('config/canal.json', cfg), ('dados/publicacoes.json', {'canal_id': 'C', 'videos': {}}),
                         ('dados/homologacoes.json', {ID: self.hom}), ('dados/estoque.json', {ID: {**h, 'aprovado': True, 'em': P.iso(agora - timedelta(hours=1)), 'execucao': '7', 'artefato': 'estoque-7'}})):
             P.gravar(o / nome, x)
