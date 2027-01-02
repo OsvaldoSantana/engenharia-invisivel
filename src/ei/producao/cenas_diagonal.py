@@ -90,8 +90,8 @@ def diagonal(ctx, t, dur, v):
             nota='tração nas diagonais afetadas, índice')
     elif m == 'barra':
         C.barra_carga(ctx, t, valor=140, maximo=160, marca=100, marca_rotulo='FRENTE = 100',
-                      rotulo=v.get('valor', ''), titulo='TRAÇÃO NAS DIAGONAIS', y=520)
-        C.personagem(ctx, CX, 1210, 330, t, expressao='surpreso')
+                      rotulo=v.get('valor', ''), titulo='TRAÇÃO NAS DIAGONAIS', y=440)
+        C.personagem(ctx, CX, 1210, 320, t, expressao='surpreso')
     elif m == 'junta':
         _predio(ctx, t, vento='diagonal', rotulo='SOLDA VIROU PARAFUSO')
     elif m == 'reforco':
@@ -101,5 +101,5 @@ def diagonal(ctx, t, dur, v):
         C.veredito(ctx, t, v.get('texto', 'DIAGONAL'))
     elif m == 'ressalva':
         _predio(ctx, t, vento='frente')
-        C.cartao(ctx, CX, 250, 860, 155, 'REAVALIAÇÃO VEIO DEPOIS', 'amarelo', tam=58, t=t)
+        C.cartao(ctx, CX, 250, 860, 155, 'CONTA NOVA: VENTO DE FRENTE', 'amarelo', tam=58, t=t)
     C.tela(ctx, v, t, y=290)
