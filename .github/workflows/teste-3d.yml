@@ -1,0 +1,68 @@
+name: Teste 3D
+# Renderiza um roteiro de testes3d/ em paralelo no Blender. Não publica nada: só deixa o MP4 como artefato.
+on:
+  push:
+    branches: ['teste/3d-**']
+    paths: ['testes3d/**', 'src/ei/tresd/**', '.github/workflows/teste-3d.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: teste-3d-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONPATH: src
+  ROTEIRO: testes3d/t3d-001-meio-metro.json
+jobs:
+  plano:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: 'requirements*.txt'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
+      - uses: actions/cache@v4
+        with: {path: models/piper, key: "piper-faber-${{ hashFiles('src/ei/audiovisual.py') }}"}
+      - run: python scripts/baixar_voz.py
+      - run: python -m ei.tresd.plano "$ROTEIRO" --saida saida3d
+      - uses: actions/upload-artifact@v4
+        with: {name: plano, path: saida3d, retention-days: 7}
+  quadros:
+    needs: plano
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      max-parallel: 16
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1
+      - run: pip install -q bpy==5.3.1
+      - uses: actions/download-artifact@v4
+        with: {name: plano, path: saida3d}
+      - run: python src/ei/tresd/cena.py saida3d/plano.json --saida quadros --parte ${{ matrix.k }}/16 --escala 1 --amostras 16 | grep -v Saved
+      - uses: actions/upload-artifact@v4
+        with: {name: "quadros-${{ matrix.k }}", path: quadros, retention-days: 3}
+  video:
+    needs: quadros
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: 'requirements*.txt'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+      - run: pip install -q -r requirements.txt -r requirements-voz.txt -r requirements-producao.txt
+      - uses: actions/download-artifact@v4
+        with: {name: plano, path: saida3d}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'quadros-*', path: saida3d/quadros, merge-multiple: true}
+      - run: python -m ei.tresd.acabamento saida3d
+      - uses: actions/upload-artifact@v4
+        with: {name: video-3d, path: 'saida3d/t3d-*.mp4', retention-days: 30}
