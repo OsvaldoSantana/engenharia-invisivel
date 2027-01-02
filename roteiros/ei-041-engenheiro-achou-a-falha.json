@@ -2,7 +2,7 @@
  "id": "ei-041-engenheiro-achou-a-falha",
  "formula": "F4",
  "titulo": "Ele achou a falha no próprio prédio 🏢",
- "descricao": "Em 1978, um ano depois de pronto, o Citicorp Center de Nova York tinha um problema escondido: com vento na diagonal, a tração em quatro das oito diagonais subia cerca de 40%, e as juntas projetadas soldadas tinham sido executadas parafusadas. O engenheiro William LeMessurier refez a conta, contou aos envolvidos e reforçou as juntas. Ressalva: reavaliação posterior com métodos modernos achou as cargas diagonais menos ameaçadoras do que se temia em 1978; a história aqui é a decisão de contar e corrigir, sem sensacionalismo.",
+ "descricao": "Em 1978, um ano depois de pronto, o Citicorp Center de Nova York tinha um problema escondido: com vento na diagonal, a tração em quatro das oito diagonais subia cerca de 40%, e as juntas projetadas soldadas tinham sido executadas parafusadas. O engenheiro William LeMessurier refez a conta, contou aos envolvidos e reforçou as juntas. Reviravolta: uma reavaliação publicada pelo NIST concluiu que o vento de face era o que mandava e que o reforço não teria sido necessário, com junta parafusada ou soldada. A história aqui é a decisão de contar, com o que ele sabia em 1978.",
  "tags": [
   "Citicorp",
   "LeMessurier",
@@ -51,11 +51,11 @@
     "formula": "base + base * aumento"
    }
   },
-  "nota": "Citicorp Center, 59 andares, colunas no meio das faces e diagonais em chevron (ASCE). O código de Nova York exigia verificar vento perpendicular; ao testar vento a 45 graus, LeMessurier achou aumento de 40% na tração de quatro das oito diagonais afetadas (ASCE; NSPE fala em aproximadamente 40% sobre as hipóteses de projeto). As juntas das diagonais, projetadas soldadas, foram executadas parafusadas sem a margem extra prevista para colunas (ASCE). Índice da conta: frente = 100, diagonal = 100 + 40% = 140. Reforço confidencial no verão de 1978, história pública em 1995 (NSPE); reavaliação posterior do NIST com Database-Assisted Design indicou cargas de esquina menos governantes que as de face.",
+  "nota": "Citicorp Center, 59 andares, colunas no meio das faces e diagonais em chevron (ASCE). O código de Nova York exigia verificar vento perpendicular; ao testar vento a 45 graus, LeMessurier achou aumento de 40% na tração de quatro das oito diagonais afetadas (ASCE; NSPE fala em aproximadamente 40% sobre as hipóteses de projeto). As juntas das diagonais, projetadas soldadas, foram executadas parafusadas sem a margem extra prevista para colunas (ASCE). Índice da conta: frente = 100, diagonal = 100 + 40% = 140. Reforço confidencial no verão de 1978, história pública em 1995 (NSPE); reavaliação posterior do NIST com Database-Assisted Design concluiu que as cargas de face governavam e que o reforço não teria sido necessário, com diagonais parafusadas ou soldadas.",
   "fontes": [
    "ASCE, Civil Engineering Magazine, \"William J. LeMessurier\" (2007): prédio de 59 andares, colunas no meio das faces, vento a 45 graus elevando em 40% a tração de quatro das oito diagonais, juntas soldadas trocadas por parafusadas. https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2007/07/william-j-lemessurier",
    "NSPE, \"Engineering Innovation, Risk Discovery, and Ethical Reflection\": aumento de aproximadamente 40% nas tensões com vento diagonal, reforço confidencial no verão de 1978 e história pública em 1995. https://www.nspe.org/career-growth/pe-magazine/issue-1-2026/engineering-innovation-risk-discovery-ethical-reflection",
-   "NIST, \"Blown Away: Revisiting a Famous Engineering Case\": reavaliação com Database-Assisted Design e cargas de esquina menos governantes que as de face. https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case"
+   "NIST, \"Blown Away: Revisiting a Famous Engineering Case\": reavaliação com Database-Assisted Design: cargas de face governam, e o reforço das diagonais não teria sido necessário, com juntas parafusadas ou soldadas (texto de 23/07/2019). https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case"
   ]
  },
  "afirmacoes": [
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "fala": "Reforçar junta por junta foi o caminho pra resolver o problema.",
+   "fala": "Com a conta que ele tinha na mão, reforçar era o caminho.",
    "visual": {
     "tipo": "diagonal",
     "modo": "reforco"
@@ -306,7 +306,7 @@
    ]
   },
   {
-   "fala": "Assumir o erro protegeu gente e também a profissão dele.",
+   "fala": "Dava pra ficar quieto e torcer. Ele preferiu contar.",
    "visual": {
     "tipo": "diagonal",
     "modo": "contexto"
@@ -316,7 +316,7 @@
    ]
   },
   {
-   "fala": "Ressalva: reavaliação posterior achou risco menor que o temido.",
+   "fala": "Só que refizeram a conta décadas depois: o reforço nem era necessário.",
    "visual": {
     "tipo": "diagonal",
     "modo": "ressalva"
@@ -326,7 +326,7 @@
    ]
   },
   {
-   "fala": "Mesmo assim, contar e corrigir na hora foi a decisão certa.",
+   "fala": "Mesmo assim, com o que ele sabia ali, contar foi a decisão certa.",
    "visual": {
     "tipo": "diagonal",
     "modo": "reforco"
