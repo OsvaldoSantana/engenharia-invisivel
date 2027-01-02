@@ -233,9 +233,9 @@ def _escada_em(ctx, t, topo, **kw):
 
 
 def _pessoa_degrau(ctx, t):
-    """Passageiro em pé num degrau, mão no corrimão."""
-    u = .33 + .05 * math.sin(t * .8)
-    x = X0 + (X1 - X0) * u
+    """Passageiro em pé num degrau: sobe junto com ele, mão no corrimão."""
+    u = (1 + .55 * t) / 8                      # o mesmo passo de _escada
+    x = X0 + (X1 - X0) * u + 12
     y = Y0 + (Y1 - Y0) * u - 16
     bob = 3 * math.sin(t * 2.4)
     for dx in (-26, 30):                       # pernas
@@ -257,18 +257,16 @@ def _pessoa_degrau(ctx, t):
     ctx.curve_to(x + 62, y - 320, x + 60, y - 260, x + 54, y - 196 + bob)
     ctx.close_path()
     preencher(ctx, '#E63946', lw=8)
-    # braço até o corrimão (acima e atrás)
-    ctx.move_to(x - 40, y - 348 + bob)
-    ctx.curve_to(x - 110, y - 330, x - 150, y - 300, x - 168, y - 252)
-    set_cor(ctx, R.TINTA)
-    ctx.set_line_width(46)
-    ctx.stroke()
-    ctx.move_to(x - 40, y - 348 + bob)
-    ctx.curve_to(x - 110, y - 330, x - 150, y - 300, x - 168, y - 252)
-    set_cor(ctx, '#E63946')
-    ctx.set_line_width(32)
-    ctx.stroke()
-    ctx.arc(x - 170, y - 248, 24, 0, 2 * math.pi)
+    # braço até o corrimão da frente, na altura dele
+    mx = x + 104
+    my = Y0 - 196 + (mx - X0 + 150) * (Y1 - Y0 - 12) / (X1 - X0 + 254)
+    for c, lw in ((R.TINTA, 46), ('#E63946', 32)):
+        ctx.move_to(x + 28, y - 342 + bob)
+        ctx.curve_to(x + 44, y - 286, x + 66, my + 26, mx - 8, my + 2)
+        set_cor(ctx, c)
+        ctx.set_line_width(lw)
+        ctx.stroke()
+    ctx.arc(mx, my, 24, 0, 2 * math.pi)
     preencher(ctx, '#F2C49B', lw=6)
     ctx.arc(x + 6, y - 452 + bob, 56, 0, 2 * math.pi)   # cabeça
     preencher(ctx, '#F2C49B', lw=8)
