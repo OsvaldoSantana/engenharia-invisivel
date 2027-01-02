@@ -199,10 +199,15 @@ def tunel(ctx, t, dur, v):
             f = (t * 1.4 + i / 6) % 1; ctx.arc(xf - 30 - 230 * f, T0 + 60 + i * 12 + 190 * f * f, 15 - i, 0, 2 * math.pi); preencher(ctx, '#7A5540', lw=5)
         boneco(ctx, 250, T1 - 20, 195, 'surpreso', 'derrota', t, 'laranja', epi=True, vira=-1)
     elif m in ('gancho', 'papa', 'rosca', 'aneis', 'folga', 'argamassa', 'macacos', 'empurra', 'estreito', 'pronto'):
-        anda = {'gancho': 50 * t, 'papa': 40 * t, 'rosca': 40 * t, 'empurra': 190 * e, 'folga': 220 * e, 'estreito': 0}.get(m, 0)
+        anda = {'gancho': 50 * t, 'papa': 40 * t, 'rosca': 40 * t, 'empurra': 110 * e, 'folga': 220 * e, 'estreito': 0}.get(m, 0)
         xf = {'gancho': 700, 'papa': 690, 'rosca': 760, 'aneis': 860, 'folga': 740, 'argamassa': 960, 'macacos': 800, 'empurra': 730, 'estreito': 900, 'pronto': 1500}.get(m, 760) + anda
-        comp = 400; xt = xf - comp
-        fim = {'aneis': xt + 110, 'macacos': 560 - 60, 'empurra': 430}.get(m, xt + 60)
+        comp = 470 if m in ('macacos', 'empurra') else 400      # a casca ainda cobre o último anel no fim do curso
+        fim = 430 if m == 'empurra' else 500 if m == 'macacos' else None; solto = 0.0
+        if m == 'empurra' and v.get('ciclo'):      # empurra, recolhe o macaco, monta outro anel, empurra de novo
+            u = t / max(.1, dur); novo = ease_out_cubic(clamp((u - .62) / .12)); solto = clamp((u - .54) / .06) * (1 - clamp((u - .78) / .05))
+            xf = 730 + 110 * ease_in_out(clamp((u - .06) / .44)) + 92 * ease_in_out(clamp((u - .83) / .15)); fim = 430 + 92 * (u >= .62)
+        xt = xf - comp
+        fim = fim if fim is not None else {'aneis': xt + 110}.get(m, xt + 60)
         _vao(ctx, -40, max(xt + 10, fim)); so = m in ('folga', 'argamassa')
         _aneis(ctx, fim - (92 * (1 - ease_out_cubic(k)) if m == 'aneis' and k < 1 else 0), t, folga=30 if so else 22,
                argamassa=ease_in_out(k) if m == 'argamassa' else (0 if m == 'folga' else 1), brilho=0 if m in ('macacos', 'empurra', 'aneis') else None)
@@ -210,6 +215,9 @@ def tunel(ctx, t, dur, v):
             _maquina(ctx, xf, t, comp, rosca=m in ('rosca', 'gancho'), gira=m not in ('aneis', 'estreito'))
         if m in ('aneis', 'macacos', 'empurra', 'folga', 'argamassa', 'estreito'):      # o anel aparece por dentro da casca
             for y in (T0 + 22, T1 - 62):
+                x = fim - 179      # os anéis anteriores também seguem por dentro dela
+                while m in ('macacos', 'empurra') and x > xt - 87:
+                    a = max(x, xt + 4); ctx.rectangle(a, y, x + 87 - a, 40); preencher(ctx, '#D9DCE6', lw=7); x -= 92
                 ctx.rectangle(fim - 87, y, 87, 40); preencher(ctx, 'amarelo' if m in ('macacos', 'empurra', 'aneis') else '#D9DCE6', lw=7)
         if m == 'papa':
             for i in range(4):
@@ -221,8 +229,9 @@ def tunel(ctx, t, dur, v):
             for i in range(4):
                 f = (t * 1.5 + i / 4) % 1; ctx.arc(fim - 40 - 300 * f, T0 + 15, 9, 0, 2 * math.pi); set_cor(ctx, 'branco'); ctx.fill()
         if m in ('macacos', 'empurra'):
-            _macacos(ctx, fim + 4, xf - 110, t, forca=1 if k > .15 else 0)
-            if m == 'empurra':
+            x0 = fim + 4 + (xf - 250 - fim - 4) * solto if m == 'empurra' else fim + 4
+            _macacos(ctx, x0, xf - 110, t, forca=1 if k > .15 and not solto else 0)
+            if m == 'empurra' and not solto:
                 seta(ctx, xf - 300, T0 - 90, xf - 40 + 10 * math.sin(t * 8), T0 - 90, 'verde', lw=26)
         if m == 'estreito':      # o túnel pronto é mais apertado que a máquina
             for x, a, b, c in ((170, T0 + 62, T1 - 62, 'amarelo'), (700, T0 - 6, T1 + 6, 'vermelho')):

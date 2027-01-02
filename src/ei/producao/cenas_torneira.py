@@ -42,16 +42,20 @@ def torneira(ctx, t, dur, v):
             texto(ctx, v['valor'], 830, 800, 96 * pop(t - .2, .3) if t > .2 else 1, 'amarelo', contorno=16, largura_max=340); texto(ctx, v.get('rotulo', ''), 830, 880, 46, 'branco', contorno=10, largura_max=340)
         boneco(ctx, 180, 1190, 380, v.get('cara', 'surpreso'), None, t)
     elif m == 'gota':
-        k = .55 + .45 * ease_out_cubic(clamp(t / max(1, dur * .6))) if not v.get('cai') else 1; y = 800 + (300 * ease_in_out(clamp((t - .6) / .8)) if v.get('cai') else 0)
+        k = .55 + .45 * ease_out_cubic(clamp(t / max(1, dur * .6))) if not v.get('cai') else 1; y = 515 + 285 * k      # o topo da gota fica preso na boca
+        if v.get('cai'):
+            y += 1500 * max(0.0, (t - .45 * dur) / max(.3, .3 * dur)) ** 2
         ctx.rectangle(CX - 150, 420, 300, 130); preencher(ctx, cor('raiox_linha', .3), lw=9, stroke=cor('raiox_linha'))
         _gota(ctx, CX, y, 150 * k, cor('ciano', .6))
+        if v.get('cai') and t > .66 * dur:      # "e já começa outra"
+            q = .14 + .42 * ease_out_cubic(clamp((t - .66 * dur) / max(.3, .34 * dur))); _gota(ctx, CX, 515 + 285 * q, 150 * q, cor('ciano', .6))
         if not v.get('cai'):
             for s in (-1, 1):
                 seta(ctx, CX + s * 215, 780, CX + s * 175, 600, 'verde', lw=16)
             texto(ctx, 'A PELE SEGURA', CX, 1100, 66, 'verde', contorno=12)
         seta(ctx, CX, y - 10, CX, y + 120 * k, 'vermelho', lw=18)
         if v.get('cai'):
-            texto(ctx, 'O PESO GANHA', CX, 480 + 150, 74, 'vermelho', contorno=14)
+            texto(ctx, 'O PESO GANHA', CX, 1130, 74, 'vermelho', contorno=14)
     elif m == 'balde' and v.get('_dois'):
         for i, dx in enumerate((-250, 250)):
             ctx.save(); ctx.translate(CX + dx, 1010); ctx.scale(.8, .8); ctx.translate(-CX, -950); _balde(ctx, t, dur); ctx.restore()

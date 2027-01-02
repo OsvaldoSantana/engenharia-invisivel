@@ -287,7 +287,8 @@ def subsolo(ctx, t, dur, v):
             x = 470 + i * 120 - 14 * math.sin(t * 8)
             ctx.move_to(x, 800); ctx.line_to(x + 110, 720); ctx.line_to(x + 110, 880); ctx.close_path(); preencher(ctx, 'branco', lw=12)
         return _tela(ctx, v, t, y=230)
-    prof = {'gancho': 1, 'cavar': .12 + .88 * e, 'parede': 0, 'cavar2': .05 + .5 * e, 'tomba': .55 + .45 * clamp(k * 2), 'furar': .36, 'esticar': .36,
+    cava = clamp((t - .75 * dur) / max(.3, .23 * dur))      # cavar2: chão inteiro até o "Agora sim"
+    prof = {'gancho': 1, 'cavar': .12 + .88 * e, 'parede': 0, 'cavar2': .55 * cava, 'tomba': .55 + .45 * clamp(k * 2), 'furar': .36, 'esticar': .36,
             'fileiras': .36 + .64 * e}.get(m, 1)
     ang = {'tomba': .105 * ease_in_out(clamp((k - .2) / .8)) * (1 + .05 * math.sin(t * 9)), 'furar': .035, 'esticar': .035 * (1 - ease_out_cubic(clamp(k * 1.7)))}.get(m, 0)
     balanco = .018 * math.sin(t * 7) * math.exp(-t * .25) if m == 'gancho' else 0
@@ -300,7 +301,7 @@ def subsolo(ctx, t, dur, v):
     if m not in ('gancho', 'cavar'):
         _parede(ctx, ang, brilho=.5 + .4 * math.sin(t * 5) if m in ('parede', 'segura') else 0)
     if m in ('gancho', 'cavar', 'cavar2', 'fileiras'):
-        _escavadeira(ctx, 850 + (20 * math.sin(t) if m == 'gancho' else 0), SOLO + (FUNDO_Y - SOLO) * prof - 4, t, .95)
+        _escavadeira(ctx, 850 + (20 * math.sin(t) if m == 'gancho' else 0), SOLO + (FUNDO_Y - SOLO) * prof - 4, t if m != 'cavar2' else max(0.0, t - .75 * dur), .95)
     if m in ('gancho', 'cavar'):      # torrões soltando da beirada
         for i in range(5):
             f = (t * .8 + i / 5) % 1

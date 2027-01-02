@@ -363,7 +363,7 @@ def _balanca_prato(ctx, t):
                     braco=True, rosto=True)
         else:
             for i, (dx, dy, rotulo) in enumerate(
-                    ((-70, 0, '50'), (66, 0, '20'), (0, -86, ''))):
+                    ((-70, 0, '50'), (66, 0, '20'))):
                 ret_arredondado(ctx, px + dx - 62, py - 78 + dy, 124, 78, 14)
                 preencher(ctx, '#4A4E63', lw=7)
                 if rotulo:
