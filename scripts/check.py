@@ -17,16 +17,22 @@ def validar_roteiros():
     # roteiro.py porque roteiro.py entra no hash de estoque de todos os
     # vídeos; check.py é o portão de merge e não entra no hash.
     from ei.producao import (abertura, direcao_arte, entonacao, humor, opiniao, planos,
-                             reciprocidade, roteiro_qa, vulnerabilidade)
+                             reciprocidade, roteiro_qa, trama, vulnerabilidade)
     from ei.producao.roteiro import carregar
     avisos, total, com_vuln, com_humor, com_rec, episodios, ids = [], 0, 0, 0, 0, [], set()
-    cenas_dirigidas, avisos_entonacao, com_direcao, com_qa = 0, [], 0, 0
+    cenas_dirigidas, avisos_entonacao, com_direcao, com_qa, com_trama = 0, [], 0, 0, 0
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
             ids.add(carregar(arq)['id'])  # callback do humor referencia id existente
     for pasta in ('roteiros', 'roteiros/variantes', 'roteiros/demo'):
         for arq in sorted((ROOT / pasta).glob('*.json')):
             r = carregar(arq)
+            # Formato "obra que dá errado" (docs/FORMATO_OBRA.md): o portão
+            # de trama substitui o molde de 29 e 30/12 (veredito em 5 s,
+            # opinião, humor, planos). O resto da validação é o mesmo.
+            if trama.obra(r):
+                trama.validar(r); com_trama += 1; total += 1
+                continue
             avisos += opiniao.validar(r)
             # Vulnerabilidade (Carisma item 4): opt-in, validada quando
             # presente; frequência ~1 em 3 é meta de pauta (aviso).
@@ -79,6 +85,7 @@ def validar_roteiros():
             total += 1
     print(f'Roteiros validados: {total} ({len(avisos)} legados sem opiniao, '
           'grandfathered com aviso).', flush=True)
+    print(f'Formato obra (docs/FORMATO_OBRA.md): {com_trama} roteiros.', flush=True)
     print(f'Direção de arte (EI-050+ obrigatório): {com_direcao} '
           'roteiros com declaração direcao_arte.', flush=True)
     print(f'QA de roteiro PESQ-36/37 (EI-058+/variante nova '

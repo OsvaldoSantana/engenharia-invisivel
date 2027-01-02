@@ -68,6 +68,8 @@ class TestTransicao(unittest.TestCase):
         for pasta in ('roteiros', 'roteiros/variantes'):
             for arq in sorted((RAIZ / pasta).glob('*.json')):
                 r = carregar(arq)
+                if r.get('formato') == 'obra':      # segue trama.py (docs/FORMATO_OBRA.md), não o molde com opinião
+                    continue
                 with self.subTest(arq.name):
                     avisos = O.validar(r)
                     if O.legado(r):
